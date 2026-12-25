@@ -5,6 +5,6 @@
 //   - anon public key -> SUPABASE_ANON_KEY
 // PENTING: JANGAN PERNAH menaruh service_role key di file ini atau GitHub!
 window.LPK_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: ''
+  SUPABASE_URL: 'https://ulxwdwetbetppkdguepo.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_TajTXZfLapOoZoUiqWfsAA_Nu0vE7TL'
 };
