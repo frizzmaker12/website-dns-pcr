@@ -158,6 +158,40 @@ const LpkAuth = {
     try { localStorage.setItem(LPK_AUTH_KEY, JSON.stringify(session)); } catch (e) {}
     return { ok: true, session };
   },
+  async refreshSession() {
+    const sb = getSupabase();
+    if (!sb) return this.getSession();
+    try {
+      const { data: userData, error: userErr } = await sb.auth.getUser();
+      if (userErr || !userData || !userData.user) return null;
+      const { data: prof, error: profErr } = await sb
+        .from('profiles')
+        .select('id, name, email, role, status')
+        .eq('id', userData.user.id)
+        .single();
+      if (profErr || !prof || prof.status !== 'active') {
+        await sb.auth.signOut();
+        try { localStorage.removeItem(LPK_AUTH_KEY); } catch (e) {}
+        return null;
+      }
+      const { data: cats } = await sb
+        .from('user_categories')
+        .select('category_id')
+        .eq('user_id', userData.user.id);
+      const session = {
+        loggedIn: true,
+        id: prof.id,
+        name: prof.name,
+        email: prof.email,
+        role: prof.role,
+        categories: (cats || []).map(c => c.category_id)
+      };
+      try { localStorage.setItem(LPK_AUTH_KEY, JSON.stringify(session)); } catch (e) {}
+      return session;
+    } catch (e) {
+      return this.getSession();
+    }
+  },
   loginDemo(email, password) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const user = LPK_DEMO_USERS.find(u => u.email === cleanEmail && u.pass === password);
@@ -211,10 +245,10 @@ const LpkAuth = {
   },
   async fetchStudents() {
     const sb = getSupabase();
-    if (!sb) return this.getStudents();
+    if (!sb) return this.getStudents().map(s => ({ ...s, statusKey: s.status === 'Aktif' ? 'active' : 'disabled' }));
     const { data: profs, error } = await sb
       .from('profiles')
-      .select('id, name, email, status, user_categories(category_id)')
+      .select('id, name, email, role, status, user_categories(category_id)')
       .eq('role', 'student')
       .order('name', { ascending: true });
     if (error || !profs) return [];
@@ -222,9 +256,28 @@ const LpkAuth = {
       id: p.id,
       name: p.name,
       email: p.email,
+      role: p.role || 'student',
+      statusKey: p.status,
       status: p.status === 'active' ? 'Aktif' : 'Nonaktif',
       categories: (p.user_categories || []).map(c => c.category_id)
     }));
+  },
+  async setStudentStatus(userId, nextStatus) {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: 'Fitur ubah status akun membutuhkan koneksi Supabase.' };
+    if (!userId || !['active', 'disabled'].includes(nextStatus)) {
+      return { ok: false, error: 'Parameter tidak valid.' };
+    }
+    const { data, error } = await sb
+      .from('profiles')
+      .update({ status: nextStatus })
+      .eq('id', userId)
+      .select('id, status')
+      .single();
+    if (error || !data) {
+      return { ok: false, error: (error && error.message) || 'Gagal mengubah status akun.' };
+    }
+    return { ok: true, status: data.status };
   },
   getExamResults() {
     try {
@@ -396,3 +449,4 @@ const LpkAuth = {
     try { localStorage.setItem(LPK_RESULTS_KEY, JSON.stringify(LPK_SEED_RESULTS)); } catch (e) {}
   }
 };
+window.LpkAuth = LpkAuth;

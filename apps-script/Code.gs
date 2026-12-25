@@ -192,7 +192,7 @@ function buildKotobaRow_(rec) {
   const category = String(rec.category || 'PM').trim().toUpperCase();
   const kuisLabel = category === 'PM' ? 'Kotoba SSW PM' : ('Kotoba ' + category);
   return [
-    formatWib_(rec.finishedAt),
+    toValidDate_(rec.finishedAt),
     sanitizeCell_(extractUsername_(rec)),
     sanitizeCell_(rec.name || 'Siswa'),
     sanitizeCell_(kuisLabel),
@@ -210,7 +210,7 @@ function buildUjianRow_(rec) {
   const durSec = Math.max(0, Math.round(Number(rec.durationSec) || 0));
   const category = String(rec.category || 'PM').trim().toUpperCase();
   return [
-    formatWib_(rec.finishedAt),
+    toValidDate_(rec.finishedAt),
     sanitizeCell_(extractUsername_(rec)),
     sanitizeCell_(rec.name || 'Siswa'),
     sanitizeCell_(category + (rec.mode && rec.mode !== 'Ujian' ? ' (' + rec.mode + ')' : '')),
@@ -246,6 +246,8 @@ function writeSingleResult_(rec) {
 
   const row = isKotoba ? buildKotobaRow_(rec) : buildUjianRow_(rec);
   sh.appendRow(row);
+  const writtenRow = sh.getLastRow();
+  sh.getRange(writtenRow, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
   return { ok: true, skipped: false, tab: sh.getName(), resultId: rid };
 }
 
@@ -285,12 +287,16 @@ function writeBatchResults_(records) {
   }
 
   if (kotobaRows.length) {
-    shKotoba.getRange(shKotoba.getLastRow() + 1, 1, kotobaRows.length, KOTOBA_HEADERS.length)
+    const startRow = shKotoba.getLastRow() + 1;
+    shKotoba.getRange(startRow, 1, kotobaRows.length, KOTOBA_HEADERS.length)
       .setValues(kotobaRows);
+    shKotoba.getRange(startRow, 1, kotobaRows.length, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
   }
   if (ujianRows.length) {
-    shUjian.getRange(shUjian.getLastRow() + 1, 1, ujianRows.length, UJIAN_HEADERS.length)
+    const startRow = shUjian.getLastRow() + 1;
+    shUjian.getRange(startRow, 1, ujianRows.length, UJIAN_HEADERS.length)
       .setValues(ujianRows);
+    shUjian.getRange(startRow, 1, ujianRows.length, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
   }
 
   return {
@@ -400,10 +406,13 @@ function statusLabel_(pct, override) {
   return 'Belum Lulus';
 }
 
-function formatWib_(val) {
+function toValidDate_(val) {
   const d = val ? new Date(val) : new Date();
-  if (isNaN(d.getTime())) return String(val || '');
-  return Utilities.formatDate(d, CONFIG.TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
+  return isNaN(d.getTime()) ? new Date() : d;
+}
+
+function formatWib_(val) {
+  return Utilities.formatDate(toValidDate_(val), CONFIG.TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
 }
 
 function formatDuration_(sec) {

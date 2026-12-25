@@ -131,13 +131,14 @@
 
     <!-- Tab 2: Daftar Siswa -->
     <section id="tab-siswa" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="text-xs text-slate-600">
-          Sinkron daftar siswa ke spreadsheet <strong>Akun latsol</strong> (tab <code>Users</code>) tanpa menyentuh kolom password.
+      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <input id="flt-siswa-search" type="text" placeholder="Cari nama / email siswa..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-slate-500">Sync ke <strong>Akun latsol</strong> (tanpa password)</span>
+          <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
+            ↻ Sync Siswa ke Sheets
+          </button>
         </div>
-        <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
-          ↻ Sync Siswa ke Sheets
-        </button>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
@@ -147,10 +148,12 @@
                 <th class="px-4 py-3 whitespace-nowrap">Nama Siswa</th>
                 <th class="px-4 py-3 whitespace-nowrap">Email / ID</th>
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
-                <th class="px-4 py-3 whitespace-nowrap">Akses Kategori</th>
-                <th class="px-4 py-3 whitespace-nowrap">Jumlah Ujian</th>
-                <th class="px-4 py-3 whitespace-nowrap">Rata-rata</th>
+                <th class="px-4 py-3 whitespace-nowrap">Akses</th>
+                <th class="px-4 py-3 whitespace-nowrap text-center">Kotoba</th>
+                <th class="px-4 py-3 whitespace-nowrap text-center">Ujian PM</th>
+                <th class="px-4 py-3 whitespace-nowrap text-center">Rata-rata</th>
                 <th class="px-4 py-3 whitespace-nowrap">Terakhir Mengerjakan</th>
+                <th class="px-4 py-3 whitespace-nowrap">Aksi</th>
               </tr>
             </thead>
             <tbody id="tbody-siswa" class="divide-y divide-slate-100"></tbody>
@@ -174,6 +177,8 @@
       renderUserMenu('header-user-menu', { basePath: '../', session: LpkAuth.getSession() });
 
       const $ = id => document.getElementById(id);
+      const escHtml = (v) => String(v === null || v === undefined ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       let CACHED_STUDENTS = [];
       let CACHED_RESULTS = [];
 
@@ -328,27 +333,43 @@
           }).join('');
         }
 
-        $('tbody-siswa').innerHTML = students.map(st => {
+        const qSiswa = ($('flt-siswa-search').value || '').trim().toLowerCase();
+        const filteredStudents = students.filter(st =>
+          !qSiswa || st.name.toLowerCase().includes(qSiswa) || st.email.toLowerCase().includes(qSiswa)
+        );
+        const sbEnabled = LpkAuth.isSupabaseEnabled();
+        $('tbody-siswa').innerHTML = filteredStudents.map(st => {
           const mine = allRes.filter(r => r.email === st.email);
+          const kCnt = mine.filter(r => String(r.mode).toLowerCase() === 'kotoba').length;
+          const uCnt = mine.filter(r => String(r.mode).toLowerCase() !== 'kotoba').length;
           const avgS = mine.length ? Math.round(mine.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / mine.length) : null;
           const penS = mine.filter(r => (Number(r.scorePct) || 0) < 50).length;
           const last = mine.length ? mine[0].finishedAt : null;
           const isRed = penS > 0;
+          const isAktif = st.status === 'Aktif';
+          const statusBadge = isAktif
+            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Aktif</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Nonaktif</span>';
+          const actionBtn = sbEnabled && st.id
+            ? `<button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${isAktif ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
+            : '<span class="text-[11px] text-slate-400">-</span>';
           return `
             <tr class="${isRed ? 'bg-rose-50 hover:bg-rose-100/80 border-l-4 border-l-rose-600' : 'hover:bg-slate-50/80'}">
               <td class="px-4 py-3 font-semibold ${isRed ? 'text-rose-900' : 'text-slate-900'} whitespace-nowrap">
-                ${st.name}
+                ${escHtml(st.name)}
                 ${isRed ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">✕ Penalty ${penS}×</span>` : ''}
               </td>
-              <td class="px-4 py-3 text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'} whitespace-nowrap">${st.email}</td>
-              <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">${st.status}</span></td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs font-bold text-indigo-700">${(st.categories || []).map(c => c.toUpperCase()).join(', ')}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-slate-700 font-medium">${mine.length}×</td>
-              <td class="px-4 py-3 whitespace-nowrap font-extrabold ${avgS !== null && avgS < 50 ? 'text-rose-700' : 'text-slate-900'}">${avgS === null ? '-' : avgS + '%'}</td>
+              <td class="px-4 py-3 text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'} whitespace-nowrap">${escHtml(st.email)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">${statusBadge}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-bold text-indigo-700">${(st.categories || []).map(c => escHtml(c.toUpperCase())).join(', ') || '-'}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-teal-700">${kCnt}×</td>
+              <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-indigo-700">${uCnt}×</td>
+              <td class="px-4 py-3 whitespace-nowrap text-center font-extrabold ${avgS !== null && avgS < 50 ? 'text-rose-700' : 'text-slate-900'}">${avgS === null ? '-' : avgS + '%'}</td>
               <td class="px-4 py-3 whitespace-nowrap text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'}">${last ? fmtDateTime(last) : 'Belum pernah'}</td>
+              <td class="px-4 py-3 whitespace-nowrap">${actionBtn}</td>
             </tr>
           `;
-        }).join('');
+        }).join('') || '<tr><td colspan="9" class="px-4 py-8 text-center text-sm text-slate-500">Tidak ada akun siswa yang cocok.</td></tr>';
       }
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -365,9 +386,26 @@
         });
       });
 
-      ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date'].forEach(id => {
+      ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date', 'flt-siswa-search'].forEach(id => {
         $(id).addEventListener('input', renderAll);
         $(id).addEventListener('change', renderAll);
+      });
+
+      $('tbody-siswa').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-toggle-uid]');
+        if (!btn) return;
+        const uid = btn.getAttribute('data-toggle-uid');
+        const nextStatus = btn.getAttribute('data-next-status');
+        const label = nextStatus === 'active' ? 'mengaktifkan' : 'menonaktifkan';
+        if (!confirm(`Yakin ingin ${label} akun siswa ini?`)) return;
+        btn.disabled = true;
+        const res = await LpkAuth.setStudentStatus(uid, nextStatus);
+        if (!res.ok) {
+          alert('Gagal mengubah status: ' + (res.error || 'Terjadi kesalahan.'));
+          btn.disabled = false;
+          return;
+        }
+        await reloadData();
       });
 
       $('btn-clear').addEventListener('click', () => {

@@ -84,6 +84,11 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
+-- Cabut hak eksekusi publik RPC untuk fungsi SECURITY DEFINER
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
 -- 6. Aktifkan Row Level Security (RLS)
 alter table public.profiles enable row level security;
 alter table public.user_categories enable row level security;

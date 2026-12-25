@@ -15,6 +15,7 @@
         <span class="text-sm font-bold text-slate-900 truncate">Kategori: Pengolahan Makanan (PM)</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <a id="btn-header-admin" href="../admin/index.html" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-indigo-700 transition">🛡️ Admin</a>
         <div id="header-cat-dropdown"></div>
         <div id="header-user-menu"></div>
       </div>
@@ -64,8 +65,10 @@
   <script src="../js/categories.js"></script>
   <script>
     if (LpkAuth.requireLogin('../index.html')) {
+      const s = LpkAuth.getSession();
+      if (s && s.role === 'admin') document.getElementById('btn-header-admin').classList.remove('hidden');
       renderCategoryDropdown('header-cat-dropdown', { basePath: '../', activeId: 'pm' });
-      renderUserMenu('header-user-menu', { basePath: '../', session: LpkAuth.getSession() });
+      renderUserMenu('header-user-menu', { basePath: '../', session: s });
     }
   </script>
 </body>

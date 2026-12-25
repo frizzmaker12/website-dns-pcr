@@ -29,6 +29,9 @@
       <div class="flex items-center gap-2">
         <button id="btn-open-login" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">Masuk</button>
         <div id="user-actions" class="hidden flex items-center gap-2">
+          <a id="btn-header-admin" href="./admin/index.html" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700 transition">
+            <span>🛡️</span><span>Panel Admin</span>
+          </a>
           <div id="header-cat-dropdown"></div>
           <div id="header-user-menu"></div>
         </div>
@@ -196,13 +199,101 @@
     </section>
   </main>
 
-  <!-- DASHBOARD SISWA (SETELAH LOGIN) -->
-  <main id="sec-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
-    <div class="space-y-1">
-      <h1 class="text-2xl font-extrabold text-slate-900">Pilih Kategori Ujian</h1>
-      <p class="text-sm text-slate-600">Silakan pilih bidang ujian di bawah atau melalui menu kategori di kanan atas.</p>
+  <!-- DASHBOARD (SETELAH LOGIN) -->
+  <main id="sec-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- KHUSUS ADMIN: RINGKASAN, TABEL AKUN SISWA & TABEL NILAI SISWA -->
+    <section id="admin-dashboard-section" class="hidden space-y-5">
+      <div class="rounded-2xl bg-slate-900 text-white p-6 shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold uppercase tracking-wider">
+            🛡️ Mode Admin LPK
+          </span>
+          <h1 class="text-2xl font-extrabold">Dashboard Monitoring Siswa &amp; Nilai</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Pantau akun siswa, hasil Test Kotoba, dan Ujian PM langsung dari sini atau buka Panel Admin lengkap.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="./admin/index.html" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-bold transition">Buka Panel Admin Lengkap →</a>
+          <a href="./admin/index.html#siswa" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition">Kelola Akun Siswa</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akun Siswa</div>
+          <div id="adm-kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="adm-kpi-students-sub" class="text-[11px] text-slate-500 mt-0.5">0 aktif</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-teal-200 p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Submisi Kotoba</div>
+          <div id="adm-kpi-kotoba" class="text-2xl font-extrabold text-teal-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Tab Rekap Nilai</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Submisi Ujian PM</div>
+          <div id="adm-kpi-ujian" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Tab Rekap Ujian PM</div>
+        </div>
+        <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Penalty (&lt;50%)</div>
+          <div id="adm-kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          <div class="text-[11px] text-rose-600/80 mt-0.5">Perlu evaluasi</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" data-adm-tab="siswa" class="adm-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tabel Akun Siswa</button>
+            <button type="button" data-adm-tab="nilai" class="adm-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">Tabel Nilai Terbaru</button>
+          </div>
+          <a href="./admin/index.html" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">Filter &amp; Export Lengkap →</a>
+        </div>
+
+        <div id="adm-panel-siswa" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-2.5 whitespace-nowrap">Nama Siswa</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Email / Username</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Status</th>
+                <th class="px-4 py-2.5 whitespace-nowrap text-center">Kotoba</th>
+                <th class="px-4 py-2.5 whitespace-nowrap text-center">Ujian PM</th>
+                <th class="px-4 py-2.5 whitespace-nowrap text-center">Rata-rata</th>
+              </tr>
+            </thead>
+            <tbody id="adm-tbody-siswa" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-400">Memuat data siswa...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="adm-panel-nilai" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-2.5 whitespace-nowrap">Tanggal</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Siswa</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Jenis</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Bagian / Paket</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Skor</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody id="adm-tbody-nilai" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-400">Memuat hasil nilai...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="cat-heading" class="text-2xl font-extrabold text-slate-900">Pilih Kategori Ujian</h2>
+        <p class="text-sm text-slate-600">Silakan pilih bidang ujian di bawah atau melalui menu kategori di kanan atas.</p>
+      </div>
+      <div id="dashboard-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
-    <div id="dashboard-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </main>
 
   <!-- MODAL LOGIN -->
@@ -241,18 +332,120 @@
   <script src="./js/categories.js"></script>
   <script>
     const $ = id => document.getElementById(id);
+    const escHtml = (v) => String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const fmtShortDate = (iso) => {
+      if (!iso) return '-';
+      try {
+        return new Date(iso).toLocaleString('id-ID', {
+          day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+        });
+      } catch { return '-'; }
+    };
+
+    let _admLoadedFor = null;
+    async function loadAdminPreview() {
+      const [students, results] = await Promise.all([
+        LpkAuth.fetchStudents(),
+        LpkAuth.fetchExamResults()
+      ]);
+      const activeCount = students.filter(st => st.status === 'Aktif').length;
+      const kotobaRes = results.filter(r => String(r.mode).toLowerCase() === 'kotoba');
+      const ujianRes = results.filter(r => String(r.mode).toLowerCase() !== 'kotoba');
+      const penCount = results.filter(r => (Number(r.scorePct) || 0) < 50).length;
+
+      $('adm-kpi-students').textContent = students.length;
+      $('adm-kpi-students-sub').textContent = `${activeCount} aktif`;
+      $('adm-kpi-kotoba').textContent = kotobaRes.length;
+      $('adm-kpi-ujian').textContent = ujianRes.length;
+      $('adm-kpi-penalty').textContent = penCount;
+
+      const tbSiswa = $('adm-tbody-siswa');
+      if (!students.length) {
+        tbSiswa.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-500">Belum ada akun siswa terdaftar.</td></tr>';
+      } else {
+        tbSiswa.innerHTML = students.map(st => {
+          const mine = results.filter(r => r.email === st.email);
+          const kCnt = mine.filter(r => String(r.mode).toLowerCase() === 'kotoba').length;
+          const uCnt = mine.filter(r => String(r.mode).toLowerCase() !== 'kotoba').length;
+          const avg = mine.length ? Math.round(mine.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / mine.length) : null;
+          const stCls = st.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-semibold text-slate-900 whitespace-nowrap">${escHtml(st.name)}</td>
+              <td class="px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">${escHtml(st.email)}</td>
+              <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${stCls}">${escHtml(st.status)}</span></td>
+              <td class="px-4 py-2.5 text-center font-bold text-teal-700 whitespace-nowrap">${kCnt}×</td>
+              <td class="px-4 py-2.5 text-center font-bold text-indigo-700 whitespace-nowrap">${uCnt}×</td>
+              <td class="px-4 py-2.5 text-center font-extrabold ${avg !== null && avg < 50 ? 'text-rose-700' : 'text-slate-900'} whitespace-nowrap">${avg === null ? '-' : avg + '%'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const tbNilai = $('adm-tbody-nilai');
+      const latest = results.slice(0, 10);
+      if (!latest.length) {
+        tbNilai.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-500">Belum ada hasil nilai Kotoba maupun Ujian PM yang masuk.</td></tr>';
+      } else {
+        tbNilai.innerHTML = latest.map(r => {
+          const pct = Number(r.scorePct) || 0;
+          const isK = String(r.mode).toLowerCase() === 'kotoba';
+          const badge = pct < 50
+            ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">Penalty</span>'
+            : pct >= 65
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lulus</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Belum Lulus</span>';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">${fmtShortDate(r.finishedAt)}</td>
+              <td class="px-4 py-2.5"><div class="font-semibold text-slate-900">${escHtml(r.name)}</div><div class="text-[10px] text-slate-500">${escHtml(r.email)}</div></td>
+              <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isK ? 'bg-teal-50 text-teal-700' : 'bg-indigo-50 text-indigo-700'}">${escHtml(r.mode)}</span></td>
+              <td class="px-4 py-2.5 text-xs text-slate-700 whitespace-nowrap">${escHtml(r.part)}</td>
+              <td class="px-4 py-2.5 font-extrabold ${pct < 50 ? 'text-rose-700' : 'text-slate-900'} whitespace-nowrap">${pct}% <span class="text-[10px] font-normal text-slate-500">(${r.correct}/${r.total})</span></td>
+              <td class="px-4 py-2.5 whitespace-nowrap">${badge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-adm-tab');
+        document.querySelectorAll('.adm-tab-btn').forEach(b => {
+          const active = b.getAttribute('data-adm-tab') === t;
+          b.className = active
+            ? 'adm-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+            : 'adm-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+        });
+        $('adm-panel-siswa').classList.toggle('hidden', t !== 'siswa');
+        $('adm-panel-nilai').classList.toggle('hidden', t !== 'nilai');
+      });
+    });
+
     function renderAuth() {
       const s = LpkAuth.getSession();
       const logged = Boolean(s && s.loggedIn);
+      const isAdmin = Boolean(logged && s.role === 'admin');
       $('sec-public').classList.toggle('hidden', logged);
       $('sec-dashboard').classList.toggle('hidden', !logged);
       $('pub-nav').classList.toggle('hidden', logged);
       $('btn-open-login').classList.toggle('hidden', logged);
       $('user-actions').classList.toggle('hidden', !logged);
+      $('btn-header-admin').classList.toggle('hidden', !isAdmin);
+      $('admin-dashboard-section').classList.toggle('hidden', !isAdmin);
+      $('cat-heading').textContent = isAdmin ? 'Pratinjau Kategori Ujian (Sebagai Admin)' : 'Pilih Kategori Ujian';
       if (logged) {
         renderCategoryDropdown('header-cat-dropdown', { basePath: './' });
         renderUserMenu('header-user-menu', { basePath: './', session: s });
         renderCategoryGrid('dashboard-cat-grid', { basePath: './' });
+        if (isAdmin && _admLoadedFor !== s.email) {
+          _admLoadedFor = s.email;
+          loadAdminPreview();
+        }
+      } else {
+        _admLoadedFor = null;
       }
     }
     const openLogin = () => $('login-modal').classList.remove('hidden');
@@ -293,6 +486,10 @@
     });
     if (new URLSearchParams(window.location.search).get('login') === '1' && !LpkAuth.isLoggedIn()) openLogin();
     renderAuth();
+    // Sinkronkan ulang role/status dari Supabase agar perubahan menjadi admin langsung terbaca tanpa relogin
+    if (LpkAuth.isLoggedIn() && LpkAuth.isSupabaseEnabled()) {
+      LpkAuth.refreshSession().then(() => renderAuth());
+    }
   </script>
 </body>
 </html>
