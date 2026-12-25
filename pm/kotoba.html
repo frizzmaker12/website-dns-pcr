@@ -600,6 +600,7 @@
     function switchPart(partId, scroll = false) {
       state.activePartId = partId;
       state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
       if (!state.questionsByPart[partId]) {
         state.questionsByPart[partId] = buildPartQuestions(partId, false, true);
       }
@@ -683,6 +684,7 @@
       ps.answers = {};
       ps.submitted = false;
       state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
       saveState();
       renderPartsGrid();
       renderView();
@@ -693,8 +695,9 @@
       const visible = getVisibleQuestions();
       if (visible.length === 0) return;
       const ps = getPartState(state.activePartId);
+      const wasSubmitted = Boolean(ps.submitted);
       const unanswered = visible.filter(q => ps.answers[q.id] === undefined).length;
-      if (unanswered > 0 && !ps.submitted) {
+      if (unanswered > 0 && !wasSubmitted) {
         showToast(`Masih ada ${unanswered} soal belum dijawab. Menampilkan skor saat ini.`);
       }
       ps.submitted = true;
@@ -707,6 +710,9 @@
       renderResultPanel();
       renderQuiz();
       document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!wasSubmitted && !state.retryOnlyIds && typeof window.__onKotobaFirstSubmit === 'function') {
+        window.__onKotobaFirstSubmit({ visible, correct });
+      }
     });
 
     function resetActivePart() {
@@ -714,6 +720,7 @@
       ps.answers = {};
       ps.submitted = false;
       state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
       saveState();
       renderPartsGrid();
       renderView();
@@ -774,7 +781,7 @@
   <script src="../js/auth.js"></script>
   <script>
     // Terhubung penuh ke login utama Portal LPK DNS (tidak perlu login dua kali).
-    // Nilai kuis otomatis tercatat ke exam_results (Supabase atau mode lokal) dan muncul di Panel Admin.
+    // Nilai kuis otomatis tercatat ke Supabase (atau lokal) & tab "Rekap Nilai" Google Sheets.
     (function () {
       if (!LpkAuth.requireLogin('../index.html')) return;
 
@@ -785,13 +792,25 @@
       const nameInput = document.getElementById('participant-name');
       const logoutBtn = document.getElementById('btn-logout');
 
+      const sbLive = typeof LpkAuth.isSupabaseEnabled === 'function' && LpkAuth.isSupabaseEnabled();
+      const sheetLive = typeof LpkAuth.isSheetsSyncEnabled === 'function' && LpkAuth.isSheetsSyncEnabled();
+
       if (bar) bar.classList.remove('hidden');
       if (labelEl) labelEl.textContent = `${session.name} (${session.email})`;
       if (badgeEl) {
-        const live = typeof LpkAuth.isSupabaseEnabled === 'function' && LpkAuth.isSupabaseEnabled();
-        badgeEl.textContent = live ? 'Terhubung Supabase' : 'Tersinkron Portal (Lokal)';
-        badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border ' +
-          (live ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200');
+        if (sbLive && sheetLive) {
+          badgeEl.textContent = 'Supabase + Sheets';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (sbLive) {
+          badgeEl.textContent = 'Terhubung Supabase';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (sheetLive) {
+          badgeEl.textContent = 'Lokal + Sheets';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-teal-50 text-teal-700 border-teal-200';
+        } else {
+          badgeEl.textContent = 'Tersinkron Portal (Lokal)';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200';
+        }
       }
       if (nameInput) {
         nameInput.value = session.name || '';
@@ -802,37 +821,44 @@
         logoutBtn.addEventListener('click', () => LpkAuth.logout('../index.html'));
       }
 
-      const startedAt = Date.now();
-      const submitBtn = document.getElementById('btn-submit');
-      if (submitBtn) {
-        submitBtn.addEventListener('click', () => {
-          if (typeof state !== 'undefined' && state.retryOnlyIds) return;
-          const visible = typeof getVisibleQuestions === 'function' ? getVisibleQuestions() : [];
-          if (!visible.length) return;
-          const ps = typeof getPartState === 'function' ? getPartState(state.activePartId) : { answers: {} };
-          const total = visible.length;
-          const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
-          const scorePct = Math.round((correct / total) * 100);
-          const pMeta = (typeof PARTS_META !== 'undefined' ? PARTS_META : []).find(p => p.id === state.activePartId);
-          const partLabel = pMeta ? pMeta.label : String(state.activePartId || 'Kotoba');
+      window.__kotobaPartStartedAt = Date.now();
+      window.__onKotobaFirstSubmit = async ({ visible, correct }) => {
+        if (!visible || !visible.length) return;
+        const total = visible.length;
+        const scorePct = Math.round((correct / total) * 100);
+        const pMeta = (typeof PARTS_META !== 'undefined' ? PARTS_META : []).find(p => p.id === state.activePartId);
+        const partLabel = pMeta ? pMeta.label : String(state.activePartId || 'Kotoba');
+        const durationSec = Math.max(0, Math.round((Date.now() - (window.__kotobaPartStartedAt || Date.now())) / 1000));
 
-          LpkAuth.recordExamResult({
-            category: 'PM',
-            mode: 'Kotoba',
-            part: partLabel,
-            correct,
-            total,
-            scorePct,
-            durationSec: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
-            violations: 0,
-            finishedAt: new Date().toISOString()
-          });
-
-          if (typeof showToast === 'function') {
-            showToast('Nilai Kotoba tersimpan ke Portal LPK.');
-          }
+        if (typeof showToast === 'function') showToast('Menyimpan nilai Kotoba...');
+        const res = await LpkAuth.recordExamResult({
+          category: 'PM',
+          mode: 'Kotoba',
+          part: partLabel,
+          correct,
+          total,
+          scorePct,
+          durationSec,
+          violations: 0,
+          finishedAt: new Date().toISOString()
         });
-      }
+
+        if (typeof showToast === 'function') {
+          if (res.savedTo === 'supabase' && res.sheetSynced) {
+            showToast('Nilai tersimpan ke Supabase & Google Sheets (Rekap Nilai).');
+          } else if (res.savedTo === 'supabase' && sheetLive && !res.sheetSynced) {
+            showToast('Tersimpan di Supabase, tapi gagal kirim ke Sheets.');
+          } else if (res.savedTo === 'supabase') {
+            showToast('Nilai Kotoba tersimpan ke Supabase.');
+          } else if (res.sheetSynced) {
+            showToast('Tersimpan lokal & Google Sheets (Rekap Nilai).');
+          } else if (sheetLive && !res.sheetSynced) {
+            showToast('Tersimpan lokal; gagal kirim ke Sheets.');
+          } else {
+            showToast('Nilai Kotoba tersimpan ke Portal LPK (Lokal).');
+          }
+        }
+      };
     })();
   </script>
 

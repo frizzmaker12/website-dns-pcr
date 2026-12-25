@@ -271,13 +271,24 @@
     });
     $('login-form').addEventListener('submit', async e => {
       e.preventDefault();
-      const res = await LpkAuth.login($('inp-email').value, $('inp-pass').value);
-      if (res.ok) {
-        $('login-modal').classList.add('hidden');
-        renderAuth();
-      } else {
-        $('login-err').textContent = res.error;
+      const btn = e.target.querySelector('button[type="submit"]');
+      const origText = btn ? btn.textContent : 'Masuk';
+      if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+      $('login-err').classList.add('hidden');
+      try {
+        const res = await LpkAuth.login($('inp-email').value, $('inp-pass').value);
+        if (res.ok) {
+          $('login-modal').classList.add('hidden');
+          renderAuth();
+        } else {
+          $('login-err').textContent = res.error;
+          $('login-err').classList.remove('hidden');
+        }
+      } catch (err) {
+        $('login-err').textContent = 'Gagal menghubungi server login. Silakan coba lagi.';
         $('login-err').classList.remove('hidden');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
       }
     });
     if (new URLSearchParams(window.location.search).get('login') === '1' && !LpkAuth.isLoggedIn()) openLogin();

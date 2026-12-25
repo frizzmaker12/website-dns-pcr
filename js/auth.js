@@ -1,6 +1,8 @@
-// Helper autentikasi & penyimpanan hasil ujian Portal LPK (Versi Supabase + GitHub Pages).
-// - Jika js/config.js diisi SUPABASE_URL & SUPABASE_ANON_KEY -> otomatis memakai Supabase Auth + PostgreSQL (aman + RLS).
-// - Jika dikosongkan -> otomatis berjalan di mode demo lokal (localStorage).
+// Helper autentikasi & penyimpanan hasil ujian Portal LPK (Hybrid: Supabase + Google Sheets).
+// - Jika js/config.js diisi SUPABASE_URL & SUPABASE_ANON_KEY -> memakai Supabase Auth + PostgreSQL (aman + RLS).
+// - Jika dikosongkan -> berjalan di mode demo lokal (localStorage).
+// - Jika js/config.js diisi GSHEET_WEBHOOK_URL -> hasil nilai otomatis disinkronkan ke Google Sheets
+//   (Kotoba -> tab "Rekap Nilai", Ujian PM -> tab "Rekap Ujian PM").
 const LPK_AUTH_KEY = 'lpk_portal_session_v1';
 const LPK_RESULTS_KEY = 'lpk_exam_results_v1';
 
@@ -54,9 +56,57 @@ function getSupabase() {
   return _sbClient;
 }
 
+function getSheetsWebhookUrl() {
+  const cfg = window.LPK_CONFIG || {};
+  const url = String(cfg.GSHEET_WEBHOOK_URL || '').trim();
+  return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url) ? url : '';
+}
+
+function getUsernameFromEmail(email) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) return 'siswa';
+  const at = clean.indexOf('@');
+  return at > 0 ? clean.slice(0, at) : clean;
+}
+
+function getScoreStatusLabel(pct) {
+  const n = Number(pct) || 0;
+  if (n < 50) return 'Penalty (<50%)';
+  if (n >= 65) return 'Lulus';
+  return 'Belum Lulus';
+}
+
+async function postToSheets(payload) {
+  const url = getSheetsWebhookUrl();
+  if (!url) return { ok: false, skipped: true, error: 'GSHEET_WEBHOOK_URL belum diisi di js/config.js.' };
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    const text = await resp.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    if (!resp.ok) {
+      return { ok: false, error: `HTTP ${resp.status}: ${(data && data.error) || text.slice(0, 120)}` };
+    }
+    if (data && data.ok === false) {
+      return { ok: false, error: data.error || 'Apps Script menolak permintaan.' };
+    }
+    return data || { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+}
+
 const LpkAuth = {
   isSupabaseEnabled() {
     return Boolean(getSupabase());
+  },
+  isSheetsSyncEnabled() {
+    return Boolean(getSheetsWebhookUrl());
   },
   getSession() {
     try {
@@ -217,10 +267,13 @@ const LpkAuth = {
   async recordExamResult(entry) {
     const sb = getSupabase();
     const s = this.getSession();
+    const localId = 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
     const rec = {
-      id: 'res-' + Date.now(),
+      id: localId,
+      resultId: localId,
       isDemo: false,
       email: (entry && entry.email) || (s && s.email) || 'anon@demo.lpk',
+      username: getUsernameFromEmail((entry && (entry.username || entry.email)) || (s && s.email)),
       name: (entry && entry.name) || (s && s.name) || 'Siswa',
       category: entry.category || 'PM',
       mode: entry.mode || 'Ujian',
@@ -230,28 +283,111 @@ const LpkAuth = {
       scorePct: Number(entry.scorePct) || 0,
       durationSec: Number(entry.durationSec) || 0,
       violations: Number(entry.violations) || 0,
+      status: getScoreStatusLabel(entry.scorePct),
       finishedAt: entry.finishedAt || new Date().toISOString()
     };
 
+    let savedTo = 'local';
+    let supabaseError = null;
+
     if (sb && s && s.id) {
-      await sb.from('exam_results').insert({
-        user_id: s.id,
-        category_id: rec.category.toLowerCase(),
-        mode: rec.mode,
-        part_label: rec.part,
-        correct_count: rec.correct,
-        total_count: rec.total,
-        score_pct: rec.scorePct,
-        duration_sec: rec.durationSec,
-        violations: rec.violations
-      });
-      return rec;
+      const { data, error } = await sb
+        .from('exam_results')
+        .insert({
+          user_id: s.id,
+          category_id: rec.category.toLowerCase(),
+          mode: rec.mode,
+          part_label: rec.part,
+          correct_count: rec.correct,
+          total_count: rec.total,
+          score_pct: rec.scorePct,
+          duration_sec: rec.durationSec,
+          violations: rec.violations
+        })
+        .select('id, finished_at')
+        .single();
+
+      if (error) {
+        supabaseError = error.message || 'Gagal menyimpan ke Supabase.';
+      } else {
+        savedTo = 'supabase';
+        if (data && data.id !== undefined) {
+          rec.id = data.id;
+          rec.resultId = 'sb-' + data.id;
+        }
+        if (data && data.finished_at) {
+          rec.finishedAt = data.finished_at;
+        }
+      }
     }
 
-    const list = this.getExamResults();
-    list.unshift(rec);
-    try { localStorage.setItem(LPK_RESULTS_KEY, JSON.stringify(list)); } catch (e) {}
-    return rec;
+    if (savedTo === 'local') {
+      const list = this.getExamResults();
+      list.unshift(rec);
+      try { localStorage.setItem(LPK_RESULTS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    let sheetSynced = false;
+    let sheetError = null;
+    let sheetTab = null;
+
+    if (this.isSheetsSyncEnabled()) {
+      const sheetRes = await postToSheets({
+        action: 'sync_result',
+        record: rec
+      });
+      if (sheetRes.ok) {
+        sheetSynced = true;
+        sheetTab = sheetRes.tab || (rec.mode === 'Kotoba' ? 'Rekap Nilai' : 'Rekap Ujian PM');
+      } else {
+        sheetError = sheetRes.error || 'Gagal sinkron ke Google Sheets.';
+      }
+    }
+
+    return {
+      ...rec,
+      ok: !supabaseError,
+      savedTo,
+      supabaseError,
+      sheetSynced,
+      sheetTab,
+      sheetError
+    };
+  },
+  async syncBatchToSheets(records) {
+    if (!this.isSheetsSyncEnabled()) {
+      return { ok: false, error: 'GSHEET_WEBHOOK_URL belum diisi di js/config.js.' };
+    }
+    const payloadRecords = (Array.isArray(records) ? records : []).map(r => ({
+      resultId: r.resultId || (typeof r.id === 'number' || /^\d+$/.test(String(r.id)) ? 'sb-' + r.id : String(r.id || '')),
+      email: r.email || '',
+      username: getUsernameFromEmail(r.username || r.email),
+      name: r.name || 'Siswa',
+      category: r.category || 'PM',
+      mode: r.mode || 'Ujian',
+      part: r.part || '-',
+      correct: Number(r.correct) || 0,
+      total: Number(r.total) || 0,
+      scorePct: Number(r.scorePct) || 0,
+      durationSec: Number(r.durationSec) || 0,
+      violations: Number(r.violations) || 0,
+      status: getScoreStatusLabel(r.scorePct),
+      finishedAt: r.finishedAt || new Date().toISOString()
+    }));
+    return postToSheets({ action: 'sync_batch', records: payloadRecords });
+  },
+  async syncUsersToSheets(users) {
+    if (!this.isSheetsSyncEnabled()) {
+      return { ok: false, error: 'GSHEET_WEBHOOK_URL belum diisi di js/config.js.' };
+    }
+    const payloadUsers = (Array.isArray(users) ? users : []).map(u => ({
+      username: getUsernameFromEmail(u.username || u.email),
+      email: u.email || '',
+      name: u.name || '',
+      role: u.role || 'student',
+      status: u.status || 'Aktif'
+    }));
+    return postToSheets({ action: 'sync_users', users: payloadUsers });
   },
   clearExamResults() {
     try { localStorage.setItem(LPK_RESULTS_KEY, '[]'); } catch (e) {}

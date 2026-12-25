@@ -30,13 +30,18 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
     <!-- Catatan sumber data -->
-    <div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div id="data-mode-banner" class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div id="data-mode-note">
-        <strong>Mode Demo Lokal:</strong> Isi <code>js/config.js</code> dengan URL &amp; anon key Supabase untuk sinkronisasi live.
+        <strong>Mode Demo Lokal:</strong> Isi <code>js/config.js</code> untuk menghubungkan Supabase &amp; Google Sheets.
       </div>
-      <button id="btn-export-csv" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
-        ⬇ Export CSV
-      </button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btn-sync-sheets" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
+          ↻ Sync Nilai ke Sheets
+        </button>
+        <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
+          ⬇ Export CSV
+        </button>
+      </div>
     </div>
 
     <!-- KPI Cards -->
@@ -126,6 +131,14 @@
 
     <!-- Tab 2: Daftar Siswa -->
     <section id="tab-siswa" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="text-xs text-slate-600">
+          Sinkron daftar siswa ke spreadsheet <strong>Akun latsol</strong> (tab <code>Users</code>) tanpa menyentuh kolom password.
+        </div>
+        <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
+          ↻ Sync Siswa ke Sheets
+        </button>
+      </div>
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -202,8 +215,22 @@
       }
 
       async function reloadData() {
-        if (LpkAuth.isSupabaseEnabled()) {
-          $('data-mode-note').innerHTML = '<strong>Terhubung ke Supabase:</strong> Menampilkan data siswa &amp; hasil ujian secara live.';
+        const sbLive = LpkAuth.isSupabaseEnabled();
+        const sheetLive = LpkAuth.isSheetsSyncEnabled();
+        const banner = $('data-mode-banner');
+        if (sbLive && sheetLive) {
+          banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+          $('data-mode-note').innerHTML = '<strong>Hybrid Aktif (Supabase + Google Sheets):</strong> Kotoba → tab <code>Rekap Nilai</code>, Ujian PM → tab <code>Rekap Ujian PM</code>.';
+        } else if (sbLive) {
+          banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+          $('data-mode-note').innerHTML = '<strong>Terhubung ke Supabase:</strong> Isi <code>GSHEET_WEBHOOK_URL</code> di <code>js/config.js</code> untuk mengaktifkan sinkronisasi Google Sheets.';
+        } else if (sheetLive) {
+          banner.className = 'rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-xs text-teal-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+          $('data-mode-note').innerHTML = '<strong>Demo Lokal + Google Sheets:</strong> Isi URL &amp; anon key Supabase untuk login produksi.';
+        } else {
+          $('data-mode-note').innerHTML = '<strong>Mode Demo Lokal:</strong> Isi <code>js/config.js</code> untuk menghubungkan Supabase &amp; Google Sheets.';
+        }
+        if (sbLive) {
           $('btn-seed').classList.add('hidden');
           $('btn-clear').classList.add('hidden');
         }
@@ -353,6 +380,59 @@
       $('btn-seed').addEventListener('click', () => {
         LpkAuth.restoreSeedResults();
         reloadData();
+      });
+
+      $('btn-sync-sheets').addEventListener('click', async () => {
+        if (!LpkAuth.isSheetsSyncEnabled()) {
+          alert('GSHEET_WEBHOOK_URL belum diisi di js/config.js. Ikuti panduan di apps-script/README.md terlebih dahulu.');
+          return;
+        }
+        const rows = getFilteredResults();
+        if (!rows.length) {
+          alert('Tidak ada data hasil ujian yang bisa disinkronkan.');
+          return;
+        }
+        const btn = $('btn-sync-sheets');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Menyinkronkan...';
+        try {
+          const res = await LpkAuth.syncBatchToSheets(rows);
+          if (res.ok) {
+            alert(`Sinkron selesai!\n• ${res.kotobaTab || 'Rekap Nilai'}: +${res.addedKotoba || 0} baris\n• ${res.ujianTab || 'Rekap Ujian PM'}: +${res.addedUjian || 0} baris\n• Dilewati (sudah ada): ${res.skipped || 0}`);
+          } else {
+            alert('Gagal sinkron ke Google Sheets:\n' + (res.error || 'Terjadi kesalahan.'));
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+
+      $('btn-sync-users').addEventListener('click', async () => {
+        if (!LpkAuth.isSheetsSyncEnabled()) {
+          alert('GSHEET_WEBHOOK_URL belum diisi di js/config.js.');
+          return;
+        }
+        if (!CACHED_STUDENTS.length) {
+          alert('Daftar siswa masih kosong.');
+          return;
+        }
+        const btn = $('btn-sync-users');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Menyinkronkan...';
+        try {
+          const res = await LpkAuth.syncUsersToSheets(CACHED_STUDENTS);
+          if (res.ok) {
+            alert(`Sinkron daftar siswa selesai!\n• Ditambahkan: ${res.added || 0}\n• Diperbarui: ${res.updated || 0}\n• Password tidak disentuh.`);
+          } else {
+            alert('Gagal sinkron daftar siswa:\n' + (res.error || 'Terjadi kesalahan.'));
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
       });
 
       $('btn-export-csv').addEventListener('click', () => {

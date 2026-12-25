@@ -25,11 +25,12 @@ Versi ini **tidak butuh server sendiri**, Node.js, MariaDB, atau Cloudflare Tunn
 
 1. Di Supabase Dashboard, buka **Project Settings → API**.
 2. Salin **Project URL** dan **anon public key**.
-3. Paste ke `js/config.js`:
+3. Paste ke `js/config.js` (dan isi `GSHEET_WEBHOOK_URL` jika ingin sinkron otomatis ke Google Sheets — lihat [`apps-script/README.md`](../apps-script/README.md)):
    ```js
    window.LPK_CONFIG = {
      SUPABASE_URL: 'https://PROJECT-ID.supabase.co',
-     SUPABASE_ANON_KEY: 'eyJ...'
+     SUPABASE_ANON_KEY: 'eyJ...',
+     GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/XXXXXXXX/exec'
    };
    ```
    *(Catatan: `anon` key memang dirancang aman untuk browser **selama RLS di `schema.sql` aktif**. Jangan pernah menaruh `service_role` key di frontend atau GitHub.)*
@@ -49,5 +50,5 @@ Lalu aktifkan **Settings → Pages → Deploy from a branch → `main` / `/ (roo
 
 ## Catatan Keamanan
 
-- **Login portal utama** memakai **Supabase Auth** (password di-hash aman di server Supabase, bukan disimpan plaintext di tabel).
-- File **`pm/kotoba.html`** bawaan lama masih memakai tabel `quiz_users` terpisah dengan password plaintext; sebaiknya nanti diarahkan ke akun Supabase Auth yang sama sebelum dipakai siswa secara luas.
+- **Login portal utama** (termasuk `pm/kotoba.html` dan `pm/ujian.html`) memakai **Supabase Auth** (password di-hash aman di server Supabase, bukan disimpan plaintext di tabel atau Google Sheets).
+- Sinkronisasi hasil nilai ke Google Sheets (tab `Rekap Nilai` untuk Kotoba & tab `Rekap Ujian PM` untuk Ujian) dilakukan melalui Google Apps Script Web App. Lihat panduan lengkap di [`apps-script/README.md`](../apps-script/README.md).
