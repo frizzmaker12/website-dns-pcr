@@ -7,7 +7,7 @@
 //   isi GSHEET_WEBHOOK_URL dari hasil deploy Apps Script Web App (lihat apps-script/README.md).
 // PENTING: JANGAN PERNAH menaruh service_role key di file ini atau GitHub!
 window.LPK_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
-  GSHEET_WEBHOOK_URL: ''
+  SUPABASE_URL: 'https://ulxwdwetbetppkdguepo.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_TajTXZfLapOoZoUiqWfsAA_Nu0vE7TL',
+  GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbzJR7-JK5RbhFYbuaqAuEggMdEtzWIyvriAHirXiW0K7GzP8bAWIP8no88OiIYRJon-/exec'
 };
