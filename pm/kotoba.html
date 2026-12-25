@@ -770,357 +770,70 @@
     renderView();
   </script>
 
-  <!-- Login Modal (Username & Password via Google Sheet Akun latsol) -->
-  <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
-      <div class="space-y-1">
-        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-teal-50 text-teal-700 border-teal-200">Login Peserta</span>
-        <h2 class="text-xl font-bold text-slate-900">Kuis Kotoba SSW PM</h2>
-        <p class="text-xs text-slate-500 leading-relaxed">Masuk pakai <strong>username</strong> dan <strong>password</strong> yang diberikan admin agar progres &amp; nilai tersimpan otomatis di Supabase.</p>
-      </div>
-      <div id="auth-config-warn" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-        Koneksi Supabase belum tersedia. Kamu bisa klik <strong>Masuk Mode Tamu</strong> untuk mencoba kuis.
-      </div>
-      <form id="auth-form" class="space-y-3">
-        <div>
-          <label for="auth-username" class="block text-xs font-medium text-slate-700 mb-1">Username</label>
-          <input id="auth-username" type="text" autocomplete="username" placeholder="mis. andri" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-        </div>
-        <div>
-          <label for="auth-password" class="block text-xs font-medium text-slate-700 mb-1">Password</label>
-          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Masukkan password" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-        </div>
-        <p id="auth-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
-        <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition">
-          Masuk
-        </button>
-      </form>
-      <div class="pt-2 border-t border-slate-100 text-center">
-        <button id="auth-guest-btn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline underline-offset-2 transition">
-          Masuk Mode Tamu (simpan lokal saja)
-        </button>
-      </div>
-    </div>
-  </div>
-
-
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
   <script>
-    // =========================================================================
-    // KONFIGURASI — GANTI 3 NILAI DI BAWAH DENGAN MILIKMU SENDIRI
-    // =========================================================================
-    const APP_CONFIG = {
-      QUIZ_NAME: 'kotoba_pm',
-      APPS_SCRIPT_URL: 'GANTI_DENGAN_WEB_APP_URL_APPS_SCRIPT',
-      SUPABASE_URL: 'https://aoxfnrjictfvmnuinqpu.supabase.co',
-      SUPABASE_ANON_KEY: 'sb_publishable_A0TjWGZ-qdCOfmWhbkzEKw_Q6Vtmtdp'
-    };
+    // Terhubung penuh ke login utama Portal LPK DNS (tidak perlu login dua kali).
+    // Nilai kuis otomatis tercatat ke exam_results (Supabase atau mode lokal) dan muncul di Panel Admin.
+    (function () {
+      if (!LpkAuth.requireLogin('../index.html')) return;
 
-    const isPlaceholder = (v) => !v || v.startsWith('GANTI_DENGAN_');
-    const hasAppsScript = () => !isPlaceholder(APP_CONFIG.APPS_SCRIPT_URL);
-    const hasSupabase = () => !isPlaceholder(APP_CONFIG.SUPABASE_URL) && !isPlaceholder(APP_CONFIG.SUPABASE_ANON_KEY) && typeof window.supabase !== 'undefined';
-
-    let sbClient = null;
-    if (hasSupabase()) {
-      try {
-        sbClient = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
-      } catch (e) {
-        console.warn('Supabase init failed:', e);
-      }
-    }
-
-    const AUTH_SESSION_KEY = 'quiz_auth_session_v1';
-    let currentUser = null; // { username, name, role, guest: bool }
-    let syncTimer = null;
-
-    function loadAuthSession() {
-      try {
-        const raw = localStorage.getItem(AUTH_SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) { return null; }
-    }
-
-    function saveAuthSession(user) {
-      try {
-        if (user) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(user));
-        else localStorage.removeItem(AUTH_SESSION_KEY);
-      } catch (e) {}
-    }
-
-    function setSyncBadge(text, cls) {
-      const el = document.getElementById('sync-status-badge');
-      if (!el) return;
-      el.textContent = text;
-      el.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border ' + cls;
-    }
-
-    function applyUserToUI(user) {
-      currentUser = user;
-      const modal = document.getElementById('auth-modal');
+      const session = LpkAuth.getSession();
       const bar = document.getElementById('user-session-bar');
-      const nameInput = document.getElementById('participant-name');
       const labelEl = document.getElementById('user-session-label');
+      const badgeEl = document.getElementById('sync-status-badge');
+      const nameInput = document.getElementById('participant-name');
+      const logoutBtn = document.getElementById('btn-logout');
 
-      if (!user) {
-        modal.classList.remove('hidden');
-        if (bar) bar.classList.add('hidden');
-        return;
-      }
-
-      modal.classList.add('hidden');
       if (bar) bar.classList.remove('hidden');
-      if (labelEl) {
-        labelEl.textContent = user.guest ? 'Mode Tamu (Lokal)' : `${user.name} (@${user.username})`;
+      if (labelEl) labelEl.textContent = `${session.name} (${session.email})`;
+      if (badgeEl) {
+        const live = typeof LpkAuth.isSupabaseEnabled === 'function' && LpkAuth.isSupabaseEnabled();
+        badgeEl.textContent = live ? 'Terhubung Supabase' : 'Tersinkron Portal (Lokal)';
+        badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border ' +
+          (live ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200');
       }
-      if (nameInput && !user.guest) {
-        nameInput.value = user.name;
+      if (nameInput) {
+        nameInput.value = session.name || '';
         nameInput.readOnly = true;
         nameInput.classList.add('bg-slate-50', 'text-slate-700');
-      } else if (nameInput) {
-        nameInput.readOnly = false;
-        nameInput.classList.remove('bg-slate-50', 'text-slate-700');
+      }
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => LpkAuth.logout('../index.html'));
       }
 
-      if (user.guest) {
-        setSyncBadge('Lokal saja', 'bg-slate-50 text-slate-600 border-slate-200');
-      } else if (sbClient) {
-        setSyncBadge(hasAppsScript() ? 'Supabase + Sheet' : 'Supabase aktif', 'bg-emerald-50 text-emerald-700 border-emerald-200');
-      } else {
-        setSyncBadge('Sheet aktif (tanpa Supabase)', 'bg-amber-50 text-amber-700 border-amber-200');
-      }
-    }
+      const startedAt = Date.now();
+      const submitBtn = document.getElementById('btn-submit');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          if (typeof state !== 'undefined' && state.retryOnlyIds) return;
+          const visible = typeof getVisibleQuestions === 'function' ? getVisibleQuestions() : [];
+          if (!visible.length) return;
+          const ps = typeof getPartState === 'function' ? getPartState(state.activePartId) : { answers: {} };
+          const total = visible.length;
+          const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
+          const scorePct = Math.round((correct / total) * 100);
+          const pMeta = (typeof PARTS_META !== 'undefined' ? PARTS_META : []).find(p => p.id === state.activePartId);
+          const partLabel = pMeta ? pMeta.label : String(state.activePartId || 'Kotoba');
 
-    async function loadProgressFromSupabase(username) {
-      if (!sbClient || !username) return;
-      setSyncBadge('Memuat data...', 'bg-blue-50 text-blue-700 border-blue-200');
-      try {
-        const { data, error } = await sbClient
-          .from('quiz_progress')
-          .select('part_id, answers, submitted, best_score')
-          .eq('username', username)
-          .eq('quiz_name', APP_CONFIG.QUIZ_NAME);
-        if (error) throw error;
-        if (Array.isArray(data)) {
-          data.forEach(row => {
-            const ps = getPartState(row.part_id);
-            if (row.answers && typeof row.answers === 'object') ps.answers = row.answers;
-            if (typeof row.submitted === 'boolean') ps.submitted = row.submitted;
-            if (typeof row.best_score === 'number') ps.bestScore = row.best_score;
+          LpkAuth.recordExamResult({
+            category: 'PM',
+            mode: 'Kotoba',
+            part: partLabel,
+            correct,
+            total,
+            scorePct,
+            durationSec: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
+            violations: 0,
+            finishedAt: new Date().toISOString()
           });
-          saveState();
-          renderPartsGrid();
-          if (typeof renderView === 'function') renderView();
-          else { renderResultPanel(); renderQuiz(); }
-        }
-        setSyncBadge('Tersinkron', 'bg-emerald-50 text-emerald-700 border-emerald-200');
-      } catch (err) {
-        console.warn('Supabase load error:', err);
-        setSyncBadge('Gagal muat cloud', 'bg-rose-50 text-rose-700 border-rose-200');
+
+          if (typeof showToast === 'function') {
+            showToast('Nilai Kotoba tersimpan ke Portal LPK.');
+          }
+        });
       }
-    }
-
-    async function syncPartToSupabase(partId) {
-      if (!sbClient || !currentUser || currentUser.guest) return;
-      const ps = getPartState(partId);
-      setSyncBadge('Menyimpan...', 'bg-blue-50 text-blue-700 border-blue-200');
-      try {
-        const { error } = await sbClient
-          .from('quiz_progress')
-          .upsert({
-            username: currentUser.username,
-            quiz_name: APP_CONFIG.QUIZ_NAME,
-            part_id: partId,
-            answers: ps.answers || {},
-            submitted: Boolean(ps.submitted),
-            best_score: ps.bestScore,
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'username,quiz_name,part_id' });
-        if (error) throw error;
-        setSyncBadge('Tersinkron', 'bg-emerald-50 text-emerald-700 border-emerald-200');
-      } catch (err) {
-        console.warn('Supabase upsert error:', err);
-        setSyncBadge('Gagal simpan cloud', 'bg-rose-50 text-rose-700 border-rose-200');
-      }
-    }
-
-    function scheduleSync(partId) {
-      if (!sbClient || !currentUser || currentUser.guest) return;
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => syncPartToSupabase(partId), 500);
-    }
-
-    async function submitScoreToSheet(partId, score, total) {
-      if (!currentUser || currentUser.guest) return;
-      const pMeta = PARTS_META.find(p => p.id === partId);
-      const partLabel = pMeta ? pMeta.label : partId;
-      const numScore = Number(score);
-      const numTotal = Number(total);
-      const percent = numTotal > 0 ? Math.round((numScore / numTotal) * 1000) / 10 : 0;
-      const status = percent >= 70 ? 'Lulus' : 'Perlu Ulang';
-      const quizLabel = APP_CONFIG.QUIZ_NAME === 'kanji_n4' ? 'Kanji N4' : 'Kotoba SSW PM';
-
-      let savedCloud = false;
-      if (sbClient) {
-        try {
-          const { error } = await sbClient.from('quiz_submissions').insert({
-            username: currentUser.username,
-            name: currentUser.name,
-            quiz_name: quizLabel,
-            part_label: partLabel,
-            score: numScore,
-            total: numTotal,
-            percent,
-            status
-          });
-          if (error) throw error;
-          savedCloud = true;
-        } catch (err) {
-          console.warn('Supabase submission insert error:', err);
-        }
-      }
-
-      if (hasAppsScript()) {
-        try {
-          await fetch(APP_CONFIG.APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'submit',
-              username: currentUser.username,
-              name: currentUser.name,
-              quiz_name: quizLabel,
-              part_label: partLabel,
-              score: numScore,
-              total: numTotal
-            })
-          });
-          showToast(savedCloud ? 'Nilai tersimpan di Supabase & Google Sheet.' : 'Nilai terkirim ke Google Sheet.');
-          return;
-        } catch (err) {
-          console.warn('Sheet submit error:', err);
-        }
-      }
-
-      if (savedCloud) {
-        showToast('Nilai berhasil disimpan ke Supabase.');
-      }
-    }
-
-    // Hook into option click & submit button
-    document.getElementById('quiz-container').addEventListener('click', (e) => {
-      if (e.target.closest('.opt-btn')) {
-        scheduleSync(state.activePartId);
-      }
-    });
-
-    document.getElementById('btn-submit').addEventListener('click', () => {
-      const visible = getVisibleQuestions();
-      const ps = getPartState(state.activePartId);
-      const total = visible.length;
-      if (total === 0) return;
-      const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
-      syncPartToSupabase(state.activePartId);
-      if (!state.retryOnlyIds) {
-        submitScoreToSheet(state.activePartId, correct, total);
-      }
-    });
-
-    document.getElementById('btn-reset').addEventListener('click', () => syncPartToSupabase(state.activePartId));
-    document.getElementById('btn-reset-top').addEventListener('click', () => syncPartToSupabase(state.activePartId));
-
-    // Auth Modal Controls
-    const warnEl = document.getElementById('auth-config-warn');
-    if (!sbClient) warnEl.classList.remove('hidden');
-
-    document.getElementById('auth-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById('auth-error');
-      const btn = document.getElementById('auth-submit-btn');
-      const username = (document.getElementById('auth-username').value || '').trim().toLowerCase();
-      const password = (document.getElementById('auth-password').value || '').trim();
-
-      errEl.classList.add('hidden');
-      if (!username || !password) {
-        errEl.textContent = 'Username dan password wajib diisi.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (!sbClient) {
-        errEl.textContent = 'Koneksi Supabase gagal dimuat. Gunakan Mode Tamu dulu.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Memeriksa...';
-      try {
-        const { data, error } = await sbClient
-          .from('quiz_users')
-          .select('username, password, name, role, active')
-          .eq('username', username)
-          .maybeSingle();
-
-        if (error) throw error;
-        if (!data) {
-          errEl.textContent = 'Username tidak ditemukan.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        if (data.active === false) {
-          errEl.textContent = 'Akun sedang nonaktif.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        const savedPass = String(data.password || '').trim();
-        if (!savedPass) {
-          errEl.textContent = 'Password akun ini belum diisi admin di tabel quiz_users Supabase.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        if (savedPass !== password) {
-          errEl.textContent = 'Password salah.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        const user = { username: data.username, name: data.name, role: data.role || 'siswa', guest: false };
-        saveAuthSession(user);
-        applyUserToUI(user);
-        await loadProgressFromSupabase(user.username);
-        showToast(`Selamat datang, ${user.name}!`);
-      } catch (err) {
-        console.warn('Supabase login error:', err);
-        errEl.textContent = 'Gagal terhubung: ' + (err && (err.message || err.code) ? (err.message || err.code) : 'Cek koneksi/SQL Supabase.');
-        errEl.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk';
-      }
-    });
-
-    document.getElementById('auth-guest-btn').addEventListener('click', () => {
-      const guest = { username: 'tamu', name: 'Tamu', role: 'guest', guest: true };
-      saveAuthSession(guest);
-      applyUserToUI(guest);
-      showToast('Masuk sebagai Tamu (progres lokal saja).');
-    });
-
-    const logoutBtn = document.getElementById('btn-logout');
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        saveAuthSession(null);
-        applyUserToUI(null);
-        document.getElementById('auth-password').value = '';
-        showToast('Berhasil keluar.');
-      });
-    }
-
-    // Check saved session on boot
-    const savedUser = loadAuthSession();
-    if (savedUser) {
-      applyUserToUI(savedUser);
-      if (!savedUser.guest) loadProgressFromSupabase(savedUser.username);
-    } else {
-      applyUserToUI(null);
-    }
+    })();
   </script>
 
 </body>
