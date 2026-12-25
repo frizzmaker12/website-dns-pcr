@@ -1,0 +1,263 @@
+// Konfigurasi terpusat kategori ujian & menu dropdown header Portal LPK.
+// Untuk menambah kategori baru:
+// 1. Duplikasi folder _template-kategori/ menjadi nama folder baru (mis. kaigo/).
+// 2. Ubah status kategori di bawah menjadi status: 'active'.
+const LPK_CATEGORIES = [
+  {
+    id: 'pm',
+    name: 'Pengolahan Makanan (PM)',
+    jp: '飲食料品製造業',
+    badge: 'AKTIF',
+    status: 'active',
+    summary: '16 Paket • 639 Soal • 282 Kotoba',
+    folder: 'pm',
+    links: [
+      { label: 'Ringkasan Kategori PM', path: 'pm/index.html', tag: '' },
+      { label: 'Mode Belajar', path: 'pm/belajar.html', tag: 'Penjelasan' },
+      { label: 'Mode Ujian', path: 'pm/ujian.html', tag: '80 Menit' },
+      { label: 'Latihan Kotoba', path: 'pm/kotoba.html', tag: '282 Kata' }
+    ]
+  },
+  { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'pertanian', links: [] },
+  { id: 'peternakan', name: 'Peternakan', jp: '畜産業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'peternakan', links: [] },
+  { id: 'konstruksi', name: 'Konstruksi', jp: '建設業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'konstruksi', links: [] },
+  { id: 'perhotelan', name: 'Perhotelan', jp: '宿泊業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'perhotelan', links: [] },
+  { id: 'kaigo', name: 'Kaigo / Perawat', jp: '介護', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kaigo', links: [] }
+];
+
+function _bindDropdown(host, btn, menu, chev) {
+  const close = () => {
+    menu.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+    if (chev) chev.classList.remove('rotate-180');
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isHidden = menu.classList.contains('hidden');
+    // Tutup dropdown lain yang sedang terbuka
+    document.querySelectorAll('[data-lpk-menu]').forEach(el => {
+      if (el !== menu) el.classList.add('hidden');
+    });
+    document.querySelectorAll('[data-lpk-btn]').forEach(el => {
+      if (el !== btn) el.setAttribute('aria-expanded', 'false');
+    });
+    document.querySelectorAll('[data-lpk-chev]').forEach(el => {
+      if (el !== chev) el.classList.remove('rotate-180');
+    });
+    if (isHidden) {
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      if (chev) chev.classList.add('rotate-180');
+    } else {
+      close();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!host.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+}
+
+/**
+ * Dropdown 1: Kategori Ujian (navigasi lintas kategori & ruang belajar/ujian).
+ */
+function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } = {}) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+
+  const activeCats = LPK_CATEGORIES.filter(c => c.status === 'active');
+  const soonCats = LPK_CATEGORIES.filter(c => c.status !== 'active');
+  const currentCat = LPK_CATEGORIES.find(c => c.id === activeId);
+  const labelText = currentCat ? currentCat.id.toUpperCase() : 'Kategori';
+
+  host.innerHTML = `
+    <div class="relative">
+      <button type="button" data-lpk-btn aria-expanded="false"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-indigo-400 transition">
+        <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M2 4.75A.75.75 0 012.75 4h5.5a.75.75 0 01.75.75v5.5a.75.75 0 01-.75.75h-5.5a.75.75 0 01-.75-.75v-5.5zM11 4.75a.75.75 0 01.75-.75h5.5a.75.75 0 01.75.75v5.5a.75.75 0 01-.75.75h-5.5a.75.75 0 01-.75-.75v-5.5zM2 13.75a.75.75 0 01.75-.75h5.5a.75.75 0 01.75.75v2.5a.75.75 0 01-.75.75h-5.5a.75.75 0 01-.75-.75v-2.5zM11 13.75a.75.75 0 01.75-.75h5.5a.75.75 0 01.75.75v2.5a.75.75 0 01-.75.75h-5.5a.75.75 0 01-.75-.75v-2.5z" />
+        </svg>
+        <span>${labelText}</span>
+        <svg class="w-3.5 h-3.5 text-slate-400 transition-transform" data-lpk-chev viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </button>
+
+      <div data-lpk-menu
+        class="hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-50">
+        <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Kategori Aktif
+        </div>
+        <div class="space-y-1.5">
+          ${activeCats.map(cat => {
+            const isCurrent = cat.id === activeId;
+            return `
+              <div class="rounded-xl border ${isCurrent ? 'border-indigo-300 bg-indigo-50/50' : 'border-slate-200/80 bg-slate-50/60'} p-2.5">
+                <a href="${basePath}${cat.folder}/index.html" class="flex items-start justify-between gap-2 group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-indigo-700">${cat.name}</div>
+                    <div class="text-[11px] text-slate-500">${cat.jp} • ${cat.summary}</div>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-bold">AKTIF</span>
+                </a>
+                ${cat.links.length > 1 ? `
+                  <div class="mt-2 pt-2 border-t border-slate-200/80 space-y-0.5">
+                    ${cat.links.slice(1).map(l => `
+                      <a href="${basePath}${l.path}" class="px-2 py-1.5 rounded-lg text-[11px] font-medium text-slate-700 hover:bg-white hover:text-indigo-700 flex items-center justify-between gap-2 transition">
+                        <span>${l.label}</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">${l.tag} →</span>
+                      </a>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${soonCats.length ? `
+          <div class="mt-2 pt-2 border-t border-slate-100">
+            <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Segera Hadir
+            </div>
+            <div class="space-y-0.5">
+              ${soonCats.map(cat => `
+                <div class="px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 opacity-60 cursor-not-allowed">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-slate-700 truncate">${cat.name}</div>
+                    <div class="text-[10px] text-slate-400">${cat.jp}</div>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold">SEGERA</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="mt-2 pt-2 border-t border-slate-100 px-2.5 pb-1">
+          <a href="${basePath}index.html" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 flex items-center justify-between">
+            <span>Semua Kategori di Dashboard</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  _bindDropdown(host, host.querySelector('[data-lpk-btn]'), host.querySelector('[data-lpk-menu]'), host.querySelector('[data-lpk-chev]'));
+}
+
+/**
+ * Dropdown 2: Profil Siswa (info akun, status akses, riwayat, bantuan, dan logout).
+ */
+function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
+  const host = document.getElementById(containerId);
+  if (!host || !session) return;
+
+  const initials = (session.name || 'S')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(w => w[0]?.toUpperCase() || '')
+    .join('') || 'S';
+  const accessList = Array.isArray(session.categories) && session.categories.length
+    ? session.categories.map(c => c.toUpperCase()).join(', ')
+    : 'PM';
+
+  host.innerHTML = `
+    <div class="relative">
+      <button type="button" data-lpk-btn aria-expanded="false"
+        class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-slate-300 bg-white hover:bg-slate-50 hover:border-indigo-400 transition">
+        <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">${initials}</span>
+        <span class="hidden sm:inline text-xs font-semibold text-slate-700 max-w-[120px] truncate">${session.name || 'Siswa'}</span>
+        <svg class="w-3.5 h-3.5 text-slate-400 transition-transform" data-lpk-chev viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </button>
+
+      <div data-lpk-menu
+        class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden z-50">
+        <div class="p-3.5 bg-slate-50 border-b border-slate-200">
+          <div class="text-xs font-bold text-slate-900 truncate">${session.name || 'Siswa'}</div>
+          <div class="text-[11px] text-slate-500 truncate">${session.email || ''}</div>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-full ${session.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'} text-[10px] font-bold">● ${session.role === 'admin' ? 'Admin' : 'Aktif'}</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Akses: ${accessList}</span>
+          </div>
+        </div>
+
+        <div class="p-1.5 space-y-0.5 text-xs">
+          <a href="${basePath}index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
+            <span>🏠</span><span>Dashboard Kategori</span>
+          </a>
+          ${session.role === 'admin' ? `
+            <a href="${basePath}admin/index.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100">
+              <span class="flex items-center gap-2"><span>🛡️</span><span>Panel Admin &amp; Nilai</span></span>
+              <span>→</span>
+            </a>
+          ` : `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-slate-400 cursor-not-allowed">
+              <span class="flex items-center gap-2"><span>📊</span><span>Riwayat &amp; Nilai</span></span>
+              <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Backend</span>
+            </div>
+          `}
+          <a href="${basePath}index.html#kontak" class="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
+            <span>💬</span><span>Bantuan &amp; Kontak LPK</span>
+          </a>
+        </div>
+
+        <div class="p-1.5 border-t border-slate-200">
+          <button type="button" data-lpk-logout class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+            <span>🚪</span><span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  _bindDropdown(host, host.querySelector('[data-lpk-btn]'), host.querySelector('[data-lpk-menu]'), host.querySelector('[data-lpk-chev]'));
+  host.querySelector('[data-lpk-logout]').addEventListener('click', () => {
+    LpkAuth.logout(basePath + 'index.html');
+  });
+}
+
+/**
+ * Merender grid kartu kategori di dashboard utama.
+ */
+function renderCategoryGrid(containerId, { basePath = './' } = {}) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+
+  host.innerHTML = LPK_CATEGORIES.map(cat => {
+    if (cat.status === 'active') {
+      return `
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${cat.badge}</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-2">${cat.name}</h2>
+            <p class="text-xs text-slate-500 mt-1">${cat.jp} • ${cat.summary}</p>
+          </div>
+          <div class="space-y-2">
+            <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${cat.id.toUpperCase()} →</a>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+              <a href="${basePath}${cat.folder}/belajar.html" class="text-center py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Belajar</a>
+              <a href="${basePath}${cat.folder}/ujian.html" class="text-center py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">Ujian</a>
+              <a href="${basePath}${cat.folder}/kotoba.html" class="text-center py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100">Kotoba</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">${cat.badge}</span>
+          <h2 class="text-lg font-bold text-slate-700 mt-2">${cat.name}</h2>
+          <p class="text-xs text-slate-500 mt-1">${cat.jp} • ${cat.summary}</p>
+        </div>
+        <div class="text-xs font-semibold text-slate-400">Belum tersedia</div>
+      </div>
+    `;
+  }).join('');
+}

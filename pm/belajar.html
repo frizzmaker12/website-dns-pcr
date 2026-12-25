@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mode Belajar PM — Portal LPK</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 shrink-0">← PM</a>
+        <span class="px-2 py-1 rounded bg-indigo-600 text-white text-[11px] font-bold shrink-0">BELAJAR</span>
+        <h1 id="hdr-title" class="text-sm font-bold text-slate-900 truncate">Mode Belajar PM</h1>
+      </div>
+      <button id="btn-furi" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold shrink-0">Furigana: ON</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-5 space-y-4">
+    <div id="loading" class="text-center py-14 text-sm text-slate-500">Memuat 16 paket soal PM (639 soal)...</div>
+
+    <section id="view-home" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-rand" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Acak 40 Soal</button>
+          <button id="btn-wrong" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold disabled:opacity-40">Ulangi Salah (<span id="w-cnt">0</span>)</button>
+          <button id="btn-open-search" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Cari Soal</button>
+        </div>
+        <span class="text-xs text-slate-500">Paket 7 tidak ada kunci PDF • Paket 15 kunci standar SSW</span>
+      </div>
+      <div id="packets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between text-xs shadow-sm">
+        <button id="btn-back-list" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-600">← Daftar Paket</button>
+        <span id="q-counter" class="font-bold tabular-nums">1 / 40</span>
+        <button id="btn-grid" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
+      </div>
+      <div id="nav-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+      <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <div id="q-src" class="text-xs font-semibold text-slate-500 mb-2"></div>
+        <div id="q-prompt" class="jp-text text-base sm:text-lg font-medium text-slate-900 mb-4"></div>
+        <div id="q-imgs" class="hidden mb-4 flex flex-wrap gap-3 justify-center"></div>
+        <div id="q-opts" class="space-y-2.5"></div>
+        <div id="q-fb" class="hidden mt-4 rounded-xl border p-4 space-y-2 text-xs sm:text-sm"></div>
+      </article>
+      <div class="flex justify-between gap-3">
+        <button id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
+        <button id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Berikutnya →</button>
+      </div>
+    </section>
+
+    <section id="view-search" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex gap-2">
+        <input id="s-inp" type="text" placeholder="Cari kanji/kana/topik..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button id="btn-s-close" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Tutup</button>
+      </div>
+      <div id="s-res" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/explain.js"></script>
+  <script>
+    if (!LpkAuth.requireLogin('../index.html')) throw new Error('redirect');
+    const $ = id => document.getElementById(id);
+    const W_KEY = 'pm_belajar_wrong_v1';
+    let SETS = [], ALL_Q = [], session = null, furi = true;
+    let wrongSet = new Set();
+    try { wrongSet = new Set(JSON.parse(localStorage.getItem(W_KEY) || '[]')); } catch (e) {}
+    const saveWrong = () => { try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {} };
+
+    function show(v) {
+      ['home', 'quiz', 'search'].forEach(k => $('view-' + k).classList.toggle('hidden', k !== v));
+    }
+    function renderHome() {
+      $('w-cnt').textContent = wrongSet.size;
+      $('btn-wrong').disabled = wrongSet.size === 0;
+      const g = $('packets-grid'); g.innerHTML = '';
+      SETS.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 transition';
+        b.innerHTML = `<div class="text-sm font-bold text-slate-900">Paket ${s.id}</div><div class="text-xs text-slate-500 mt-0.5">${s.total} soal</div>`;
+        b.onclick = () => start(s.title, s.questions.map(q => ({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));
+        g.appendChild(b);
+      });
+      show('home');
+    }
+    function start(title, qs) {
+      session = { title, qs, ans: {}, i: 0 };
+      $('hdr-title').textContent = title;
+      $('nav-panel').classList.add('hidden');
+      renderQ(); show('quiz');
+    }
+    function renderGrid() {
+      const p = $('nav-panel'); p.innerHTML = '';
+      session.qs.forEach((q, idx) => {
+        const a = session.ans[q.key];
+        let cls = 'bg-slate-100 text-slate-700';
+        if (a !== undefined) cls = a === q.answer ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        if (idx === session.i) cls = 'bg-indigo-600 text-white font-bold';
+        const b = document.createElement('button');
+        b.className = `h-8 rounded text-xs tabular-nums ${cls}`; b.textContent = idx + 1;
+        b.onclick = () => { session.i = idx; renderQ(); };
+        p.appendChild(b);
+      });
+    }
+    function renderQ() {
+      const q = session.qs[session.i], ch = session.ans[q.key];
+      $('q-counter').textContent = `${session.i + 1} / ${session.qs.length}`;
+      $('q-src').textContent = `Paket ${q.setId} • #${q.num}`;
+      $('q-prompt').innerHTML = q.prompt;
+      const iw = $('q-imgs'); iw.innerHTML = '';
+      if (q.images && q.images.length) {
+        iw.classList.remove('hidden');
+        q.images.forEach(src => { const im = document.createElement('img'); im.src = src; im.className = 'max-h-52 rounded-xl border bg-white'; iw.appendChild(im); });
+      } else iw.classList.add('hidden');
+
+      const opts = $('q-opts'); opts.innerHTML = '';
+      q.options.forEach(o => {
+        const isOk = o.label === q.answer, isSel = ch === o.label;
+        let cls = 'bg-white border-slate-200 hover:border-indigo-300';
+        if (ch !== undefined) {
+          if (isOk) cls = 'bg-emerald-50 border-emerald-500';
+          else if (isSel) cls = 'bg-rose-50 border-rose-500';
+          else cls = 'bg-slate-50 border-slate-200 text-slate-500';
+        }
+        const b = document.createElement('button');
+        b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 ${cls}`;
+        b.innerHTML = `<span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white">${o.label}</span><span class="jp-text-tight text-sm sm:text-base flex-1">${o.html}</span>`;
+        b.onclick = () => {
+          session.ans[q.key] = o.label;
+          if (o.label === q.answer) wrongSet.delete(q.key); else wrongSet.add(q.key);
+          saveWrong(); renderQ();
+        };
+        opts.appendChild(b);
+      });
+
+      const fb = $('q-fb');
+      if (ch !== undefined) {
+        const ok = ch === q.answer;
+        fb.classList.remove('hidden');
+        fb.className = `mt-4 rounded-xl border p-4 space-y-1.5 text-xs sm:text-sm ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+        fb.innerHTML = `<div class="font-bold">${ok ? 'Benar!' : 'Kurang tepat.'} Kunci: ${q.answer}</div>` + getPmExplanation(q).map(t => `<p class="text-slate-700">${t}</p>`).join('');
+      } else fb.classList.add('hidden');
+      $('btn-prev').disabled = session.i === 0;
+      $('btn-next').disabled = session.i === session.qs.length - 1;
+      if (!$('nav-panel').classList.contains('hidden')) renderGrid();
+    }
+
+    $('btn-furi').onclick = () => { furi = !furi; document.body.classList.toggle('hide-furigana', !furi); $('btn-furi').textContent = `Furigana: ${furi ? 'ON' : 'OFF'}`; };
+    $('btn-back-list').onclick = renderHome;
+    $('btn-grid').onclick = () => { $('nav-panel').classList.toggle('hidden'); if (!$('nav-panel').classList.contains('hidden')) renderGrid(); };
+    $('btn-prev').onclick = () => { if (session.i > 0) { session.i--; renderQ(); } };
+    $('btn-next').onclick = () => { if (session.i < session.qs.length - 1) { session.i++; renderQ(); } };
+    $('btn-rand').onclick = () => start('Acak 40 Soal', [...ALL_Q].sort(() => Math.random() - 0.5).slice(0, 40));
+    $('btn-wrong').onclick = () => start('Ulangi Salah', ALL_Q.filter(q => wrongSet.has(q.key)));
+    $('btn-open-search').onclick = () => { show('search'); $('s-inp').focus(); };
+    $('btn-s-close').onclick = renderHome;
+    $('s-inp').oninput = () => {
+      const k = $('s-inp').value.trim().toLowerCase(), el = $('s-res'); el.innerHTML = '';
+      if (!k) return;
+      ALL_Q.filter(q => (stripRubyHtml(q.prompt) + ' ' + q.prompt).toLowerCase().includes(k)).slice(0, 40).forEach(q => {
+        const d = document.createElement('div'); d.className = 'bg-white rounded-xl border border-slate-200 p-4 text-sm space-y-1';
+        d.innerHTML = `<div class="text-xs font-bold text-indigo-600">Paket ${q.setId} • #${q.num} • Kunci ${q.answer}</div><div class="jp-text">${q.prompt}</div>`;
+        el.appendChild(d);
+      });
+    };
+
+    fetch('./data/pm_questions.json').then(r => r.json()).then(d => {
+      SETS = d;
+      SETS.forEach(s => s.questions.forEach(q => ALL_Q.push({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));
+      $('loading').classList.add('hidden');
+      renderHome();
+    }).catch(() => {
+      $('loading').textContent = 'Gagal memuat ./data/pm_questions.json. Jalankan lewat web server (mis. Live Server / http-server / nginx).';
+    });
+  </script>
+  <script src="../js/calculator.js"></script>
+  <script>initLpkCalculator({ theme: "light" });</script>
+</body>
+</html>

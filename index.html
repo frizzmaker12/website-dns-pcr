@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPK Duta Nusantara Sejahtera (DNS) Indramayu — Portal Latihan &amp; Ujian</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="./assets/logo-dns.png" alt="Logo LPK DNS" class="w-10 h-10 rounded-full object-contain bg-white border border-slate-200" />
+        <div class="leading-tight">
+          <div class="text-sm font-bold text-slate-900">LPK Duta Nusantara Sejahtera</div>
+          <div class="text-[11px] text-slate-500">DNS Indramayu • Portal Siswa</div>
+        </div>
+      </a>
+      <nav id="pub-nav" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#tentang-ujian" class="hover:text-slate-900">Tentang Ujian</a>
+        <a href="#program" class="hover:text-slate-900">Program &amp; Syarat</a>
+        <a href="#kontak" class="hover:text-slate-900">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-login" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">Masuk</button>
+        <div id="user-actions" class="hidden flex items-center gap-2">
+          <div id="header-cat-dropdown"></div>
+          <div id="header-user-menu"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN UTAMA (PUBLIK) -->
+  <main id="sec-public" class="flex-1">
+    <section class="hero-bg text-white py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">
+            Lembaga Pelatihan Kerja • Indramayu
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+            Portal Latihan &amp; Ujian<br class="hidden sm:inline" /> LPK DNS Indramayu
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            Website resmi siswa <strong>LPK Duta Nusantara Sejahtera (DNS) Indramayu</strong> untuk latihan soal SSW, menghafal kosakata kerja (kotoba), dan tryout ujian berbatas waktu.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="btn-hero-login" class="px-5 py-2.5 rounded-lg bg-amber-500 text-slate-900 text-sm font-bold hover:bg-amber-400 transition">Masuk Siswa</button>
+            <a href="https://wa.me/6289530299706" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 transition">Hubungi via WhatsApp</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/75 border border-white/15 rounded-xl p-6 space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Latihan Aktif Saat Ini</div>
+            <div class="space-y-1">
+              <div class="text-lg font-bold text-white">Pengolahan Makanan (PM)</div>
+              <div class="text-xs text-slate-300">飲食料品製造業</div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-3 border-t border-white/10 text-center">
+              <div>
+                <div class="text-xl font-extrabold text-white">16</div>
+                <div class="text-[11px] text-slate-400">Paket Soal</div>
+              </div>
+              <div>
+                <div class="text-xl font-extrabold text-white">639</div>
+                <div class="text-[11px] text-slate-400">Soal Latihan</div>
+              </div>
+              <div>
+                <div class="text-xl font-extrabold text-white">282</div>
+                <div class="text-[11px] text-slate-400">Kotoba</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENJELASAN UJIAN -->
+    <section id="tentang-ujian" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <h2 class="text-2xl font-extrabold text-slate-900">Tentang Ujian Pengolahan Makanan (PM)</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ujian Tokutei Ginou / SSW bidang pengolahan makanan (飲食料品製造業) menguji pemahaman dasar kerja di pabrik makanan dan minuman di Jepang. Soal berbahasa Jepang dilengkapi furigana di atas kanji.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Materi yang Sering Keluar</h3>
+          <ul class="space-y-2 text-sm text-slate-600 list-disc pl-5">
+            <li>Kebersihan pangan, pencucian tangan, dan pencegahan keracunan makanan.</li>
+            <li>Manajemen kebersihan umum dan prinsip dasar HACCP di area produksi.</li>
+            <li>Keselamatan dan kesehatan kerja (K3), termasuk penggunaan mesin dan bahan kimia.</li>
+            <li>Proses kerja harian, kontrol suhu, kualitas produk, dan hitungan dasar.</li>
+            <li>Kosakata teknis (kotoba) yang dipakai di ruang produksi.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Tiga Bagian di Dalam Portal</h3>
+          <div class="space-y-3 text-sm text-slate-600">
+            <div>
+              <div class="font-semibold text-slate-900">Mode Belajar</div>
+              <p>Kerjakan soal per paket lengkap dengan kunci jawaban, penjelasan bahasa Indonesia, dan kalkulator. Furigana bisa dimatikan untuk latihan membaca kanji.</p>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-900">Mode Ujian (80 Menit)</div>
+              <p>Simulasi tanpa kunci jawaban selama pengerjaan, dilengkapi timer, layar penuh, kalkulator, dan pencatatan jika keluar tab.</p>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-900">Latihan Kotoba</div>
+              <p>Latihan 282 kosakata per bagian (Bab 1–2, Bab 3, dan Final Modul) lengkap dengan tabel kunci dan pencarian kata.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO LPK, PROGRAM, SYARAT & FASILITAS (TANPA KELAS NOPEMBER, POTONGAN 20%, DAN BEASISWA PRESTASI) -->
+    <section id="program" class="bg-white border-y border-slate-200 py-14 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-2xl font-extrabold text-slate-900">LPK Duta Nusantara Sejahtera (DNS)</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Lembaga pelatihan kerja di Indramayu yang menyiapkan siswa untuk program Magang dan Tokutei Ginou (TG / SSW) ke Jepang. Akun portal ujian dibuat langsung oleh admin untuk siswa terdaftar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Program Magang &amp; TG</h3>
+            <ol class="space-y-1.5 text-sm text-slate-700 list-decimal pl-5">
+              <li>Pertanian</li>
+              <li>Peternakan</li>
+              <li><strong>Pengolahan Makanan</strong> <span class="text-xs text-emerald-700 font-semibold">(Latihan aktif)</span></li>
+              <li>Konstruksi</li>
+              <li>Perhotelan</li>
+              <li>Kaigo / Perawat</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Syarat Pendaftaran</h3>
+            <ol class="space-y-1.5 text-sm text-slate-700 list-decimal pl-5">
+              <li>Mengisi formulir pendaftaran</li>
+              <li>Fotocopy Akta Kelahiran, KTP &amp; KK</li>
+              <li>Fotocopy Ijazah SD, SMP, SMA/Sederajat</li>
+              <li>Pas foto 3×4 (3 lembar)</li>
+              <li>Membayar biaya pendaftaran</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Fasilitas</h3>
+            <ol class="space-y-1.5 text-sm text-slate-700 list-decimal pl-5">
+              <li>Modul Pembelajaran N5 &amp; N4</li>
+              <li>Modul Pembelajaran SSW</li>
+              <li>Dana Talangan 75%</li>
+              <li>Dana Talangan 100%</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="space-y-2">
+          <h2 class="text-2xl font-extrabold text-slate-900">Kontak &amp; Pendaftaran</h2>
+          <p class="text-sm text-slate-600">
+            Hubungi admin LPK DNS Indramayu untuk pendaftaran siswa baru, permintaan akun portal ujian, atau reset password.
+          </p>
+        </div>
+        <div class="space-y-2.5 text-sm text-slate-700">
+          <div class="rounded-lg border border-slate-200 px-4 py-3">
+            <span class="text-slate-500">WhatsApp:</span>
+            <a href="https://wa.me/6289530299706" target="_blank" rel="noopener" class="ml-1 font-bold text-indigo-700 hover:underline">+62 895-3029-9706</a>
+          </div>
+          <div class="rounded-lg border border-slate-200 px-4 py-3">
+            <span class="text-slate-500">Lokasi:</span>
+            <strong class="ml-1">Indramayu, Jawa Barat</strong>
+          </div>
+          <div class="rounded-lg border border-slate-200 px-4 py-3">
+            <span class="text-slate-500">Lembaga:</span>
+            <strong class="ml-1">LPK Duta Nusantara Sejahtera (DNS)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD SISWA (SETELAH LOGIN) -->
+  <main id="sec-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-extrabold text-slate-900">Pilih Kategori Ujian</h1>
+      <p class="text-sm text-slate-600">Silakan pilih bidang ujian di bawah atau melalui menu kategori di kanan atas.</p>
+    </div>
+    <div id="dashboard-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <!-- MODAL LOGIN -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Masuk ke Portal DNS</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Gunakan akun yang diberikan admin LPK.</p>
+        </div>
+        <button id="btn-close-login" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
+      </div>
+      <form id="login-form" class="space-y-3">
+        <input id="inp-email" type="text" required placeholder="Email / ID" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="inp-pass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div id="login-err" class="hidden px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Masuk</button>
+      </form>
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <div class="text-[11px] text-slate-400 text-center">Akun uji coba</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-fill-demo" type="button" class="py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100">Siswa</button>
+          <button id="btn-fill-admin" type="button" class="py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100">Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    © 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/categories.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    function renderAuth() {
+      const s = LpkAuth.getSession();
+      const logged = Boolean(s && s.loggedIn);
+      $('sec-public').classList.toggle('hidden', logged);
+      $('sec-dashboard').classList.toggle('hidden', !logged);
+      $('pub-nav').classList.toggle('hidden', logged);
+      $('btn-open-login').classList.toggle('hidden', logged);
+      $('user-actions').classList.toggle('hidden', !logged);
+      if (logged) {
+        renderCategoryDropdown('header-cat-dropdown', { basePath: './' });
+        renderUserMenu('header-user-menu', { basePath: './', session: s });
+        renderCategoryGrid('dashboard-cat-grid', { basePath: './' });
+      }
+    }
+    const openLogin = () => $('login-modal').classList.remove('hidden');
+    $('btn-open-login').addEventListener('click', openLogin);
+    $('btn-hero-login').addEventListener('click', openLogin);
+    $('btn-close-login').addEventListener('click', () => $('login-modal').classList.add('hidden'));
+    $('btn-fill-demo').addEventListener('click', () => {
+      $('inp-email').value = 'siswa@demo.lpk';
+      $('inp-pass').value = 'demo123';
+      $('login-err').classList.add('hidden');
+    });
+    $('btn-fill-admin').addEventListener('click', () => {
+      $('inp-email').value = 'admin@demo.lpk';
+      $('inp-pass').value = 'admin123';
+      $('login-err').classList.add('hidden');
+    });
+    $('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const res = await LpkAuth.login($('inp-email').value, $('inp-pass').value);
+      if (res.ok) {
+        $('login-modal').classList.add('hidden');
+        renderAuth();
+      } else {
+        $('login-err').textContent = res.error;
+        $('login-err').classList.remove('hidden');
+      }
+    });
+    if (new URLSearchParams(window.location.search).get('login') === '1' && !LpkAuth.isLoggedIn()) openLogin();
+    renderAuth();
+  </script>
+</body>
+</html>

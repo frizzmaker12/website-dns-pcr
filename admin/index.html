@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Portal LPK</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Portal</a>
+        <div class="leading-tight truncate">
+          <div class="text-sm font-extrabold text-slate-900 truncate">Panel Admin LPK</div>
+          <div class="text-[11px] text-slate-500 truncate">Monitoring Siswa &amp; Hasil Ujian per Bagian</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-cat-dropdown"></div>
+        <div id="header-user-menu"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- Catatan sumber data -->
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div id="data-mode-note">
+        <strong>Mode Demo Lokal:</strong> Isi <code>js/config.js</code> dengan URL &amp; anon key Supabase untuk sinkronisasi live.
+      </div>
+      <button id="btn-export-csv" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
+        ⬇ Export CSV
+      </button>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Siswa Terdaftar</div>
+        <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Status aktif</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Pengerjaan</div>
+        <div id="kpi-attempts" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Ujian &amp; latihan tercatat</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
+        <div id="kpi-avg" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
+        <div id="kpi-penalty-sub" class="text-[11px] text-slate-500 mt-0.5">Lulus ≥65% • Penalty &lt;50%</div>
+      </div>
+      <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Penalty (&lt;50%)</div>
+        <div id="kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+        <div id="kpi-viol-sub" class="text-[11px] text-rose-600/80 mt-0.5">0× pindah tab tercatat</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2">
+      <div class="flex items-center gap-2">
+        <button type="button" data-tab="hasil" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white">
+          Hasil Ujian per Bagian
+        </button>
+        <button type="button" data-tab="siswa" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">
+          Daftar Siswa
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-seed" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 hover:bg-slate-100">Muat Data Demo</button>
+        <button id="btn-clear" type="button" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-[11px] font-semibold text-rose-700 hover:bg-rose-100">Kosongkan Log</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Hasil Ujian per Bagian -->
+    <section id="tab-hasil" class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input id="flt-search" type="text" placeholder="Cari nama / email siswa..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+        <select id="flt-part" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <option value="">Semua Bagian / Paket</option>
+        </select>
+        <select id="flt-mode" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <option value="">Semua Mode</option>
+          <option value="Ujian">Ujian</option>
+          <option value="Kotoba">Kotoba</option>
+        </select>
+        <select id="flt-status" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <option value="">Semua Status</option>
+          <option value="penalty">✕ Penalty (&lt;50%)</option>
+          <option value="belum">Belum Lulus (50–64%)</option>
+          <option value="lulus">Lulus (≥65%)</option>
+        </select>
+        <input id="flt-date" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3 whitespace-nowrap">Tanggal &amp; Jam</th>
+                <th class="px-4 py-3 whitespace-nowrap">Siswa</th>
+                <th class="px-4 py-3 whitespace-nowrap">Kategori</th>
+                <th class="px-4 py-3 whitespace-nowrap">Bagian / Paket</th>
+                <th class="px-4 py-3 whitespace-nowrap">Skor</th>
+                <th class="px-4 py-3 whitespace-nowrap">Durasi</th>
+                <th class="px-4 py-3 whitespace-nowrap">Pindah Tab</th>
+                <th class="px-4 py-3 whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-hasil" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="empty-hasil" class="hidden p-8 text-center text-sm text-slate-500">
+          Belum ada data hasil ujian yang cocok dengan filter.
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Daftar Siswa -->
+    <section id="tab-siswa" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3 whitespace-nowrap">Nama Siswa</th>
+                <th class="px-4 py-3 whitespace-nowrap">Email / ID</th>
+                <th class="px-4 py-3 whitespace-nowrap">Status</th>
+                <th class="px-4 py-3 whitespace-nowrap">Akses Kategori</th>
+                <th class="px-4 py-3 whitespace-nowrap">Jumlah Ujian</th>
+                <th class="px-4 py-3 whitespace-nowrap">Rata-rata</th>
+                <th class="px-4 py-3 whitespace-nowrap">Terakhir Mengerjakan</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-siswa" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    © 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu — Panel Admin
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/categories.js"></script>
+  <script>
+    if (LpkAuth.requireAdmin('../index.html')) {
+      renderCategoryDropdown('header-cat-dropdown', { basePath: '../' });
+      renderUserMenu('header-user-menu', { basePath: '../', session: LpkAuth.getSession() });
+
+      const $ = id => document.getElementById(id);
+      let CACHED_STUDENTS = [];
+      let CACHED_RESULTS = [];
+
+      const fmtDateTime = (iso) => {
+        if (!iso) return '-';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('id-ID', {
+            day: '2-digit', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', hour12: false
+          }) + ' WIB';
+        } catch {
+          return iso;
+        }
+      };
+
+      const fmtLocalDateKey = (iso) => {
+        if (!iso) return '';
+        const d = new Date(iso);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const fmtDur = (sec) => {
+        const s = Math.max(0, Number(sec) || 0);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m > 0 ? `${m}m ${String(r).padStart(2, '0')}d` : `${r}d`;
+      };
+
+      function getStatusKey(pct) {
+        if (pct < 50) return 'penalty';
+        if (pct >= 65) return 'lulus';
+        return 'belum';
+      }
+      function getStatusLabel(pct) {
+        if (pct < 50) return 'Penalty (<50%)';
+        if (pct >= 65) return 'Lulus';
+        return 'Belum Lulus';
+      }
+
+      async function reloadData() {
+        if (LpkAuth.isSupabaseEnabled()) {
+          $('data-mode-note').innerHTML = '<strong>Terhubung ke Supabase:</strong> Menampilkan data siswa &amp; hasil ujian secara live.';
+          $('btn-seed').classList.add('hidden');
+          $('btn-clear').classList.add('hidden');
+        }
+        [CACHED_STUDENTS, CACHED_RESULTS] = await Promise.all([
+          LpkAuth.fetchStudents(),
+          LpkAuth.fetchExamResults()
+        ]);
+        renderAll();
+      }
+
+      function getFilteredResults() {
+        const q = $('flt-search').value.trim().toLowerCase();
+        const part = $('flt-part').value;
+        const mode = $('flt-mode').value;
+        const status = $('flt-status').value;
+        const date = $('flt-date').value;
+        return CACHED_RESULTS.filter(r => {
+          if (q && !(r.name.toLowerCase().includes(q) || r.email.toLowerCase().includes(q))) return false;
+          if (part && r.part !== part) return false;
+          if (mode && r.mode !== mode) return false;
+          if (status && getStatusKey(Number(r.scorePct) || 0) !== status) return false;
+          if (date && fmtLocalDateKey(r.finishedAt) !== date) return false;
+          return true;
+        });
+      }
+
+      function populateParts() {
+        const sel = $('flt-part');
+        const cur = sel.value;
+        const parts = [...new Set(CACHED_RESULTS.map(r => r.part))];
+        sel.innerHTML = '<option value="">Semua Bagian / Paket</option>' +
+          parts.map(p => `<option value="${p}">${p}</option>`).join('');
+        sel.value = parts.includes(cur) ? cur : '';
+      }
+
+      function renderAll() {
+        const students = CACHED_STUDENTS;
+        const allRes = CACHED_RESULTS;
+        const filtered = getFilteredResults();
+
+        $('kpi-students').textContent = students.length;
+        $('kpi-attempts').textContent = allRes.length;
+        const avg = allRes.length ? Math.round(allRes.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / allRes.length) : 0;
+        $('kpi-avg').textContent = avg + '%';
+        const penCount = allRes.filter(r => (Number(r.scorePct) || 0) < 50).length;
+        const violCount = allRes.reduce((a, b) => a + (Number(b.violations) || 0), 0);
+        $('kpi-penalty').textContent = penCount;
+        $('kpi-viol-sub').textContent = `${violCount}× pindah tab tercatat`;
+
+        populateParts();
+
+        const tb = $('tbody-hasil');
+        if (!filtered.length) {
+          tb.innerHTML = '';
+          $('empty-hasil').classList.remove('hidden');
+        } else {
+          $('empty-hasil').classList.add('hidden');
+          tb.innerHTML = filtered.map(r => {
+            const pct = Number(r.scorePct) || 0;
+            const st = getStatusKey(pct);
+            const isPenalty = st === 'penalty';
+            const rowCls = isPenalty
+              ? 'bg-rose-50 hover:bg-rose-100/80 border-l-4 border-l-rose-600'
+              : 'hover:bg-slate-50/80';
+            const scoreCls = isPenalty ? 'text-rose-700' : (st === 'lulus' ? 'text-slate-900' : 'text-amber-700');
+            const badgeHtml = isPenalty
+              ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-sm">✕ PENALTY</span><div class="text-[10px] font-bold text-rose-600 mt-0.5">Di bawah 50%</div>'
+              : st === 'lulus'
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">◯ Lulus</span>'
+                : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Belum Lulus</span>';
+            const violCls = r.violations > 0 ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200';
+            return `
+              <tr class="${rowCls}">
+                <td class="px-4 py-3 whitespace-nowrap text-xs font-medium ${isPenalty ? 'text-rose-800' : 'text-slate-700'}">${fmtDateTime(r.finishedAt)}</td>
+                <td class="px-4 py-3">
+                  <div class="font-semibold ${isPenalty ? 'text-rose-900' : 'text-slate-900'}">${r.name}${r.isDemo ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">DEMO</span>' : ''}</div>
+                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${r.email}</div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${r.category}</span>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${r.mode}</div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap ${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'}">${r.part}</td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <div class="font-extrabold ${scoreCls}">${pct}%</div>
+                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${r.correct}/${r.total} benar</div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap text-xs ${isPenalty ? 'text-rose-800' : 'text-slate-600'}">${fmtDur(r.durationSec)}</td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${violCls}">${r.violations}×</span>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">${badgeHtml}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        $('tbody-siswa').innerHTML = students.map(st => {
+          const mine = allRes.filter(r => r.email === st.email);
+          const avgS = mine.length ? Math.round(mine.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / mine.length) : null;
+          const penS = mine.filter(r => (Number(r.scorePct) || 0) < 50).length;
+          const last = mine.length ? mine[0].finishedAt : null;
+          const isRed = penS > 0;
+          return `
+            <tr class="${isRed ? 'bg-rose-50 hover:bg-rose-100/80 border-l-4 border-l-rose-600' : 'hover:bg-slate-50/80'}">
+              <td class="px-4 py-3 font-semibold ${isRed ? 'text-rose-900' : 'text-slate-900'} whitespace-nowrap">
+                ${st.name}
+                ${isRed ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">✕ Penalty ${penS}×</span>` : ''}
+              </td>
+              <td class="px-4 py-3 text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'} whitespace-nowrap">${st.email}</td>
+              <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">${st.status}</span></td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-bold text-indigo-700">${(st.categories || []).map(c => c.toUpperCase()).join(', ')}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-slate-700 font-medium">${mine.length}×</td>
+              <td class="px-4 py-3 whitespace-nowrap font-extrabold ${avgS !== null && avgS < 50 ? 'text-rose-700' : 'text-slate-900'}">${avgS === null ? '-' : avgS + '%'}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'}">${last ? fmtDateTime(last) : 'Belum pernah'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b.getAttribute('data-tab') === target;
+            b.className = active
+              ? 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white'
+              : 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+          });
+          $('tab-hasil').classList.toggle('hidden', target !== 'hasil');
+          $('tab-siswa').classList.toggle('hidden', target !== 'siswa');
+        });
+      });
+
+      ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date'].forEach(id => {
+        $(id).addEventListener('input', renderAll);
+        $(id).addEventListener('change', renderAll);
+      });
+
+      $('btn-clear').addEventListener('click', () => {
+        if (confirm('Kosongkan semua log hasil ujian di browser ini?')) {
+          LpkAuth.clearExamResults();
+          reloadData();
+        }
+      });
+
+      $('btn-seed').addEventListener('click', () => {
+        LpkAuth.restoreSeedResults();
+        reloadData();
+      });
+
+      $('btn-export-csv').addEventListener('click', () => {
+        const rows = getFilteredResults();
+        const header = ['Tanggal_Jam', 'Nama', 'Email', 'Kategori', 'Mode', 'Bagian_Paket', 'Benar', 'Total', 'Skor_Pct', 'Durasi_Detik', 'Pelanggaran_Tab', 'Status'];
+        const csvLines = [header.join(',')];
+        rows.forEach(r => {
+          const status = getStatusLabel(Number(r.scorePct) || 0);
+          const vals = [fmtDateTime(r.finishedAt), r.name, r.email, r.category, r.mode, r.part, r.correct, r.total, r.scorePct, r.durationSec, r.violations, status]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`);
+          csvLines.push(vals.join(','));
+        });
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `hasil-ujian-lpk-${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      if (window.location.hash === '#siswa') {
+        document.querySelector('[data-tab="siswa"]').click();
+      }
+      reloadData();
+    }
+  </script>
+</body>
+</html>

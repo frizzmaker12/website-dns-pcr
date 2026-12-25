@@ -1,0 +1,125 @@
+-- Schema Supabase (PostgreSQL) + Row Level Security (RLS) untuk Portal LPK
+-- Jalankan seluruh isi file ini di: Supabase Dashboard -> SQL Editor -> New query -> Run
+
+-- 1. Profil pengguna (terhubung ke auth.users bawaan Supabase Auth — password aman & ter-hash)
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  name text not null,
+  email text not null unique,
+  role text not null default 'student' check (role in ('admin', 'student')),
+  status text not null default 'active' check (status in ('active', 'disabled')),
+  created_at timestamptz not null default now()
+);
+
+-- 2. Akses kategori per siswa (mis. 'pm', 'kaigo', dst.)
+create table if not exists public.user_categories (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  category_id text not null,
+  granted_at timestamptz not null default now(),
+  primary key (user_id, category_id)
+);
+
+-- 3. Hasil ujian & kotoba
+create table if not exists public.exam_results (
+  id bigserial primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  category_id text not null default 'pm',
+  mode text not null default 'Ujian' check (mode in ('Ujian', 'Kotoba', 'Belajar')),
+  part_label text not null,
+  correct_count integer not null default 0,
+  total_count integer not null default 0,
+  score_pct smallint not null default 0 check (score_pct >= 0 and score_pct <= 100),
+  duration_sec integer not null default 0,
+  violations integer not null default 0,
+  finished_at timestamptz not null default now()
+);
+
+create index if not exists idx_exam_results_user on public.exam_results(user_id);
+create index if not exists idx_exam_results_category on public.exam_results(category_id);
+create index if not exists idx_exam_results_score on public.exam_results(score_pct);
+create index if not exists idx_exam_results_finished on public.exam_results(finished_at desc);
+
+-- 4. Helper cek role admin (SECURITY DEFINER mencegah infinite recursion di RLS)
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin' and status = 'active'
+  );
+$$;
+
+-- 5. Otomatis buat baris profiles + akses default 'pm' saat admin menambahkan user di Supabase Auth
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, name, email, role, status)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'name', split_part(new.email, '@', 1)),
+    lower(new.email),
+    'student',
+    'active'
+  )
+  on conflict (id) do nothing;
+
+  insert into public.user_categories (user_id, category_id)
+  values (new.id, 'pm')
+  on conflict do nothing;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();
+
+-- 6. Aktifkan Row Level Security (RLS)
+alter table public.profiles enable row level security;
+alter table public.user_categories enable row level security;
+alter table public.exam_results enable row level security;
+
+-- Policies: profiles
+drop policy if exists "profiles_select_own_or_admin" on public.profiles;
+create policy "profiles_select_own_or_admin" on public.profiles
+  for select using (auth.uid() = id or public.is_admin());
+
+drop policy if exists "profiles_admin_update" on public.profiles;
+create policy "profiles_admin_update" on public.profiles
+  for update using (public.is_admin());
+
+-- Policies: user_categories
+drop policy if exists "user_categories_select_own_or_admin" on public.user_categories;
+create policy "user_categories_select_own_or_admin" on public.user_categories
+  for select using (auth.uid() = user_id or public.is_admin());
+
+drop policy if exists "user_categories_admin_all" on public.user_categories;
+create policy "user_categories_admin_all" on public.user_categories
+  for all using (public.is_admin()) with check (public.is_admin());
+
+-- Policies: exam_results
+drop policy if exists "exam_results_select_own_or_admin" on public.exam_results;
+create policy "exam_results_select_own_or_admin" on public.exam_results
+  for select using (auth.uid() = user_id or public.is_admin());
+
+drop policy if exists "exam_results_insert_own" on public.exam_results;
+create policy "exam_results_insert_own" on public.exam_results
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "exam_results_admin_delete" on public.exam_results;
+create policy "exam_results_admin_delete" on public.exam_results
+  for delete using (public.is_admin());
+
+-- Setelah menambahkan akun admin lewat Authentication -> Users -> Add user,
+-- jalankan SQL ini (ganti email):
+--   update public.profiles set role = 'admin' where email = 'admin@lpk.id';

@@ -1,0 +1,64 @@
+/* Global Style Portal LPK & Ujian SSW */
+:root {
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jp-text {
+  font-family: var(--font-jp);
+  line-height: 2.38;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+
+.jp-text-tight {
+  font-family: var(--font-jp);
+  line-height: 2.18;
+  word-break: break-word;
+}
+
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+  margin: 0 0.5px;
+}
+
+rt {
+  font-size: 0.54em;
+  line-height: 1.05;
+  color: #475569;
+  font-weight: 500;
+  user-select: none;
+}
+
+.hide-furigana rt {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.exam-lock {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-bg {
+  background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
+              radial-gradient(circle at 15% 80%, rgba(16, 185, 129, 0.10), transparent 40%),
+              #0f172a;
+}
+
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+}
