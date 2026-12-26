@@ -167,6 +167,21 @@
     © 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu — Panel Admin
   </footer>
 
+  <!-- Modal Edit Akses Kategori -->
+  <div id="modal-edit-cat" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900">Edit Akses Kategori</h3>
+        <p id="edit-cat-student" class="text-xs text-slate-500 mt-0.5"></p>
+      </div>
+      <div id="edit-cat-options" class="space-y-2"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-edit-cat-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">Batal</button>
+        <button type="button" id="btn-edit-cat-save" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Simpan Akses</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/config.js"></script>
   <script src="../js/auth.js"></script>
@@ -364,7 +379,12 @@
               </td>
               <td class="px-4 py-3 text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'} whitespace-nowrap">${escHtml(st.email)}</td>
               <td class="px-4 py-3 whitespace-nowrap">${statusBadge}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs font-bold text-indigo-700">${(st.categories || []).map(c => escHtml(c.toUpperCase())).join(', ') || '-'}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-indigo-700">${(st.categories || []).map(c => escHtml(c.toUpperCase())).join(', ') || '-'}</span>
+                  <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="px-1.5 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-[10px] font-bold">Edit</button>
+                </div>
+              </td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-teal-700">${kCnt}×</td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-indigo-700">${uCnt}×</td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-extrabold ${avgS !== null && avgS < 50 ? 'text-rose-700' : 'text-slate-900'}">${avgS === null ? '-' : avgS + '%'}</td>
@@ -394,7 +414,53 @@
         $(id).addEventListener('change', renderAll);
       });
 
+      let editingCatUserId = null;
+      const openEditCatModal = (uid, name, currentList) => {
+        editingCatUserId = uid;
+        $('edit-cat-student').textContent = name;
+        const curSet = new Set((currentList || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
+        const cats = (typeof LPK_CATEGORIES !== 'undefined' ? LPK_CATEGORIES : []).filter(c => c.status === 'active');
+        $('edit-cat-options').innerHTML = cats.map(c => `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer select-none">
+            <input type="checkbox" value="${escHtml(c.id)}" ${curSet.has(c.id) ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 rounded" />
+            <div class="min-w-0 leading-tight">
+              <div class="text-xs font-bold text-slate-900">${escHtml(c.name)}</div>
+              <div class="text-[11px] text-slate-500">${escHtml(c.id.toUpperCase())}</div>
+            </div>
+          </label>
+        `).join('');
+        $('modal-edit-cat').classList.remove('hidden');
+      };
+      $('btn-edit-cat-cancel').addEventListener('click', () => {
+        $('modal-edit-cat').classList.add('hidden');
+        editingCatUserId = null;
+      });
+      $('btn-edit-cat-save').addEventListener('click', async () => {
+        if (!editingCatUserId) return;
+        const checked = [...$('edit-cat-options').querySelectorAll('input[type="checkbox"]:checked')].map(el => el.value);
+        const btn = $('btn-edit-cat-save');
+        btn.disabled = true;
+        const res = await LpkAuth.setStudentCategories(editingCatUserId, checked);
+        btn.disabled = false;
+        if (!res.ok) {
+          alert('Gagal menyimpan akses: ' + (res.error || 'Cek policy RLS tabel user_categories di Supabase.'));
+          return;
+        }
+        $('modal-edit-cat').classList.add('hidden');
+        editingCatUserId = null;
+        await reloadData();
+      });
+
       $('tbody-siswa').addEventListener('click', async (e) => {
+        const cbtn = e.target.closest('button[data-edit-cat-id]');
+        if (cbtn) {
+          openEditCatModal(
+            cbtn.getAttribute('data-edit-cat-id'),
+            cbtn.getAttribute('data-edit-cat-name'),
+            cbtn.getAttribute('data-edit-cat-list')
+          );
+          return;
+        }
         const rbtn = e.target.closest('button[data-reset-uid]');
         if (rbtn) {
           if (!confirm('Reset sesi perangkat siswa ini? Siswa bisa login kembali di HP baru.')) return;

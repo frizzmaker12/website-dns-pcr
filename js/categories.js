@@ -35,7 +35,19 @@ const LPK_CATEGORIES = [
   },
   { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/pertanian', links: [] },
   { id: 'peternakan', name: 'Peternakan', jp: '畜産業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/peternakan', links: [] },
-  { id: 'konstruksi', name: 'Konstruksi', jp: '建設業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/konstruksi', links: [] },
+  {
+    id: 'konstruksi',
+    name: 'Konstruksi',
+    jp: '建設業',
+    badge: 'AKTIF',
+    status: 'active',
+    summary: 'Kosakata Pel. 1–24 • 523 Kata',
+    folder: 'kategori/konstruksi',
+    links: [
+      { label: 'Ringkasan Konstruksi', path: 'kategori/konstruksi/index.html', tag: '' },
+      { label: 'Kosakata Konstruksi', path: 'kategori/konstruksi/kosakata.html', tag: '523 Kata' }
+    ]
+  },
   { id: 'perhotelan', name: 'Perhotelan', jp: '宿泊業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/perhotelan', links: [] },
   { id: 'kaigo', name: 'Kaigo / Perawat', jp: '介護', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/kaigo', links: [] }
 ];

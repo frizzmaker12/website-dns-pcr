@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kensetsu Quiz — Ujian Kosakata Konstruksi Jepang (Pelajaran 1–24)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-jp {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .card-flipped { transform: rotateY(180deg); }
+    .option-btn { transition: all 0.16s ease; }
+    .option-btn:not(:disabled):hover { transform: translateY(-1px); }
+    .option-btn:not(:disabled):active { transform: translateY(0); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .hazard-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #1e293b 10px,
+        #1e293b 20px
+      );
+    }
+    #view-exam { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Hazard Accent Bar -->
+  <div class="h-1.5 w-full hazard-stripe"></div>
+
+  <!-- Top Navbar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 shrink-0">
+        <a href="./index.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold shrink-0 transition">← Konstruksi</a>
+        <button id="navLogo" type="button" class="flex items-center gap-2 min-w-0 shrink-0 hover:opacity-90 transition">
+        <div class="w-8 h-8 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-inner shrink-0">
+          建
+        </div>
+        <div class="text-left leading-tight hidden sm:block">
+          <div class="font-bold text-sm tracking-tight">Kensetsu Quiz</div>
+          <div class="text-[10px] text-amber-300 font-medium">Kosakata Konstruksi P.1–24</div>
+        </div>
+        <span class="font-bold text-sm sm:hidden">Kensetsu</span>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-view="setup" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Ujian</span>
+        </button>
+        <button data-view="flashcard" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Flashcard</span>
+        </button>
+        <button data-view="vocab" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Kamus</span>
+        </button>
+        <button data-view="history" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span>Riwayat</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- VIEW: SETUP / BERANDA -->
+    <section id="view-setup" class="space-y-6">
+      <!-- Hero Compact -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-400/10 pointer-events-none"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold">
+              <i data-lucide="hard-hat" class="w-3.5 h-3.5"></i>
+              <span>Pelajaran 1–24 • Bidang Konstruksi</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Ujian Kosakata Konstruksi Jepang</h1>
+            <p class="text-slate-300 text-xs sm:text-sm max-w-2xl">
+              Evaluasi pemahaman istilah konstruksi Jepang mencakup K3, perancah, bekisting, pembesian, alat berat, dan pengukuran (<span id="heroTotalWords" class="text-amber-300 font-semibold">0</span> kosakata).
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-center">
+              <div id="statAttempts" class="text-lg sm:text-xl font-bold text-white">0</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wide">Ujian</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-center">
+              <div id="statAvgScore" class="text-lg sm:text-xl font-bold text-amber-400">—</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wide">Rata-rata</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-center">
+              <div id="statBookmarks" class="text-lg sm:text-xl font-bold text-rose-400">0</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wide">Ditandai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Lesson Selector (2 cols) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-amber-600"></i>
+                Pilih Pelajaran
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5"><span id="selectedWordsCount" class="font-semibold text-slate-800">0</span> kosakata terpilih dari <span id="selectedLessonsCount" class="font-semibold text-slate-800">0</span> pelajaran</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-preset="all" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 transition">Semua (1–24)</button>
+              <button type="button" data-preset="basic" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 transition">Dasar & K3 (1–12)</button>
+              <button type="button" data-preset="tech" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 transition">Teknis (13–20)</button>
+              <button type="button" data-preset="verbs" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 transition">Kerja & Ukur (21–24)</button>
+              <button type="button" data-preset="bookmarks" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 transition">Ditandai</button>
+              <button type="button" data-preset="none" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition">Kosongkan</button>
+            </div>
+          </div>
+
+          <div id="lessonGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[360px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Exam Options (1 col) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <h2 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-600"></i>
+              Pengaturan Ujian
+            </h2>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Jenis Soal</label>
+              <select id="examMode" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400">
+                <option value="jp-id">Jepang → Indonesia</option>
+                <option value="id-jp">Indonesia → Jepang</option>
+                <option value="jp-hira">Cara Baca (Kanji → Hiragana)</option>
+                <option value="mixed">Campuran (Acak Semua Tipe)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Jumlah Soal</label>
+              <div class="grid grid-cols-5 gap-1.5" id="questionCountGroup">
+                <button type="button" data-count="10" class="count-btn py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:border-amber-400 transition">10</button>
+                <button type="button" data-count="20" class="count-btn py-2 rounded-lg text-xs font-semibold border border-amber-500 bg-amber-400 text-slate-900 transition">20</button>
+                <button type="button" data-count="30" class="count-btn py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:border-amber-400 transition">30</button>
+                <button type="button" data-count="50" class="count-btn py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:border-amber-400 transition">50</button>
+                <button type="button" data-count="all" class="count-btn py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:border-amber-400 transition">Semua</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Timer per Soal</label>
+              <select id="examTimer" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400">
+                <option value="0">Tanpa Batas Waktu</option>
+                <option value="15">15 detik / soal</option>
+                <option value="30" selected>30 detik / soal</option>
+                <option value="60">60 detik / soal</option>
+              </select>
+            </div>
+
+            <label class="flex items-start gap-2.5 cursor-pointer select-none pt-1">
+              <input id="showHintHira" type="checkbox" class="mt-0.5 w-4 h-4 accent-amber-500 rounded">
+              <span class="text-xs text-slate-700 leading-snug">
+                <strong class="block text-slate-900">Tampilkan Petunjuk Hiragana</strong>
+                Munculkan cara baca pada soal Jepang → Indonesia.
+              </span>
+            </label>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="startExamBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-slate-900 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Mulai Ujian</span>
+            </button>
+            <button id="quickFlashcardBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 transition">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              <span>Buka Flashcard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-400 text-center pt-1">
+        Sistem Evaluasi Kosakata Konstruksi • Pelajaran 1–24
+      </div>
+    </section>
+
+    <!-- VIEW: EXAM -->
+    <section id="view-exam" class="hidden max-w-3xl mx-auto space-y-5">
+      <!-- Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="exitExamBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition" title="Keluar Ujian">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span id="examProgressText" class="text-sm font-bold text-slate-900">Soal 1 / 20</span>
+            <span id="examTypeBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">JP → ID</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="examTimerBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold tabular-nums">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span id="examTimerText">30s</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full tabular-nums">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+              <span id="examAnsweredLive">0/0</span>
+            </div>
+            <button id="finishEarlyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+              <span>Selesai</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="examProgressBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 5%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-3">
+          <span id="qLessonLabel" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">Pelajaran 1</span>
+          <div class="flex items-center gap-1.5">
+            <button id="qAudioBtn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-amber-50 hover:border-amber-300 text-slate-600 hover:text-amber-700 transition" title="Dengarkan pelafalan Jepang">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button id="qBookmarkBtn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:border-rose-300 text-slate-500 transition" title="Tandai kata sulit">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center py-3 sm:py-5 space-y-2">
+          <p id="qPromptLabel" class="text-xs font-medium text-slate-500 uppercase tracking-wider">Pilih arti bahasa Indonesia yang tepat</p>
+          <div id="qPromptText" class="text-2xl sm:text-4xl font-bold text-slate-900 font-jp leading-snug break-words">安全</div>
+          <div id="qHintText" class="text-sm sm:text-base text-slate-500 font-jp hidden"></div>
+        </div>
+
+        <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="text-center text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+          Kunci jawaban dan pembahasan tersedia setelah ujian diselesaikan.
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="prevQuestionBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Sebelumnya</span>
+          </button>
+          <span class="text-[11px] text-slate-400 hidden md:inline">Pintasan: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">1</kbd>–<kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">4</kbd> pilih, <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">Enter</kbd> lanjut</span>
+          <button id="nextQuestionBtn" type="button" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-sm font-bold flex items-center gap-2 transition">
+            <span>Lanjut</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section id="view-results" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <div id="resBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"></div>
+        <div>
+          <div id="resScore" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tabular-nums">0</div>
+          <div class="text-xs text-slate-500 mt-1">Nilai Akhir (Skala 0–100 • KKM 75)</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto pt-2">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <div id="resCorrect" class="text-xl font-bold text-emerald-700 tabular-nums">0</div>
+            <div class="text-[11px] text-emerald-800">Benar</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+            <div id="resWrong" class="text-xl font-bold text-rose-700 tabular-nums">0</div>
+            <div class="text-[11px] text-rose-800">Salah</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div id="resTotal" class="text-xl font-bold text-slate-800 tabular-nums">0</div>
+            <div class="text-[11px] text-slate-600">Total Soal</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <div id="resDuration" class="text-xl font-bold text-amber-800 tabular-nums">0:00</div>
+            <div class="text-[11px] text-amber-900">Waktu</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-3">
+          <button id="retryWrongBtn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold flex items-center gap-2 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Ulangi Soal Salah</span>
+          </button>
+          <button id="newExamBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-sm font-bold flex items-center gap-2 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Ujian Baru</span>
+          </button>
+          <button id="backHomeBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+            Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <!-- Accuracy per Lesson -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-600"></i>
+          Akurasi per Pelajaran
+        </h3>
+        <div id="resLessonBars" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Review List -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-sm">Pembahasan Jawaban</h3>
+          <div class="flex gap-1.5" id="reviewFilterGroup">
+            <button type="button" data-filter="all" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">Semua</button>
+            <button type="button" data-filter="wrong" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Hanya Salah</button>
+            <button type="button" data-filter="bookmarked" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Ditandai</button>
+          </div>
+        </div>
+        <div id="resReviewList" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: FLASHCARD -->
+    <section id="view-flashcard" class="hidden max-w-2xl mx-auto space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <select id="fcLessonFilter" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <option value="all">Semua Pelajaran (1–24)</option>
+            <option value="bookmarks">Hanya Ditandai Sulit</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="fcShuffleBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            Acak
+          </button>
+          <span id="fcCounter" class="text-xs font-bold text-slate-600 px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl tabular-nums">1 / 1</span>
+        </div>
+      </div>
+
+      <div id="fcEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+        Belum ada kosakata pada filter ini.
+      </div>
+
+      <div id="fcStage" class="space-y-4">
+        <div class="perspective-1000 cursor-pointer" id="fcCardWrap" role="button" tabindex="0" aria-label="Klik untuk membalik kartu">
+          <div id="fcCardInner" class="relative w-full min-h-[290px] sm:min-h-[320px] transform-style-3d">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcLessonBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">Pelajaran 1</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="fcAudioBtn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-600 hover:text-amber-700 transition" title="Audio Jepang">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button id="fcBookmarkBtn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-rose-50 text-slate-500 transition" title="Tandai Sulit">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="text-center space-y-2 my-auto">
+                <div id="fcFrontJp" class="text-3xl sm:text-5xl font-bold text-slate-900 font-jp">安全</div>
+                <p class="text-xs text-slate-400">Klik kartu untuk melihat arti dan cara baca</p>
+              </div>
+              <div class="h-4"></div>
+            </div>
+
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border-2 border-amber-400 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Arti & Cara Baca</span>
+                <span id="fcBackJp" class="font-jp text-sm text-slate-300"></span>
+              </div>
+              <div class="text-center space-y-2 my-auto">
+                <div id="fcBackHira" class="font-jp text-xl sm:text-2xl text-amber-300 font-medium">あんぜん</div>
+                <div id="fcBackId" class="text-2xl sm:text-3xl font-bold text-white">Keselamatan</div>
+                <p id="fcBackNote" class="text-xs text-slate-300 max-w-md mx-auto pt-2 hidden"></p>
+                <p id="fcBackExample" class="text-xs text-slate-200 bg-slate-800 rounded-xl px-3 py-2 max-w-md mx-auto hidden font-jp"></p>
+              </div>
+              <div class="text-center text-[11px] text-slate-400">Ketuk lagi untuk kembali ke depan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="fcPrevBtn" type="button" class="flex-1 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            Sebelumnya
+          </button>
+          <button id="fcFlipBtn" type="button" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm transition">
+            Balik
+          </button>
+          <button id="fcNextBtn" type="button" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+            Berikutnya
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: VOCAB / KAMUS -->
+    <section id="view-vocab" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="vocabSearch" type="text" placeholder="Cari kanji, hiragana, atau arti Indonesia..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+        </div>
+        <select id="vocabLessonFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 sm:w-64">
+          <option value="all">Semua Pelajaran (1–24)</option>
+          <option value="bookmarks">Hanya Ditandai Sulit</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <span>Menampilkan <strong id="vocabCount" class="text-slate-800">0</strong> kosakata</span>
+        <span class="hidden sm:inline">Klik ikon speaker untuk mendengar pelafalan Jepang</span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3 font-semibold w-16">Pel.</th>
+                <th class="px-4 py-3 font-semibold">Kosakata (JP)</th>
+                <th class="px-4 py-3 font-semibold">Hiragana</th>
+                <th class="px-4 py-3 font-semibold">Terjemahan</th>
+                <th class="px-4 py-3 font-semibold w-24 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: HISTORY -->
+    <section id="view-history" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Riwayat Ujian</h2>
+          <p class="text-xs text-slate-500">Tersimpan otomatis di perangkat Anda.</p>
+        </div>
+        <button id="clearHistoryBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          Hapus Riwayat
+        </button>
+      </div>
+      <div id="historyList" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 space-y-4">
+      <h3 id="modalTitle" class="font-bold text-slate-900 text-base">Konfirmasi</h3>
+      <p id="modalDesc" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Batal</button>
+        <button id="modalConfirm" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-200"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script>
+    // Guard login portal LPK DNS
+    const LPK_KOSAKATA_ALLOWED = (typeof LpkAuth !== "undefined") ? LpkAuth.requireLogin("../../index.html") : true;
+
+    // =========================================================================
+    // DATA KOSAKATA DARI kosa kata kontruksi.pdf (PELAJARAN 1 - 24)
+    // =========================================================================
+    const LESSONS = [
+      { id: 1, title: "Dasar 30 (1)", jp: "第1課 基礎30", group: "basic" },
+      { id: 2, title: "Dasar 30 (2)", jp: "第2課 基礎30", group: "basic" },
+      { id: 3, title: "Status Tinggal, Kontrak Kerja 1", jp: "第3課 在留資格・労働契約1", group: "basic" },
+      { id: 4, title: "Kontrak Kerja 2, Pajak & Asuransi", jp: "第4課 労働契約2・税と保険", group: "basic" },
+      { id: 5, title: "Pekerjaan", jp: "第5課 就業", group: "basic" },
+      { id: 6, title: "5S, Keamanan & Kebersihan 1", jp: "第6課 5S・安全衛生1", group: "basic" },
+      { id: 7, title: "Keamanan & Kebersihan 2, Tugas", jp: "第7課 安全衛生2・日常業務", group: "basic" },
+      { id: 8, title: "Pelatihan Kerja Teknis", jp: "第8課 技能実習", group: "basic" },
+      { id: 9, title: "K3 & Penjagaan Kesehatan", jp: "第9課 安全衛生3・健康管理", group: "basic" },
+      { id: 10, title: "Latihan Prediksi Bahaya (KY)", jp: "第10課 KY活動", group: "basic" },
+      { id: 11, title: "Pakaian, Pekerjaan, Pelatihan", jp: "第11課 服装・業務・実習", group: "basic" },
+      { id: 12, title: "Tanda Petunjuk Keselamatan", jp: "第12課 標識", group: "basic" },
+      { id: 13, title: "Pekerjaan Perancah ①", jp: "第13課 とび①", group: "tech" },
+      { id: 14, title: "Pekerjaan Perancah ②", jp: "第14課 とび②", group: "tech" },
+      { id: 15, title: "Cetakan ① (Katawaku)", jp: "第15課 型枠①", group: "tech" },
+      { id: 16, title: "Cetakan ② (Katawaku)", jp: "第16課 型枠②", group: "tech" },
+      { id: 17, title: "Beton Bertulang ① (Tekkin)", jp: "第17課 鉄筋施工①", group: "tech" },
+      { id: 18, title: "Beton Bertulang ② (Tekkin)", jp: "第18課 鉄筋施工②", group: "tech" },
+      { id: 19, title: "Mesin Konstruksi ①", jp: "第19課 建設機械施工①", group: "tech" },
+      { id: 20, title: "Mesin Konstruksi ②", jp: "第20課 建設機械施工②", group: "tech" },
+      { id: 21, title: "Kata Kerja Bidang Kerja ①", jp: "第21課 作業動詞①", group: "verbs" },
+      { id: 22, title: "Kata Kerja Bidang Kerja ②", jp: "第22課 作業動詞②", group: "verbs" },
+      { id: 23, title: "Pengukuran", jp: "第23課 測定", group: "verbs" },
+      { id: 24, title: "Berbagai Ungkapan Lapangan", jp: "第24課 コラム", group: "verbs" }
+    ];
+
+    // Tuple format: [lessonId, jp, hira, id, note?, exJp?, exId?]
+    const RAW_VOCAB = [
+      // Pelajaran 1
+      [1,"技能実習","ぎのうじっしゅう","Pelatihan Kerja Teknis"],
+      [1,"技能実習生","ぎのうじっしゅうせい","Pemagang Kerja Teknis"],
+      [1,"工場","こうじょう","Pabrik"],
+      [1,"製造","せいぞう","Manufaktur"],
+      [1,"機械","きかい","Mesin"],
+      [1,"安全","あんぜん","Keselamatan"],
+      [1,"危険（な）","きけん（な）","Berbahaya (Bahaya)","Umumnya ditulis kanji, terkadang katakana 「キケン」."],
+      [1,"危ない","あぶない","Bahaya"],
+      [1,"清掃","せいそう","Pembersihan","Membersihkan dan membereskan tempat kerja."],
+      [1,"非常口","ひじょうぐち","Pintu keluar darurat"],
+      [1,"注意","ちゅうい","Peringatan"],
+      [1,"火事","かじ","Kebakaran"],
+      [1,"事故","じこ","Kecelakaan"],
+      [1,"服装","ふくそう","Pakaian"],
+      [1,"安全装置","あんぜんそうち","Peralatan keselamatan"],
+
+      // Pelajaran 2
+      [2,"安全カバー","あんぜんかばー","Tutup pengaman"],
+      [2,"けが","けが","Luka"],
+      [2,"けがをする","けがをする","Terluka"],
+      [2,"電源","でんげん","Sumber listrik"],
+      [2,"電源を切る","でんげんをきる","Mematikan listrik"],
+      [2,"非常停止ボタン","ひじょうていしぼたん","Tombol stop darurat"],
+      [2,"非常停止ボタンを押す","ひじょうていしぼたんをおす","Menekan tombol stop darurat"],
+      [2,"ルール","るーる","Peraturan"],
+      [2,"ルールを守る","るーるをまもる","Mematuhi peraturan"],
+      [2,"止める","とめる","Menghentikan"],
+      [2,"機械を止める","きかいをとめる","Menghentikan mesin"],
+      [2,"やって","やって","Lakukan"],
+      [2,"止めて","とめて","Hentikan"],
+      [2,"取って","とって","Ambil"],
+      [2,"だめ（な）","だめ（な）","Tidak boleh (Jangan)"],
+
+      // Pelajaran 3
+      [3,"監理団体","かんりだんたい","Lembaga pengawas","Lembaga non-profit yang mengawasi/mengarahkan pemagang kerja teknis."],
+      [3,"技術移転","ぎじゅついてん","Transfer teknologi"],
+      [3,"技能実習期間","ぎのうじっしゅうきかん","Periode pelatihan kerja"],
+      [3,"職種","しょくしゅ","Pekerjaan"],
+      [3,"在留資格","ざいりゅうしかく","Status tinggal"],
+      [3,"パスポート","ぱすぽーと","Paspor"],
+      [3,"在留カード","ざいりゅうかーど","Kartu izin tinggal"],
+      [3,"入管","にゅうかん","Imigrasi","Singkatan 「入国管理庁」/「入国管理局」."],
+      [3,"在留期間","ざいりゅうきかん","Periode tinggal"],
+      [3,"雇用契約","こようけいやく","Kontrak kerja"],
+      [3,"給与明細","きゅうよめいさい","Slip gaji"],
+      [3,"給料","きゅうりょう","Gaji"],
+      [3,"残業手当","ざんぎょうてあて","Tunjangan lembur"],
+      [3,"労働時間","ろうどうじかん","Jam kerja"],
+
+      // Pelajaran 4
+      [4,"控除（する）","こうじょ（する）","Pengurangan (Mengurangi)","Biasanya digunakan saat pemotongan pajak.","家族を養っている人は、「扶養控除」を受けられる場合がある","Orang yang berkeluarga bisa mendapat pengurangan tanggungan."],
+      [4,"ボーナス","ぼーなす","Bonus"],
+      [4,"有休","ゆうきゅう","Cuti tahunan","Cuti tahunan berbayar.","来週、有休をとるので申請書を出した","Saya sudah menyerahkan formulir cuti tahunan minggu depan."],
+      [4,"代休","だいきゅう","Libur pengganti","Libur pengganti ketika masuk kerja di hari libur."],
+      [4,"労働基準法","ろうどうきじゅんほう","Peraturan standar ketenagakerjaan","Peraturan standar Jepang yang mengatur ketenagakerjaan."],
+      [4,"労働条件","ろうどうじょうけん","Kondisi kerja"],
+      [4,"税金","ぜいきん","Pajak"],
+      [4,"所得税","しょとくぜい","Pajak penghasilan","Pajak penghasilan selama satu tahun."],
+      [4,"住民税","じゅうみんぜい","Pajak penduduk","Pajak yang dibayarkan ke wilayah tempat tinggal."],
+      [4,"厚生年金","こうせいねんきん","Uang pensiun","Uang yang didapat saat pensiun, cacat, atau meninggal."],
+      [4,"雇用保険","こようほけん","Asuransi ketenagakerjaan","Diberikan ketika kehilangan pekerjaan / mencari kerja baru."],
+      [4,"健康保険","けんこうほけん","Asuransi kesehatan","Menanggung biaya perawatan pekerja atau keluarganya."],
+      [4,"社会保険","しゃかいほけん","Asuransi sosial","Gabungan asuransi kesehatan, pensiun, perawatan, ketenagakerjaan, kecelakaan kerja."],
+      [4,"労災","ろうさい","Kecelakaan kerja","Singkatan 「労働災害」: luka atau penyakit akibat pekerjaan."],
+      [4,"労災保険","ろうさいほけん","Asuransi kecelakaan kerja","Jaminan perawatan dan kompensasi akibat kecelakaan kerja."],
+
+      // Pelajaran 5
+      [5,"遅刻（する）","ちこく（する）","Keterlambatan (Terlambat)"],
+      [5,"早退（する）","そうたい（する）","Kepulangan cepat (Pulang cepat)"],
+      [5,"休憩（する）","きゅうけい（する）","Istirahat (Beristirahat)"],
+      [5,"残業（する）","ざんぎょう（する）","Pekerjaan lembur (Lembur)"],
+      [5,"定時","ていじ","Tepat waktu","Umumnya merujuk waktu pulang kerja yang ditentukan.","今日は定時に帰る","Hari ini pulang tepat waktu."],
+      [5,"規則","きそく","Aturan"],
+      [5,"休日","きゅうじつ","Hari libur"],
+      [5,"始業時間","しぎょうじかん","Jam mulai kerja"],
+      [5,"終業時間","しゅうぎょうじかん","Jam usai kerja"],
+      [5,"指導員","しどういん","Instruktur"],
+      [5,"生活指導員","せいかつしどういん","Pembimbing kehidupan sehari-hari"],
+      [5,"担当者","たんとうしゃ","Penanggung jawab"],
+      [5,"スイッチ入れるな","すいっちいれるな","Jangan dinyalakan"],
+      [5,"スイッチ切るな","すいっちきるな","Jangan dimatikan"],
+      [5,"使用禁止","しようきんし","Dilarang menggunakan"],
+
+      // Pelajaran 6
+      [6,"5S","ごえす","5S (5R: Ringkas, Rapi, Resik, Rawat, Rajin)","Seiri, Seiton, Seiso, Seiketsu, Shitsuke."],
+      [6,"整理","せいり","Ringkas","Menyingkirkan barang yang tidak diperlukan."],
+      [6,"整頓","せいとん","Rapi","Menyimpan barang pada tata letak yang benar."],
+      [6,"清掃","せいそう","Resik","Membersihkan peralatan dan tempat kerja."],
+      [6,"清潔","せいけつ","Rawat","Menjaga kondisi tetap baik setelah 3S."],
+      [6,"しつけ","しつけ","Rajin","Membiasakan diri mematuhi standar bersama."],
+      [6,"掃除（する）","そうじ（する）","Pembersihan (Membersihkan)"],
+      [6,"片づける","かたづける","Membereskan"],
+      [6,"捨てる","すてる","Membuang"],
+      [6,"汚い","きたない","Kotor (kata sifat)"],
+      [6,"汚れる","よごれる","Menjadi kotor"],
+      [6,"分別（する）","ぶんべつ（する）","Pemisahan (Memisahkan)"],
+      [6,"燃えないごみ","もえないごみ","Sampah tak mudah terbakar"],
+      [6,"燃えるごみ","もえるごみ","Sampah mudah terbakar"],
+      [6,"挟まれる","はさまれる","Terjepit","","機械に手が挟まれた","Tangan saya terjepit mesin."],
+      [6,"巻き込まれる","まきこまれる","Terlilit","","機械に手が巻き込まれる","Tangan terlilit di mesin."],
+      [6,"やけど（する）","やけど（する）","Luka bakar (Terbakar)"],
+      [6,"落ちる","おちる","Jatuh","","階段から落ちる","Jatuh dari tangga."],
+      [6,"すべる","すべる","Terpeleset / Licin","","床がすべる","Lantainya licin."],
+      [6,"転ぶ","ころぶ","Terjatuh (terpeleset)","","工場ですべって転んだ","Jatuh terpeleset di pabrik."],
+      [6,"濡れる","ぬれる","Basah"],
+      [6,"衛生","えいせい","Kebersihan / Sanitasi"],
+      [6,"避難（する）","ひなん（する）","Evakuasi (Mengevakuasi)"],
+      [6,"救急車","きゅうきゅうしゃ","Ambulans"],
+      [6,"災害","さいがい","Bencana"],
+      [6,"地震","じしん","Gempa bumi","","地震が起きる","Terjadi gempa bumi."],
+      [6,"もぐる","もぐる","Menyelinap","","地震だ！机の下にもぐれ！","Gempa bumi! Menyelinap ke bawah meja!"],
+
+      // Pelajaran 7
+      [7,"火気厳禁","かきげんきん","Dilarang menggunakan api"],
+      [7,"開放厳禁","かいほうげんきん","Dilarang membuka"],
+      [7,"標識","ひょうしき","Tanda"],
+      [7,"気をつける","きをつける","Berhati-hati"],
+      [7,"持ち込む","もちこむ","Membawa masuk","","工場に携帯電話を持ち込んではいけない","Dilarang membawa masuk ponsel ke pabrik."],
+      [7,"防ぐ","ふせぐ","Mencegah","","安全確認して事故を防ぐ","Konfirmasi keselamatan untuk mencegah kecelakaan."],
+      [7,"火","ひ","Api"],
+      [7,"煙","けむり","Asap"],
+      [7,"消火","しょうか","Pemadaman kebakaran"],
+      [7,"消火器","しょうかき","Alat pemadam kebakaran"],
+      [7,"非常ベル","ひじょうべる","Bel darurat"],
+      [7,"火災報知機","かさいほうちき","Alarm kebakaran"],
+      [7,"逃げる","にげる","Melarikan diri"],
+      [7,"現場","げんば","Tempat kerja / Lapangan"],
+      [7,"作業","さぎょう","Pekerjaan"],
+      [7,"ミーティング","みーてぃんぐ","Rapat / Meeting"],
+      [7,"研修（する）","けんしゅう（する）","Pelatihan / Training"],
+      [7,"実習（する）","じっしゅう（する）","Pelatihan praktik (Berlatih)"],
+      [7,"あいさつ","あいさつ","Salam"],
+      [7,"確認（する）","かくにん（する）","Konfirmasi (Mengkonfirmasikan)"],
+      [7,"報告（する）","ほうこく（する）","Laporan (Melaporkan)"],
+      [7,"連絡（する）","れんらく（する）","Kontak (Menghubungi)"],
+      [7,"相談（する）","そうだん（する）","Konsultasi (Berkonsultasi)"],
+      [7,"渡す","わたす","Menyerahkan"],
+      [7,"申請書","しんせいしょ","Surat permohonan"],
+      [7,"寝坊（する）","ねぼう（する）","Kesiangan (Bangun kesiangan)"],
+
+      // Pelajaran 8
+      [8,"技能","ぎのう","Keahlian"],
+      [8,"技能検定試験","ぎのうけんていしけん","Ujian keahlian teknis"],
+      [8,"受検（する）","じゅけん（する）","Mengikuti ujian"],
+      [8,"資格","しかく","Kualifikasi"],
+      [8,"手当","てあて","Tunjangan"],
+      [8,"社員","しゃいん","Pegawai"],
+      [8,"部長","ぶちょう","Kepala bidang"],
+      [8,"課長","かちょう","Kepala seksi"],
+      [8,"更衣室","こういしつ","Ruang ganti"],
+      [8,"台車","だいしゃ","Troli"],
+      [8,"床","ゆか","Lantai"],
+      [8,"出口","でぐち","Pintu keluar"],
+      [8,"電気","でんき","Listrik"],
+      [8,"警報音","けいほうおん","Bunyi peringatan"],
+      [8,"コンセント","こんせんと","Stop kontak"],
+      [8,"作業場","さぎょうば","Tempat kerja"],
+      [8,"作業台","さぎょうだい","Meja kerja"],
+      [8,"工事現場","こうじげんば","Lokasi konstruksi"],
+      [8,"職長","しょくちょう","Pengawas kerja","","足場組立は職長の指示に従う","Perakitan perancah mengikuti instruksi pengawas kerja."],
+      [8,"作業責任者","さぎょうせきにんしゃ","Petugas penanggung jawab kerja"],
+
+      // Pelajaran 9
+      [9,"禁止","きんし","Pelarangan"],
+      [9,"表示板","ひょうじばん","Papan pengumuman"],
+      [9,"禁止事項","きんしじこう","Hal yang dilarang"],
+      [9,"避難訓練","ひなんくんれん","Latihan evakuasi"],
+      [9,"感電（する）","かんでん（する）","Tersengat listrik"],
+      [9,"防止（する）","ぼうし（する）","Mencegah (pencegahan)"],
+      [9,"予防（する）","よぼう（する）","Mencegah (preventif)"],
+      [9,"転倒（する）","てんとう（する）","Jatuh / Terguling"],
+      [9,"挟まる","はさまる","Terjepit"],
+      [9,"足元","あしもと","Langkah kaki / Area kaki"],
+      [9,"不安定（な）","ふあんてい（な）","Tidak stabil"],
+      [9,"後片付け","あとかたづけ","Pembenahan / Merapikan kembali"],
+      [9,"救急箱","きゅうきゅうばこ","Kotak P3K"],
+      [9,"絆創膏","ばんそうこう","Plester"],
+      [9,"体調","たいちょう","Kondisi badan"],
+      [9,"血","ち","Darah"],
+      [9,"熱中症","ねっちゅうしょう","Sengatan panas / Dehidrasi"],
+      [9,"吐き気","はきけ","Mual"],
+      [9,"嘔吐（する）","おうと（する）","Muntah"],
+      [9,"足がつる","あしがつる","Kram kaki"],
+      [9,"気分が悪い","きぶんがわるい","Tidak enak badan"],
+      [9,"寝不足","ねぶそく","Kurang tidur"],
+      [9,"安全ネット","あんぜんねっと","Jaring pengaman"],
+      [9,"安全点検","あんぜんてんけん","Pemeriksaan keselamatan"],
+
+      // Pelajaran 10
+      [10,"KY活動（危険予知活動）","けーわいかつどう（きけんよちかつどう）","Kegiatan latihan prediksi bahaya"],
+      [10,"危険","きけん","Bahaya"],
+      [10,"ぶつかる","ぶつかる","Tertabrak","","トラクタショベルのバケットにぶつかってけがをした","Luka tertabrak pengeruk traktor shovel."],
+      [10,"当たる","あたる","Kena / Terbentur","","足場から落ちてきた工具が体に当たってけがをした","Tubuh luka terkena alat kerja yang jatuh dari perancah."],
+      [10,"下敷きになる","したじきになる","Terlindas / Tertimpa","","重機の下敷きになる","Terlindas alat berat."],
+      [10,"打つ","うつ","Memukul","","誤ってハンマーで手を打ってしまった","Tangan terpukul palu karena tidak sengaja."],
+      [10,"バランスを崩す","ばらんすをくずす","Hilang keseimbangan","","はしごの上でバランスを崩して転落した","Jatuh karena hilang keseimbangan di atas tangga."],
+      [10,"倒れる","たおれる","Jatuh / Roboh","","はしごが倒れる、熱中症で倒れる","Tangga roboh, jatuh karena dehidrasi."],
+      [10,"転落（する）","てんらく（する）","Jatuh dari atas","","はしごの上でバランスを崩して転落した","Jatuh dari ketinggian di atas tangga."],
+      [10,"指差呼称","しさこしょう","Aba-aba tunjuk pencegahan bahaya"],
+      [10,"ヒヤリハット","ひやりはっと","Kondisi hampir celaka"],
+      [10,"原因","げんいん","Faktor / Penyebab"],
+      [10,"対策","たいさく","Penanganan / Langkah pencegahan"],
+      [10,"落下（する）","らっか（する）","Jatuh (benda)","","足場から工具が落下した","Alat kerja jatuh dari perancah."],
+      [10,"墜落（する）","ついらく（する）","Terperosok / Jatuh bebas","","開口部から墜落した","Terperosok ke lubang."],
+      [10,"確認（する）","かくにん（する）","Konfirmasi","","周囲の安全を確認する","Konfirmasi keselamatan sekitar."],
+
+      // Pelajaran 11
+      [11,"作業着","さぎょうぎ","Pakaian kerja"],
+      [11,"作業服","さぎょうふく","Baju kerja"],
+      [11,"作業靴","さぎょうぐつ","Sepatu kerja"],
+      [11,"手袋","てぶくろ","Sarung tangan","Jangan dipakai saat mengoperasikan mesin berputar seperti bor/gergaji listrik."],
+      [11,"帽子","ぼうし","Topi"],
+      [11,"保護帽（ヘルメット）","ほごぼう（へるめっと）","Topi pelindung (Helm)"],
+      [11,"保護具","ほごぐ","Alat pelindung diri (APD)"],
+      [11,"あごひも","あごひも","Tali dagu"],
+      [11,"ボタン","ぼたん","Kancing / Tombol"],
+      [11,"ポケット","ぽけっと","Kantong"],
+      [11,"保護メガネ","ほごめがね","Kacamata pelindung"],
+      [11,"マスク","ますく","Masker"],
+      [11,"耳栓","みみせん","Penyumbat telinga"],
+      [11,"安全靴","あんぜんぐつ","Sepatu pengaman"],
+      [11,"墜落制止用器具（安全帯）","ついらくせいしようきぐ（あんぜんたい）","Sabuk pengaman (Full body harness)","Wajib dipakai saat bekerja di ketinggian 2 m atau lebih."],
+      [11,"業務","ぎょうむ","Kerja / Tugas"],
+      [11,"時間厳守","じかんげんしゅ","Disiplin waktu"],
+      [11,"予定","よてい","Jadwal"],
+      [11,"日付","ひづけ","Tanggal, bulan dan tahun"],
+      [11,"準備（する）","じゅんび（する）","Persiapan"],
+      [11,"会議","かいぎ","Rapat / Pertemuan"],
+      [11,"朝礼","ちょうれい","Apel pagi"],
+      [11,"報告書","ほうこくしょ","Surat laporan"],
+      [11,"マニュアル","まにゅある","Buku pedoman"],
+      [11,"作業手順書","さぎょうてじゅんしょ","Lembaran prosedur kerja"],
+      [11,"調子","ちょうし","Kondisi"],
+
+      // Pelajaran 12
+      [12,"立入禁止","たちいりきんし","Dilarang masuk"],
+      [12,"禁煙","きんえん","Dilarang merokok"],
+      [12,"火気厳禁","かきげんきん","Dilarang menggunakan api"],
+      [12,"駐車禁止","ちゅうしゃきんし","Dilarang parkir"],
+      [12,"足もと注意","あしもとちゅうい","Awas langkah kaki"],
+      [12,"開口部注意","かいこうぶちゅうい","Awas ada lubang"],
+      [12,"感電注意","かんでんちゅうい","Awas bahaya sengatan listrik"],
+      [12,"墜落注意","ついらくちゅうい","Awas jatuh dari ketinggian"],
+      [12,"頭上注意","ずじょうちゅうい","Awas bagian atas kepala"],
+      [12,"警報設備","けいほうせつび","Peralatan tanda bahaya (Alarm)"],
+      [12,"消火器","しょうかき","Alat pemadam kebakaran"],
+      [12,"AED設置場所","えーいーでぃーせっちばしょ","Tempat instalasi peralatan AED"],
+      [12,"保護帽着用","ほごぼうちゃくよう","Gunakan topi pelindung"],
+      [12,"安全帯使用","あんぜんたいしよう","Gunakan sabuk pengaman"],
+      [12,"昇降階段","しょうこうかいだん","Tangga naik turun"],
+      [12,"休憩所","きゅうけいじょ","Tempat istirahat"],
+      [12,"最大積載荷重","さいだいせきさいかじゅう","Kapasitas berat beban maksimum"],
+      [12,"喫煙所","きつえんじょ","Area merokok","Area atau tempat khusus merokok."],
+      [12,"整理整頓","せいりせいとん","Rapikan dengan teratur"],
+      [12,"安全通路","あんぜんつうろ","Jalur aman"],
+
+      // Pelajaran 13
+      [13,"三連クランプ","さんれんくらんぷ","Klam tripel","","三連クランプで単管を結合する","Menyatukan pipa tunggal dengan klam tripel."],
+      [13,"ベルトコンベア（ベルコン）","べるとこんべあ（べるこん）","Konveyor sabuk (Ban berjalan)","","ベルトコンベアで土を小運搬する","Mengangkut tanah volume kecil dengan konveyor sabuk."],
+      [13,"かけや","かけや","Palu kayu berat","Palu kayu berat dua tangan disebut Kakeya; satu tangan disebut Konekiri.","かけやで杭を打ち込む","Memukul pancang dengan palu kayu."],
+      [13,"ランマ","らんま","Stamper kuda","","ランマで地盤を締め固める","Memadatkan tanah dengan stamper kuda."],
+      [13,"自在クランプ","じざいくらんぷ","Klam universal","Untuk mengikat pipa tunggal dan menambah penguatan diagonal.","自在クランプを用いて単管を緊結する","Mengikat pipa tunggal menggunakan klam universal."],
+      [13,"キャッチクランプ","きゃっちくらんぷ","Jepitan pancingan","","キャッチクランプを用いて単管と鉄骨を緊結する","Menghubungkan pipa tunggal dan rangka baja."],
+      [13,"吊り上げ用クランプ","つりあげようくらんぷ","Lifting klam","","吊り上げ用クランプを用いて緊結した単管を吊り上げる","Mengangkat pipa tunggal dengan lifting klam."],
+      [13,"直交クランプ","ちょっこうくらんぷ","Jepitan siku / tegak lurus","","直交クランプを用いて単管を緊結する","Mengikat pipa tunggal dengan jepitan."],
+      [13,"フック","ふっく","Kait","","ワイヤーロープをフックにかける","Memasang tali kawat pada kait."],
+      [13,"ストレートシャックル","すとれーとしゃっくる","Mata-rantai lurus","","ワイヤーをストレートシャックルにかける","Memasang tali kawat baja ke mata-rantai lurus."],
+      [13,"滑車","かっしゃ","Katrol / Puli","","滑車で材料を吊り上げる","Menaikkan bahan dengan katrol."],
+      [13,"クレーン","くれーん","Kren","","クレーンで資材を吊り上げる","Menaikkan material dengan kren."],
+      [13,"移動式クレーン","いどうしきくれーん","Kren jalan","","移動式クレーンで資材を吊り上げる","Mengangkat material dengan derek berjalan."],
+      [13,"介しゃくロープ","かいしゃくろーぷ","Tali teraju","","介しゃくロープで荷物の振れをおさえる","Menahan ayunan barang dengan tali teraju."],
+      [13,"昇降階段","しょうこうかいだん","Tangga naik turun","","足場上層に上るには昇降階段を使う","Untuk menaiki bagian atas perancah gunakan tangga naik turun."],
+      [13,"筋かい止めピン","すじかいとめぴん","Tap ikatan diagonal","","筋かい止めピンを差し込み折り曲げておく","Selipkan pin ikatan diagonal lalu tekukkan."],
+      [13,"脚柱ジョイント","きゃくちゅうじょいんと","Sambungan tiang kaki","","脚柱ジョイントは最後まで差し込む","Masukkan sambungan tiang kaki sampai mentok."],
+      [13,"連結ピン","れんけつぴん","Pena hubung","","連結ピンは最後まで差し込む","Masukkan pena hubung sampai penuh."],
+      [13,"ジョイント金具","じょいんとかなぐ","Alat logam penyambung","","ジョイント金具は確実に最後まではめる","Pasang alat logam penyambung dengan pasti."],
+      [13,"レバーブロック","ればーぶろっく","Blok tuas","","レバーブロックで資材を固定する","Menguatkan bahan bangunan dengan blok tuas."],
+      [13,"電動のこ（丸のこ）","でんどうのこ（まるのこ）","Gergaji listrik","","型枠の切断は丸のこを使用する","Gunakan gergaji listrik untuk memotong cetakan."],
+      [13,"モンキースパナ","もんきーすぱな","Kunci Inggris","Juga disebut kunci sekrup.","モンキースパナでナットを締める・緩める","Mengencangkan dan mengendurkan mur dengan kunci Inggris."],
+      [13,"親綱支柱","おやづなしちゅう","Tiang pendukung tali induk","","親綱を張る位置に親綱支柱を取り付ける","Pasang tiang pendukung tali induk pada posisinya."],
+      [13,"ブラケット","ぶらけっと","Braket / Penopang","","足場にブラケットを取り付ける","Memasang braket pada perancah."],
+      [13,"梯子","はしご","Tangga"],
+
+      // Pelajaran 14
+      [14,"親綱","おやづな","Tali induk","Tali untuk mengaitkan sabuk pengaman di lokasi konstruksi.","親綱に安全帯をかける","Memasang sabuk pengaman pada tali induk."],
+      [14,"建枠（ビティ）","たてわく（びてぃ）","Rangka sekeliling bangunan","","建枠（ビティ）を用いて足場を組立てる","Merakit perancah dengan rangka."],
+      [14,"メッシュシート","めっしゅしーと","Jaring pelindung","","足場枠にメッシュシートを取り付ける","Memasang jaring pelindung pada bingkai perancah."],
+      [14,"防音パネル","ぼうおんぱねる","Panel kedap suara","","騒音対策として防音パネルを設置する","Memasang panel kedap suara untuk meredam kebisingan."],
+      [14,"朝顔材","あさがおざい","Jaring pengaman benda jatuh","","朝顔材は飛来落下防止のためにつかう","Digunakan untuk mencegah benda terbang/jatuh."],
+      [14,"架空線","かくうせん","Kabel udara (tegangan tinggi)","","架空線へ接触させないようにする","Usahakan kabel udara tidak tersentuh perancah."],
+      [14,"幅木（仮設足場）","はばき（かせつあしば）","Papan kaki","","労働者の墜転落・器具の落下防止のために足場に幅木を設ける","Pasang papan kaki untuk mencegah pekerja/alat jatuh."],
+      [14,"単管","たんかん","Pipa tabung tunggal","","単管を用いて足場を組み立てる","Merakit perancah memakai pipa tabung."],
+      [14,"脚立","きゃたつ","Tangga lipat"],
+      [14,"作業半径","さぎょうはんけい","Radius kerja","","重機作業の作業半径に立ち入りを禁止する","Dilarang masuk ke radius kerja alat berat."],
+      [14,"仮ボルト","かりぼると","Baut sementara","","仮ボルトで構造体を仮に固定する","Mengunci struktur sementara dengan baut sementara."],
+      [14,"手直し","てなおし","Perbaikan","","指摘された場所を手直しする","Memperbaiki bagian yang ditunjukkan."],
+      [14,"面一","つらいち","Samarata (Flush)","","面一にそろえる","Menyamaratakan permukaan."],
+      [14,"点検事項","てんけんじこう","Hal-hal yang harus dicek","","使用する工具は点検事項に基づき始業前点検をおこなう","Lakukan pengecekan alat sebelum bekerja."],
+      [14,"積載荷重","せきさいかじゅう","Beban muat","","トラックの積載荷重を超えないように積み込む","Memuat tanpa melampaui beban muat truk."],
+      [14,"すき間","すきま","Celah","","防音シートはすき間が空かないように取り付ける","Pasang lembaran kedap suara tanpa celah."],
+      [14,"通りを見る","とおりをみる","Melihat kelurusan / cara","","やり方通りで根切が出来ているか通りをみる","Memeriksa apakah galian sesuai panduan."],
+      [14,"組立","くみたて","Perakitan","","足場を組立てる","Merakit perancah."],
+      [14,"地組","じぐみ","Perakitan di permukaan tanah","","下で地組した足場をクレーンで上げて上で取り付ける","Merakit perancah di tanah lalu mengangkatnya dengan kren."],
+      [14,"天端","てんば","Permukaan atas","","コンクリートの天端をコテで平滑にならす","Meratakan permukaan atas beton dengan sendok semen."],
+      [14,"玉掛け","たまかけ・たまがけ","Penggantungan (slinging)","","材料を吊り上げる際は安全な位置に玉掛けをおこなう","Gantung material pada posisi aman saat mengangkat."],
+      [14,"合図","あいず","Aba-aba","","重機作業は合図をもって安全に行う","Kerja alat berat dilakukan dengan aba-aba."],
+      [14,"定格荷重","ていかくかじゅう","Berat beban terukur","","定格荷重を超えて吊りもの作業はおこなわない","Jangan mengangkat melampaui beban terukur."],
+      [14,"たち","たち","Ketegaklurusan (vertikal)","","足場支柱のたちを見る","Melihat ketegaklurusan tiang perancah."],
+      [14,"職長","しょくちょう","Kepala regu kerja","","足場組立は職長の指示に従う","Perakitan perancah mengikuti instruksi kepala regu."],
+
+      // Pelajaran 15
+      [15,"安全カバー","あんぜんかばー","Tutup pengaman","","安全カバーの使用で事故を防ぐ","Mencegah kecelakaan dengan tutup pengaman."],
+      [15,"安全帯","あんぜんたい","Sabuk pengaman","","安全帯を足場に取り付ける","Memasang sabuk pengaman pada perancah."],
+      [15,"インサート","いんさーと","Penyisipan (Insert)","","インサートをコンクリートに設置するため、型枠に打ち込む","Memasang sisipan ke cetakan untuk beton."],
+      [15,"スペーサ","すぺーさ","Batang jarak","","型枠にスペーサを取り付ける","Memasang batang jarak pada cetakan."],
+      [15,"鉄筋","てっきん","Tulang baja","","鉄筋と型枠の隙間を調整する","Menyesuaikan celah tulang baja dan cetakan."],
+      [15,"電工ドラム（ドラム）","でんこうどらむ（どらむ）","Teromol listrik (gulungan kabel)","","電工ドラムのコンセントに差し込む","Mencolokkan steker ke teromol listrik."],
+      [15,"電動丸のこ（電のこ）","でんどうまるのこ（でんのこ）","Gergaji listrik bundar","","電動丸のこでコンパネを切断する","Memotong triplek dengan gergaji listrik."],
+      [15,"パッキン","ぱっきん","Packing","","パッキンを敷き込む","Memasang packing."],
+      [15,"小バール","しょうばーる","Linggis kecil","","小バールで釘を抜く","Mencabut paku dengan linggis kecil."],
+      [15,"大バール","だいばーる","Linggis besar","","型枠解体に大バールを使用する","Membongkar cetakan dengan linggis besar."],
+      [15,"化粧合板","けしょうごうはん","Kayu lapis dekoratif","","表面は打ち放し仕上げのため化粧合板を使用する","Memakai kayu lapis dekoratif untuk permukaan halus."],
+      [15,"普通合板","ふつうごうはん","Kayu lapis biasa","","背面は素地仕上げのため普通合板を使用する","Memakai kayu lapis biasa untuk bagian belakang."],
+      [15,"スタイロフォーム","すたいろふぉーむ","Styrofoam","","スタイロフォームを型枠内に取り付ける","Memasang styrofoam di dalam cetakan."],
+      [15,"面木","めんぎ","Paku / lis sudut atas","","型枠に面木を取り付ける","Memasang lis sudut pada cetakan."],
+      [15,"バイブレーター","ばいぶれーたー","Vibrator","","バイブレーターでコンクリートを締め固める","Memadatkan beton dengan vibrator."],
+      [15,"剥離剤","はくりざい","Bahan pelepasan (oli bekisting)","","コンクリートと型枠のはなれを良くするために剥離剤を使用する","Memudahkan pelepasan beton dari cetakan."],
+      [15,"けこみ板","けこみいた","Papan undakan","","けこみ板を取り付ける","Memasang papan undakan."],
+      [15,"目地棒","めじぼう","Sambungan pasang batu / lis nat","","型枠に目地棒を取り付ける","Memasang lis nat pada cetakan."],
+      [15,"コンクリート","こんくりーと","Beton","","型枠にコンクリートを流し込む","Menuang beton ke dalam cetakan."],
+      [15,"コンベックス","こんべっくす","Meteran gulung (Convex)","","コンベックスで寸法を測る","Mengukur dimensi dengan meteran."],
+      [15,"作業用手袋","さぎょうようてぶくろ","Sarung tangan kerja","","作業用手袋を用いて型枠作業をおこなう","Mengerjakan cetakan memakai sarung tangan kerja."],
+      [15,"差金","さしがね","Mistar siku logam","","差金で寸法を測る","Mengukur ukuran dengan mistar siku logam."],
+      [15,"水平器","すいへいき","Alat sipat datar (Waterpass)","","水平器で傾きを調整し水平にする","Menyesuaikan kemiringan dengan waterpass."],
+      [15,"墨さし","すみさし","Alat pengukur/kuas tinta","","墨さしを墨つぼにつける","Mencelupkan pena tinta ke wadah tinta."],
+      [15,"墨つぼ","すみつぼ","Tempat tinta penanda","","墨さしを墨つぼにつける","Menggunakan tempat tinta penanda."],
+
+      // Pelajaran 16
+      [16,"丸セパレーター（丸セパ）","まるせぱれーたー（まるせぱ）","Separator bulat","","丸セパレーターで型枠を固定する","Mengunci cetakan dengan separator bulat."],
+      [16,"天端釘","てんばくぎ","Paku batas atas sudut acuan","","コンクリート天に天端釘を打つ","Memaku batas atas pada sudut acuan."],
+      [16,"ケレン","けれん","Pengerjaan muka / pembersihan","","コンパネの表面をけれんする","Membersihkan permukaan panel setelah dibongkar."],
+      [16,"型枠支保工","かたわくしほこう","Penahan acuan (perancah bekisting)","","型枠支保工の工事を行う","Melakukan pekerjaan penahan acuan."],
+      [16,"基礎型枠（メタルフォーム）","きそかたわく（めたるふぉーむ）","Acuan fondasi","","基礎型枠を組立てる","Merakit acuan fondasi."],
+      [16,"釘仕舞い","くぎしまい","Mencabut / merapikan paku","","型枠をばらして釘仕舞いをする","Membongkar cetakan dan mencabut paku."],
+      [16,"スラブ天端","すらぶてんば","Puncak plat (Lantai)","","スラブ天端をそろえる","Menyamaratakan puncak plat."],
+      [16,"高さ（タッパ）","たかさ（たっぱ）","Tinggi (istilah bangunan)","","高さ（タッパ）を測る","Mengukur ketinggian."],
+      [16,"建込み","たてこみ","Membangun kerangka","","型枠を建込みする","Membangun kerangka cetakan."],
+      [16,"通り","とおり","Kelurusan / Cara","","通りを良くする","Memperbaiki kelurusan."],
+      [16,"蹴上げ","けあげ","Tinggi anak tangga / busur","","決められた蹴上げ寸法で型枠を組立てる","Merakit cetakan sesuai ukuran tinggi anak tangga."],
+      [16,"蹴込み","けこみ","Undakan / pijakan tangga","","決められた蹴込み寸法で型枠を組立てる","Merakit cetakan sesuai ukuran undakan."],
+      [16,"工具の手入れ","こうぐのていれ","Perawatan alat perkakas","","工具の手入れをおこたらない","Jangan melalaikan perawatan alat perkakas."],
+      [16,"下げ振り","さげふり","Pemberat / Unting-unting","","下げ振りで垂直を確認する","Memastikan ketegaklurusan dengan unting-unting."],
+      [16,"地墨","じずみ","Garis tinta lantai","","地墨に合わせて型枠を取り付ける","Memasang cetakan sesuai garis tinta."],
+      [16,"捨てコンクリート","すてこんくりーと","Lantai kerja beton","","捨てコンクリートの止め枠を設置する","Memasang kerangka penghenti lantai beton."],
+      [16,"はね出し","はねだし","Trap / Overhang","","壁からはね出してスラブ型枠を組立てる","Merakit cetakan plat menjorok keluar dari dinding."],
+      [16,"はらみ","はらみ","Tonjolan / Melendut","","コンクリート打設中に型枠のはらみを確認する","Memastikan tidak ada tonjolan cetakan saat pengecoran."],
+      [16,"前面","まえつら","Muka depan","","前面を揃える","Meratakan muka depan."],
+      [16,"養生","ようじょう","Pemantangan / Perawatan beton","","コンクリート打設後に養生をおこなう","Melakukan perawatan setelah pengecoran."],
+      [16,"レベル","れべる","Permukaan / Level","","レベルを測量する","Melakukan survei permukaan."],
+      [16,"割付","わりつけ","Penempatan / Pembagian posisi","","型枠を割り付ける","Membagi penempatan cetakan."],
+      [16,"埋め込み金物","うめこみかなもの","Logam benaman","","型枠にはあらかじめ埋め込み金物を取り付ける","Memasang logam benaman pada cetakan."],
+      [16,"解体する（バラス）","かいたいする（ばらす）","Membongkar (Mencabut)","","型枠を解体する（バラス）","Membongkar cetakan."],
+      [16,"かぶり寸法","かぶりすんぽう","Ukuran ketebalan selimut beton","","鉄筋と型枠のかぶり寸法を確認する","Konfirmasi jarak selimut beton antara tulangan dan cetakan."],
+
+      // Pelajaran 17
+      [17,"異形棒鋼","いけいぼうこう","Besi beton berulir","","異形棒鋼を用いる","Menggunakan besi beton berulir."],
+      [17,"結束線","けっそくせん","Kawat pengikat","","結束線で鉄筋を縛る","Mengikat tulangan besi dengan kawat pengikat."],
+      [17,"結束工具","けっそくこうぐ","Perkakas pengikat (Hacker)","","結束工具を用いて鉄筋を縛る","Mengikat tulangan besi dengan hacker."],
+      [17,"鉄筋切断機","てっきんせつだんき","Mesin pemotong tulangan baja","","鉄筋切断機で鉄筋を切断する","Memotong tulangan besi dengan mesin pemotong."],
+      [17,"鉄筋曲げ加工機","てっきんまげかこうき","Mesin pembengkok tulangan baja","","鉄筋曲げ加工機で鉄筋を曲げる","Membengkokkan tulangan besi dengan mesin pembengkok."],
+      [17,"フック","ふっく","Kait","","鉄筋端部にフックをつける","Memasang kait pada ujung tulangan besi."],
+      [17,"保護帽（ヘルメット）","ほごぼう（へるめっと）","Topi pelindung (helm)","","保護帽をかぶり作業に取り掛かる","Bekerja mengenakan topi pelindung."],
+      [17,"アンカー","あんかー","Angkur","","アンカーを設置する","Memasang angkur."],
+      [17,"加工場","かこうば","Tempat pemrosesan","","現場搬入前に加工場で鉄筋を加工する","Memproses tulangan di workshop sebelum masuk lokasi."],
+      [17,"スペーサー","すぺーさー","Spacer","","鉄筋のかぶり厚さを保つためスペーサーを使う","Memakai spacer untuk menjaga ketebalan selimut beton."],
+      [17,"ドーナツ","どーなつ","Donut (spacer bundar)","","壁の鉄筋かぶり厚さはドーナツを使う","Menjaga ketebalan selimut besi dinding dengan donut."],
+      [17,"加工配筋図","かこうはいきんず","Gambar susunan tulangan","","加工配筋図通りに組立てる","Merakit sesuai gambar susunan tulangan."],
+      [17,"配筋詳細図","はいきんしょうさいず","Gambar detil susunan tulangan","","配筋詳細図通りに組立てる","Merakit sesuai gambar detail tulangan."],
+      [17,"開口補強筋","かいこうほきょうきん","Penguatan tulangan bukaan","","窓開口部は開口補強筋を組立てる","Merakit penguatan pada bukaan jendela."],
+      [17,"幅止め筋","はばどめきん","Tulangan penahan lebar","","幅止め筋を取り付ける","Memasang tulangan penahan lebar."],
+      [17,"差筋","さしきん","Batang sambungan (steker besi)","","コンクリートに差筋をする","Memasang penyambungan pada beton."],
+      [17,"柱主筋","はしらしゅきん","Tulangan utama kolom","","柱主筋を組立てる","Merakit tulangan utama kolom."],
+      [17,"柱配筋","はしらはいきん","Susunan tulangan kolom","","柱配筋を図面で確認する","Memastikan susunan tulangan kolom di gambar."],
+      [17,"スラブ筋","すらぶきん","Penulangan pelat","","スラブ筋を所定のピッチで組立てる","Merakit tulangan pelat dengan jarak tertentu."],
+      [17,"ベース筋","べーすきん","Tulangan bagian dasar","","ベース筋を組立てる","Merakit tulangan bagian dasar."],
+      [17,"帯筋（フープ）","おびきん（ふーぷ）","Simpul tali / Sengkang kolom","","帯筋を組立てる","Merakit sengkang kolom."],
+      [17,"下端筋","したばきん","Tulangan ujung bawah","","下端筋を組立てる","Merakit tulangan bawah."],
+      [17,"上端筋","うわばきん","Penulangan bagian atas","","上端筋を組立てる","Merakit tulangan atas."],
+      [17,"主筋","しゅきん","Tulangan utama","","主筋を組立てる","Merakit tulangan utama."],
+      [17,"あばら筋","あばらきん","Sengkang balok","","あばら筋を組立てる","Merakit sengkang balok."],
+
+      // Pelajaran 18
+      [18,"はかま筋","はかまきん","Tulangan penguat pondasi","","はかま筋を組立てる","Merakit tulangan penguat pondasi."],
+      [18,"縦筋","たてきん","Tulangan vertikal","","縦筋を組立てる","Merakit tulangan vertikal."],
+      [18,"下筋","したきん","Tulangan bawah","","下筋を組立てる","Merakit tulangan bawah."],
+      [18,"横筋","よこきん","Tulangan horizontal","","横筋を組立てる","Merakit tulangan horizontal."],
+      [18,"腹筋","はらきん","Tulangan penguat sengkang","","腹筋を組立てる","Merakit tulangan penguat sengkang."],
+      [18,"配力筋","はいりょくきん","Tulangan pembagi","","配力筋を組立てる","Merakit tulangan pembagi."],
+      [18,"上筋","うわきん","Tulangan atas","","上筋を組立てる","Merakit tulangan atas."],
+      [18,"スパイラル筋","すぱいらるきん","Tulangan spiral","","スパイラル筋を耐震壁に取り付ける","Memasang tulangan spiral pada dinding tahan gempa."],
+      [18,"鉄筋径","てっきんけい","Diameter tulangan baja","","鉄筋径は設計図書の通りである","Diameter tulangan sesuai gambar rancangan."],
+      [18,"かぶり厚さ","かぶりあつさ","Ketebalan pelapisan beton","","かぶり厚さを確認する","Verifikasi ketebalan pelapisan."],
+      [18,"角度","かくど","Sudut","","角度を確認する","Memverifikasi sudut."],
+      [18,"シングル","しんぐる","Tunggal","","鉄筋はシングル配筋で組立てる","Tulangan dirakit dengan susunan tunggal."],
+      [18,"ダブル","だぶる","Ganda","","スラブはダブル配筋とする","Pelat lantai dibuat susunan tulangan ganda."],
+      [18,"千鳥結束","ちどりけっそく","Pengikatan selang-seling","","鉄筋は千鳥結束する","Tulangan diikat selang-seling."],
+      [18,"切断寸法","せつだんすんぽう","Ukuran potongan","","切断寸法で鉄筋を切断する","Tulangan dipotong sesuai ukuran potongan."],
+      [18,"加工寸法","かこうすんぽう","Ukuran pembuatan","","加工寸法通りに鉄筋を加工する","Pembuatan tulangan sesuai ukuran."],
+      [18,"重ね継手","かさねつぎて","Sambungan tumpang","","鉄筋同士は重ね継手とする","Sesama tulangan dibuat sambungan tumpang."],
+      [18,"圧接継手","あっせつつぎて","Sambungan las tekan","","鉄筋同士は圧接継手とする","Sesama tulangan dibuat sambungan las tekan."],
+      [18,"開口部","かいこうぶ","Lubang / Bukaan","","開口部には開口補強筋を取り付ける","Pasang penguatan pada bukaan."],
+      [18,"溶接金網","ようせつかなあみ","Jaring kawat las","","土間配筋は溶接金網を使用する","Tulangan lantai tanah pakai jaring kawat las."],
+      [18,"搬出","はんしゅつ","Mengeluarkan (dari lokasi)","","残った鉄筋を現場から搬出する","Mengeluarkan sisa tulangan dari lapangan."],
+      [18,"搬入","はんにゅう","Mengangkat masuk (ke lokasi)","","鉄筋を現場に搬入する","Membawa masuk tulangan ke lapangan."],
+      [18,"基礎","きそ","Pondasi","","基礎の配筋をおこなう","Melakukan penulangan pondasi."],
+      [18,"機械式継手","きかいしきつぎて","Sambungan mekanis","","鉄筋同士は機械式継手とする","Menyambungkan tulangan secara mekanis."],
+      [18,"配筋検査","はいきんけんさ","Pemeriksaan susunan tulangan","","設計監理者による配筋検査に合格する","Lulus pemeriksaan susunan tulangan."],
+
+      // Pelajaran 19 (dengan penyesuaian baris 14-25 agar akurat secara bahasa)
+      [19,"トラクタ","とらくた","Traktor"],
+      [19,"ブルドーザ","ぶるどーざ","Bulldozer"],
+      [19,"トラクタショベル","とらくたしょべる","Traktor shovel"],
+      [19,"ホイルローダ","ほいるろーだ","Wheel Loader"],
+      [19,"ダンプトラック","だんぷとらっく","Truk jungkit (Dump truck)"],
+      [19,"油圧ショベル","ゆあつしょべる","Eskavator hidrolik"],
+      [19,"バックホウ","ばっくほう","Backhoe (Serok belakang)"],
+      [19,"ローディングショベル","ろーでぃんぐしょべる","Loading eskavator"],
+      [19,"ローラ","ろーら","Mesin giling (Roller)"],
+      [19,"バケット","ばけっと","Bucket / Serok"],
+      [19,"ブーム","ぶーむ","Boom / Penopang"],
+      [19,"アーム","あーむ","Lengan (Arm)"],
+      [19,"ブレード（排土板）","ぶれーど（はいどばん）","Blade / Sudu"],
+      [19,"タイヤ","たいや","Ban / Roda"],
+      [19,"クローラ","くろーら","Rantai roda (Track / Crawler)"],
+      [19,"キー（鍵）","きー（かぎ）","Kunci","","車の鍵","Kunci mobil."],
+      [19,"作業装置（アタッチメント）","さぎょうそうち（あたっちめんと）","Peralatan kerja (Attachment)"],
+      [19,"エンジン","えんじん","Mesin (Engine)","","エンジンをかける、エンジンを切る","Menghidupkan mesin, mematikan mesin."],
+      [19,"ディーゼルエンジン","でぃーぜるえんじん","Mesin diesel"],
+      [19,"エンジンオイル","えんじんおいる","Oli mesin"],
+      [19,"オルタネータ（充電発電機）","おるたねーた（じゅうでんはつでんき）","Alternator (Generator pengisi daya)"],
+      [19,"バッテリ","ばってり","Baterai / Aki"],
+      [19,"燃料","ねんりょう","Bahan bakar"],
+      [19,"軽油","けいゆ","Solar / Minyak diesel"],
+      [19,"ブレーキ","ぶれーき","Rem","","ブレーキを踏む","Menekan rem."],
+
+      // Pelajaran 20
+      [20,"油圧シリンダ","ゆあつしりんだ","Silinder hidrolik"],
+      [20,"油圧モータ","ゆあつもーた","Motor hidrolik"],
+      [20,"油圧ポンプ","ゆあつぽんぷ","Pompa oli hidrolik"],
+      [20,"水漏れ","みずもれ","Kebocoran air"],
+      [20,"油漏れ","あぶらもれ","Kebocoran minyak / oli"],
+      [20,"冷却水","れいきゃくすい","Air pendingin (Coolant)"],
+      [20,"ブレーキ液","ぶれーきえき","Minyak rem"],
+      [20,"燃料タンク","ねんりょうたんく","Tangki bahan bakar"],
+      [20,"ファンベルト","ふぁんべると","Tali kipas"],
+      [20,"空気圧","くうきあつ","Tekanan udara"],
+      [20,"クラッチ","くらっち","Kopling"],
+      [20,"急発進","きゅうはっしん","Gas / Akselerasi mendadak"],
+      [20,"急ブレーキ","きゅうぶれーき","Rem mendadak"],
+      [20,"アイドリング","あいどりんぐ","Idling (mesin hidup, unit diam)","","エンジンを停止するときはアイドリングしたあとに止める","Matikan mesin setelah idling sejenak."],
+      [20,"走行","そうこう","Berjalan / Melaju"],
+      [20,"旋回","せんかい","Putaran (Swing)"],
+      [20,"安全ロック","あんぜんろっく","Kunci pengaman"],
+      [20,"安全支柱","あんぜんしちゅう","Tiang pengaman (Safety pillar)"],
+      [20,"補給（する）","ほきゅう（する）","Suplai / Mengisi ulang","","エンジンをかけたまま燃料を補給してはいけない","Dilarang mengisi bahan bakar saat mesin hidup."],
+      [20,"駐車（する）","ちゅうしゃ（する）","Parkir (Memarkirkan)"],
+      [20,"歩行者","ほこうしゃ","Pejalan kaki"],
+      [20,"車両","しゃりょう","Kendaraan"],
+      [20,"死角","しかく","Titik buta (Blind spot)"],
+      [20,"斜面","しゃめん","Lereng","","山の斜面を上る","Mendaki lereng gunung."],
+      [20,"転圧（する）","てんあつ（する）","Giling / Pemadatan","","ローラで転圧作業をする","Memadatkan dengan mesin giling."],
+
+      // Pelajaran 21
+      [21,"接触（する）","せっしょく（する）","Tabrak (Menabrak)","","重機に接触してけがをする","Luka tertabrak alat berat."],
+      [21,"作動（する）","さどう（する）","Hidup / Berfungsi","","火災報知器が作動する","Alarm kebakaran hidup."],
+      [21,"整備（する）","せいび（する）","Perbaikan / Servis","","車両の整備をする","Memperbaiki kendaraan."],
+      [21,"点検（する）","てんけん（する）","Periksa (Memeriksa)","","作業前に工具を点検する","Memeriksa alat sebelum bekerja."],
+      [21,"動かす","うごかす","Menggerakkan","","機械を動かす","Menggerakkan mesin."],
+      [21,"運転（する）","うんてん（する）","Kemudi (Mengemudi)","","建設機械を運転する","Mengemudi mesin konstruksi."],
+      [21,"測る","はかる","Mengukur","","鉄筋の長さを測る","Mengukur panjang tulangan baja."],
+      [21,"操作（する）","そうさ（する）","Operasi (Mengoperasikan)","","機械を操作する","Mengoperasikan mesin."],
+      [21,"停止（する）","ていし（する）","Henti (Menghentikan)"],
+      [21,"切る","きる","Memotong / Mematikan","","エンジンを切る、鉄筋を切る","Mematikan mesin, memotong besi."],
+      [21,"回す","まわす","Memutar"],
+      [21,"押す","おす","Mendorong / Menekan"],
+      [21,"集める","あつめる","Mengumpulkan"],
+      [21,"触る","さわる","Menyentuh"],
+      [21,"縛る","しばる","Mengikat (erat)"],
+      [21,"揃える","そろえる","Menyamaratakan / Meluruskan","","鉄筋の長さを揃える","Menyamaratakan panjang besi."],
+      [21,"結ぶ","むすぶ","Mengikat (tali/simpul)","","材料をまとめてひもで結ぶ","Mengikat bahan dengan tali."],
+      [21,"しゃがむ","しゃがむ","Berjongkok"],
+      [21,"調整（する）","ちょうせい（する）","Penyesuaian (Menyesuaikan)"],
+      [21,"閉じる","とじる","Menutup"],
+
+      // Pelajaran 22
+      [22,"取り出す","とりだす","Mengeluarkan (mengambil keluar)"],
+      [22,"戻す","もどす","Mengembalikan","","使った工具は元の場所に戻す","Mengembalikan alat ke tempat semula."],
+      [22,"仕上げる","しあげる","Menyelesaikan (finishing)"],
+      [22,"折れる","おれる","Patah","","釘が折れる","Pakunya patah."],
+      [22,"欠ける","かける","Sumbing / Gompal","","丸のこの刃が欠ける","Mata gergaji bundar sumbing."],
+      [22,"近づく","ちかづく","Mendekat","","作業中の重機に近づかない","Jangan mendekati alat berat saat bekerja."],
+      [22,"電源を入れる","でんげんをいれる","Menghidupkan listrik"],
+      [22,"電源を落とす","でんげんをおとす","Mematikan listrik (breaker)"],
+      [22,"スイッチを切る","すいっちをきる","Mematikan saklar"],
+      [22,"固定（する）","こてい（する）","Fiksasi (Mengunci / Menguatkan)"],
+      [22,"ゆるめる","ゆるめる","Mengendurkan","","ボルトをゆるめる","Mengendurkan baut."],
+      [22,"伸ばす","のばす","Memanjangkan"],
+      [22,"外す","はずす","Melepas","","安全カバーを外す","Melepas tutup pengaman."],
+      [22,"曲げる","まげる","Membengkokkan","","鉄筋を曲げる","Membengkokkan tulangan baja."],
+      [22,"出す","だす","Mengeluarkan"],
+      [22,"乾かす","かわかす","Mengeringkan"],
+      [22,"数える","かぞえる","Menghitung"],
+      [22,"運ぶ","はこぶ","Membawa / Mengangkut"],
+      [22,"積む","つむ","Menumpuk / Memuat","","材料をくずれないように積む","Menumpuk material agar tidak roboh."],
+      [22,"下ろす","おろす","Menurunkan","","トラックの荷台から荷物を下ろす","Menurunkan barang dari bak truk."],
+      [22,"離れる","はなれる","Menjauhi"],
+
+      // Pelajaran 23
+      [23,"位置","いち","Posisi"],
+      [23,"寸法","すんぽう","Ukuran / Dimensi"],
+      [23,"測定（する）","そくてい（する）","Pengukuran (Mengukur)"],
+      [23,"計測（する）","けいそく（する）","Takar / Pengukuran alat"],
+      [23,"計測器","けいそくき","Alat ukur"],
+      [23,"温度","おんど","Suhu"],
+      [23,"高さ","たかさ","Ketinggian"],
+      [23,"長さ","ながさ","Panjang"],
+      [23,"重さ","おもさ","Berat"],
+      [23,"厚さ","あつさ","Ketebalan"],
+      [23,"硬さ","かたさ","Kekerasan"],
+      [23,"深さ","ふかさ","Kedalaman"],
+      [23,"表面","ひょうめん","Permukaan"],
+      [23,"すきま","すきま","Celah"],
+      [23,"中心","ちゅうしん","Pusat / Tengah"],
+      [23,"値","あたい","Nilai"],
+      [23,"安定（する）","あんてい（する）","Stabil (Menstabilkan)"],
+      [23,"大きさ","おおきさ","Besarnya"],
+      [23,"数","かず","Banyak / Jumlah"],
+      [23,"誤差","ごさ","Selisih / Toleransi error"],
+      [23,"中","なか","Dalam"],
+      [23,"反対","はんたい","Terbalik / Berlawanan"],
+      [23,"周り","まわり","Sekitar"],
+      [23,"尺","しゃく","30,3 sentimeter (1 Shaku)"],
+      [23,"青","あお","Biru"],
+      [23,"赤","あか","Merah"],
+      [23,"白","しろ","Putih"],
+      [23,"黄色","きいろ","Warna kuning"],
+
+      // Pelajaran 24
+      [24,"片づける","かたづける","Membereskan (seperti semula)","Dialek lapangan: なおす"],
+      [24,"捨てる","すてる","Membuang","Dialek lapangan: ほかす、なげる"],
+      [24,"掃く","はく","Menyapu","Dialek lapangan: はわく"],
+      [24,"持ち上げる","もちあげる","Mengangkat","Dialek lapangan: つる"],
+      [24,"束ねる","たばねる","Membundel","Dialek lapangan: きびる"],
+      [24,"足をくじく","あしをくじく","Keseleo","Dialek lapangan: ぐねる"],
+      [24,"一輪車","いちりんしゃ","Gerobak satu roda","Alias lapangan: ねこ"],
+      [24,"支柱","しちゅう","Tiang pancang / penyanggah","Alias lapangan: サポート"],
+      [24,"ショベル","しょべる","Sekop / Alat keruk","Alias lapangan: スコップ"],
+      [24,"かけや","かけや","Palu besar","Alias: 鳴り物（なりもの）、大鳴り（おおなり）"],
+      [24,"ぼんやりするな！ケガするぞ。","ぼんやりするな！けがするぞ。","Jangan melamun! Nanti kecelakaan."],
+      [24,"ばかやろう！危ない！","ばかやろう！あぶない！","Bodoh kamu, bahaya!"],
+      [24,"何やってんだ。危ないぞ。戻れ！","なにやってんだ。あぶないぞ。もどれ！","Ngapain sih, bahaya! Kembali!"],
+      [24,"いいから、戻ってこい！","いいから、もどってこい！","Ya sudah, kembali!"],
+      [24,"勝手に入るな！","かってにはいるな！","Jangan sembarangan masuk ke dalam!"],
+      [24,"どうしてですか。","どうしてですか。","Ada apa?"],
+      [24,"これでいいですか。","これでいいですか。","Apakah ini boleh?"],
+      [24,"すみません。もう一度お願いします。","すみません。もういちどおねがいします。","Maaf, mohon ulangi sekali lagi."],
+      [24,"これはどうやって使いますか。","これはどうやってつかいますか。","Bagaimana cara menggunakan ini?"],
+      [24,"「丸のこ」ってどれですか。","「まるのこ」ってどれですか。","Yang disebut 'gergaji listrik' yang mana?"],
+      [24,"「ケレンがけ」ってどういう意味ですか。","「けれんがけ」ってどういういみですか。","Apa artinya 'kerengake' (mengamplas)?"]
+    ];
+
+    const VOCAB = RAW_VOCAB.map((row, idx) => ({
+      uid: `v_${idx}`,
+      lesson: row[0],
+      jp: row[1],
+      hira: row[2],
+      id: row[3],
+      note: row[4] || "",
+      exJp: row[5] || "",
+      exId: row[6] || ""
+    }));
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const STORE_KEY = "kensetsu_quiz_state_v1";
+    let state = {
+      bookmarks: [],
+      history: [],
+      selectedLessons: LESSONS.map(l => l.id),
+      questionCount: 20,
+      currentView: "setup"
+    };
+
+    let exam = null; // Active exam session
+    let timerInterval = null;
+    let fcState = { list: [], index: 0, flipped: false };
+    let modalCallback = null;
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
+          if (Array.isArray(parsed.history)) state.history = parsed.history;
+        }
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          bookmarks: state.bookmarks,
+          history: state.history.slice(0, 50)
+        }));
+      } catch (e) {}
+    }
+
+    function isBookmarked(uid) {
+      return state.bookmarks.includes(uid);
+    }
+
+    function toggleBookmark(uid) {
+      if (isBookmarked(uid)) {
+        state.bookmarks = state.bookmarks.filter(b => b !== uid);
+        showToast("Dihapus dari daftar ditandai");
+      } else {
+        state.bookmarks.push(uid);
+        showToast("Ditandai sebagai kata sulit");
+      }
+      saveStorage();
+      updateHomeStats();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "pointer-events-none");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    function openModal(title, desc, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      modalCallback = onConfirm;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    function speakJapanese(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Audio tidak didukung di browser ini");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text.replace(/（.*?）/g, ""));
+        utter.lang = "ja-JP";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("Gagal memutar audio");
+      }
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchView(view) {
+      if (view !== "exam") clearTimer();
+      state.currentView = view;
+      ["setup", "exam", "results", "flashcard", "vocab", "history"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.view === view || (view === "exam" && btn.dataset.view === "setup") || (view === "results" && btn.dataset.view === "setup");
+        btn.className = active
+          ? "nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition bg-amber-400 text-slate-900"
+          : "nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition text-slate-300 hover:bg-slate-800 hover:text-white";
+      });
+      if (view === "setup") updateHomeStats();
+      if (view === "vocab") renderVocabTable();
+      if (view === "flashcard") initFlashcards();
+      if (view === "history") renderHistory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SETUP VIEW
+    // =========================================================================
+    function renderLessonGrid() {
+      const grid = document.getElementById("lessonGrid");
+      const countByLesson = {};
+      VOCAB.forEach(v => { countByLesson[v.lesson] = (countByLesson[v.lesson] || 0) + 1; });
+
+      grid.innerHTML = LESSONS.map(l => {
+        const checked = state.selectedLessons.includes(l.id);
+        return `
+          <label class="lesson-item flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition select-none ${
+            checked ? "border-amber-400 bg-amber-50/70" : "border-slate-200 bg-white hover:bg-slate-50"
+          }">
+            <input type="checkbox" data-lesson="${l.id}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-amber-500 rounded shrink-0">
+            <div class="min-w-0 flex-1 leading-tight">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-slate-900">Pel. ${l.id}</span>
+                <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">${countByLesson[l.id] || 0}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(l.title)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const lid = Number(cb.dataset.lesson);
+          if (cb.checked) {
+            if (!state.selectedLessons.includes(lid)) state.selectedLessons.push(lid);
+          } else {
+            state.selectedLessons = state.selectedLessons.filter(id => id !== lid);
+          }
+          renderLessonGrid();
+          updateSelectedCount();
+        });
+      });
+
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const words = VOCAB.filter(v => state.selectedLessons.includes(v.lesson));
+      document.getElementById("selectedWordsCount").textContent = words.length;
+      document.getElementById("selectedLessonsCount").textContent = state.selectedLessons.length;
+    }
+
+    function updateHomeStats() {
+      document.getElementById("heroTotalWords").textContent = VOCAB.length;
+      document.getElementById("statAttempts").textContent = state.history.length;
+      document.getElementById("statBookmarks").textContent = state.bookmarks.length;
+      if (state.history.length > 0) {
+        const avg = Math.round(state.history.reduce((s, h) => s + h.score, 0) / state.history.length);
+        document.getElementById("statAvgScore").textContent = avg;
+      } else {
+        document.getElementById("statAvgScore").textContent = "—";
+      }
+    }
+
+    function populateLessonSelects() {
+      const optionsHtml = `
+        <option value="all">Semua Pelajaran (1–24)</option>
+        <option value="bookmarks">Hanya Ditandai Sulit</option>
+        ${LESSONS.map(l => `<option value="${l.id}">Pelajaran ${l.id}: ${escapeHtml(l.title)}</option>`).join("")}
+      `;
+      document.getElementById("fcLessonFilter").innerHTML = optionsHtml;
+      document.getElementById("vocabLessonFilter").innerHTML = optionsHtml;
+    }
+
+    // =========================================================================
+    // EXAM ENGINE
+    // =========================================================================
+    function buildQuestion(item, mode) {
+      let actualMode = mode;
+      if (mode === "mixed") {
+        const pool = ["jp-id", "id-jp"];
+        if (item.jp !== item.hira) pool.push("jp-hira");
+        actualMode = pool[Math.floor(Math.random() * pool.length)];
+      }
+      if (actualMode === "jp-hira" && item.jp === item.hira) {
+        actualMode = "jp-id";
+      }
+
+      // Distractors: prefer same lesson, then all vocab
+      const sameLesson = VOCAB.filter(v => v.lesson === item.lesson && v.uid !== item.uid);
+      const otherPool = VOCAB.filter(v => v.lesson !== item.lesson && v.uid !== item.uid);
+      const getVal = v => {
+        if (actualMode === "jp-id") return v.id;
+        if (actualMode === "id-jp") return v.jp;
+        return v.hira;
+      };
+
+      const correctVal = getVal(item);
+      const used = new Set([correctVal]);
+      const distractors = [];
+
+      for (const candidate of shuffle(sameLesson).concat(shuffle(otherPool))) {
+        const val = getVal(candidate);
+        if (!used.has(val)) {
+          used.add(val);
+          distractors.push({ label: val, correct: false });
+          if (distractors.length === 3) break;
+        }
+      }
+
+      const options = shuffle([{ label: correctVal, correct: true }, ...distractors]);
+      return {
+        item,
+        mode: actualMode,
+        options,
+        answered: false,
+        chosenIndex: -1,
+        isCorrect: false,
+        timedOut: false
+      };
+    }
+
+    function startExam(customItems = null) {
+      const mode = document.getElementById("examMode").value;
+      const timerSec = Number(document.getElementById("examTimer").value);
+      const showHintHira = document.getElementById("showHintHira").checked;
+
+      let pool = customItems;
+      if (!pool) {
+        pool = VOCAB.filter(v => state.selectedLessons.includes(v.lesson));
+      }
+
+      if (pool.length < 4) {
+        showToast("Pilih minimal 4 kosakata untuk memulai ujian");
+        return;
+      }
+
+      const shuffledPool = shuffle(pool);
+      const targetCount = customItems
+        ? customItems.length
+        : (state.questionCount === "all" ? shuffledPool.length : Math.min(Number(state.questionCount), shuffledPool.length));
+
+      const questions = shuffledPool.slice(0, targetCount).map(item => buildQuestion(item, mode));
+
+      exam = {
+        questions,
+        index: 0,
+        scoreCount: 0,
+        mode,
+        timerSec,
+        remainingSec: timerSec,
+        showHintHira,
+        startTime: Date.now()
+      };
+
+      switchView("exam");
+      renderQuestion();
+    }
+
+    function clearTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      clearTimer();
+      const badge = document.getElementById("examTimerBadge");
+      const text = document.getElementById("examTimerText");
+      if (!exam || exam.timerSec <= 0) {
+        badge.classList.add("hidden");
+        badge.classList.remove("flex");
+        return;
+      }
+      exam.remainingSec = exam.timerSec;
+      badge.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border-rose-200");
+      badge.classList.add("flex", "bg-amber-50", "text-amber-800", "border-amber-200");
+      text.textContent = `${exam.remainingSec}s`;
+
+      timerInterval = setInterval(() => {
+        if (!exam) return clearTimer();
+        exam.remainingSec--;
+        text.textContent = `${exam.remainingSec}s`;
+        if (exam.remainingSec <= 5) {
+          badge.classList.remove("bg-amber-50", "text-amber-800", "border-amber-200");
+          badge.classList.add("bg-rose-50", "text-rose-700", "border-rose-200");
+        }
+        if (exam.remainingSec <= 0) {
+          clearTimer();
+          qTimeoutAdvance();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = exam.questions[exam.index];
+      const total = exam.questions.length;
+
+      const answeredCount = exam.questions.filter(item => item.chosenIndex >= 0).length;
+      document.getElementById("examProgressText").textContent = `Soal ${exam.index + 1} / ${total}`;
+      document.getElementById("examProgressBar").style.width = `${Math.round(((exam.index + 1) / total) * 100)}%`;
+      document.getElementById("examAnsweredLive").textContent = `${answeredCount}/${total}`;
+
+      const typeLabelMap = { "jp-id": "JP → ID", "id-jp": "ID → JP", "jp-hira": "Kanji → Hiragana" };
+      document.getElementById("examTypeBadge").textContent = typeLabelMap[q.mode] || "";
+      document.getElementById("qLessonLabel").textContent = `Pelajaran ${q.item.lesson}`;
+
+      const bmBtn = document.getElementById("qBookmarkBtn");
+      bmBtn.className = isBookmarked(q.item.uid)
+        ? "p-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-600 transition"
+        : "p-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:border-rose-300 text-slate-500 transition";
+
+      const promptLabel = document.getElementById("qPromptLabel");
+      const promptText = document.getElementById("qPromptText");
+      const hintText = document.getElementById("qHintText");
+      const audioBtn = document.getElementById("qAudioBtn");
+
+      if (q.mode === "jp-id") {
+        promptLabel.textContent = "Pilih arti bahasa Indonesia yang tepat";
+        promptText.textContent = q.item.jp;
+        promptText.className = "text-2xl sm:text-4xl font-bold text-slate-900 font-jp leading-snug break-words";
+        if (exam.showHintHira && q.item.jp !== q.item.hira) {
+          hintText.textContent = q.item.hira;
+          hintText.classList.remove("hidden");
+        } else {
+          hintText.classList.add("hidden");
+        }
+        audioBtn.classList.remove("hidden");
+      } else if (q.mode === "id-jp") {
+        promptLabel.textContent = "Pilih kosakata bahasa Jepang yang tepat";
+        promptText.textContent = q.item.id;
+        promptText.className = "text-xl sm:text-3xl font-bold text-slate-900 leading-snug break-words";
+        hintText.classList.add("hidden");
+        audioBtn.classList.add("hidden");
+      } else {
+        promptLabel.textContent = "Pilih cara baca (Hiragana) yang tepat";
+        promptText.textContent = q.item.jp;
+        promptText.className = "text-2xl sm:text-4xl font-bold text-slate-900 font-jp leading-snug break-words";
+        hintText.textContent = `Arti: ${q.item.id}`;
+        hintText.classList.remove("hidden");
+        audioBtn.classList.remove("hidden");
+      }
+
+      const optsEl = document.getElementById("qOptions");
+      const keys = ["A", "B", "C", "D"];
+      optsEl.innerHTML = q.options.map((opt, idx) => {
+        const selected = q.chosenIndex === idx;
+        return `
+        <button type="button" data-idx="${idx}" ${q.timedOut ? "disabled" : ""} class="option-btn text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-center gap-3 text-sm sm:text-base font-medium transition ${
+          selected
+            ? "border-amber-500 bg-amber-50 text-slate-900 font-semibold shadow-sm"
+            : "border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 text-slate-800"
+        } ${q.timedOut ? "opacity-60 cursor-not-allowed" : ""} ${q.mode !== "jp-id" ? "font-jp" : ""}">
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${
+            selected ? "bg-amber-400 text-slate-900" : "bg-slate-100 text-slate-600"
+          }">${keys[idx]}</span>
+          <span class="leading-snug break-words flex-1">${escapeHtml(opt.label)}</span>
+        </button>
+      `;
+      }).join("");
+
+      optsEl.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(Number(btn.dataset.idx)));
+      });
+
+      const prevBtn = document.getElementById("prevQuestionBtn");
+      prevBtn.disabled = exam.index === 0;
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.disabled = false;
+      if (exam.index === total - 1) {
+        nextBtn.className = "px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center gap-2 transition";
+        nextBtn.innerHTML = `<span>Selesai Ujian</span><i data-lucide="flag" class="w-4 h-4"></i>`;
+      } else {
+        nextBtn.className = "px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-sm font-bold flex items-center gap-2 transition";
+        nextBtn.innerHTML = `<span>Lanjut</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      }
+
+      if (window.lucide) lucide.createIcons();
+      if (!q.timedOut) {
+        startQuestionTimer();
+      } else {
+        clearTimer();
+      }
+    }
+
+    function selectOption(chosenIdx) {
+      if (!exam) return;
+      const q = exam.questions[exam.index];
+      if (q.timedOut) return;
+
+      q.chosenIndex = chosenIdx;
+      q.answered = true;
+
+      const answeredCount = exam.questions.filter(item => item.chosenIndex >= 0).length;
+      document.getElementById("examAnsweredLive").textContent = `${answeredCount}/${exam.questions.length}`;
+
+      document.querySelectorAll("#qOptions .option-btn").forEach((btn, idx) => {
+        const selected = idx === chosenIdx;
+        const badge = btn.querySelector("span");
+        btn.className = `option-btn text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-center gap-3 text-sm sm:text-base font-medium transition ${
+          selected
+            ? "border-amber-500 bg-amber-50 text-slate-900 font-semibold shadow-sm"
+            : "border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 text-slate-800"
+        } ${q.mode !== "jp-id" ? "font-jp" : ""}`;
+        badge.className = `w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${
+          selected ? "bg-amber-400 text-slate-900" : "bg-slate-100 text-slate-600"
+        }`;
+      });
+    }
+
+    function qTimeoutAdvance() {
+      if (!exam) return;
+      const q = exam.questions[exam.index];
+      q.timedOut = q.chosenIndex < 0;
+      q.answered = true;
+      showToast("Waktu soal habis, berpindah ke soal berikutnya");
+      if (exam.index < exam.questions.length - 1) {
+        exam.index++;
+        renderQuestion();
+      } else {
+        finishExam();
+      }
+    }
+
+    function prevQuestion() {
+      if (!exam || exam.index <= 0) return;
+      clearTimer();
+      exam.index--;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (!exam) return;
+      if (exam.index < exam.questions.length - 1) {
+        clearTimer();
+        exam.index++;
+        renderQuestion();
+      } else {
+        confirmFinishExam();
+      }
+    }
+
+    function confirmFinishExam() {
+      if (!exam) return;
+      const total = exam.questions.length;
+      const answeredCount = exam.questions.filter(q => q.chosenIndex >= 0).length;
+      const unanswered = total - answeredCount;
+      const desc = unanswered > 0
+        ? `Anda baru menjawab ${answeredCount} dari ${total} soal (${unanswered} belum dijawab). Akhiri ujian dan lihat jawaban serta pembahasan sekarang?`
+        : `Semua ${total} soal sudah terjawab. Akhiri ujian dan lihat skor serta pembahasan sekarang?`;
+      openModal("Selesai Ujian?", desc, () => {
+        finishExam();
+      });
+    }
+
+    // =========================================================================
+    // RESULTS VIEW
+    // =========================================================================
+    function finishExam() {
+      clearTimer();
+      let correctCount = 0;
+      exam.questions.forEach(q => {
+        q.isCorrect = q.chosenIndex >= 0 && Boolean(q.options[q.chosenIndex] && q.options[q.chosenIndex].correct);
+        if (q.isCorrect) correctCount++;
+      });
+      exam.scoreCount = correctCount;
+      const durationSec = Math.max(1, Math.round((Date.now() - exam.startTime) / 1000));
+      const total = exam.questions.length;
+      const correct = exam.scoreCount;
+      const wrong = total - correct;
+      const score = Math.round((correct / total) * 100);
+      const passed = score >= 75;
+
+      // Save history
+      const lessonsUsed = [...new Set(exam.questions.map(q => q.item.lesson))].sort((a, b) => a - b);
+      state.history.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        score,
+        correct,
+        total,
+        durationSec,
+        mode: exam.mode,
+        lessons: lessonsUsed.length > 4 ? `${lessonsUsed.length} Pelajaran` : `Pel. ${lessonsUsed.join(", ")}`
+      });
+      saveStorage();
+
+      // Simpan nilai ke Supabase (atau demo lokal) & Google Sheets jika aktif
+      if (typeof LpkAuth !== "undefined" && LpkAuth.recordExamResult) {
+        const modeMap = { "jp-id": "JP-ID", "id-jp": "ID-JP", "jp-hira": "Hiragana", "mixed": "Campuran" };
+        const partLabel = (lessonsUsed.length > 4 ? `${lessonsUsed.length} Pelajaran` : `Pel. ${lessonsUsed.join(", ")}`) + ` (${modeMap[exam.mode] || exam.mode})`;
+        LpkAuth.recordExamResult({
+          category: 'KONSTRUKSI',
+          mode: 'Kosakata',
+          part: partLabel,
+          correct,
+          total,
+          scorePct: score,
+          durationSec,
+          violations: exam.violations || 0
+        }).then(res => {
+          if (res && res.savedTo === 'supabase') {
+            showToast(res.sheetSynced ? 'Nilai tersimpan ke Supabase & Sheets.' : 'Nilai tersimpan ke Supabase.');
+          }
+        }).catch(() => {});
+      }
+
+      // Render Summary
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resTotal").textContent = total;
+      document.getElementById("resDuration").textContent = formatDuration(durationSec);
+
+      const badge = document.getElementById("resBadge");
+      badge.className = passed
+        ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+        : "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900";
+      badge.innerHTML = passed
+        ? `<i data-lucide="award" class="w-4 h-4"></i> LULUS`
+        : `<i data-lucide="target" class="w-4 h-4"></i> BELUM LULUS`;
+
+      document.getElementById("retryWrongBtn").classList.toggle("hidden", wrong === 0);
+
+      // Lesson breakdown bars
+      const lessonStats = {};
+      exam.questions.forEach(q => {
+        if (!lessonStats[q.item.lesson]) lessonStats[q.item.lesson] = { correct: 0, total: 0 };
+        lessonStats[q.item.lesson].total++;
+        if (q.isCorrect) lessonStats[q.item.lesson].correct++;
+      });
+      document.getElementById("resLessonBars").innerHTML = Object.keys(lessonStats)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map(lid => {
+          const st = lessonStats[lid];
+          const pct = Math.round((st.correct / st.total) * 100);
+          const color = pct >= 75 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-400" : "bg-rose-500";
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-700">Pelajaran ${lid}: ${escapeHtml(LESSONS[lid - 1].title)}</span>
+                <span class="font-bold tabular-nums text-slate-800">${st.correct}/${st.total} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${color} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      renderReviewList("all");
+      switchView("results");
+    }
+
+    function renderReviewList(filter) {
+      document.querySelectorAll(".rev-filter").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? "rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white"
+          : "rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      const list = exam.questions.filter(q => {
+        if (filter === "wrong") return !q.isCorrect;
+        if (filter === "bookmarked") return isBookmarked(q.item.uid);
+        return true;
+      });
+
+      const el = document.getElementById("resReviewList");
+      if (list.length === 0) {
+        el.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Tidak ada soal pada filter ini.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(q => {
+        const correctOpt = q.options.find(o => o.correct);
+        const statusLabel = q.isCorrect
+          ? "BENAR"
+          : q.timedOut
+            ? "WAKTU HABIS"
+            : q.chosenIndex < 0
+              ? "TIDAK DIJAWAB"
+              : "SALAH";
+        return `
+        <div class="py-4 flex items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1.5 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${q.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                ${statusLabel}
+              </span>
+              <span class="text-[11px] font-medium text-slate-500">Pel. ${q.item.lesson}</span>
+            </div>
+            <div class="font-jp font-bold text-slate-900 text-base">${escapeHtml(q.item.jp)} <span class="font-normal text-sm text-slate-500">${q.item.jp !== q.item.hira ? `(${escapeHtml(q.item.hira)})` : ""}</span></div>
+            <div class="text-sm text-slate-800"><span class="font-semibold text-emerald-700">Jawaban benar:</span> ${escapeHtml(q.item.id)}${correctOpt && q.mode !== "jp-id" ? ` <span class="font-jp font-semibold text-slate-900">(${escapeHtml(correctOpt.label)})</span>` : ""}</div>
+            ${!q.isCorrect && q.chosenIndex >= 0 ? `<div class="text-xs text-rose-600">Jawaban Anda: ${escapeHtml(q.options[q.chosenIndex].label)}</div>` : ""}
+            ${q.item.note ? `<div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5"><strong>Catatan:</strong> ${escapeHtml(q.item.note)}</div>` : ""}
+            ${q.item.exJp ? `<div class="text-xs text-slate-700 bg-amber-50/60 border border-amber-200/70 rounded-lg px-3 py-1.5"><span class="font-jp font-semibold text-slate-900">${escapeHtml(q.item.exJp)}</span>${q.item.exId ? ` — ${escapeHtml(q.item.exId)}` : ""}</div>` : ""}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-speak="${escapeHtml(q.item.jp)}" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" title="Audio">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-bm="${q.item.uid}" class="p-2 rounded-lg hover:bg-rose-50 ${isBookmarked(q.item.uid) ? "text-rose-600" : "text-slate-400"}" title="Tandai">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join("");
+
+      el.querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speakJapanese(b.dataset.speak)));
+      el.querySelectorAll("[data-bm]").forEach(b => b.addEventListener("click", () => {
+        toggleBookmark(b.dataset.bm);
+        renderReviewList(filter);
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // FLASHCARD VIEW
+    // =========================================================================
+    function initFlashcards(customList = null) {
+      const filterVal = document.getElementById("fcLessonFilter").value;
+      if (customList) {
+        fcState.list = customList.slice();
+      } else if (filterVal === "all") {
+        fcState.list = VOCAB.slice();
+      } else if (filterVal === "bookmarks") {
+        fcState.list = VOCAB.filter(v => isBookmarked(v.uid));
+      } else {
+        fcState.list = VOCAB.filter(v => v.lesson === Number(filterVal));
+      }
+      fcState.index = 0;
+      fcState.flipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const empty = document.getElementById("fcEmpty");
+      const stage = document.getElementById("fcStage");
+      const counter = document.getElementById("fcCounter");
+
+      if (fcState.list.length === 0) {
+        empty.classList.remove("hidden");
+        stage.classList.add("hidden");
+        counter.textContent = "0 / 0";
+        return;
+      }
+
+      empty.classList.add("hidden");
+      stage.classList.remove("hidden");
+      const item = fcState.list[fcState.index];
+      counter.textContent = `${fcState.index + 1} / ${fcState.list.length}`;
+
+      document.getElementById("fcLessonBadge").textContent = `Pelajaran ${item.lesson}`;
+      document.getElementById("fcFrontJp").textContent = item.jp;
+      document.getElementById("fcBackJp").textContent = item.jp;
+      document.getElementById("fcBackHira").textContent = item.hira;
+      document.getElementById("fcBackId").textContent = item.id;
+
+      const noteEl = document.getElementById("fcBackNote");
+      if (item.note) {
+        noteEl.textContent = item.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      const exEl = document.getElementById("fcBackExample");
+      if (item.exJp) {
+        exEl.textContent = `${item.exJp}${item.exId ? ` — ${item.exId}` : ""}`;
+        exEl.classList.remove("hidden");
+      } else {
+        exEl.classList.add("hidden");
+      }
+
+      const bmBtn = document.getElementById("fcBookmarkBtn");
+      bmBtn.className = isBookmarked(item.uid)
+        ? "p-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-600 transition"
+        : "p-2 rounded-xl border border-slate-200 hover:bg-rose-50 text-slate-500 transition";
+
+      document.getElementById("fcCardInner").classList.toggle("card-flipped", fcState.flipped);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // VOCAB TABLE VIEW
+    // =========================================================================
+    function renderVocabTable() {
+      const q = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const filter = document.getElementById("vocabLessonFilter").value;
+
+      const filtered = VOCAB.filter(v => {
+        if (filter === "bookmarks" && !isBookmarked(v.uid)) return false;
+        if (filter !== "all" && filter !== "bookmarks" && v.lesson !== Number(filter)) return false;
+        if (q) {
+          return v.jp.toLowerCase().includes(q)
+            || v.hira.toLowerCase().includes(q)
+            || v.id.toLowerCase().includes(q)
+            || v.note.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById("vocabCount").textContent = filtered.length;
+      const tbody = document.getElementById("vocabTableBody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-10 text-center text-slate-500 text-sm">Tidak ada kosakata yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(v => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-semibold text-slate-500 text-xs">${v.lesson}</td>
+          <td class="px-4 py-3 font-jp font-bold text-slate-900">${escapeHtml(v.jp)}</td>
+          <td class="px-4 py-3 font-jp text-slate-600 text-xs sm:text-sm">${escapeHtml(v.hira)}</td>
+          <td class="px-4 py-3 text-slate-800">
+            <div>${escapeHtml(v.id)}</div>
+            ${v.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(v.note)}</div>` : ""}
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <button type="button" data-speak="${escapeHtml(v.jp)}" class="p-1.5 rounded-lg hover:bg-amber-100 text-slate-500 hover:text-amber-800 transition" title="Dengarkan">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-bm="${v.uid}" class="p-1.5 rounded-lg hover:bg-rose-50 transition ${isBookmarked(v.uid) ? "text-rose-600" : "text-slate-400"}" title="Tandai sulit">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speakJapanese(b.dataset.speak)));
+      tbody.querySelectorAll("[data-bm]").forEach(b => b.addEventListener("click", () => {
+        toggleBookmark(b.dataset.bm);
+        renderVocabTable();
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // HISTORY VIEW
+    // =========================================================================
+    function renderHistory() {
+      const el = document.getElementById("historyList");
+      if (state.history.length === 0) {
+        el.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Belum ada riwayat ujian.</div>`;
+        return;
+      }
+
+      const modeMap = { "jp-id": "JP → ID", "id-jp": "ID → JP", "jp-hira": "Hiragana", "mixed": "Campuran" };
+      el.innerHTML = state.history.map(h => {
+        const passed = h.score >= 75;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-4 shadow-sm">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(h.lessons)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">${modeMap[h.mode] || h.mode}</span>
+              </div>
+              <div class="text-xs text-slate-500">${escapeHtml(h.date)} • ${h.correct}/${h.total} benar • ${formatDuration(h.durationSec)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-2xl font-extrabold tabular-nums ${passed ? "text-emerald-600" : "text-amber-600"}">${h.score}</div>
+              <div class="text-[10px] font-bold uppercase ${passed ? "text-emerald-700" : "text-amber-700"}">${passed ? "Lulus" : "Latihan"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // EVENT WIRING
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!LPK_KOSAKATA_ALLOWED) return;
+      ['copy', 'cut', 'paste', 'contextmenu', 'selectstart'].forEach(evt => {
+        document.addEventListener(evt, e => {
+          if (state.currentView === 'exam') e.preventDefault();
+        });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && state.currentView === 'exam' && exam) {
+          exam.violations = (exam.violations || 0) + 1;
+        }
+      });
+      loadStorage();
+      populateLessonSelects();
+      renderLessonGrid();
+      updateHomeStats();
+      switchView("setup");
+
+      // Nav
+      document.getElementById("navLogo").addEventListener("click", () => switchView("setup"));
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      // Presets
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.preset;
+          if (p === "all") state.selectedLessons = LESSONS.map(l => l.id);
+          else if (p === "basic") state.selectedLessons = LESSONS.filter(l => l.group === "basic").map(l => l.id);
+          else if (p === "tech") state.selectedLessons = LESSONS.filter(l => l.group === "tech").map(l => l.id);
+          else if (p === "verbs") state.selectedLessons = LESSONS.filter(l => l.group === "verbs").map(l => l.id);
+          else if (p === "bookmarks") {
+            const bmLessons = [...new Set(VOCAB.filter(v => isBookmarked(v.uid)).map(v => v.lesson))];
+            if (bmLessons.length === 0) {
+              showToast("Belum ada kosakata yang ditandai");
+              return;
+            }
+            state.selectedLessons = bmLessons;
+          } else if (p === "none") state.selectedLessons = [];
+          renderLessonGrid();
+        });
+      });
+
+      // Count buttons
+      document.querySelectorAll(".count-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.questionCount = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+          document.querySelectorAll(".count-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "count-btn py-2 rounded-lg text-xs font-semibold border border-amber-500 bg-amber-400 text-slate-900 transition"
+              : "count-btn py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:border-amber-400 transition";
+          });
+        });
+      });
+
+      // Start Exam & Quick Flashcard
+      document.getElementById("startExamBtn").addEventListener("click", () => startExam(null));
+      document.getElementById("quickFlashcardBtn").addEventListener("click", () => {
+        const list = VOCAB.filter(v => state.selectedLessons.includes(v.lesson));
+        if (list.length === 0) {
+          showToast("Pilih minimal 1 pelajaran terlebih dahulu");
+          return;
+        }
+        switchView("flashcard");
+        initFlashcards(list);
+      });
+
+      // Exam controls
+      document.getElementById("exitExamBtn").addEventListener("click", () => {
+        openModal("Keluar dari Ujian?", "Progres ujian saat ini tidak akan disimpan ke riwayat.", () => {
+          clearTimer();
+          exam = null;
+          switchView("setup");
+        });
+      });
+      document.getElementById("qAudioBtn").addEventListener("click", () => {
+        if (exam) speakJapanese(exam.questions[exam.index].item.jp);
+      });
+      document.getElementById("qBookmarkBtn").addEventListener("click", () => {
+        if (!exam) return;
+        const uid = exam.questions[exam.index].item.uid;
+        toggleBookmark(uid);
+        const bmBtn = document.getElementById("qBookmarkBtn");
+        bmBtn.className = isBookmarked(uid)
+          ? "p-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-600 transition"
+          : "p-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:border-rose-300 text-slate-500 transition";
+      });
+      document.getElementById("prevQuestionBtn").addEventListener("click", prevQuestion);
+      document.getElementById("nextQuestionBtn").addEventListener("click", nextQuestion);
+      document.getElementById("finishEarlyBtn").addEventListener("click", confirmFinishExam);
+
+      // Results controls
+      document.getElementById("retryWrongBtn").addEventListener("click", () => {
+        if (!exam) return;
+        const wrongItems = exam.questions.filter(q => !q.isCorrect).map(q => q.item);
+        if (wrongItems.length < 1) return;
+        // Pad with random distractors if <4 handled inside buildQuestion
+        startExam(wrongItems.length >= 4 ? wrongItems : wrongItems.concat(shuffle(VOCAB.filter(v => !wrongItems.includes(v))).slice(0, 4 - wrongItems.length)));
+      });
+      document.getElementById("newExamBtn").addEventListener("click", () => startExam(null));
+      document.getElementById("backHomeBtn").addEventListener("click", () => switchView("setup"));
+      document.querySelectorAll(".rev-filter").forEach(btn => {
+        btn.addEventListener("click", () => renderReviewList(btn.dataset.filter));
+      });
+
+      // Flashcard controls
+      const flipFc = () => {
+        if (fcState.list.length === 0) return;
+        fcState.flipped = !fcState.flipped;
+        document.getElementById("fcCardInner").classList.toggle("card-flipped", fcState.flipped);
+      };
+      document.getElementById("fcCardWrap").addEventListener("click", e => {
+        if (e.target.closest("#fcAudioBtn") || e.target.closest("#fcBookmarkBtn")) return;
+        flipFc();
+      });
+      document.getElementById("fcFlipBtn").addEventListener("click", flipFc);
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        if (fcState.list.length === 0) return;
+        fcState.index = (fcState.index - 1 + fcState.list.length) % fcState.list.length;
+        fcState.flipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        if (fcState.list.length === 0) return;
+        fcState.index = (fcState.index + 1) % fcState.list.length;
+        fcState.flipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        fcState.list = shuffle(fcState.list);
+        fcState.index = 0;
+        fcState.flipped = false;
+        renderFlashcard();
+        showToast("Urutan flashcard diacak");
+      });
+      document.getElementById("fcLessonFilter").addEventListener("change", () => initFlashcards());
+      document.getElementById("fcAudioBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        if (fcState.list[fcState.index]) speakJapanese(fcState.list[fcState.index].jp);
+      });
+      document.getElementById("fcBookmarkBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        const item = fcState.list[fcState.index];
+        if (!item) return;
+        toggleBookmark(item.uid);
+        renderFlashcard();
+      });
+
+      // Vocab controls
+      document.getElementById("vocabSearch").addEventListener("input", renderVocabTable);
+      document.getElementById("vocabLessonFilter").addEventListener("change", renderVocabTable);
+
+      // History controls
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        if (state.history.length === 0) {
+          showToast("Riwayat sudah kosong");
+          return;
+        }
+        openModal("Hapus Semua Riwayat?", "Tindakan ini akan menghapus seluruh riwayat skor ujian yang tersimpan.", () => {
+          state.history = [];
+          saveStorage();
+          renderHistory();
+          updateHomeStats();
+          showToast("Riwayat berhasil dihapus");
+        });
+      });
+
+      // Modal
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", e => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+        if (state.currentView === "exam" && exam) {
+          const q = exam.questions[exam.index];
+          if (!q.timedOut && ["1", "2", "3", "4"].includes(e.key)) {
+            selectOption(Number(e.key) - 1);
+          } else if (e.key === "Enter" || e.key === "ArrowRight") {
+            e.preventDefault();
+            nextQuestion();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            prevQuestion();
+          }
+        } else if (state.currentView === "flashcard" && fcState.list.length > 0) {
+          if (e.key === " ") {
+            e.preventDefault();
+            flipFc();
+          } else if (e.key === "ArrowRight") {
+            document.getElementById("fcNextBtn").click();
+          } else if (e.key === "ArrowLeft") {
+            document.getElementById("fcPrevBtn").click();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

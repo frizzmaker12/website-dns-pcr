@@ -309,6 +309,40 @@ const LpkAuth = {
     }
     return { ok: true };
   },
+  async setStudentCategories(userId, categoryIds) {
+    const cleanIds = [...new Set((categoryIds || []).map(c => String(c || '').trim().toLowerCase()).filter(Boolean))];
+    const sb = getSupabase();
+    if (!sb) {
+      // Demo mode: perbarui di memori agar admin tetap bisa menguji tampilan
+      const demo = LPK_DEMO_USERS.find(u => u.email === userId || u.id === userId);
+      if (demo) demo.categories = cleanIds;
+      return { ok: true, categories: cleanIds, demo: true };
+    }
+    if (!userId) return { ok: false, error: 'ID siswa tidak valid.' };
+    const { data: existing, error: selErr } = await sb
+      .from('user_categories')
+      .select('category_id')
+      .eq('user_id', userId);
+    if (selErr) return { ok: false, error: selErr.message || 'Gagal membaca akses kategori.' };
+    const curIds = (existing || []).map(r => String(r.category_id).toLowerCase());
+    const toRemove = curIds.filter(c => !cleanIds.includes(c));
+    const toAdd = cleanIds.filter(c => !curIds.includes(c));
+    if (toRemove.length) {
+      const { error: delErr } = await sb
+        .from('user_categories')
+        .delete()
+        .eq('user_id', userId)
+        .in('category_id', toRemove);
+      if (delErr) return { ok: false, error: delErr.message || 'Gagal menghapus akses kategori.' };
+    }
+    if (toAdd.length) {
+      const { error: insErr } = await sb
+        .from('user_categories')
+        .insert(toAdd.map(category_id => ({ user_id: userId, category_id })));
+      if (insErr) return { ok: false, error: insErr.message || 'Gagal menambah akses kategori.' };
+    }
+    return { ok: true, categories: cleanIds };
+  },
   async setStudentStatus(userId, nextStatus) {
     const sb = getSupabase();
     if (!sb) return { ok: false, error: 'Fitur ubah status akun membutuhkan koneksi Supabase.' };
