@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mode Ujian SSW Konstruksi (Full Jepang) — Portal LPK DNS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    .svg-box svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950">
+  <header class="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 text-white">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" id="hdr-back" class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 shrink-0">←</a>
+        <span class="px-2 py-0.5 rounded bg-rose-600 text-[11px] font-bold shrink-0">UJIAN SSW</span>
+        <span id="hdr-title" class="text-sm font-bold truncate">建設分野（建築）本番模擬</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="viol-b" class="hidden px-2 py-1 rounded bg-rose-950 border border-rose-500 text-rose-200 text-[11px] font-bold tabular-nums">Pelanggaran: 0</span>
+        <span id="timer-b" class="hidden px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-bold tabular-nums">60:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 exam-lock">
+    <div id="loading" class="text-center py-14 text-sm text-slate-400">Memuat bank soal ujian SSW Konstruksi...</div>
+
+    <section id="view-setup" class="hidden bg-white rounded-2xl p-6 shadow-xl space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE UJIAN • FULL BAHASA JEPANG</span>
+        <h1 class="text-xl font-extrabold text-slate-900 mt-2">Aturan Ujian SSW Konstruksi 1号</h1>
+        <p class="text-sm text-slate-600 mt-1">Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong> tanpa terjemahan Indonesia. Pindah tab atau keluar layar dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div>
+          <label for="sel-sec" class="block text-xs font-bold text-slate-700 mb-1">Bagian Ujian</label>
+          <select id="sel-sec" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+            <option value="gakka">学科 Teori (30 Soal • 60 Menit)</option>
+            <option value="jitsugi">実技 Praktik (20 Soal • 40 Menit)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sel-pkt" class="block text-xs font-bold text-slate-700 mb-1">Paket Soal</label>
+          <select id="sel-pkt" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"></select>
+        </div>
+        <div>
+          <label for="sel-furi" class="block text-xs font-bold text-slate-700 mb-1">Furigana</label>
+          <select id="sel-furi" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+            <option value="on">Furigana ON (dikunci)</option>
+            <option value="off">Furigana OFF (dikunci)</option>
+          </select>
+        </div>
+      </div>
+      <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Ujian &amp; Kunci Layar</button>
+    </section>
+
+    <section id="view-exam" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
+        <div class="flex items-center gap-2">
+          <span id="ex-cnt" class="tabular-nums text-slate-900">1 / 30</span>
+          <span id="ex-cat" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 jp-text-tight"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-nav-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700">問題一覧</button>
+          <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">提出する</button>
+        </div>
+      </div>
+
+      <div id="ex-nav" class="hidden bg-white rounded-2xl p-3 grid grid-cols-6 sm:grid-cols-10 gap-1.5"></div>
+
+      <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div id="ex-svg-wrap" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+          <div id="ex-svg" class="svg-box"></div>
+          <div id="ex-img-desc" class="jp-text-tight text-xs sm:text-sm text-slate-700 text-center"></div>
+        </div>
+        <div id="ex-prompt" class="jp-text text-base sm:text-lg font-medium text-slate-900"></div>
+        <div id="ex-opts" class="space-y-2.5"></div>
+      </article>
+
+      <div class="flex justify-between gap-3">
+        <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-semibold disabled:opacity-40">← 前へ</button>
+        <button id="btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">次へ →</button>
+      </div>
+    </section>
+
+    <section id="view-res" class="hidden bg-white rounded-2xl p-6 shadow-xl text-center space-y-4">
+      <div class="text-xs font-bold uppercase text-slate-500">Hasil Ujian SSW Konstruksi</div>
+      <div id="res-pct" class="text-4xl font-extrabold tabular-nums">0%</div>
+      <div id="res-pass" class="inline-block px-3 py-1 rounded-full text-xs font-bold"></div>
+      <p id="res-det" class="text-sm text-slate-600"></p>
+      <p id="res-viol" class="text-xs font-bold"></p>
+      <div id="res-save-status" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block">Menyimpan hasil ujian...</div>
+      <div class="flex flex-wrap justify-center gap-2 pt-2">
+        <button id="btn-retry" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-bold hover:bg-amber-500">Ujian Paket Lain</button>
+        <a href="./index.html" class="inline-block px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Kembali ke Konstruksi</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="viol-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-3 border-2 border-rose-500">
+      <h2 class="text-lg font-bold text-slate-900">Peringatan Pindah Layar</h2>
+      <p class="text-sm text-slate-600">Pelanggaran tercatat: <strong id="viol-num">0</strong></p>
+      <button id="btn-viol-ok" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold">Kembali ke Ujian</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script>
+    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    const $ = id => document.getElementById(id);
+    const OPT_LABELS = ['A', 'B', 'C', 'D', 'E'];
+
+    let DB = null;
+    let ex = null;
+
+    const fmt = s => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+    const show = v => ['setup', 'exam', 'res'].forEach(k => $('view-' + k).classList.toggle('hidden', k !== v));
+
+    function populatePackets() {
+      const sec = $('sel-sec').value;
+      const sel = $('sel-pkt');
+      sel.innerHTML = '';
+      const randOpt = document.createElement('option');
+      randOpt.value = 'random';
+      randOpt.textContent = sec === 'gakka' ? 'ランダム 30問（全回から出題）' : 'ランダム 20問（全回から出題）';
+      sel.appendChild(randOpt);
+      const list = sec === 'gakka' ? DB.gakka : DB.jitsugi;
+      list.forEach(p => {
+        const o = document.createElement('option');
+        o.value = String(p.id);
+        o.textContent = `${p.title_jp} (${p.qs.length}問)`;
+        sel.appendChild(o);
+      });
+    }
+
+    function onViol() {
+      if (!ex || !ex.active) return;
+      ex.viol++;
+      $('viol-b').textContent = `Pelanggaran: ${ex.viol}`;
+      $('viol-num').textContent = ex.viol;
+      $('viol-modal').classList.remove('hidden');
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && ex && ex.active) onViol(); });
+    window.addEventListener('blur', () => { if (ex && ex.active && !document.hidden) onViol(); });
+    document.addEventListener('contextmenu', e => { if (ex && ex.active) e.preventDefault(); });
+    document.addEventListener('copy', e => { if (ex && ex.active) e.preventDefault(); });
+
+    function renderNav() {
+      const nav = $('ex-nav');
+      nav.innerHTML = '';
+      ex.qs.forEach((q, idx) => {
+        const answered = ex.ans[q.key] !== undefined;
+        let cls = answered ? 'bg-indigo-100 text-indigo-800 font-bold' : 'bg-slate-100 text-slate-600';
+        if (idx === ex.i) cls = 'bg-rose-600 text-white font-bold';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `h-8 rounded text-xs tabular-nums ${cls}`;
+        b.textContent = idx + 1;
+        b.onclick = () => { ex.i = idx; renderEx(); };
+        nav.appendChild(b);
+      });
+    }
+
+    function renderEx() {
+      const q = ex.qs[ex.i];
+      const ch = ex.ans[q.key];
+      $('ex-cnt').textContent = `${ex.i + 1} / ${ex.qs.length}`;
+      $('ex-cat').innerHTML = q.cat_jp || '';
+
+      if (q.svg && DB.svgs && DB.svgs[q.svg]) {
+        $('ex-svg-wrap').classList.remove('hidden');
+        $('ex-svg').innerHTML = DB.svgs[q.svg];
+        $('ex-img-desc').innerHTML = q.img_desc_jp || '';
+      } else {
+        $('ex-svg-wrap').classList.add('hidden');
+      }
+
+      // Strictly Japanese-only: never render q.id, q.o_id, q.romaji, q.img_desc, or q.exp
+      $('ex-prompt').innerHTML = q.jp || '';
+
+      const opts = $('ex-opts');
+      opts.innerHTML = '';
+      q.o_jp.forEach((oHtml, oi) => {
+        const sel = ch !== undefined && Number(ch) === oi;
+        const label = OPT_LABELS[oi] || String(oi + 1);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 transition ${sel ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-slate-200 hover:border-slate-300'}`;
+        b.innerHTML = `<span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white">${label}</span><span class="jp-text-tight text-sm sm:text-base flex-1">${oHtml}</span>`;
+        b.onclick = () => { ex.ans[q.key] = oi; renderEx(); };
+        opts.appendChild(b);
+      });
+
+      $('btn-prev').disabled = ex.i === 0;
+      $('btn-next').textContent = ex.i === ex.qs.length - 1 ? '提出する' : '次へ →';
+      if (!$('ex-nav').classList.contains('hidden')) renderNav();
+    }
+
+    async function finish() {
+      if (!ex || ex.finishing) return;
+      ex.finishing = true;
+      $('btn-sub').disabled = true;
+      clearInterval(ex.tid);
+      ex.active = false;
+      try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+      $('viol-modal').classList.add('hidden');
+      $('hdr-back').classList.remove('hidden');
+      document.body.classList.remove('hide-furigana');
+
+      const passMin = (DB.meta && DB.meta.passThreshold) || 70;
+      const ok = ex.qs.filter(q => ex.ans[q.key] !== undefined && Number(ex.ans[q.key]) === Number(q.a)).length;
+      const pct = Math.round((ok / ex.qs.length) * 100);
+      const passed = pct >= passMin;
+
+      $('res-pct').textContent = `${pct}%`;
+      $('res-pct').className = `text-4xl font-extrabold tabular-nums ${passed ? 'text-emerald-600' : 'text-rose-600'}`;
+      $('res-pass').textContent = passed ? `LULUS (≥${passMin}%)` : `BELUM LULUS (<${passMin}%)`;
+      $('res-pass').className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`;
+      $('res-det').textContent = `Benar ${ok} dari ${ex.qs.length} soal (${ex.partLabel}).`;
+      $('res-viol').textContent = `Pelanggaran pindah layar: ${ex.viol}`;
+      $('res-viol').className = `text-xs font-bold ${ex.viol === 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+
+      const statusEl = $('res-save-status');
+      statusEl.textContent = 'Menyimpan hasil ujian...';
+      statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block';
+      show('res');
+
+      if (typeof LpkAuth !== 'undefined' && LpkAuth.recordExamResult) {
+        try {
+          const res = await LpkAuth.recordExamResult({
+            category: 'KONSTRUKSI',
+            mode: 'Ujian',
+            part: ex.partLabel,
+            correct: ok,
+            total: ex.qs.length,
+            scorePct: pct,
+            durationSec: Math.round((Date.now() - (ex.startedAt || Date.now())) / 1000),
+            violations: ex.viol,
+            finishedAt: new Date().toISOString()
+          });
+          const sheetLive = LpkAuth.isSheetsSyncEnabled && LpkAuth.isSheetsSyncEnabled();
+          if (res.savedTo === 'admin_skip') {
+            statusEl.textContent = 'Sesi admin: hasil ujian tidak disimpan (hanya mode pantau).';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 inline-block';
+          } else if (res.savedTo === 'supabase' && res.sheetSynced) {
+            statusEl.textContent = `Tersimpan ke Supabase & Google Sheets (${res.sheetTab || 'Rekap Ujian'}).`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
+          } else if (res.savedTo === 'supabase' && sheetLive && !res.sheetSynced) {
+            statusEl.textContent = `Tersimpan di Supabase (gagal sinkron Sheets: ${res.sheetError || 'cek URL'}).`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 inline-block';
+          } else if (res.savedTo === 'supabase') {
+            statusEl.textContent = 'Tersimpan ke Supabase.';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
+          } else if (res.sheetSynced) {
+            statusEl.textContent = 'Tersimpan lokal & Google Sheets.';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 inline-block';
+          } else {
+            statusEl.textContent = 'Tersimpan di browser lokal.';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block';
+          }
+        } catch (err) {
+          statusEl.textContent = `Gagal menyimpan hasil ujian: ${(err && err.message) || err}`;
+          statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 inline-block';
+        }
+      }
+    }
+
+    $('sel-sec').onchange = populatePackets;
+    $('btn-start').onclick = () => {
+      const sec = $('sel-sec').value;
+      const v = $('sel-pkt').value;
+      const sf = $('sel-furi').value === 'on';
+      const list = sec === 'gakka' ? DB.gakka : DB.jitsugi;
+      const count = sec === 'gakka' ? 30 : 20;
+      const mins = sec === 'gakka' ? ((DB.meta && DB.meta.gakkaTimeMinutes) || 60) : ((DB.meta && DB.meta.jitsugiTimeMinutes) || 40);
+
+      let qs = [];
+      let partLabel = '';
+      if (v === 'random') {
+        const all = [];
+        list.forEach(p => p.qs.forEach(q => all.push({ ...q, key: `${sec}-${p.id}-${q.no}` })));
+        qs = all.sort(() => Math.random() - 0.5).slice(0, count);
+        partLabel = `${sec === 'gakka' ? 'Gakka' : 'Jitsugi'} Acak (${qs.length} soal)`;
+      } else {
+        const pkt = list.find(p => String(p.id) === v);
+        qs = pkt.qs.map(q => ({ ...q, key: `${sec}-${pkt.id}-${q.no}` }));
+        partLabel = `${sec === 'gakka' ? 'Gakka' : 'Jitsugi'} Paket ${pkt.id} (${qs.length} soal)`;
+      }
+
+      ex = { qs, ans: {}, i: 0, sec: mins * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, startedAt: Date.now() };
+      $('hdr-title').textContent = sec === 'gakka' ? '学科試験（建築）' : '実技試験（建築）';
+      $('hdr-back').classList.add('hidden');
+      $('btn-sub').disabled = false;
+      $('ex-nav').classList.add('hidden');
+      $('viol-b').textContent = 'Pelanggaran: 0';
+      $('viol-b').classList.remove('hidden');
+      $('timer-b').textContent = fmt(ex.sec);
+      $('timer-b').classList.remove('hidden');
+      document.body.classList.toggle('hide-furigana', !sf);
+      try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+      ex.tid = setInterval(() => {
+        ex.sec--;
+        $('timer-b').textContent = fmt(ex.sec);
+        if (ex.sec <= 0) finish();
+      }, 1000);
+      renderEx();
+      show('exam');
+    };
+
+    $('btn-nav-toggle').onclick = () => {
+      $('ex-nav').classList.toggle('hidden');
+      if (!$('ex-nav').classList.contains('hidden')) renderNav();
+    };
+    $('btn-prev').onclick = () => { if (ex && ex.i > 0) { ex.i--; renderEx(); } };
+    $('btn-next').onclick = () => { if (ex) { if (ex.i < ex.qs.length - 1) { ex.i++; renderEx(); } else finish(); } };
+    $('btn-sub').onclick = finish;
+    $('btn-retry').onclick = () => {
+      $('viol-b').classList.add('hidden');
+      $('timer-b').classList.add('hidden');
+      $('hdr-title').textContent = '建設分野（建築）本番模擬';
+      show('setup');
+    };
+    $('btn-viol-ok').onclick = () => {
+      $('viol-modal').classList.add('hidden');
+      try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+    };
+
+    fetch('./data/konstruksi_questions.json')
+      .then(r => r.json())
+      .then(d => {
+        DB = d;
+        populatePackets();
+        $('loading').classList.add('hidden');
+        show('setup');
+      })
+      .catch(() => {
+        $('loading').textContent = 'Gagal memuat ./data/konstruksi_questions.json. Jalankan lewat web server.';
+      });
+  </script>
+</body>
+</html>

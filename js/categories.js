@@ -38,13 +38,15 @@ const LPK_CATEGORIES = [
   {
     id: 'konstruksi',
     name: 'Konstruksi',
-    jp: '建設業',
+    jp: '建設業（建築）',
     badge: 'AKTIF',
     status: 'active',
-    summary: 'Kosakata Pel. 1–24 • 523 Kata',
+    summary: '35 Paket • 850 Soal • 523 Kata',
     folder: 'kategori/konstruksi',
     links: [
       { label: 'Ringkasan Konstruksi', path: 'kategori/konstruksi/index.html', tag: '' },
+      { label: 'Mode Belajar', path: 'kategori/konstruksi/belajar.html', tag: '850 Soal' },
+      { label: 'Mode Ujian (Full JP)', path: 'kategori/konstruksi/ujian.html', tag: '60/40 Mnt' },
       { label: 'Kosakata Konstruksi', path: 'kategori/konstruksi/kosakata.html', tag: '523 Kata' }
     ]
   },
@@ -61,7 +63,6 @@ function _bindDropdown(host, btn, menu, chev) {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const isHidden = menu.classList.contains('hidden');
-    // Tutup dropdown lain yang sedang terbuka
     document.querySelectorAll('[data-lpk-menu]').forEach(el => {
       if (el !== menu) el.classList.add('hidden');
     });
@@ -87,9 +88,6 @@ function _bindDropdown(host, btn, menu, chev) {
   });
 }
 
-/**
- * Dropdown 1: Kategori Ujian (navigasi lintas kategori & ruang belajar/ujian).
- */
 function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } = {}) {
   const host = document.getElementById(containerId);
   if (!host) return;
@@ -176,9 +174,6 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
   _bindDropdown(host, host.querySelector('[data-lpk-btn]'), host.querySelector('[data-lpk-menu]'), host.querySelector('[data-lpk-chev]'));
 }
 
-/**
- * Dropdown 2: Profil Siswa (info akun, status akses, riwayat, bantuan, dan logout).
- */
 function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
   const host = document.getElementById(containerId);
   if (!host || !session) return;
@@ -249,15 +244,21 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
   });
 }
 
-/**
- * Merender grid kartu kategori di dashboard utama.
- */
 function renderCategoryGrid(containerId, { basePath = './' } = {}) {
   const host = document.getElementById(containerId);
   if (!host) return;
 
   host.innerHTML = LPK_CATEGORIES.map(cat => {
     if (cat.status === 'active') {
+      const subLinks = cat.links.slice(1, 4).map((l, idx) => {
+        const cls = idx === 0
+          ? 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
+          : idx === 1
+            ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+            : 'bg-teal-50 text-teal-700 hover:bg-teal-100';
+        const shortLbl = l.label.replace(/^Mode\s+/i, '').replace(/\s*\(.*\)$/, '').replace(/^Latihan\s+/i, '');
+        return `<a href="${basePath}${l.path}" class="text-center py-1.5 rounded-lg truncate px-1 ${cls}">${shortLbl}</a>`;
+      }).join('');
       return `
         <div class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-4">
           <div>
@@ -268,9 +269,7 @@ function renderCategoryGrid(containerId, { basePath = './' } = {}) {
           <div class="space-y-2">
             <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${cat.id.toUpperCase()} →</a>
             <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
-              <a href="${basePath}${cat.folder}/belajar.html" class="text-center py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Belajar</a>
-              <a href="${basePath}${cat.folder}/ujian.html" class="text-center py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">Ujian</a>
-              <a href="${basePath}${cat.folder}/kotoba.html" class="text-center py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100">Kotoba</a>
+              ${subLinks}
             </div>
           </div>
         </div>

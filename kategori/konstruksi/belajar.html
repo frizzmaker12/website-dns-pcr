@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mode Belajar SSW Konstruksi — Portal LPK DNS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    .svg-box svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 shrink-0">← Konstruksi</a>
+        <span class="px-2 py-1 rounded bg-amber-600 text-white text-[11px] font-bold shrink-0">BELAJAR</span>
+        <h1 id="hdr-title" class="text-sm font-bold text-slate-900 truncate">SSW Konstruksi 1号</h1>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-id" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">ID: ON</button>
+        <button id="btn-furi" type="button" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-semibold hover:bg-amber-100">Furigana: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-5 space-y-4">
+    <div id="loading" class="text-center py-14 text-sm text-slate-500">Memuat bank soal SSW Konstruksi (850 soal JP + furigana)...</div>
+
+    <section id="view-home" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-gakka" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">学科 Teori (15 Paket • 450)</button>
+          <button id="tab-jitsugi" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">実技 Praktik (20 Paket • 400)</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-rand" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Acak 30 Soal</button>
+          <button id="btn-wrong" type="button" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold disabled:opacity-40">Ulangi Salah (<span id="w-cnt">0</span>)</button>
+          <button id="btn-open-search" type="button" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Cari Soal</button>
+        </div>
+      </div>
+      <div id="packets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+        <button id="btn-back-list" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">← Daftar Paket</button>
+        <div class="flex items-center gap-2">
+          <span id="q-counter" class="font-bold tabular-nums">1 / 30</span>
+          <span id="q-save-stat" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Tersimpan</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-reset-pkt" type="button" class="hidden px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Reset</button>
+          <button id="btn-grid" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
+        </div>
+      </div>
+      <div id="nav-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+      <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="q-src" class="text-xs font-semibold text-slate-500"></div>
+          <span id="q-cat" class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold jp-text-tight"></span>
+        </div>
+
+        <div id="q-svg-wrap" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+          <div id="q-svg" class="svg-box"></div>
+          <div id="q-img-desc-jp" class="jp-text-tight text-xs sm:text-sm text-slate-700 text-center"></div>
+          <div id="q-img-desc-id" class="hidden text-xs text-slate-500 text-center italic"></div>
+        </div>
+
+        <div id="q-prompt-jp" class="jp-text text-base sm:text-lg font-medium text-slate-900"></div>
+        <div id="q-prompt-romaji" class="hidden text-xs text-slate-500"></div>
+        <div id="q-prompt-id" class="hidden text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5"></div>
+
+        <div id="q-opts" class="space-y-2.5"></div>
+        <div id="q-fb" class="hidden rounded-xl border p-4 space-y-1.5 text-xs sm:text-sm"></div>
+      </article>
+      <div class="flex justify-between gap-3">
+        <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
+        <button id="btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold disabled:opacity-40">Berikutnya →</button>
+      </div>
+    </section>
+
+    <section id="view-search" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex gap-2">
+        <input id="s-inp" type="text" placeholder="Cari kanji, kana, atau kata kunci Indonesia..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button id="btn-s-close" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Tutup</button>
+      </div>
+      <div id="s-res" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script>
+    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    const $ = id => document.getElementById(id);
+    const CAT_ID = 'konstruksi';
+    const W_KEY = 'konstruksi_belajar_wrong_v1';
+    const OPT_LABELS = ['A', 'B', 'C', 'D', 'E'];
+
+    let DB = null;
+    let ALL_Q = [];
+    let activeTab = 'gakka';
+    let session = null;
+    let furi = true;
+    let showId = true;
+    let progMap = {};
+    let wrongSet = new Set();
+    let _saveTimer = null;
+
+    try { wrongSet = new Set(JSON.parse(localStorage.getItem(W_KEY) || '[]')); } catch (e) {}
+
+    function stripRuby(html) {
+      if (!html) return '';
+      return String(html).replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function setSaveStatus(text, isWarn = false) {
+      const el = $('q-save-stat');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+      el.className = isWarn
+        ? 'px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold'
+        : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold';
+    }
+
+    function saveWrong() {
+      if (LpkAuth.isAdmin && LpkAuth.isAdmin()) return;
+      const list = [...wrongSet];
+      try { localStorage.setItem(W_KEY, JSON.stringify(list)); } catch (e) {}
+      if (LpkAuth.saveStudyProgress) {
+        LpkAuth.saveStudyProgress(CAT_ID, '__wrong__', { answers: {}, wrongKeys: list, lastIndex: 0, totalCount: list.length });
+      }
+    }
+
+    function persistSession(immediate = false) {
+      if (!session || !session.packetId) return;
+      const pid = session.packetId;
+      const payload = {
+        answers: { ...session.ans },
+        wrongKeys: [],
+        lastIndex: session.i,
+        totalCount: session.qs.length
+      };
+      progMap[pid] = { ...payload, updatedAt: new Date().toISOString() };
+      const run = () => {
+        if (!LpkAuth.saveStudyProgress) return;
+        LpkAuth.saveStudyProgress(CAT_ID, pid, payload).then(res => {
+          const msg = res && res.savedTo === 'admin_skip'
+            ? 'Admin (tidak disimpan)'
+            : (res && res.savedTo === 'supabase' ? 'Tersimpan' : 'Tersimpan lokal');
+          setSaveStatus(msg, res && (res.ok === false || res.savedTo === 'admin_skip'));
+        });
+      };
+      if (_saveTimer) clearTimeout(_saveTimer);
+      if (immediate) run();
+      else _saveTimer = setTimeout(run, 300);
+    }
+
+    function show(v) {
+      ['home', 'quiz', 'search'].forEach(k => $('view-' + k).classList.toggle('hidden', k !== v));
+    }
+
+    function updateTabButtons() {
+      const gOn = activeTab === 'gakka';
+      $('tab-gakka').className = gOn
+        ? 'px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold'
+        : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200';
+      $('tab-jitsugi').className = !gOn
+        ? 'px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold'
+        : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200';
+    }
+
+    function getPacketStats(sec, pkt) {
+      const pid = `${sec}-${pkt.id}`;
+      const prog = progMap[pid];
+      const ans = (prog && prog.answers) || {};
+      const answered = pkt.qs.filter(q => ans[`${sec}-${pkt.id}-${q.no}`] !== undefined).length;
+      const correct = pkt.qs.filter(q => Number(ans[`${sec}-${pkt.id}-${q.no}`]) === Number(q.a)).length;
+      return { pid, ans, answered, correct, lastIndex: (prog && prog.lastIndex) || 0 };
+    }
+
+    function renderHome() {
+      updateTabButtons();
+      $('hdr-title').textContent = 'SSW Konstruksi 1号';
+      $('w-cnt').textContent = wrongSet.size;
+      $('btn-wrong').disabled = wrongSet.size === 0;
+      const g = $('packets-grid');
+      g.innerHTML = '';
+      const pkts = activeTab === 'gakka' ? DB.gakka : DB.jitsugi;
+      pkts.forEach(pkt => {
+        const st = getPacketStats(activeTab, pkt);
+        const total = pkt.qs.length;
+        const done = st.answered >= total && total > 0;
+        const badge = st.answered === 0
+          ? `<span class="text-[11px] font-semibold text-slate-400">Belum mulai</span>`
+          : done
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">Selesai • ${st.correct}/${total}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">${st.answered}/${total} • Benar ${st.correct}</span>`;
+        const offBadge = pkt.official
+          ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">RESMI</span>`
+          : '';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-amber-400 transition space-y-1.5';
+        b.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 flex items-center gap-1.5">${escapeHtml(pkt.title_id)} ${offBadge}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 jp-text-tight">${escapeHtml(pkt.title_jp)} • ${total} soal</span>
+            ${badge}
+          </div>`;
+        b.onclick = () => {
+          const qs = pkt.qs.map(q => ({ ...q, section: activeTab, pktId: pkt.id, key: `${activeTab}-${pkt.id}-${q.no}` }));
+          start(pkt.title_id, qs, st.pid, st.ans, st.lastIndex);
+        };
+        g.appendChild(b);
+      });
+      show('home');
+    }
+
+    function start(title, qs, packetId = null, savedAns = {}, savedIdx = 0) {
+      const safeIdx = Math.max(0, Math.min(Number(savedIdx) || 0, Math.max(0, qs.length - 1)));
+      session = { title, qs, ans: { ...(savedAns || {}) }, i: safeIdx, packetId };
+      $('hdr-title').textContent = title;
+      $('nav-panel').classList.add('hidden');
+      $('btn-reset-pkt').classList.toggle('hidden', !packetId);
+      $('q-save-stat').classList.add('hidden');
+      renderQ();
+      show('quiz');
+    }
+
+    function renderGrid() {
+      const p = $('nav-panel');
+      p.innerHTML = '';
+      session.qs.forEach((q, idx) => {
+        const a = session.ans[q.key];
+        let cls = 'bg-slate-100 text-slate-700';
+        if (a !== undefined) cls = Number(a) === Number(q.a) ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        if (idx === session.i) cls = 'bg-amber-600 text-white font-bold';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `h-8 rounded text-xs tabular-nums ${cls}`;
+        b.textContent = idx + 1;
+        b.onclick = () => { session.i = idx; renderQ(); persistSession(false); };
+        p.appendChild(b);
+      });
+    }
+
+    function renderQ() {
+      const q = session.qs[session.i];
+      const ch = session.ans[q.key];
+      const secLbl = q.section === 'gakka' ? '学科 Gakka' : '実技 Jitsugi';
+      $('q-counter').textContent = `${session.i + 1} / ${session.qs.length}`;
+      $('q-src').textContent = `${secLbl} • Paket ${q.pktId} • #${q.no}`;
+      $('q-cat').innerHTML = showId && q.cat_id && q.cat_id !== q.cat_jp
+        ? `${q.cat_jp} / ${escapeHtml(q.cat_id)}`
+        : (q.cat_jp || escapeHtml(q.cat_id || ''));
+
+      if (q.svg && DB.svgs && DB.svgs[q.svg]) {
+        $('q-svg-wrap').classList.remove('hidden');
+        $('q-svg').innerHTML = DB.svgs[q.svg];
+        $('q-img-desc-jp').innerHTML = q.img_desc_jp || '';
+        $('q-img-desc-id').textContent = q.img_desc || '';
+        $('q-img-desc-id').classList.toggle('hidden', !showId || !q.img_desc);
+      } else {
+        $('q-svg-wrap').classList.add('hidden');
+      }
+
+      $('q-prompt-jp').innerHTML = q.jp || '';
+      if (showId && q.romaji) {
+        $('q-prompt-romaji').textContent = q.romaji;
+        $('q-prompt-romaji').classList.remove('hidden');
+      } else {
+        $('q-prompt-romaji').classList.add('hidden');
+      }
+      if (showId && q.id) {
+        $('q-prompt-id').textContent = q.id;
+        $('q-prompt-id').classList.remove('hidden');
+      } else {
+        $('q-prompt-id').classList.add('hidden');
+      }
+
+      const opts = $('q-opts');
+      opts.innerHTML = '';
+      q.o_jp.forEach((oHtml, oi) => {
+        const isOk = oi === Number(q.a);
+        const isSel = ch !== undefined && Number(ch) === oi;
+        let cls = 'bg-white border-slate-200 hover:border-amber-400';
+        if (ch !== undefined) {
+          if (isOk) cls = 'bg-emerald-50 border-emerald-500';
+          else if (isSel) cls = 'bg-rose-50 border-rose-500';
+          else cls = 'bg-slate-50 border-slate-200 text-slate-500';
+        }
+        const label = OPT_LABELS[oi] || String(oi + 1);
+        const oid = (q.o_id && q.o_id[oi]) ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(q.o_id[oi])}</div>` : '';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-start gap-3 transition ${cls}`;
+        b.innerHTML = `
+          <span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white mt-0.5">${label}</span>
+          <div class="flex-1 min-w-0">
+            <div class="jp-text-tight text-sm sm:text-base">${oHtml}</div>
+            ${showId ? oid : ''}
+          </div>`;
+        b.onclick = () => {
+          session.ans[q.key] = oi;
+          if (oi === Number(q.a)) wrongSet.delete(q.key);
+          else wrongSet.add(q.key);
+          saveWrong();
+          persistSession(true);
+          renderQ();
+        };
+        opts.appendChild(b);
+      });
+
+      const fb = $('q-fb');
+      if (ch !== undefined) {
+        const ok = Number(ch) === Number(q.a);
+        const ansLabel = OPT_LABELS[q.a] || String(q.a + 1);
+        const ansId = (q.o_id && q.o_id[q.a]) ? ` — ${escapeHtml(q.o_id[q.a])}` : '';
+        fb.classList.remove('hidden');
+        fb.className = `rounded-xl border p-4 space-y-1.5 text-xs sm:text-sm ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+        fb.innerHTML = `<div class="font-bold">${ok ? 'Benar!' : 'Kurang tepat.'} Kunci: ${ansLabel}${ansId}</div>`
+          + (q.exp ? `<p class="text-slate-700">${escapeHtml(q.exp)}</p>` : '');
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      $('btn-prev').disabled = session.i === 0;
+      $('btn-next').disabled = session.i === session.qs.length - 1;
+      if (!$('nav-panel').classList.contains('hidden')) renderGrid();
+    }
+
+    $('btn-furi').onclick = () => {
+      furi = !furi;
+      document.body.classList.toggle('hide-furigana', !furi);
+      $('btn-furi').textContent = `Furigana: ${furi ? 'ON' : 'OFF'}`;
+    };
+    $('btn-id').onclick = () => {
+      showId = !showId;
+      $('btn-id').textContent = `ID: ${showId ? 'ON' : 'OFF'}`;
+      if (!$('view-quiz').classList.contains('hidden')) renderQ();
+    };
+    $('tab-gakka').onclick = () => { activeTab = 'gakka'; renderHome(); };
+    $('tab-jitsugi').onclick = () => { activeTab = 'jitsugi'; renderHome(); };
+    $('btn-back-list').onclick = renderHome;
+    $('btn-grid').onclick = () => {
+      $('nav-panel').classList.toggle('hidden');
+      if (!$('nav-panel').classList.contains('hidden')) renderGrid();
+    };
+    $('btn-reset-pkt').onclick = () => {
+      if (!session || !session.packetId) return;
+      if (!confirm(`Reset semua progres ${session.title}?`)) return;
+      const pid = session.packetId;
+      session.ans = {};
+      session.i = 0;
+      delete progMap[pid];
+      if (LpkAuth.deleteStudyProgress) LpkAuth.deleteStudyProgress(CAT_ID, pid);
+      setSaveStatus('Direset');
+      renderQ();
+    };
+    $('btn-prev').onclick = () => { if (session.i > 0) { session.i--; renderQ(); persistSession(false); } };
+    $('btn-next').onclick = () => { if (session.i < session.qs.length - 1) { session.i++; renderQ(); persistSession(false); } };
+    $('btn-rand').onclick = () => {
+      const pool = ALL_Q.filter(q => q.section === activeTab);
+      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, activeTab === 'gakka' ? 30 : 20);
+      start(`Acak ${activeTab === 'gakka' ? 'Teori' : 'Praktik'} (${picked.length} Soal)`, picked);
+    };
+    $('btn-wrong').onclick = () => start('Ulangi Salah', ALL_Q.filter(q => wrongSet.has(q.key)));
+    $('btn-open-search').onclick = () => { show('search'); $('s-inp').focus(); };
+    $('btn-s-close').onclick = renderHome;
+    $('s-inp').oninput = () => {
+      const k = $('s-inp').value.trim().toLowerCase();
+      const el = $('s-res');
+      el.innerHTML = '';
+      if (!k) return;
+      ALL_Q.filter(q => (stripRuby(q.jp) + ' ' + (q.id || '') + ' ' + (q.cat_id || '')).toLowerCase().includes(k))
+        .slice(0, 40)
+        .forEach(q => {
+          const d = document.createElement('div');
+          d.className = 'bg-white rounded-xl border border-slate-200 p-4 text-sm space-y-1';
+          const secLbl = q.section === 'gakka' ? 'Teori' : 'Praktik';
+          d.innerHTML = `<div class="text-xs font-bold text-amber-700">${secLbl} Paket ${q.pktId} • #${q.no} • Kunci ${OPT_LABELS[q.a] || q.a + 1}</div>`
+            + `<div class="jp-text">${q.jp}</div>`
+            + `<div class="text-xs text-slate-500">${escapeHtml(q.id || '')}</div>`;
+          el.appendChild(d);
+        });
+    };
+
+    fetch('./data/konstruksi_questions.json')
+      .then(r => r.json())
+      .then(d => {
+        DB = d;
+        ALL_Q = [];
+        d.gakka.forEach(p => p.qs.forEach(q => ALL_Q.push({ ...q, section: 'gakka', pktId: p.id, key: `gakka-${p.id}-${q.no}` })));
+        d.jitsugi.forEach(p => p.qs.forEach(q => ALL_Q.push({ ...q, section: 'jitsugi', pktId: p.id, key: `jitsugi-${p.id}-${q.no}` })));
+        progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
+        $('loading').classList.add('hidden');
+        renderHome();
+
+        if (LpkAuth.fetchStudyProgress) {
+          LpkAuth.fetchStudyProgress(CAT_ID).then(saved => {
+            if (!saved) return;
+            progMap = saved;
+            if (progMap['__wrong__'] && Array.isArray(progMap['__wrong__'].wrongKeys)) {
+              progMap['__wrong__'].wrongKeys.forEach(k => wrongSet.add(k));
+              try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
+            }
+            if (!$('view-home').classList.contains('hidden')) renderHome();
+          }).catch(() => {});
+        }
+      })
+      .catch(() => {
+        $('loading').textContent = 'Gagal memuat ./data/konstruksi_questions.json. Jalankan lewat web server.';
+      });
+  </script>
+</body>
+</html>
