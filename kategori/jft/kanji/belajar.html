@@ -373,12 +373,9 @@
       };
       $('btn-random-40').onclick = () => startQuiz('Acak 40 Kanji', shuffle(ALL).slice(0, 40), false);
 
-      Promise.all([
-        fetch('./data/kanji_jft.json').then(r => r.json()),
-        LpkAuth.fetchStudyProgress(CAT_ID).catch(() => ({}))
-      ]).then(([data, saved]) => {
+      fetch('./data/kanji_jft.json').then(r => r.json()).then(data => {
         ALL = data;
-        progMap = saved || {};
+        progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
         PARTS = [];
         for (let i = 0; i < ALL.length; i += BATCH_SIZE) {
           const slice = ALL.slice(i, i + BATCH_SIZE);
@@ -399,6 +396,13 @@
         } else {
           showView('home');
         }
+
+        // Sinkronisasi progres dari Supabase di background (tidak menghambat buka halaman)
+        LpkAuth.fetchStudyProgress(CAT_ID).then(saved => {
+          if (!saved) return;
+          progMap = saved;
+          if (!$('view-home').classList.contains('hidden')) renderParts();
+        }).catch(() => {});
       }).catch(() => {
         $('loading').textContent = 'Gagal memuat ./data/kanji_jft.json. Jalankan lewat web server (mis. Live Server atau GitHub Pages).';
       });

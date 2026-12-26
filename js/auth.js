@@ -240,7 +240,12 @@ const LpkAuth = {
   async logout(redirectTo = '../index.html') {
     const sb = getSupabase();
     if (sb) {
-      try { await sb.rpc('release_device_session', { p_session_id: getOrCreateDeviceToken() }); } catch (e) {}
+      try {
+        const { data: sd } = await sb.auth.getSession();
+        if (sd && sd.session) {
+          await sb.rpc('release_device_session', { p_session_id: getOrCreateDeviceToken() });
+        }
+      } catch (e) {}
       try { await sb.auth.signOut(); } catch (e) {}
     }
     try { localStorage.removeItem(LPK_AUTH_KEY); } catch (e) {}

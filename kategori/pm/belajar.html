@@ -251,19 +251,23 @@
       });
     };
 
-    Promise.all([
-      fetch('./data/pm_questions.json').then(r => r.json()),
-      LpkAuth.fetchStudyProgress(CAT_ID).catch(() => ({}))
-    ]).then(([d, saved]) => {
+    fetch('./data/pm_questions.json').then(r => r.json()).then(d => {
       SETS = d;
-      progMap = saved || {};
-      if (progMap['__wrong__'] && Array.isArray(progMap['__wrong__'].wrongKeys)) {
-        progMap['__wrong__'].wrongKeys.forEach(k => wrongSet.add(k));
-        try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
-      }
+      progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
       SETS.forEach(s => s.questions.forEach(q => ALL_Q.push({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));
       $('loading').classList.add('hidden');
       renderHome();
+
+      // Sinkronisasi progres dari Supabase di background (tidak menghambat buka halaman)
+      LpkAuth.fetchStudyProgress(CAT_ID).then(saved => {
+        if (!saved) return;
+        progMap = saved;
+        if (progMap['__wrong__'] && Array.isArray(progMap['__wrong__'].wrongKeys)) {
+          progMap['__wrong__'].wrongKeys.forEach(k => wrongSet.add(k));
+          try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
+        }
+        if (!$('view-home').classList.contains('hidden')) renderHome();
+      }).catch(() => {});
     }).catch(() => {
       $('loading').textContent = 'Gagal memuat ./data/pm_questions.json. Jalankan lewat web server (mis. Live Server / http-server / nginx).';
     });
