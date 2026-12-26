@@ -27,29 +27,54 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-10 space-y-6">
     <div>
       <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">国際交流基金日本語基礎テスト • JFT-Basic</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Modul JFT-Basic</h1>
-      <p class="text-sm text-slate-600 mt-1">Pilih bagian latihan yang ingin dikerjakan. Modul Kanji JFT sudah aktif dan siap digunakan.</p>
+      <h1 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Modul JFT-Basic</h1>
+      <p id="page-desc" class="text-sm text-slate-600 mt-1">Pilih antara <strong>Kanji JFT</strong> atau <strong>Kotoba JFT</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <a href="./kanji/index.html" class="bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 transition flex flex-col justify-between gap-5">
+    <!-- Step 1: 2 Kartu Utama -->
+    <section id="view-modules" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <button type="button" data-open="kanji" class="text-left bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between gap-5">
         <div class="space-y-2">
           <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">AKTIF • 613 KANJI</span>
           <h2 class="text-xl font-extrabold text-slate-900">Kanji JFT (Arti)</h2>
-          <p class="text-sm text-slate-600">Langsung tebak arti bahasa Indonesia dari kanji tanpa hiragana/furigana. Ada Mode Belajar (13 bagian), Ujian Terkunci, dan Tabel Kanji.</p>
+          <p class="text-sm text-slate-600">613 kanji JFT-Basic tanpa furigana untuk latihan tebak arti bahasa Indonesia &amp; simulasi ujian 30 menit.</p>
         </div>
-        <div class="text-sm font-bold text-amber-700">Buka Kanji JFT →</div>
-      </a>
+        <div class="text-sm font-bold text-amber-700">Pilih Mode Belajar / Ujian →</div>
+      </button>
 
       <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between gap-5">
         <div class="space-y-2">
           <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">SEGERA</span>
-          <h2 class="text-lg font-bold text-slate-700">Modul JFT Lainnya</h2>
-          <p class="text-sm text-slate-500">Nanti bisa ditambah Kotoba, Tata Bahasa (Bunpou), dan Latihan Bacaan di dalam folder <code>jft/</code>.</p>
+          <h2 class="text-xl font-bold text-slate-700">Kotoba JFT</h2>
+          <p class="text-sm text-slate-500">Latihan kosakata JFT-Basic (Mode Belajar &amp; Mode Ujian) menyusul di folder <code>kategori/jft/</code>.</p>
         </div>
         <div class="text-xs font-semibold text-slate-400">Belum tersedia</div>
       </div>
-    </div>
+    </section>
+
+    <!-- Step 2: Sub-menu Kanji JFT -->
+    <section id="view-kanji" class="hidden space-y-4">
+      <button type="button" data-back class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">← Kembali ke Pilih Modul</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="./kanji/belajar.html" class="bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">MODE BELAJAR</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Belajar 613 Kanji &amp; Tabel</h2>
+            <p class="text-sm text-slate-600">13 bagian latihan kanji tanpa hiragana/furigana, simpan progres per akun, dan tabel pencarian semua kanji.</p>
+          </div>
+          <div class="text-sm font-bold text-amber-700">Buka Mode Belajar →</div>
+        </a>
+
+        <a href="./kanji/ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN</span>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (30 Menit)</h2>
+            <p class="text-sm text-slate-300">Ujian arti kanji berbatas waktu tanpa kunci jawaban selama pengerjaan dan pencatatan pindah tab.</p>
+          </div>
+          <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,6 +85,29 @@
     if (LpkAuth.requireLogin('../../index.html')) {
       renderCategoryDropdown('header-cat-dropdown', { basePath: '../../', activeId: 'jft' });
       renderUserMenu('header-user-menu', { basePath: '../../', session: LpkAuth.getSession() });
+
+      const views = {
+        modules: document.getElementById('view-modules'),
+        kanji: document.getElementById('view-kanji')
+      };
+      const titleEl = document.getElementById('page-title');
+      const descEl = document.getElementById('page-desc');
+      function showView(name) {
+        Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
+        if (name === 'kanji') {
+          titleEl.textContent = 'Kanji JFT (Arti)';
+          descEl.textContent = 'Pilih Mode Belajar (13 bagian & tabel) atau Mode Ujian Terkunci (30 menit).';
+        } else {
+          titleEl.textContent = 'Pilih Modul JFT-Basic';
+          descEl.innerHTML = 'Pilih antara <strong>Kanji JFT</strong> atau <strong>Kotoba JFT</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.';
+        }
+      }
+      document.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => showView(btn.dataset.open));
+      });
+      document.querySelectorAll('[data-back]').forEach(btn => {
+        btn.addEventListener('click', () => showView('modules'));
+      });
     }
   </script>
 </body>

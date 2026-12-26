@@ -791,6 +791,10 @@
 
     // Init
     loadState();
+    try {
+      const __qm = new URLSearchParams(window.location.search).get('mode');
+      if (__qm === 'instant' || __qm === 'exam') state.mode = __qm;
+    } catch (e) {}
     PARTS_META.forEach(p => {
       state.questionsByPart[p.id] = buildPartQuestions(p.id, false, true);
     });

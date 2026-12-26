@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="../../css/style.css" />
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
@@ -25,38 +25,78 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-10 space-y-6">
     <div>
       <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">飲食料品製造業 • 16 Paket • 639 Soal • 282 Kotoba</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Ruang PM</h1>
-      <p class="text-sm text-slate-600 mt-1">Pilih mode belajar untuk latihan dengan pembahasan, mode ujian untuk simulasi berbatas waktu, atau kotoba untuk menghafal kosakata.</p>
+      <h1 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Modul PM</h1>
+      <p id="page-desc" class="text-sm text-slate-600 mt-1">Pilih antara <strong>Ujian SSW PM</strong> atau <strong>Kotoba PM</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <a href="./belajar.html" class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 transition flex flex-col justify-between gap-5">
+    <!-- Step 1: 2 Kartu Utama -->
+    <section id="view-modules" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <button type="button" data-open="ssw" class="text-left bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-5">
         <div class="space-y-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">MODE BELAJAR</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Latihan + Penjelasan</h2>
-          <p class="text-sm text-slate-600">16 paket (639 soal) dengan furigana yang bisa dinyalakan/dimatikan, kunci jawaban, penjelasan bahasa Indonesia, kalkulator, dan fitur ulangi soal yang salah.</p>
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">UJIAN SSW • 16 PAKET</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Ujian SSW PM</h2>
+          <p class="text-sm text-slate-600">639 soal latihan &amp; simulasi ujian SSW Pengolahan Makanan lengkap dengan furigana dan kalkulator pecahan.</p>
         </div>
-        <div class="text-sm font-bold text-indigo-600">Buka Mode Belajar →</div>
-      </a>
+        <div class="text-sm font-bold text-indigo-600">Pilih Mode Belajar / Ujian →</div>
+      </button>
 
-      <a href="./ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
+      <button type="button" data-open="kotoba" class="text-left bg-white rounded-2xl border-2 border-teal-200 p-6 shadow-sm hover:border-teal-500 hover:shadow-md transition flex flex-col justify-between gap-5">
         <div class="space-y-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN</span>
-          <h2 class="text-xl font-extrabold">Simulasi Terkunci (80 Menit)</h2>
-          <p class="text-sm text-slate-300">Timer 80 menit tanpa kunci jawaban selama mengerjakan, layar penuh, kalkulator, dan pencatatan jika keluar tab.</p>
+          <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[11px] font-bold">KOTOBA • 282 KATA</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Kotoba PM</h2>
+          <p class="text-sm text-slate-600">282 kosakata (Bab 1–2, Bab 3, dan Final Modul) per sesi 40 soal, tabel kunci, dan sinkron progres per akun.</p>
         </div>
-        <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
-      </a>
+        <div class="text-sm font-bold text-teal-600">Pilih Mode Belajar / Ujian →</div>
+      </button>
+    </section>
 
-      <a href="./kotoba.html" class="bg-white rounded-2xl border-2 border-teal-200 p-6 shadow-sm hover:border-teal-500 transition flex flex-col justify-between gap-5">
-        <div class="space-y-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[11px] font-bold">LATIHAN KOTOBA</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Kotoba SSW PM</h2>
-          <p class="text-sm text-slate-600">282 kosakata (Bab 1–2, Bab 3, dan Final Modul) per sesi 40 soal, lengkap dengan tabel kunci dan pencarian kata.</p>
-        </div>
-        <div class="text-sm font-bold text-teal-600">Buka Latihan Kotoba →</div>
-      </a>
-    </div>
+    <!-- Step 2A: Sub-menu Ujian SSW PM -->
+    <section id="view-ssw" class="hidden space-y-4">
+      <button type="button" data-back class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">← Kembali ke Pilih Modul</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="./belajar.html" class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">MODE BELAJAR</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Latihan + Penjelasan</h2>
+            <p class="text-sm text-slate-600">16 paket (639 soal) dengan furigana, kunci jawaban langsung, pembahasan bahasa Indonesia, kalkulator pecahan, dan ulangi soal salah.</p>
+          </div>
+          <div class="text-sm font-bold text-indigo-600">Buka Mode Belajar →</div>
+        </a>
+
+        <a href="./ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN</span>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (80 Menit)</h2>
+            <p class="text-sm text-slate-300">Timer 80 menit tanpa kunci jawaban selama mengerjakan, layar penuh, kalkulator pecahan di bawah soal, dan pencatatan pindah tab.</p>
+          </div>
+          <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Step 2B: Sub-menu Kotoba PM -->
+    <section id="view-kotoba" class="hidden space-y-4">
+      <button type="button" data-back class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">← Kembali ke Pilih Modul</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="./kotoba.html?mode=instant" class="bg-white rounded-2xl border-2 border-teal-200 p-6 shadow-sm hover:border-teal-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[11px] font-bold">MODE BELAJAR</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Latihan Kotoba &amp; Tabel</h2>
+            <p class="text-sm text-slate-600">Koreksi jawaban langsung saat diklik, ulangi kata yang salah, dan buka tabel kunci semua 282 kosakata.</p>
+          </div>
+          <div class="text-sm font-bold text-teal-600">Buka Mode Belajar Kotoba →</div>
+        </a>
+
+        <a href="./kotoba.html?mode=exam" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-teal-400 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-bold">MODE UJIAN</span>
+            <h2 class="text-xl font-extrabold">Evaluasi Kotoba (Submit)</h2>
+            <p class="text-sm text-slate-300">Sesi 40 soal tanpa bocoran jawaban sampai submit. Skor tercatat ke Supabase &amp; Google Sheets (tab Rekap Nilai).</p>
+          </div>
+          <div class="text-sm font-bold text-teal-300">Buka Mode Ujian Kotoba →</div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -69,6 +109,33 @@
       if (s && s.role === 'admin') document.getElementById('btn-header-admin').classList.remove('hidden');
       renderCategoryDropdown('header-cat-dropdown', { basePath: '../../', activeId: 'pm' });
       renderUserMenu('header-user-menu', { basePath: '../../', session: s });
+
+      const views = {
+        modules: document.getElementById('view-modules'),
+        ssw: document.getElementById('view-ssw'),
+        kotoba: document.getElementById('view-kotoba')
+      };
+      const titleEl = document.getElementById('page-title');
+      const descEl = document.getElementById('page-desc');
+      function showView(name) {
+        Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
+        if (name === 'ssw') {
+          titleEl.textContent = 'Ujian SSW PM';
+          descEl.textContent = 'Pilih Mode Belajar untuk latihan dengan penjelasan atau Mode Ujian untuk simulasi 80 menit.';
+        } else if (name === 'kotoba') {
+          titleEl.textContent = 'Kotoba PM';
+          descEl.textContent = 'Pilih Mode Belajar untuk koreksi langsung & tabel kunci atau Mode Ujian (Submit) untuk rekap nilai.';
+        } else {
+          titleEl.textContent = 'Pilih Modul PM';
+          descEl.innerHTML = 'Pilih antara <strong>Ujian SSW PM</strong> atau <strong>Kotoba PM</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.';
+        }
+      }
+      document.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => showView(btn.dataset.open));
+      });
+      document.querySelectorAll('[data-back]').forEach(btn => {
+        btn.addEventListener('click', () => showView('modules'));
+      });
     }
   </script>
 </body>
