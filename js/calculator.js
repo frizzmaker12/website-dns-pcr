@@ -67,17 +67,24 @@
       ? 'bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-400/50'
       : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-500';
 
-    const btnPad = isInline && mountEl ? 'py-2' : 'py-2.5';
-    const panelCls = isInline && mountEl
-      ? `w-full rounded-2xl border shadow-sm overflow-hidden ${panelBg}`
+    const useInline = Boolean(isInline && mountEl);
+    const btnPad = useInline ? 'py-2' : 'py-2.5';
+    const panelCls = useInline
+      ? `hidden mt-2 w-full rounded-2xl border shadow-sm overflow-hidden ${panelBg}`
       : `hidden mb-2 w-72 rounded-2xl border shadow-2xl overflow-hidden ${panelBg}`;
-    const headerCls = `flex items-center justify-between px-3.5 py-2 border-b ${isDark ? 'border-slate-700 bg-slate-800/80' : 'border-slate-200 bg-slate-50'} ${isInline && mountEl ? '' : 'cursor-move'}`;
-    const closeBtnHtml = isInline && mountEl
-      ? ''
-      : `<button type="button" id="lpk-calc-close"
+    const headerCls = `flex items-center justify-between px-3.5 py-2 border-b ${isDark ? 'border-slate-700 bg-slate-800/80' : 'border-slate-200 bg-slate-50'} ${useInline ? '' : 'cursor-move'}`;
+    const closeBtnHtml = `<button type="button" id="lpk-calc-close"
             class="w-6 h-6 rounded-md text-sm font-bold flex items-center justify-center ${isDark ? 'text-slate-400 hover:bg-slate-700 hover:text-white' : 'text-slate-400 hover:bg-slate-200 hover:text-slate-700'}"
             title="Tutup (Esc)">×</button>`;
-    const fabHtml = isInline && mountEl
+    const inlineToggleHtml = useInline
+      ? `<div class="flex justify-start">
+        <button type="button" id="lpk-calc-toggle"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${isDark ? 'bg-slate-800 hover:bg-slate-700 text-indigo-300 border-slate-600' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'}">
+          <span>🧮</span><span id="lpk-calc-toggle-label">Buka Kalkulator</span>
+        </button>
+      </div>`
+      : '';
+    const fabHtml = useInline
       ? ''
       : `<!-- Tombol Mengambang -->
       <div class="flex justify-end">
@@ -88,6 +95,7 @@
       </div>`;
 
     root.innerHTML = `
+      ${inlineToggleHtml}
       <!-- Panel Kalkulator -->
       <div id="lpk-calc-panel" class="${panelCls}">
         <div id="lpk-calc-drag" class="${headerCls}">
@@ -186,11 +194,13 @@
       render();
     };
 
+    const toggleLabel = document.getElementById('lpk-calc-toggle-label');
     const toggle = (forceOpen) => {
       const willOpen = typeof forceOpen === 'boolean'
         ? forceOpen
         : panel.classList.contains('hidden');
       panel.classList.toggle('hidden', !willOpen);
+      if (toggleLabel) toggleLabel.textContent = willOpen ? 'Tutup Kalkulator' : 'Buka Kalkulator';
       if (willOpen) render();
     };
 
@@ -219,7 +229,7 @@
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const key = e.key;
-      if (key === 'Escape' && !(isInline && mountEl)) { toggle(false); return; }
+      if (key === 'Escape') { toggle(false); return; }
       if (key === 'Enter' || key === '=') { e.preventDefault(); handleKey('='); return; }
       if (key === 'Backspace') { e.preventDefault(); handleKey('BACK'); return; }
       if (key === 'c' || key === 'C') { handleKey('AC'); return; }

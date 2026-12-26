@@ -362,6 +362,27 @@ const LpkAuth = {
   async recordExamResult(entry) {
     const sb = getSupabase();
     const s = this.getSession();
+    if (this.isAdmin()) {
+      return {
+        ok: true,
+        skipped: true,
+        savedTo: 'admin_skip',
+        supabaseError: null,
+        sheetSynced: false,
+        sheetTab: null,
+        sheetError: null,
+        category: (entry && entry.category) || 'PM',
+        mode: (entry && entry.mode) || 'Ujian',
+        part: (entry && entry.part) || '-',
+        correct: Number(entry && entry.correct) || 0,
+        total: Number(entry && entry.total) || 0,
+        scorePct: Number(entry && entry.scorePct) || 0,
+        durationSec: Number(entry && entry.durationSec) || 0,
+        violations: Number(entry && entry.violations) || 0,
+        status: getScoreStatusLabel(entry && entry.scorePct),
+        finishedAt: (entry && entry.finishedAt) || new Date().toISOString()
+      };
+    }
     const localId = 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
     const rec = {
       id: localId,
@@ -483,6 +504,125 @@ const LpkAuth = {
       status: u.status || 'Aktif'
     }));
     return postToSheets({ action: 'sync_users', users: payloadUsers });
+  },
+  _getStudyStorageKey(categoryId) {
+    const s = this.getSession();
+    const userKey = (s && (s.id || s.email)) ? String(s.id || s.email).toLowerCase() : 'anon';
+    return `lpk_study_prog_v1:${userKey}:${String(categoryId || 'pm').toLowerCase()}`;
+  },
+  _readLocalStudyProgress(categoryId) {
+    try {
+      const raw = localStorage.getItem(this._getStudyStorageKey(categoryId));
+      const parsed = raw ? JSON.parse(raw) : {};
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  },
+  _writeLocalStudyProgress(categoryId, map) {
+    try {
+      localStorage.setItem(this._getStudyStorageKey(categoryId), JSON.stringify(map || {}));
+    } catch (e) {}
+  },
+  async fetchStudyProgress(categoryId) {
+    const cat = String(categoryId || 'pm').toLowerCase();
+    const merged = { ...this._readLocalStudyProgress(cat) };
+    const sb = getSupabase();
+    const s = this.getSession();
+    if (!sb || !s || !s.id) return merged;
+    try {
+      const { data, error } = await sb
+        .from('study_progress')
+        .select('packet_id, answers, wrong_keys, last_index, total_count, updated_at')
+        .eq('user_id', s.id)
+        .eq('category_id', cat);
+      if (error || !Array.isArray(data)) return merged;
+      data.forEach(row => {
+        const pid = String(row.packet_id);
+        const local = merged[pid];
+        const remoteTs = row.updated_at ? Date.parse(row.updated_at) : 0;
+        const localTs = local && local.updatedAt ? Date.parse(local.updatedAt) : 0;
+        if (!local || remoteTs >= localTs) {
+          merged[pid] = {
+            answers: (row.answers && typeof row.answers === 'object') ? row.answers : {},
+            wrongKeys: Array.isArray(row.wrong_keys) ? row.wrong_keys : [],
+            lastIndex: Number(row.last_index) || 0,
+            totalCount: Number(row.total_count) || 0,
+            updatedAt: row.updated_at || new Date().toISOString()
+          };
+        }
+      });
+      this._writeLocalStudyProgress(cat, merged);
+    } catch (e) { /* tabel belum dimigrasi */ }
+    return merged;
+  },
+  async saveStudyProgress(categoryId, packetId, payload = {}) {
+    if (this.isAdmin()) {
+      return { ok: true, skipped: true, savedTo: 'admin_skip' };
+    }
+    const cat = String(categoryId || 'pm').toLowerCase();
+    const pid = String(packetId);
+    const updatedAt = new Date().toISOString();
+    const entry = {
+      answers: (payload.answers && typeof payload.answers === 'object') ? payload.answers : {},
+      wrongKeys: Array.isArray(payload.wrongKeys) ? payload.wrongKeys : [],
+      lastIndex: Math.max(0, Number(payload.lastIndex) || 0),
+      totalCount: Math.max(0, Number(payload.totalCount) || 0),
+      updatedAt
+    };
+    const localMap = this._readLocalStudyProgress(cat);
+    localMap[pid] = entry;
+    this._writeLocalStudyProgress(cat, localMap);
+
+    const sb = getSupabase();
+    const s = this.getSession();
+    if (!sb || !s || !s.id) {
+      return { ok: true, savedTo: 'local', entry };
+    }
+    try {
+      const { error } = await sb
+        .from('study_progress')
+        .upsert({
+          user_id: s.id,
+          category_id: cat,
+          packet_id: pid,
+          answers: entry.answers,
+          wrong_keys: entry.wrongKeys,
+          last_index: entry.lastIndex,
+          total_count: entry.totalCount,
+          updated_at: updatedAt
+        }, { onConflict: 'user_id,category_id,packet_id' });
+      if (error) return { ok: false, savedTo: 'local', error: error.message, entry };
+      return { ok: true, savedTo: 'supabase', entry };
+    } catch (e) {
+      return { ok: false, savedTo: 'local', error: String(e && e.message ? e.message : e), entry };
+    }
+  },
+  async deleteStudyProgress(categoryId, packetId) {
+    if (this.isAdmin()) {
+      return { ok: true, skipped: true, savedTo: 'admin_skip' };
+    }
+    const cat = String(categoryId || 'pm').toLowerCase();
+    const pid = String(packetId);
+    const localMap = this._readLocalStudyProgress(cat);
+    delete localMap[pid];
+    this._writeLocalStudyProgress(cat, localMap);
+
+    const sb = getSupabase();
+    const s = this.getSession();
+    if (!sb || !s || !s.id) return { ok: true, savedTo: 'local' };
+    try {
+      const { error } = await sb
+        .from('study_progress')
+        .delete()
+        .eq('user_id', s.id)
+        .eq('category_id', cat)
+        .eq('packet_id', pid);
+      if (error) return { ok: false, savedTo: 'local', error: error.message };
+      return { ok: true, savedTo: 'supabase' };
+    } catch (e) {
+      return { ok: false, savedTo: 'local', error: String(e && e.message ? e.message : e) };
+    }
   },
   clearExamResults() {
     try { localStorage.setItem(LPK_RESULTS_KEY, '[]'); } catch (e) {}

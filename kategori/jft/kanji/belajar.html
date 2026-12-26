@@ -52,9 +52,11 @@
           <button id="btn-back-home" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Pilih Bagian</button>
           <span id="qz-title" class="text-sm font-bold text-slate-900"></span>
         </div>
-        <div class="flex items-center gap-3 text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span id="qz-prog" class="text-slate-600">1 / 50</span>
           <span id="qz-score" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Benar: 0</span>
+          <span id="qz-save-stat" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Tersimpan</span>
+          <button id="btn-reset-part" type="button" class="hidden px-2 py-0.5 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Reset</button>
         </div>
       </div>
 
@@ -125,9 +127,42 @@
     if (LpkAuth.requireLogin('../../../index.html')) {
       const $ = id => document.getElementById(id);
       const BATCH_SIZE = 50;
+      const CAT_ID = 'kanji-jft';
       let ALL = [];
       let PARTS = [];
+      let progMap = {};
+      let _saveTimer = null;
       let sessionQ = null; // { title, partId, qs, ans, idx, startedAt, isRetry }
+
+      function setSaveStatus(text, isErr = false) {
+        const el = $('qz-save-stat');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('hidden');
+        el.className = isErr
+          ? 'px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold'
+          : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold';
+      }
+
+      function persistPart(immediate = false) {
+        if (!sessionQ || !sessionQ.partId || sessionQ.isRetry) return;
+        const pid = sessionQ.partId;
+        const payload = {
+          answers: { ...sessionQ.ans },
+          wrongKeys: sessionQ.qs.filter(q => sessionQ.ans[q.id] !== undefined && sessionQ.ans[q.id] !== q.arti).map(q => String(q.id)),
+          lastIndex: sessionQ.idx,
+          totalCount: sessionQ.qs.length
+        };
+        progMap[pid] = { ...payload, updatedAt: new Date().toISOString() };
+        const run = () => {
+          LpkAuth.saveStudyProgress(CAT_ID, pid, payload).then(res => {
+            setSaveStatus(res && res.savedTo === 'admin_skip' ? 'Admin (tidak disimpan)' : (res && res.savedTo === 'supabase' ? 'Tersimpan' : 'Tersimpan lokal'), res && (res.ok === false || res.savedTo === 'admin_skip'));
+          });
+        };
+        if (_saveTimer) clearTimeout(_saveTimer);
+        if (immediate) run();
+        else _saveTimer = setTimeout(run, 300);
+      }
 
       function shuffle(arr) {
         const a = [...arr];
@@ -167,31 +202,48 @@
 
       function renderParts() {
         const grid = $('parts-grid');
-        grid.innerHTML = PARTS.map(p => `
+        grid.innerHTML = PARTS.map(p => {
+          const prog = progMap[p.id];
+          const ans = (prog && prog.answers) || {};
+          const answered = p.items.filter(it => ans[it.id] !== undefined).length;
+          const correct = p.items.filter(it => ans[it.id] === it.arti).length;
+          const done = answered >= p.items.length && p.items.length > 0;
+          const badge = answered === 0
+            ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold">${p.items.length} soal</span>`
+            : done
+              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">Selesai • ${correct}/${p.items.length}</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">${answered}/${p.items.length} • Benar ${correct}</span>`;
+          return `
           <button type="button" data-part="${p.id}"
             class="text-left bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-indigo-500 hover:shadow transition flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-slate-900">${p.title}</span>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${p.items.length} soal</span>
+              ${badge}
             </div>
             <div class="text-xs text-slate-500">Nomor ${p.start} – ${p.end}</div>
-          </button>
-        `).join('');
+          </button>`;
+        }).join('');
         grid.querySelectorAll('[data-part]').forEach(btn => {
           btn.onclick = () => {
             const p = PARTS.find(x => x.id === btn.dataset.part);
-            if (p) startQuiz(p.title, p.items, false);
+            if (!p) return;
+            const prog = progMap[p.id];
+            startQuiz(p.title, p.items, false, p.id, (prog && prog.answers) || {}, (prog && prog.lastIndex) || 0);
           };
         });
       }
 
-      function startQuiz(title, items, isRetry) {
-        const qs = shuffle(items).map(it => ({
+      function startQuiz(title, items, isRetry, partId = null, savedAns = {}, savedIdx = 0) {
+        const list = partId && !isRetry ? [...items] : shuffle(items);
+        const qs = list.map(it => ({
           ...it,
           options: buildOptions(it)
         }));
-        sessionQ = { title, qs, ans: {}, idx: 0, startedAt: Date.now(), isRetry };
+        const safeIdx = Math.max(0, Math.min(Number(savedIdx) || 0, Math.max(0, qs.length - 1)));
+        sessionQ = { title, partId, qs, ans: { ...(savedAns || {}) }, idx: safeIdx, startedAt: Date.now(), isRetry };
         $('qz-title').textContent = title;
+        $('btn-reset-part').classList.toggle('hidden', !partId || isRetry);
+        $('qz-save-stat').classList.add('hidden');
         showView('quiz');
         renderQuestion();
       }
@@ -223,6 +275,7 @@
           if (chosen === undefined) {
             b.onclick = () => {
               sessionQ.ans[q.id] = opt;
+              persistPart(true);
               renderQuestion();
             };
           }
@@ -264,19 +317,11 @@
           rw.classList.add('hidden');
         }
 
-        if (!sessionQ.isRetry) {
-          LpkAuth.recordExamResult({
-            category: 'KANJI-JFT',
-            mode: 'Belajar',
-            part: sessionQ.title,
-            correct: ok,
-            total,
-            scorePct: pct,
-            durationSec: Math.max(0, Math.round((Date.now() - sessionQ.startedAt) / 1000)),
-            violations: 0,
-            finishedAt: new Date().toISOString()
-          });
-          $('res-saved').textContent = 'Hasil latihan tercatat di Portal LPK.';
+        if (!sessionQ.isRetry && sessionQ.partId) {
+          persistPart(true);
+          $('res-saved').textContent = LpkAuth.isAdmin() ? 'Sesi admin: progres tidak disimpan.' : 'Progres belajar tersimpan di akunmu (tidak masuk ke rekap ujian Sheet).';
+        } else if (!sessionQ.isRetry) {
+          $('res-saved').textContent = 'Mode acak selesai.';
         } else {
           $('res-saved').textContent = 'Mode ulangi salah (tidak menambah log baru).';
         }
@@ -298,21 +343,42 @@
       $('tab-latihan').onclick = () => showView('home');
       $('tab-daftar').onclick = () => { showView('daftar'); renderDaftar($('inp-search').value); };
       $('inp-search').addEventListener('input', e => renderDaftar(e.target.value));
-      $('btn-back-home').onclick = () => showView('home');
-      $('btn-res-home').onclick = () => showView('home');
-      $('btn-res-restart').onclick = () => {
-        if (sessionQ) startQuiz(sessionQ.title, sessionQ.qs.map(({ options, ...r }) => r), false);
+      $('btn-back-home').onclick = () => { renderParts(); showView('home'); };
+      $('btn-res-home').onclick = () => { renderParts(); showView('home'); };
+      $('btn-reset-part').onclick = () => {
+        if (!sessionQ || !sessionQ.partId) return;
+        if (!confirm(`Reset semua progres ${sessionQ.title}?`)) return;
+        const pid = sessionQ.partId;
+        sessionQ.ans = {};
+        sessionQ.idx = 0;
+        delete progMap[pid];
+        LpkAuth.deleteStudyProgress(CAT_ID, pid);
+        setSaveStatus('Direset');
+        renderQuestion();
       };
-      $('btn-prev').onclick = () => { if (sessionQ && sessionQ.idx > 0) { sessionQ.idx--; renderQuestion(); } };
+      $('btn-res-restart').onclick = () => {
+        if (!sessionQ) return;
+        const rawItems = sessionQ.qs.map(({ options, ...r }) => r);
+        if (sessionQ.partId) {
+          delete progMap[sessionQ.partId];
+          LpkAuth.deleteStudyProgress(CAT_ID, sessionQ.partId);
+        }
+        startQuiz(sessionQ.title, rawItems, false, sessionQ.partId, {}, 0);
+      };
+      $('btn-prev').onclick = () => { if (sessionQ && sessionQ.idx > 0) { sessionQ.idx--; renderQuestion(); persistPart(false); } };
       $('btn-next').onclick = () => {
         if (!sessionQ) return;
-        if (sessionQ.idx < sessionQ.qs.length - 1) { sessionQ.idx++; renderQuestion(); }
+        if (sessionQ.idx < sessionQ.qs.length - 1) { sessionQ.idx++; renderQuestion(); persistPart(false); }
         else finishQuiz();
       };
       $('btn-random-40').onclick = () => startQuiz('Acak 40 Kanji', shuffle(ALL).slice(0, 40), false);
 
-      fetch('./data/kanji_jft.json').then(r => r.json()).then(data => {
+      Promise.all([
+        fetch('./data/kanji_jft.json').then(r => r.json()),
+        LpkAuth.fetchStudyProgress(CAT_ID).catch(() => ({}))
+      ]).then(([data, saved]) => {
         ALL = data;
+        progMap = saved || {};
         PARTS = [];
         for (let i = 0; i < ALL.length; i += BATCH_SIZE) {
           const slice = ALL.slice(i, i + BATCH_SIZE);

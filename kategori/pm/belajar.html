@@ -38,10 +38,16 @@
     </section>
 
     <section id="view-quiz" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between text-xs shadow-sm">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
         <button id="btn-back-list" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-600">← Daftar Paket</button>
-        <span id="q-counter" class="font-bold tabular-nums">1 / 40</span>
-        <button id="btn-grid" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
+        <div class="flex items-center gap-2">
+          <span id="q-counter" class="font-bold tabular-nums">1 / 40</span>
+          <span id="q-save-stat" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Tersimpan</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-reset-pkt" class="hidden px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Reset</button>
+          <button id="btn-grid" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
+        </div>
       </div>
       <div id="nav-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
       <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
@@ -75,31 +81,88 @@
     if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
     const $ = id => document.getElementById(id);
     const W_KEY = 'pm_belajar_wrong_v1';
+    const CAT_ID = 'pm';
     let SETS = [], ALL_Q = [], session = null, furi = true;
+    let progMap = {};
     let wrongSet = new Set();
+    let _saveTimer = null;
     try { wrongSet = new Set(JSON.parse(localStorage.getItem(W_KEY) || '[]')); } catch (e) {}
-    const saveWrong = () => { try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {} };
+
+    function setSaveStatus(text, isErr = false) {
+      const el = $('q-save-stat');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+      el.className = isErr
+        ? 'px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold'
+        : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold';
+    }
+
+    const saveWrong = () => {
+      if (LpkAuth.isAdmin()) return;
+      const list = [...wrongSet];
+      try { localStorage.setItem(W_KEY, JSON.stringify(list)); } catch (e) {}
+      LpkAuth.saveStudyProgress(CAT_ID, '__wrong__', { answers: {}, wrongKeys: list, lastIndex: 0, totalCount: list.length });
+    };
+
+    function persistSession(immediate = false) {
+      if (!session || !session.packetId) return;
+      const pid = session.packetId;
+      const payload = {
+        answers: { ...session.ans },
+        wrongKeys: [],
+        lastIndex: session.i,
+        totalCount: session.qs.length
+      };
+      progMap[pid] = { ...payload, updatedAt: new Date().toISOString() };
+      const run = () => {
+        LpkAuth.saveStudyProgress(CAT_ID, pid, payload).then(res => {
+          setSaveStatus(res && res.savedTo === 'admin_skip' ? 'Admin (tidak disimpan)' : (res && res.savedTo === 'supabase' ? 'Tersimpan' : 'Tersimpan lokal'), res && (res.ok === false || res.savedTo === 'admin_skip'));
+        });
+      };
+      if (_saveTimer) clearTimeout(_saveTimer);
+      if (immediate) run();
+      else _saveTimer = setTimeout(run, 300);
+    }
 
     function show(v) {
       ['home', 'quiz', 'search'].forEach(k => $('view-' + k).classList.toggle('hidden', k !== v));
+    }
+    function getPacketStats(s) {
+      const pid = `paket-${s.id}`;
+      const prog = progMap[pid];
+      const ans = (prog && prog.answers) || {};
+      const answered = s.questions.filter(q => ans[`${s.id}-${q.num}`] !== undefined).length;
+      const correct = s.questions.filter(q => ans[`${s.id}-${q.num}`] === q.answer).length;
+      return { pid, ans, answered, correct, lastIndex: (prog && prog.lastIndex) || 0 };
     }
     function renderHome() {
       $('w-cnt').textContent = wrongSet.size;
       $('btn-wrong').disabled = wrongSet.size === 0;
       const g = $('packets-grid'); g.innerHTML = '';
       SETS.forEach(s => {
+        const st = getPacketStats(s);
+        const done = st.answered >= s.total && s.total > 0;
+        const badge = st.answered === 0
+          ? `<span class="text-[11px] font-semibold text-slate-400">Belum mulai</span>`
+          : done
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">Selesai • Benar ${st.correct}/${s.total}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">${st.answered}/${s.total} • Benar ${st.correct}</span>`;
         const b = document.createElement('button');
-        b.className = 'text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 transition';
-        b.innerHTML = `<div class="text-sm font-bold text-slate-900">Paket ${s.id}</div><div class="text-xs text-slate-500 mt-0.5">${s.total} soal</div>`;
-        b.onclick = () => start(s.title, s.questions.map(q => ({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));
+        b.className = 'text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 transition space-y-1';
+        b.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-sm font-bold text-slate-900">Paket ${s.id}</span>${badge}</div><div class="text-xs text-slate-500">${s.total} soal</div>`;
+        b.onclick = () => start(s.title, s.questions.map(q => ({ ...q, setId: s.id, key: `${s.id}-${q.num}` })), st.pid, st.ans, st.lastIndex);
         g.appendChild(b);
       });
       show('home');
     }
-    function start(title, qs) {
-      session = { title, qs, ans: {}, i: 0 };
+    function start(title, qs, packetId = null, savedAns = {}, savedIdx = 0) {
+      const safeIdx = Math.max(0, Math.min(Number(savedIdx) || 0, Math.max(0, qs.length - 1)));
+      session = { title, qs, ans: { ...(savedAns || {}) }, i: safeIdx, packetId };
       $('hdr-title').textContent = title;
       $('nav-panel').classList.add('hidden');
+      $('btn-reset-pkt').classList.toggle('hidden', !packetId);
+      $('q-save-stat').classList.add('hidden');
       renderQ(); show('quiz');
     }
     function renderGrid() {
@@ -111,7 +174,7 @@
         if (idx === session.i) cls = 'bg-indigo-600 text-white font-bold';
         const b = document.createElement('button');
         b.className = `h-8 rounded text-xs tabular-nums ${cls}`; b.textContent = idx + 1;
-        b.onclick = () => { session.i = idx; renderQ(); };
+        b.onclick = () => { session.i = idx; renderQ(); persistSession(false); };
         p.appendChild(b);
       });
     }
@@ -141,7 +204,7 @@
         b.onclick = () => {
           session.ans[q.key] = o.label;
           if (o.label === q.answer) wrongSet.delete(q.key); else wrongSet.add(q.key);
-          saveWrong(); renderQ();
+          saveWrong(); persistSession(true); renderQ();
         };
         opts.appendChild(b);
       });
@@ -161,8 +224,19 @@
     $('btn-furi').onclick = () => { furi = !furi; document.body.classList.toggle('hide-furigana', !furi); $('btn-furi').textContent = `Furigana: ${furi ? 'ON' : 'OFF'}`; };
     $('btn-back-list').onclick = renderHome;
     $('btn-grid').onclick = () => { $('nav-panel').classList.toggle('hidden'); if (!$('nav-panel').classList.contains('hidden')) renderGrid(); };
-    $('btn-prev').onclick = () => { if (session.i > 0) { session.i--; renderQ(); } };
-    $('btn-next').onclick = () => { if (session.i < session.qs.length - 1) { session.i++; renderQ(); } };
+    $('btn-reset-pkt').onclick = () => {
+      if (!session || !session.packetId) return;
+      if (!confirm(`Reset semua progres ${session.title}?`)) return;
+      const pid = session.packetId;
+      session.ans = {};
+      session.i = 0;
+      delete progMap[pid];
+      LpkAuth.deleteStudyProgress(CAT_ID, pid);
+      setSaveStatus('Direset');
+      renderQ();
+    };
+    $('btn-prev').onclick = () => { if (session.i > 0) { session.i--; renderQ(); persistSession(false); } };
+    $('btn-next').onclick = () => { if (session.i < session.qs.length - 1) { session.i++; renderQ(); persistSession(false); } };
     $('btn-rand').onclick = () => start('Acak 40 Soal', [...ALL_Q].sort(() => Math.random() - 0.5).slice(0, 40));
     $('btn-wrong').onclick = () => start('Ulangi Salah', ALL_Q.filter(q => wrongSet.has(q.key)));
     $('btn-open-search').onclick = () => { show('search'); $('s-inp').focus(); };
@@ -177,8 +251,16 @@
       });
     };
 
-    fetch('./data/pm_questions.json').then(r => r.json()).then(d => {
+    Promise.all([
+      fetch('./data/pm_questions.json').then(r => r.json()),
+      LpkAuth.fetchStudyProgress(CAT_ID).catch(() => ({}))
+    ]).then(([d, saved]) => {
       SETS = d;
+      progMap = saved || {};
+      if (progMap['__wrong__'] && Array.isArray(progMap['__wrong__'].wrongKeys)) {
+        progMap['__wrong__'].wrongKeys.forEach(k => wrongSet.add(k));
+        try { localStorage.setItem(W_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
+      }
       SETS.forEach(s => s.questions.forEach(q => ALL_Q.push({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));
       $('loading').classList.add('hidden');
       renderHome();

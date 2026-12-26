@@ -144,7 +144,10 @@
             finishedAt: new Date().toISOString()
           });
           const sheetLive = LpkAuth.isSheetsSyncEnabled && LpkAuth.isSheetsSyncEnabled();
-          if (res.savedTo === 'supabase' && res.sheetSynced) {
+          if (res.savedTo === 'admin_skip') {
+            statusEl.textContent = 'Sesi admin: hasil ujian tidak disimpan (hanya mode pantau).';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 inline-block';
+          } else if (res.savedTo === 'supabase' && res.sheetSynced) {
             statusEl.textContent = `Tersimpan ke Supabase & Google Sheets (${res.sheetTab || 'Rekap Ujian PM'}).`;
             statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
           } else if (res.savedTo === 'supabase' && sheetLive && !res.sheetSynced) {
