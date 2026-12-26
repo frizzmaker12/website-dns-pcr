@@ -46,6 +46,7 @@
         <div id="ex-prompt" class="jp-text text-base sm:text-lg font-medium text-slate-900 mb-4"></div>
         <div id="ex-imgs" class="hidden mb-4 flex flex-wrap gap-3 justify-center"></div>
         <div id="ex-opts" class="space-y-2.5"></div>
+        <div id="ex-calc" class="mt-5 pt-4 border-t border-slate-200"></div>
       </article>
       <div class="flex justify-between gap-3">
         <button id="btn-prev" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
@@ -206,6 +207,6 @@
     });
   </script>
   <script src="../../js/calculator.js"></script>
-  <script>initLpkCalculator({ theme: "dark" });</script>
+  <script>initLpkCalculator({ theme: "light", inline: true, mount: "#ex-calc" });</script>
 </body>
 </html>
