@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Kotoba SSW PM — Bab 1–2, Bab 3 & Final (Per 40 Soal)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+    }
+    .font-jp {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    }
+    .form-accent {
+      border-top: 8px solid #0d9488;
+    }
+    .option-card {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-card:hover:not(.locked) {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .option-selected {
+      background-color: #f0fdfa;
+      border-color: #0d9488;
+    }
+    .option-correct {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46;
+    }
+    .option-wrong {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b;
+    }
+    .part-card {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 shrink-0">← PM</a>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-xs shrink-0">PM</span>
+        <div class="min-w-0 flex-1">
+          <h1 id="header-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Kotoba SSW PM — Bab 1–2</h1>
+          <p id="header-progress-text" class="text-xs text-slate-500 whitespace-nowrap">0 / 40 terjawab (0%)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-view-toggle" type="button" class="flex-1 sm:flex-none text-xs font-medium px-2.5 py-1.5 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 whitespace-nowrap transition">
+          Tabel Kunci
+        </button>
+        <button id="btn-mode-toggle" type="button" class="flex-1 sm:flex-none text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap transition">
+          Mode: Ujian
+        </button>
+        <button id="btn-shuffle" type="button" class="flex-1 sm:flex-none text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 whitespace-nowrap transition">
+          Acak
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-100">
+      <div id="progress-bar" class="h-1 bg-teal-600 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-5">
+
+    <!-- Logged-in User Session Bar -->
+    <div id="user-session-bar" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="user-session-label" class="text-xs sm:text-sm font-semibold text-slate-800 truncate"></span>
+        <span id="sync-status-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full border bg-slate-50 text-slate-600 border-slate-200">Lokal saja</span>
+      </div>
+      <button id="btn-logout" type="button" class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1 rounded-lg transition">
+        Keluar
+      </button>
+    </div>
+
+
+    <!-- Overview Card -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 form-accent p-5 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span id="overview-badge" class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-2">SSW Pengolahan Makanan • 282 Kosakata</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Latihan Kotoba SSW PM</h2>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Kumpulan latihan kosakata pilihan ganda untuk persiapan ujian <strong class="text-slate-800">SSW Pengolahan Makanan</strong> (Inshoukuryouhin). Materi dibagi per bagian (<strong class="text-slate-800">Bab 1–2</strong>, <strong class="text-slate-800">Bab 3</strong>, dan <strong class="text-slate-800">Final Modul 2024.1</strong>) dengan maksimal 40 soal per sesi agar lebih fokus dipelajari.
+          </p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Bagian Selesai</p>
+          <p id="overall-stats" class="text-lg font-bold text-teal-700">0 / 8 selesai</p>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+        <div>
+          <label for="participant-name" class="block text-xs font-medium text-slate-600 mb-1">Nama Peserta (opsional)</label>
+          <input id="participant-name" type="text" placeholder="Masukkan nama kamu..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+        </div>
+        <p id="mode-hint" class="text-xs text-slate-500 sm:text-right">
+          Mode Ujian: jawab dulu, skor muncul setelah klik <strong>Kirim Jawaban</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Part Selector -->
+    <section aria-label="Pilih bagian kotoba" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-cat="all" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Semua</button>
+          <button type="button" data-cat="b12" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Bab 1–2</button>
+          <button type="button" data-cat="b3" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Bab 3</button>
+          <button type="button" data-cat="fin" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Final Modul</button>
+        </div>
+        <span class="text-xs text-slate-500">Klik <strong>Tabel Kunci</strong> untuk lihat versi PDF yang sudah terisi</span>
+      </div>
+      <div id="parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </section>
+
+    <!-- Active Part Banner -->
+    <section id="active-part-banner" class="bg-white rounded-xl shadow-sm border border-slate-200 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="active-part-jp" class="text-xs font-bold px-2.5 py-1 rounded-md border shrink-0"></span>
+        <div class="min-w-0">
+          <h3 id="active-part-label" class="text-base font-bold text-slate-900 truncate"></h3>
+          <p id="active-part-desc" class="text-xs text-slate-500 truncate"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-prev-part" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">← Sebelumnya</button>
+        <button id="btn-next-part" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- Result Panel -->
+    <section id="result-panel" class="hidden bg-white rounded-xl shadow-sm border border-teal-200 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p id="result-kicker" class="text-xs font-semibold uppercase tracking-wider text-teal-700">Hasil Bagian</p>
+          <h3 id="result-title" class="text-2xl font-bold text-slate-900 mt-0.5">Skor: 0 / 40 (0%)</h3>
+          <p id="result-subtitle" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white transition">
+            Ulangi yang Salah
+          </button>
+          <button id="btn-copy-result" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+            Salin Hasil
+          </button>
+          <button id="btn-reset-top" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-teal-600 hover:bg-teal-700 text-white transition">
+            Mulai Ulang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <div id="quiz-container" class="space-y-4"></div>
+
+    <!-- Answer Key Table View (Hidden by default) -->
+    <section id="key-table-section" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <h4 id="key-table-title" class="text-sm font-bold text-slate-800">Daftar Kotoba &amp; Arti</h4>
+        <input id="key-search" type="text" placeholder="Cari kata / arti..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-2.5 w-12">No</th>
+              <th class="px-4 py-2.5">Kotoba (日本語)</th>
+              <th class="px-4 py-2.5">Arti (Bahasa Indonesia)</th>
+            </tr>
+          </thead>
+          <tbody id="key-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <div id="quiz-footer-bar" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-sm text-slate-600">
+        Bagian aktif terjawab: <strong id="footer-answered" class="text-slate-900">0</strong> dari <strong id="footer-total" class="text-slate-900">40</strong> soal
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+        <button id="btn-reset" type="button" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          Reset Bagian Ini
+        </button>
+        <button id="btn-submit" type="button" class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
+          Kirim Jawaban
+        </button>
+      </div>
+    </div>
+
+    <!-- Copy Bank for Google Forms -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-800">Salin Bank Soal ke Google Forms</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Ekspor bagian aktif atau seluruh 282 kotoba beserta pilihan ganda &amp; kunci jawaban.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button id="btn-copy-part" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 transition">
+          Salin Bagian Ini
+        </button>
+        <button id="btn-copy-bank" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
+          Salin Semua (282)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg toast-enter"></div>
+
+  <script>
+    const PARTS_META = [{"id": "b12_1", "cat": "b12", "label": "Bab 1–2 — Bag. 1", "jp": "1–2 1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b12_2", "cat": "b12", "label": "Bab 1–2 — Bag. 2", "jp": "1–2 2", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b12_3", "cat": "b12", "label": "Bab 1–2 — Bag. 3", "jp": "1–2 3", "desc": "28 soal kosakata SSW PM", "count": 28}, {"id": "b3_1", "cat": "b3", "label": "Bab 3 — Bag. 1", "jp": "3章 1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b3_2", "cat": "b3", "label": "Bab 3 — Bag. 2", "jp": "3章 2", "desc": "26 soal kosakata SSW PM", "count": 26}, {"id": "fin_1", "cat": "fin", "label": "Final Modul — Bag. 1", "jp": "総復習 1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "fin_2", "cat": "fin", "label": "Final Modul — Bag. 2", "jp": "総復習 2", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "fin_3", "cat": "fin", "label": "Final Modul — Bag. 3", "jp": "総復習 3", "desc": "28 soal kosakata SSW PM", "count": 28}];
+    const RAW_BANK = {"b12_1": [["いんしょくりょうひんせいぞうぎょう", "Industri pengolahan makanan dan minuman", ["Industri pengolahan makanan dan minuman", "Menghilangkan / menyingkirkan", "Pembuatan / produksi makanan", "Bahan pembunuh kuman / disinfektan"]], ["ぎのう", "Keterampilan / skill", ["Keterampilan / skill", "Reaksi alergi", "Bersifat dasar / mendasar", "Alat / perkakas"]], ["しょくひんえいせい", "Kebersihan / sanitasi makanan", ["Kebersihan / sanitasi makanan", "Keselamatan dan kesehatan", "Bahan kimia / obat kimia", "Keselamatan kerja"]], ["ろうどうあんぜん", "Keselamatan kerja", ["Keselamatan kerja", "Bahan kimia / obat kimia", "Mengandung / mencakup", "Keterampilan / skill"]], ["さぎょうてじゅんしょ", "Prosedur kerja / SOP", ["Prosedur kerja / SOP", "Aktivitas / kegiatan", "Umum / berlaku bersama", "Penyebab"]], ["まもります", "Mematuhi / menjaga", ["Mematuhi / menjaga", "Kondisi penyimpanan", "Bersifat dasar / mendasar", "Area kerja / tempat kerja"]], ["あんぜんとけんこう", "Keselamatan dan kesehatan", ["Keselamatan dan kesehatan", "Faktor bahaya fisik", "Bahan baku alergen wajib (spesifik)", "Nutrisi / zat gizi"]], ["きほんてきな", "Bersifat dasar / mendasar", ["Bersifat dasar / mendasar", "Deterjen / cairan pembersih", "Manajemen kebersihan umum", "Faktor bahaya biologis"]], ["いっぱんえいせいかんり", "Manajemen kebersihan umum", ["Manajemen kebersihan umum", "Bersifat dasar / mendasar", "Peralatan / mesin produksi", "Aktivitas / kegiatan"]], ["しせつ", "Fasilitas / gedung", ["Fasilitas / gedung", "Bahan kimia / obat kimia", "Parasit", "Faktor bahaya (hazard)"]], ["せつび", "Peralatan / mesin produksi", ["Peralatan / mesin produksi", "Area kerja / tempat kerja", "Mencantumkan label / menampilkan", "Kadar air / kelembapan"]], ["きぐ・どうぐ", "Alat / perkakas", ["Alat / perkakas", "Keterampilan / skill", "Faktor bahaya biologis", "Bersifat dasar / mendasar"]], ["さぎょうしゃ", "Pekerja / operator", ["Pekerja / operator", "Parasit", "Area kerja / tempat kerja", "Faktor bahaya kimia"]], ["げんざいりょう", "Bahan baku", ["Bahan baku", "Nutrisi / zat gizi", "Reaksi alergi", "Kondisi penyimpanan"]], ["きがいよういん", "Faktor bahaya (hazard)", ["Faktor bahaya (hazard)", "Faktor bahaya kimia", "Pekerja / operator", "Keterampilan / skill"]], ["かつどう", "Aktivitas / kegiatan", ["Aktivitas / kegiatan", "Area kerja / tempat kerja", "Keselamatan kerja", "Kebersihan / sanitasi makanan"]], ["きょうつうする", "Umum / berlaku bersama", ["Umum / berlaku bersama", "Benda keras", "Faktor bahaya fisik", "Aktivitas / kegiatan"]], ["さぎょうじょう", "Area kerja / tempat kerja", ["Area kerja / tempat kerja", "Pembuatan / produksi makanan", "Mencantumkan label / menampilkan", "Prosedur kerja / SOP"]], ["ふくむ", "Mengandung / mencakup", ["Mengandung / mencakup", "Alat / perkakas", "Deterjen / cairan pembersih", "Bahan kimia / obat kimia"]], ["しょくひんせいぞう", "Pembuatan / produksi makanan", ["Pembuatan / produksi makanan", "Fasilitas / gedung", "Prosedur kerja / SOP", "Pekerja / operator"]], ["かがくてききがいよういん", "Faktor bahaya kimia", ["Faktor bahaya kimia", "Nutrisi / zat gizi", "Faktor bahaya fisik", "Area kerja / tempat kerja"]], ["ぶつりてききがいよういん", "Faktor bahaya fisik", ["Faktor bahaya fisik", "Alat / perkakas", "Peralatan / mesin produksi", "Mematuhi / menjaga"]], ["せいぶつてききがいよういん", "Faktor bahaya biologis", ["Faktor bahaya biologis", "Faktor bahaya kimia", "Keselamatan kerja", "Mengandung / mencakup"]], ["かたいもの", "Benda keras", ["Benda keras", "Faktor bahaya biologis", "Kondisi penyimpanan", "Kadar air / kelembapan"]], ["やくざい", "Bahan kimia / obat kimia", ["Bahan kimia / obat kimia", "Menghilangkan / menyingkirkan", "Bahan baku alergen wajib (spesifik)", "Pekerja / operator"]], ["さっきんざい", "Bahan pembunuh kuman / disinfektan", ["Bahan pembunuh kuman / disinfektan", "Faktor bahaya (hazard)", "Bahan baku alergen wajib (spesifik)", "Area kerja / tempat kerja"]], ["せんじょうざい", "Deterjen / cairan pembersih", ["Deterjen / cairan pembersih", "Bahan pembunuh kuman / disinfektan", "Keselamatan dan kesehatan", "Kondisi penyimpanan"]], ["アレルギーはんのう", "Reaksi alergi", ["Reaksi alergi", "Bakteri", "Faktor bahaya kimia", "Bersifat dasar / mendasar"]], ["げんいん", "Penyebab", ["Penyebab", "Keterampilan / skill", "Kondisi penyimpanan", "Aktivitas / kegiatan"]], ["とくていげんざいりょう", "Bahan baku alergen wajib (spesifik)", ["Bahan baku alergen wajib (spesifik)", "Deterjen / cairan pembersih", "Kebersihan / sanitasi makanan", "Tidak memperbanyak / mencegah pertumbuhan"]], ["ひょうじする", "Mencantumkan label / menampilkan", ["Mencantumkan label / menampilkan", "Bersifat dasar / mendasar", "Bahan pembunuh kuman / disinfektan", "Mengandung / mencakup"]], ["ほぞんじょうたい", "Kondisi penyimpanan", ["Kondisi penyimpanan", "Faktor bahaya kimia", "Nutrisi / zat gizi", "Bersifat dasar / mendasar"]], ["とりのぞく", "Menghilangkan / menyingkirkan", ["Menghilangkan / menyingkirkan", "Faktor bahaya (hazard)", "Mematuhi / menjaga", "Prosedur kerja / SOP"]], ["きせいちゅう", "Parasit", ["Parasit", "Bakteri", "Mematuhi / menjaga", "Kondisi penyimpanan"]], ["さいきん", "Bakteri", ["Bakteri", "Mematuhi / menjaga", "Kondisi penyimpanan", "Fasilitas / gedung"]], ["しょくちゅうどくきん", "Bakteri penyebab keracunan makanan", ["Bakteri penyebab keracunan makanan", "Pembuatan / produksi makanan", "Menghilangkan / menyingkirkan", "Keselamatan dan kesehatan"]], ["がほう", "Spora", ["Spora", "Benda keras", "Penyebab", "Bakteri"]], ["ふやさない", "Tidak memperbanyak / mencegah pertumbuhan", ["Tidak memperbanyak / mencegah pertumbuhan", "Industri pengolahan makanan dan minuman", "Mencantumkan label / menampilkan", "Bakteri penyebab keracunan makanan"]], ["すいぶん", "Kadar air / kelembapan", ["Kadar air / kelembapan", "Faktor bahaya biologis", "Faktor bahaya fisik", "Deterjen / cairan pembersih"]], ["えいよう", "Nutrisi / zat gizi", ["Nutrisi / zat gizi", "Bahan baku", "Kebersihan / sanitasi makanan", "Umum / berlaku bersama"]]], "b12_2": [["ていおん", "Suhu rendah", ["Suhu rendah", "Kualitas / mutu", "Berpindah tempat", "Prinsip"]], ["しつおん", "Suhu ruangan", ["Suhu ruangan", "Celemek (apron)", "Membilas dengan air", "Debu"]], ["のうど", "Konsentrasi / kadar", ["Konsentrasi / kadar", "Undang-undang sanitasi makanan", "Mensterilkan / membunuh kuman", "Penyimpanan bahan baku"]], ["冷やす（ひやす）", "Mendinginkan", ["Mendinginkan", "Jangka waktu / periode", "Pencairan di kulkas", "Pencairan alami"]], ["ふせぎます", "Mencegah", ["Mencegah", "Membilas dengan air", "Menyentuh", "Jenis bahan baku"]], ["こうさおせん", "Kontaminasi silang", ["Kontaminasi silang", "Pencairan alami", "Pemeriksaan penerimaan barang", "Pengemasan (packaging)"]], ["もりつけ", "Penyajian / penataan makanan", ["Penyajian / penataan makanan", "Penanggung jawab", "Cairan disinfektan / antiseptik", "Saluran pembuangan air"]], ["ほうそう", "Pengemasan (packaging)", ["Pengemasan (packaging)", "Memanaskan", "Mengenakan / memakai (seragam/APD)", "Pencairan bahan beku (thawing)"]], ["じゅんせいけつさぎょうくいき", "Zona kerja semi-bersih", ["Zona kerja semi-bersih", "Pengemasan (packaging)", "Konsentrasi / kadar", "Jenis bahan baku"]], ["はいすいこう", "Saluran pembuangan air", ["Saluran pembuangan air", "Jenis bahan baku", "Suhu ruangan", "Mensterilkan / membunuh kuman"]], ["せきにんしゃ", "Penanggung jawab", ["Penanggung jawab", "Celemek (apron)", "Pencairan di kulkas", "Parfum"]], ["ちゃくようします", "Mengenakan / memakai (seragam/APD)", ["Mengenakan / memakai (seragam/APD)", "Pencairan bahan beku (thawing)", "Penyajian / penataan makanan", "Dokumen pemesanan / PO"]], ["触れる（ふれる）", "Menyentuh", ["Menyentuh", "Air mengalir", "Suhu rendah", "Mencegah"]], ["エプロン", "Celemek (apron)", ["Celemek (apron)", "Zona kerja semi-bersih", "Pengemasan (packaging)", "Membilas dengan air"]], ["ほこり", "Debu", ["Debu", "Suhu ruangan", "Kualitas / mutu", "Parfum"]], ["くぶんえいせいかんり", "Manajemen kebersihan terpisah (zonasi)", ["Manajemen kebersihan terpisah (zonasi)", "Mengenakan / memakai (seragam/APD)", "Pencairan bahan beku (thawing)", "Pengolahan awal / persiapan bahan"]], ["防止する（ぼうしする）", "Mencegah", ["Mencegah", "Mengeringkan tangan", "Celemek (apron)", "Memanaskan"]], ["げんそく", "Prinsip", ["Prinsip", "Mengganti / menukar", "Celemek (apron)", "Memanaskan"]], ["かねつする", "Memanaskan", ["Memanaskan", "Pencairan alami", "Mengeringkan tangan", "Membilas dengan air"]], ["さっきんする", "Mensterilkan / membunuh kuman", ["Mensterilkan / membunuh kuman", "Pencairan dengan air mengalir", "Jangka waktu / periode", "Pengemasan (packaging)"]], ["いどうします", "Berpindah tempat", ["Berpindah tempat", "Mendinginkan", "Suhu rendah", "Prinsip"]], ["りゅうすい", "Air mengalir", ["Air mengalir", "Parfum", "Dokumen pemesanan / PO", "Berpindah tempat"]], ["あらいながす", "Membilas dengan air", ["Membilas dengan air", "Suhu ruangan", "Air mengalir", "Penyimpanan bahan baku"]], ["手をかわかす", "Mengeringkan tangan", ["Mengeringkan tangan", "Memanaskan", "Pengemasan (packaging)", "Mendinginkan"]], ["しょうどくえき", "Cairan disinfektan / antiseptik", ["Cairan disinfektan / antiseptik", "Mengganti / menukar", "Dokumen pemesanan / PO", "Penyimpanan bahan baku"]], ["こうかんする", "Mengganti / menukar", ["Mengganti / menukar", "Penyajian / penataan makanan", "Zona kerja semi-bersih", "Celemek (apron)"]], ["品質（ひんしつ）", "Kualitas / mutu", ["Kualitas / mutu", "Mendinginkan", "Jangka waktu / periode", "Dokumen pemesanan / PO"]], ["こうすい", "Parfum", ["Parfum", "Berpindah tempat", "Pencairan alami", "Menyentuh"]], ["うけいれけんさ", "Pemeriksaan penerimaan barang", ["Pemeriksaan penerimaan barang", "Pencairan dengan air mengalir", "Pencairan di kulkas", "Pencairan bahan beku (thawing)"]], ["ちゅうもんしたしょるい", "Dokumen pemesanan / PO", ["Dokumen pemesanan / PO", "Jenis bahan baku", "Memanaskan", "Air mengalir"]], ["げんざいりょうのほかん", "Penyimpanan bahan baku", ["Penyimpanan bahan baku", "Jangka waktu / periode", "Jenis bahan baku", "Pencairan dengan air mengalir"]], ["げんざいりょうのしゅるい", "Jenis bahan baku", ["Jenis bahan baku", "Mencegah", "Kualitas / mutu", "Saluran pembuangan air"]], ["しょくひんえいせいほう", "Undang-undang sanitasi makanan", ["Undang-undang sanitasi makanan", "Mengenakan / memakai (seragam/APD)", "Pengolahan awal / persiapan bahan", "Kontaminasi silang"]], ["期間（きかん）", "Jangka waktu / periode", ["Jangka waktu / periode", "Mensterilkan / membunuh kuman", "Penyimpanan bahan baku", "Zona kerja semi-bersih"]], ["かのうせいが高い", "Kemungkinan besar / berisiko tinggi", ["Kemungkinan besar / berisiko tinggi", "Undang-undang sanitasi makanan", "Mengenakan / memakai (seragam/APD)", "Manajemen kebersihan terpisah (zonasi)"]], ["下処理（したしょり）", "Pengolahan awal / persiapan bahan", ["Pengolahan awal / persiapan bahan", "Manajemen kebersihan terpisah (zonasi)", "Dokumen pemesanan / PO", "Pengemasan (packaging)"]], ["解凍（かいとう）", "Pencairan bahan beku (thawing)", ["Pencairan bahan beku (thawing)", "Pengolahan awal / persiapan bahan", "Pemeriksaan penerimaan barang", "Mengganti / menukar"]], ["しぜんかいとう", "Pencairan alami", ["Pencairan alami", "Mencegah", "Penanggung jawab", "Jangka waktu / periode"]], ["れいぞうこかいとう", "Pencairan di kulkas", ["Pencairan di kulkas", "Pencairan dengan air mengalir", "Pencairan alami", "Penyajian / penataan makanan"]], ["りゅうすいかいとう", "Pencairan dengan air mengalir", ["Pencairan dengan air mengalir", "Pencairan bahan beku (thawing)", "Jangka waktu / periode", "Penyimpanan bahan baku"]]], "b12_3": [["汁（ドリップ）", "Cairan lelehan (drip)", ["Cairan lelehan (drip)", "Pemantauan (monitoring)", "Sistem / mekanisme khusus", "Tercampur / masuk (benda asing)"]], ["トレー", "Nampan / baki (tray)", ["Nampan / baki (tray)", "Konsentrasi dan waktu", "Menyimpang dari standar", "Pemantauan (monitoring)"]], ["せんべつ、ぶんべつ、さいだん", "Penyortiran, pemilahan, dan pemotongan", ["Penyortiran, pemilahan, dan pemotongan", "Dikirim / didistribusikan keluar", "Kontaminasi / masuknya benda asing", "Mendinginkan (pendinginan)"]], ["部分（ぶぶん）", "Bagian", ["Bagian", "Natrium / sodium", "Mencatat", "Metode verifikasi"]], ["Xせんいぶつけんしゅつき", "Alat deteksi benda asing sinar-X", ["Alat deteksi benda asing sinar-X", "Tindakan perbaikan (corrective action)", "Konsentrasi dan waktu", "Titik kendali kritis (CCP)"]], ["かねつさっきん", "Sterilisasi pemanasan", ["Sterilisasi pemanasan", "Tercampur / masuk (benda asing)", "Alat deteksi benda asing sinar-X", "Titik kendali kritis (CCP)"]], ["やくざいさっきん", "Sterilisasi bahan kimia", ["Sterilisasi bahan kimia", "Dikirim / didistribusikan keluar", "Analisis bahaya (hazard analysis)", "Alat deteksi benda asing sinar-X"]], ["がほうきん", "Bakteri berspora", ["Bakteri berspora", "Dilaksanakan / dijalankan", "Mencatat", "Natrium / sodium"]], ["冷却する（れいきゃく）", "Mendinginkan (pendinginan)", ["Mendinginkan (pendinginan)", "Konsentrasi dan waktu", "Sistem / mekanisme khusus", "Analisis bahaya (hazard analysis)"]], ["ちゅうしんおんど", "Suhu inti / pusat (produk)", ["Suhu inti / pusat (produk)", "Metode verifikasi", "Natrium / sodium", "Sistem / mekanisme khusus"]], ["のうど と じかん", "Konsentrasi dan waktu", ["Konsentrasi dan waktu", "Dilaksanakan / dijalankan", "Sterilisasi pemanasan", "Sistem / mekanisme khusus"]], ["ナトリウム", "Natrium / sodium", ["Natrium / sodium", "Metode verifikasi", "Pemantauan (monitoring)", "Cairan lelehan (drip)"]], ["きんぞくたんちき", "Alat pendeteksi logam (metal detector)", ["Alat pendeteksi logam (metal detector)", "Dikirim / didistribusikan keluar", "Suhu inti / pusat (produk)", "Alat deteksi benda asing sinar-X"]], ["テストピース", "Potongan uji (test piece)", ["Potongan uji (test piece)", "Metode verifikasi", "Bakteri berspora", "Konsentrasi dan waktu"]], ["異物混入（いぶつこんにゅう）", "Kontaminasi / masuknya benda asing", ["Kontaminasi / masuknya benda asing", "Batas kritis / standar kontrol (CL)", "Analisis bahaya (hazard analysis)", "Penyortiran, pemilahan, dan pemotongan"]], ["混入する（こんにゅうする）", "Tercampur / masuk (benda asing)", ["Tercampur / masuk (benda asing)", "Potongan uji (test piece)", "Konsentrasi dan waktu", "Selain logam / non-logam"]], ["金属以外（きんぞくいがい）", "Selain logam / non-logam", ["Selain logam / non-logam", "Dikirim / didistribusikan keluar", "Kontaminasi / masuknya benda asing", "Analisis bahaya (hazard analysis)"]], ["出荷される（しゅっかされる）", "Dikirim / didistribusikan keluar", ["Dikirim / didistribusikan keluar", "Nampan / baki (tray)", "Penyortiran, pemilahan, dan pemotongan", "Analisis bahaya (hazard analysis)"]], ["とくべつなしくみ", "Sistem / mekanisme khusus", ["Sistem / mekanisme khusus", "Potongan uji (test piece)", "Bakteri berspora", "Dikirim / didistribusikan keluar"]], ["実行される（じっこうされる）", "Dilaksanakan / dijalankan", ["Dilaksanakan / dijalankan", "Alat deteksi benda asing sinar-X", "Menyimpang dari standar", "Cairan lelehan (drip)"]], ["きがいよういんぶんせき", "Analisis bahaya (hazard analysis)", ["Analisis bahaya (hazard analysis)", "Cairan lelehan (drip)", "Dikirim / didistribusikan keluar", "Kontaminasi / masuknya benda asing"]], ["じゅうようかんりてん", "Titik kendali kritis (CCP)", ["Titik kendali kritis (CCP)", "Sterilisasi pemanasan", "Analisis bahaya (hazard analysis)", "Tercampur / masuk (benda asing)"]], ["かんりきじゅん", "Batas kritis / standar kontrol (CL)", ["Batas kritis / standar kontrol (CL)", "Dilaksanakan / dijalankan", "Dikirim / didistribusikan keluar", "Suhu inti / pusat (produk)"]], ["監視（モニタリング）", "Pemantauan (monitoring)", ["Pemantauan (monitoring)", "Menyimpang dari standar", "Analisis bahaya (hazard analysis)", "Kontaminasi / masuknya benda asing"]], ["かいぜんそち", "Tindakan perbaikan (corrective action)", ["Tindakan perbaikan (corrective action)", "Alat deteksi benda asing sinar-X", "Suhu inti / pusat (produk)", "Kontaminasi / masuknya benda asing"]], ["けんしょうほうほう", "Metode verifikasi", ["Metode verifikasi", "Natrium / sodium", "Bakteri berspora", "Mendinginkan (pendinginan)"]], ["記録する（きろくする）", "Mencatat", ["Mencatat", "Bakteri berspora", "Natrium / sodium", "Nampan / baki (tray)"]], ["逸脱していた（いつだつしていた）", "Menyimpang dari standar", ["Menyimpang dari standar", "Pemantauan (monitoring)", "Sterilisasi bahan kimia", "Sistem / mekanisme khusus"]]], "b3_1": [["ろうどうさいがい", "Kecelakaan kerja", ["Kecelakaan kerja", "Kaki terkilir / keseleo", "Bahan kimia / obat-obatan", "Memahami"]], ["みじゅくくんれんさぎょうしゃ", "Pekerja yang belum terlatih / kurang pengalaman", ["Pekerja yang belum terlatih / kurang pengalaman", "Bahan kimia / obat-obatan", "Terbiasa", "Tabrakan / benturan keras"]], ["きけん", "Bahaya", ["Bahaya", "Kacamata pelindung", "Forklift", "Tangga lipat"]], ["けいけん", "Pengalaman", ["Pengalaman", "Terbiasa", "Cairan", "Pisau dapur"]], ["なれている", "Terbiasa", ["Terbiasa", "Sarung tangan karet", "Suhu tubuh", "Menyadari"]], ["気がつきます", "Menyadari", ["Menyadari", "Kecelakaan / bencana", "Memahami", "Celemek tahan panas"]], ["起こりやすい", "Mudah terjadi / rentan terjadi", ["Mudah terjadi / rentan terjadi", "Tertabrak / terbentur", "Penutup telinga (earplug)", "Celemek tahan panas"]], ["てんとう", "Terpeleset / terjatuh (terguling)", ["Terpeleset / terjatuh (terguling)", "Rambu / tanda keselamatan", "Mengalami patah tulang tangan", "Penanganan / pengoperasian"]], ["はさまれ、まきこまれ", "Terjepit dan tergulung (mesin)", ["Terjepit dan tergulung (mesin)", "Terpeleset / terjatuh (terguling)", "Penutup telinga (earplug)", "Mengalami patah tulang tangan"]], ["きれ、こすれ", "Teriris / tersayat dan tergores", ["Teriris / tersayat dan tergores", "Tulang jari hancur / remuk", "Penanganan / pengoperasian", "Mudah terjadi / rentan terjadi"]], ["手のほねをおったりします", "Mengalami patah tulang tangan", ["Mengalami patah tulang tangan", "Terpeleset / terjatuh (terguling)", "Lorong / jalur jalan", "Penutup telinga (earplug)"]], ["ほうちょう", "Pisau dapur", ["Pisau dapur", "Terbiasa", "Suhu tubuh", "Kacamata pelindung"]], ["ゆびのほねがつぶれたり", "Tulang jari hancur / remuk", ["Tulang jari hancur / remuk", "Kecelakaan kerja", "Teriris / tersayat dan tergores", "Sengatan panas (heatstroke)"]], ["きゃたつ（脚立）", "Tangga lipat", ["Tangga lipat", "Memahami", "Cairan", "Bubuk / debu halus"]], ["あしをねんざしたり", "Kaki terkilir / keseleo", ["Kaki terkilir / keseleo", "Rambu / tanda keselamatan", "Tertabrak / terbentur", "Penanganan / pengoperasian"]], ["やけど", "Luka bakar", ["Luka bakar", "Suhu tubuh", "Lorong / jalur jalan", "Celemek tahan panas"]], ["ねっちゅうしょう", "Sengatan panas (heatstroke)", ["Sengatan panas (heatstroke)", "Penutup telinga (earplug)", "Tempat yang menimbulkan kebisingan", "Mengalami patah tulang tangan"]], ["さいがい（災害）", "Kecelakaan / bencana", ["Kecelakaan / bencana", "Teriris / tersayat dan tergores", "Penutup telinga (earplug)", "Penanganan / pengoperasian"]], ["たいおん（体温）", "Suhu tubuh", ["Suhu tubuh", "Luka bakar", "Memahami", "Pengalaman"]], ["えんぶん", "Kadar garam", ["Kadar garam", "Bubuk / debu halus", "Tertabrak / terbentur", "Kecelakaan kerja"]], ["げきとつ", "Tabrakan / benturan keras", ["Tabrakan / benturan keras", "Kecelakaan kerja", "Teriris / tersayat dan tergores", "Kacamata pelindung"]], ["フォークリフト", "Forklift", ["Forklift", "Kecelakaan kerja", "Luka bakar", "Kadar garam"]], ["ぶつかった", "Tertabrak / terbentur", ["Tertabrak / terbentur", "Sarung tangan karet", "Mudah terjadi / rentan terjadi", "Menyadari"]], ["ほごメガネ", "Kacamata pelindung", ["Kacamata pelindung", "Tangga lipat", "Penutup telinga (earplug)", "Terjepit dan tergulung (mesin)"]], ["やくひん（薬品）", "Bahan kimia / obat-obatan", ["Bahan kimia / obat-obatan", "Teriris / tersayat dan tergores", "Kecelakaan kerja", "Kaki terkilir / keseleo"]], ["びふん", "Bubuk / debu halus", ["Bubuk / debu halus", "Tertabrak / terbentur", "Rambu / tanda keselamatan", "Bahaya"]], ["小さなこな（粉）", "Serbuk / bubuk kecil", ["Serbuk / bubuk kecil", "Teriris / tersayat dan tergores", "Tulang jari hancur / remuk", "Celemek tahan panas"]], ["えき（液）", "Cairan", ["Cairan", "Bahaya", "Pengalaman", "Terbiasa"]], ["ゴムてぶくろ", "Sarung tangan karet", ["Sarung tangan karet", "Sakelar (switch)", "Penanganan / pengoperasian", "Memahami"]], ["とりあつかい", "Penanganan / pengoperasian", ["Penanganan / pengoperasian", "Sengatan panas (heatstroke)", "Bubuk / debu halus", "Bahan kimia / obat-obatan"]], ["たいねつエプロン", "Celemek tahan panas", ["Celemek tahan panas", "Menyadari", "Pengalaman", "Forklift"]], ["ゆびのせっしょうぼうし", "Pencegahan jari terkena mesin/benda berbahaya", ["Pencegahan jari terkena mesin/benda berbahaya", "Pekerja yang belum terlatih / kurang pengalaman", "Terpeleset / terjatuh (terguling)", "Tempat yang menimbulkan kebisingan"]], ["みみせん", "Penutup telinga (earplug)", ["Penutup telinga (earplug)", "Isyarat / aba-aba", "Bahan kimia / obat-obatan", "Bubuk / debu halus"]], ["そうおんをはっするばしょ", "Tempat yang menimbulkan kebisingan", ["Tempat yang menimbulkan kebisingan", "Teriris / tersayat dan tergores", "Tunjuk dan sebut (Shisa Kosho)", "Kaki terkilir / keseleo"]], ["つうろ", "Lorong / jalur jalan", ["Lorong / jalur jalan", "Bubuk / debu halus", "Kecelakaan kerja", "Terbiasa"]], ["しさこしょう", "Tunjuk dan sebut (Shisa Kosho)", ["Tunjuk dan sebut (Shisa Kosho)", "Teriris / tersayat dan tergores", "Kecelakaan / bencana", "Tertabrak / terbentur"]], ["あんぜんひょうしき", "Rambu / tanda keselamatan", ["Rambu / tanda keselamatan", "Sarung tangan karet", "Mengalami patah tulang tangan", "Isyarat / aba-aba"]], ["りかいする（理解する）", "Memahami", ["Memahami", "Pengalaman", "Sarung tangan karet", "Terbiasa"]], ["スイッチ", "Sakelar (switch)", ["Sakelar (switch)", "Bahan kimia / obat-obatan", "Pisau dapur", "Forklift"]], ["あいず（合図）", "Isyarat / aba-aba", ["Isyarat / aba-aba", "Sarung tangan karet", "Celemek tahan panas", "Penutup telinga (earplug)"]]], "b3_2": [["よそ見", "Menoleh / tidak fokus ke depan", ["Menoleh / tidak fokus ke depan", "Latihan prediksi bahaya (KYT)", "Kekurangan oksigen", "Memanggil / memberi tahu dengan suara"]], ["むだばなし", "Mengobrol tidak perlu", ["Mengobrol tidak perlu", "Kekurangan oksigen", "Tersembunyi", "Filter / saringan"]], ["こえをかけて", "Memanggil / memberi tahu dengan suara", ["Memanggil / memberi tahu dengan suara", "Latihan prediksi bahaya (KYT)", "Ketidaknormalan / kelainan", "Hampir celaka (near miss / Hiyari Hatto)"]], ["しぎょうまえてんけん", "Pemeriksaan sebelum mulai kerja", ["Pemeriksaan sebelum mulai kerja", "Kecelakaan / bencana sekunder", "Penanganan / respons", "Memanggil / memberi tahu dengan suara"]], ["いじょう", "Ketidaknormalan / kelainan", ["Ketidaknormalan / kelainan", "Menoleh / tidak fokus ke depan", "Tombol berhenti darurat", "Bahaya potensial / tersembunyi"]], ["たいおう（対応）", "Penanganan / respons", ["Penanganan / respons", "Berpartisipasi / ikut serta", "Filter / saringan", "Situasi / keadaan darurat"]], ["ひじょう停止ボタン", "Tombol berhenti darurat", ["Tombol berhenti darurat", "Tersembunyi", "Situasi / keadaan darurat", "Kemasan kantong (pouch)"]], ["えんそけいのせんざい", "Deterjen berbahan klorin", ["Deterjen berbahan klorin", "Kemasan kantong (pouch)", "Penanganan / respons", "Tombol berhenti darurat"]], ["さんせいせんざい", "Deterjen asam", ["Deterjen asam", "Kemasan kantong (pouch)", "Bocor", "Deterjen berbahan klorin"]], ["ゆうどくなえんそガス", "Gas klorin beracun", ["Gas klorin beracun", "Tombol berhenti darurat", "Filter / saringan", "Ledakan"]], ["いじょうじたい", "Situasi / keadaan darurat", ["Situasi / keadaan darurat", "Berpartisipasi / ikut serta", "Kecelakaan / bencana sekunder", "Ketidaknormalan / kelainan"]], ["にじさいがい", "Kecelakaan / bencana sekunder", ["Kecelakaan / bencana sekunder", "Filter / saringan", "Mengobrol tidak perlu", "Deterjen berbahan klorin"]], ["ヒヤリハット", "Hampir celaka (near miss / Hiyari Hatto)", ["Hampir celaka (near miss / Hiyari Hatto)", "Bahaya potensial / tersembunyi", "Pemeriksaan sebelum mulai kerja", "Menoleh / tidak fokus ke depan"]], ["さんかする", "Berpartisipasi / ikut serta", ["Berpartisipasi / ikut serta", "Situasi / keadaan darurat", "Tombol berhenti darurat", "Ketidaknormalan / kelainan"]], ["きけんよちくんれん", "Latihan prediksi bahaya (KYT)", ["Latihan prediksi bahaya (KYT)", "Tombol berhenti darurat", "Kemasan kantong (pouch)", "Menoleh / tidak fokus ke depan"]], ["かくれている", "Tersembunyi", ["Tersembunyi", "Tersengat listrik", "Deterjen asam", "Gas klorin beracun"]], ["せんざいてきなきけん", "Bahaya potensial / tersembunyi", ["Bahaya potensial / tersembunyi", "Hampir celaka (near miss / Hiyari Hatto)", "Tombol berhenti darurat", "Mengobrol tidak perlu"]], ["かんでんする", "Tersengat listrik", ["Tersengat listrik", "Kecelakaan / bencana sekunder", "Celah", "Tersembunyi"]], ["さんけつになる", "Kekurangan oksigen", ["Kekurangan oksigen", "Tombol berhenti darurat", "Gas klorin beracun", "Kemasan kantong (pouch)"]], ["もえる", "Terbakar", ["Terbakar", "Filter / saringan", "Bocor", "Gas klorin beracun"]], ["ばくはつ", "Ledakan", ["Ledakan", "Bocor", "Tutup", "Filter / saringan"]], ["もれる", "Bocor", ["Bocor", "Filter / saringan", "Celah", "Ledakan"]], ["ふた", "Tutup", ["Tutup", "Ledakan", "Celah", "Deterjen asam"]], ["すきま", "Celah", ["Celah", "Bocor", "Tersengat listrik", "Tutup"]], ["フィルター", "Filter / saringan", ["Filter / saringan", "Deterjen asam", "Tersengat listrik", "Tersembunyi"]], ["パウチ", "Kemasan kantong (pouch)", ["Kemasan kantong (pouch)", "Bahaya potensial / tersembunyi", "Kecelakaan / bencana sekunder", "Ketidaknormalan / kelainan"]]], "fin_1": [["アレルギーぶっしつ", "Zat penyebab alergi (alergen)", ["Zat penyebab alergi (alergen)", "Pembentukan (molding/shaping)", "Kedisiplinan / pembiasaan (Shitsuke)", "Pendinginan dengan air"]], ["あんぜんカバー", "Penutup pengaman (safety cover)", ["Penutup pengaman (safety cover)", "Pengisian (filling)", "Pendinginan dengan air", "Pemanasan / menjaga suhu hangat"]], ["あんぜんぐつ", "Sepatu keselamatan (safety shoes)", ["Sepatu keselamatan (safety shoes)", "Sterilisasi / pembunuhan kuman", "Zonasi (pembagian area bersih & kotor)", "Alat pelindung diri (APD)"]], ["あんぜんそうち", "Perangkat pengaman", ["Perangkat pengaman", "Batas waktu pemakaian", "Pemeriksaan kesehatan", "Pembentukan (molding/shaping)"]], ["あんぜんほうごぐ", "Alat pelindung diri (APD)", ["Alat pelindung diri (APD)", "Zona kerja bersih", "Zona kerja kotor / terkontaminasi", "Pembersihan (Seisou)"]], ["いぶつ", "Benda asing", ["Benda asing", "Catatan / rekaman", "Manajemen kebersihan", "Pembersihan (Seisou)"]], ["えいせいかんり", "Manajemen kebersihan", ["Manajemen kebersihan", "Zona kerja bersih", "Pendinginan dengan air", "Catatan / rekaman"]], ["おせんさぎょうくいき", "Zona kerja kotor / terkontaminasi", ["Zona kerja kotor / terkontaminasi", "Batas kedaluwarsa konsumsi (cepat basi)", "Zonasi (pembagian area bersih & kotor)", "Sterilisasi / pembunuhan kuman"]], ["かいふう", "Membuka kemasan", ["Membuka kemasan", "Pemeriksaan kesehatan", "Manajemen kebersihan", "Pengisian (filling)"]], ["かおん", "Pemanasan / menjaga suhu hangat", ["Pemanasan / menjaga suhu hangat", "3 prinsip pencegahan keracunan makanan", "Pakaian / seragam kerja", "Memasak dengan pemanasan"]], ["かねつちょうり", "Memasak dengan pemanasan", ["Memasak dengan pemanasan", "Natrium hipoklorit", "Zat penyebab alergi (alergen)", "Penataan / kerapian (Seiton)"]], ["かんせんしょう", "Penyakit menular", ["Penyakit menular", "Penataan / kerapian (Seiton)", "Pakaian / seragam kerja", "Pencucian / pembersihan"]], ["きろく", "Catatan / rekaman", ["Catatan / rekaman", "Benda asing keras", "Pemeriksaan kesehatan", "Benda asing"]], ["きんきゅうていしボタン", "Tombol berhenti darurat", ["Tombol berhenti darurat", "Pembentukan (molding/shaping)", "Penutup pengaman (safety cover)", "Pembersihan (Seisou)"]], ["くさりてぶくろ", "Sarung tangan rantai besi", ["Sarung tangan rantai besi", "Memasak dengan pemanasan", "Sterilisasi / pembunuhan kuman", "Pakaian / seragam kerja"]], ["けんこうチェック", "Pemeriksaan kesehatan", ["Pemeriksaan kesehatan", "Penutup pengaman (safety cover)", "Penataan / kerapian (Seiton)", "Membuka kemasan"]], ["こうしついぶつ", "Benda asing keras", ["Benda asing keras", "Membuka kemasan", "Natrium hipoklorit", "Penataan / kerapian (Seiton)"]], ["5Sかつどう", "Aktivitas 5S (Seiri, Seiton, Seisou, Seiketsu, Shitsuke)", ["Aktivitas 5S (Seiri, Seiton, Seisou, Seiketsu, Shitsuke)", "Batas kedaluwarsa konsumsi (cepat basi)", "Lauk pauk siap saji (sozai)", "Batas baik dikonsumsi (cita rasa terbaik)"]], ["さきいれさきだし", "Masuk pertama keluar pertama (FIFO)", ["Masuk pertama keluar pertama (FIFO)", "Sarung tangan rantai besi", "Pemanasan / menjaga suhu hangat", "Zat penyebab alergi (alergen)"]], ["さぎょうふく", "Pakaian / seragam kerja", ["Pakaian / seragam kerja", "Benda asing keras", "Manajemen kebersihan", "Sterilisasi / pembunuhan kuman"]], ["さっきん", "Sterilisasi / pembunuhan kuman", ["Sterilisasi / pembunuhan kuman", "Pencucian / pembersihan", "Batas waktu pemakaian", "Pengisian (filling)"]], ["じあえんそさんナトリウム", "Natrium hipoklorit", ["Natrium hipoklorit", "Memasak dengan pemanasan", "Pembersihan (Seisou)", "Penataan / kerapian (Seiton)"]], ["しつけ", "Kedisiplinan / pembiasaan (Shitsuke)", ["Kedisiplinan / pembiasaan (Shitsuke)", "Batas kedaluwarsa konsumsi (cepat basi)", "Pemanasan / menjaga suhu hangat", "Pembentukan (molding/shaping)"]], ["しゅうかんづけ", "Pembiasaan", ["Pembiasaan", "Pendinginan dengan air", "Benda asing", "Benda asing keras"]], ["じゅうてん", "Pengisian (filling)", ["Pengisian (filling)", "Pendinginan dengan air", "Penyakit menular", "Lauk pauk siap saji (sozai)"]], ["しようきげん", "Batas waktu pemakaian", ["Batas waktu pemakaian", "Pemanasan / menjaga suhu hangat", "Pembiasaan", "Tombol berhenti darurat"]], ["しょうひきげん", "Batas kedaluwarsa konsumsi (cepat basi)", ["Batas kedaluwarsa konsumsi (cepat basi)", "Zat penyebab alergi (alergen)", "Masuk pertama keluar pertama (FIFO)", "Penataan / kerapian (Seiton)"]], ["しょうみきげん", "Batas baik dikonsumsi (cita rasa terbaik)", ["Batas baik dikonsumsi (cita rasa terbaik)", "Kebersihan / menjaga tetap bersih (Seiketsu)", "Zat penyebab alergi (alergen)", "Industri pembuatan lauk pauk siap saji"]], ["しょくちゅうどくよぼう3げんそく", "3 prinsip pencegahan keracunan makanan", ["3 prinsip pencegahan keracunan makanan", "Kedisiplinan / pembiasaan (Shitsuke)", "Zona kerja kotor / terkontaminasi", "Penataan / kerapian (Seiton)"]], ["すいれい", "Pendinginan dengan air", ["Pendinginan dengan air", "Pembiasaan", "Lauk pauk siap saji (sozai)", "Penyakit menular"]], ["せいけい", "Pembentukan (molding/shaping)", ["Pembentukan (molding/shaping)", "Sepatu keselamatan (safety shoes)", "Penutup pengaman (safety cover)", "Sarung tangan rantai besi"]], ["せいけつ", "Kebersihan / menjaga tetap bersih (Seiketsu)", ["Kebersihan / menjaga tetap bersih (Seiketsu)", "Pemilahan / penyingkiran barang tak perlu (Seiri)", "Batas baik dikonsumsi (cita rasa terbaik)", "Zonasi (pembagian area bersih & kotor)"]], ["せいけつさぎょうくいき", "Zona kerja bersih", ["Zona kerja bersih", "Natrium hipoklorit", "Penataan / kerapian (Seiton)", "Memasak dengan pemanasan"]], ["せいそう", "Pembersihan (Seisou)", ["Pembersihan (Seisou)", "Perangkat pengaman", "Benda asing keras", "Penutup pengaman (safety cover)"]], ["せいり", "Pemilahan / penyingkiran barang tak perlu (Seiri)", ["Pemilahan / penyingkiran barang tak perlu (Seiri)", "Batas baik dikonsumsi (cita rasa terbaik)", "Zonasi (pembagian area bersih & kotor)", "Kebersihan / menjaga tetap bersih (Seiketsu)"]], ["せいとん", "Penataan / kerapian (Seiton)", ["Penataan / kerapian (Seiton)", "Sepatu keselamatan (safety shoes)", "Pemeriksaan kesehatan", "Zat penyebab alergi (alergen)"]], ["せんじょう", "Pencucian / pembersihan", ["Pencucian / pembersihan", "Zona kerja bersih", "Zat penyebab alergi (alergen)", "Pendinginan dengan air"]], ["そうざい", "Lauk pauk siap saji (sozai)", ["Lauk pauk siap saji (sozai)", "Pengisian (filling)", "Pendinginan dengan air", "Pemeriksaan kesehatan"]], ["そうざいせいぞうぎょう", "Industri pembuatan lauk pauk siap saji", ["Industri pembuatan lauk pauk siap saji", "Zat penyebab alergi (alergen)", "Lauk pauk siap saji (sozai)", "Penataan / kerapian (Seiton)"]], ["ゾーニング", "Zonasi (pembagian area bersih & kotor)", ["Zonasi (pembagian area bersih & kotor)", "Batas kedaluwarsa konsumsi (cepat basi)", "Masuk pertama keluar pertama (FIFO)", "Sepatu keselamatan (safety shoes)"]]], "fin_2": [["ソラニン", "Solanin (racun pada tunas kentang)", ["Solanin (racun pada tunas kentang)", "Mikroorganisme patogen", "Pengembalian barang (retur)", "Hukum Heinrich (1:29:300)"]], ["ちょうりきぐ", "Peralatan masak", ["Peralatan masak", "Mikroorganisme", "Memasak tanpa pemanasan", "Sarung tangan"]], ["てあらい", "Cuci tangan", ["Cuci tangan", "Sarung tangan", "Makanan / produk pangan", "Tunas kentang"]], ["てぶくろ", "Sarung tangan", ["Sarung tangan", "Mikroorganisme patogen", "Suhu penyimpanan", "Freezer (lemari pembeku)"]], ["でんげん", "Sumber listrik / power", ["Sumber listrik / power", "Suhu penyimpanan", "Analisis bahaya", "Biduran / gatal-gatal alergi"]], ["どくそ", "Racun / toksin", ["Racun / toksin", "Nasi kotak / bekal (bento)", "Peralatan masak", "Cuci tangan"]], ["とくちょう", "Ciri khas / karakteristik", ["Ciri khas / karakteristik", "Histamin (penyebab alergi ikan)", "Kulkas (lemari pendingin)", "Tunas kentang"]], ["とくていげんざいりょうにじゅんずるもの", "Bahan alergen anjuran (setara spesifik)", ["Bahan alergen anjuran (setara spesifik)", "Uji / pemeriksaan mikroorganisme", "Solanin (racun pada tunas kentang)", "Keluhan / komplain pelanggan"]], ["トッピング", "Topping", ["Topping", "Talenan", "Tunas kentang", "Hubungan / kaitan"]], ["ハインリッヒのほうそく", "Hukum Heinrich (1:29:300)", ["Hukum Heinrich (1:29:300)", "Bahaya (hazard)", "Pembekuan (freezing)", "Ciri khas / karakteristik"]], ["ハザード", "Bahaya (hazard)", ["Bahaya (hazard)", "Nasi kotak / bekal (bento)", "Tunas kentang", "Racun / toksin"]], ["ハザードぶんせき", "Analisis bahaya", ["Analisis bahaya", "Hubungan / kaitan", "Makanan / produk pangan", "Sarung tangan"]], ["HACCPの7げんそく", "7 prinsip HACCP", ["7 prinsip HACCP", "Mikroorganisme", "Kulkas (lemari pendingin)", "Nasi kotak / bekal (bento)"]], ["HACCPプラン", "Rencana HACCP", ["Rencana HACCP", "Rasa gatal", "Cuci tangan", "Kulkas (lemari pendingin)"]], ["ひかねつちょうり", "Memasak tanpa pemanasan", ["Memasak tanpa pemanasan", "Kulkas (lemari pendingin)", "Rencana HACCP", "Pembekuan (freezing)"]], ["ヒスタミン", "Histamin (penyebab alergi ikan)", ["Histamin (penyebab alergi ikan)", "Fail-safe (pengaman otomatis saat rusak)", "Solanin (racun pada tunas kentang)", "Pembekuan (freezing)"]], ["びせいぶつ", "Mikroorganisme", ["Mikroorganisme", "Makanan / produk pangan", "Sumber listrik / power", "Talenan"]], ["びせいぶつけんさ", "Uji / pemeriksaan mikroorganisme", ["Uji / pemeriksaan mikroorganisme", "Fail-safe (pengaman otomatis saat rusak)", "Makanan / produk pangan", "Histamin (penyebab alergi ikan)"]], ["びょうげんせいびせいぶつ", "Mikroorganisme patogen", ["Mikroorganisme patogen", "Rasa gatal", "Pembekuan (freezing)", "Rencana HACCP"]], ["ふうれい", "Pendinginan dengan angin/udara", ["Pendinginan dengan angin/udara", "Kulkas (lemari pendingin)", "Ciri khas / karakteristik", "Keluhan / komplain pelanggan"]], ["フーループルーフ", "Fool-proof (desain pencegah salah operasi)", ["Fool-proof (desain pencegah salah operasi)", "Fail-safe (pengaman otomatis saat rusak)", "Bahan alergen anjuran (setara spesifik)", "Uji / pemeriksaan mikroorganisme"]], ["フェールセーフ", "Fail-safe (pengaman otomatis saat rusak)", ["Fail-safe (pengaman otomatis saat rusak)", "Pendinginan dengan angin/udara", "Biduran / gatal-gatal alergi", "Histamin (penyebab alergi ikan)"]], ["ヘルメット", "Helm keselamatan", ["Helm keselamatan", "Cuci tangan", "Hukum Heinrich (1:29:300)", "Memasak tanpa pemanasan"]], ["べんとう", "Nasi kotak / bekal (bento)", ["Nasi kotak / bekal (bento)", "Mencampur / mengaduk", "Sumber listrik / power", "Pengembalian barang (retur)"]], ["ほかんおんど", "Suhu penyimpanan", ["Suhu penyimpanan", "Ciri khas / karakteristik", "Topping", "Racun / toksin"]], ["まぜる", "Mencampur / mengaduk", ["Mencampur / mengaduk", "Bahaya (hazard)", "Biduran / gatal-gatal alergi", "Peralatan masak"]], ["やくざいのかんり", "Manajemen / pengelolaan bahan kimia", ["Manajemen / pengelolaan bahan kimia", "Uji / pemeriksaan mikroorganisme", "Kulkas (lemari pendingin)", "Bahan alergen anjuran (setara spesifik)"]], ["やくざいによるさっきん", "Sterilisasi menggunakan bahan kimia", ["Sterilisasi menggunakan bahan kimia", "Fool-proof (desain pencegah salah operasi)", "Memasak tanpa pemanasan", "Hukum Heinrich (1:29:300)"]], ["れいとう", "Pembekuan (freezing)", ["Pembekuan (freezing)", "Analisis bahaya", "Rencana HACCP", "Ciri khas / karakteristik"]], ["れいとうこ", "Freezer (lemari pembeku)", ["Freezer (lemari pembeku)", "Rencana HACCP", "Bahaya (hazard)", "Pengembalian barang (retur)"]], ["れいぞうこ", "Kulkas (lemari pendingin)", ["Kulkas (lemari pendingin)", "Mikroorganisme patogen", "Uji / pemeriksaan mikroorganisme", "Nasi kotak / bekal (bento)"]], ["しょくひん", "Makanan / produk pangan", ["Makanan / produk pangan", "Pengembalian barang (retur)", "Hubungan / kaitan", "Bahaya (hazard)"]], ["かんけい", "Hubungan / kaitan", ["Hubungan / kaitan", "Mencampur / mengaduk", "Kulkas (lemari pendingin)", "Hukum Heinrich (1:29:300)"]], ["たまごから", "Cangkang telur", ["Cangkang telur", "Hukum Heinrich (1:29:300)", "Rasa gatal", "Makanan / produk pangan"]], ["苦情（クレーム）", "Keluhan / komplain pelanggan", ["Keluhan / komplain pelanggan", "Hukum Heinrich (1:29:300)", "Pendinginan dengan angin/udara", "Hubungan / kaitan"]], ["へんぴん", "Pengembalian barang (retur)", ["Pengembalian barang (retur)", "Histamin (penyebab alergi ikan)", "Sterilisasi menggunakan bahan kimia", "Mikroorganisme patogen"]], ["じゃがいものめ", "Tunas kentang", ["Tunas kentang", "Hukum Heinrich (1:29:300)", "Rencana HACCP", "Racun / toksin"]], ["かゆみ", "Rasa gatal", ["Rasa gatal", "Helm keselamatan", "Rencana HACCP", "Peralatan masak"]], ["じんましん", "Biduran / gatal-gatal alergi", ["Biduran / gatal-gatal alergi", "Helm keselamatan", "Manajemen / pengelolaan bahan kimia", "Keluhan / komplain pelanggan"]], ["まないた", "Talenan", ["Talenan", "Hubungan / kaitan", "Cangkang telur", "Racun / toksin"]]], "fin_3": [["じょうけん", "Syarat / kondisi", ["Syarat / kondisi", "Dasar", "Kardus / kotak karton", "Sudah disterilkan"]], ["ふくまれている", "Terkandung di dalamnya", ["Terkandung di dalamnya", "Terkontaminasi / tercemar", "Menjadi kotor", "Pelindung lengan"]], ["こきゅうこんなん", "Sesak napas / sulit bernapas", ["Sesak napas / sulit bernapas", "Membasmi / membunuh (kuman)", "Pelindung lengan", "Menjaga / mempertahankan"]], ["つけない", "Tidak menempelkan / mengotori", ["Tidak menempelkan / mengotori", "Terkandung di dalamnya", "Sudah disterilkan", "Tidak menyebarkan (kuman)"]], ["やっつける（ころす）", "Membasmi / membunuh (kuman)", ["Membasmi / membunuh (kuman)", "Sudah disterilkan", "Pemisahan penggunaan sesuai fungsi", "Tidak menempelkan / mengotori"]], ["おんど", "Suhu", ["Suhu", "Menjadi kotor", "Benar / tepat", "Gejala"]], ["こうおん", "Suhu tinggi", ["Suhu tinggi", "Salah / keliru", "Orang yang terinfeksi", "Suhu"]], ["かんせんしたひと", "Orang yang terinfeksi", ["Orang yang terinfeksi", "Suhu tinggi", "Pelindung lengan", "Menjaga / mempertahankan"]], ["もちこまない", "Tidak membawa masuk (kuman/benda asing)", ["Tidak membawa masuk (kuman/benda asing)", "Pemisahan penggunaan sesuai fungsi", "Tidak menempelkan / mengotori", "Sesak napas / sulit bernapas"]], ["ひろげない", "Tidak menyebarkan (kuman)", ["Tidak menyebarkan (kuman)", "Terkandung di dalamnya", "Salah / keliru", "Penerimaan (barang)"]], ["れいぞう", "Pendinginan (refrigerating)", ["Pendinginan (refrigerating)", "Tidak menyebarkan (kuman)", "Syarat / kondisi", "Pemisahan penggunaan sesuai fungsi"]], ["かんがえかた", "Pola pikir / konsep", ["Pola pikir / konsep", "Membasmi / membunuh (kuman)", "Kardus / kotak karton", "Memilih"]], ["きほん", "Dasar", ["Dasar", "Sabun", "Rambut", "Menjadi kotor"]], ["つかいわけ", "Pemisahan penggunaan sesuai fungsi", ["Pemisahan penggunaan sesuai fungsi", "Membasmi / membunuh (kuman)", "Terkontaminasi / tercemar", "Tidak membawa masuk (kuman/benda asing)"]], ["たもちます", "Menjaga / mempertahankan", ["Menjaga / mempertahankan", "Terkandung di dalamnya", "Pelindung lengan", "Orang yang terinfeksi"]], ["ダンボールばこ", "Kardus / kotak karton", ["Kardus / kotak karton", "Menjaga / mempertahankan", "Syarat / kondisi", "Terkandung di dalamnya"]], ["しょうじょう", "Gejala", ["Gejala", "Rambut", "Salah / keliru", "Dasar"]], ["かみのけ", "Rambut", ["Rambut", "Benar / tepat", "Gejala", "Sudah disterilkan"]], ["腕カバー", "Pelindung lengan", ["Pelindung lengan", "Tidak menyebarkan (kuman)", "Robek / sobek", "Dasar"]], ["ただしい", "Benar / tepat", ["Benar / tepat", "Penerimaan (barang)", "Suhu", "Dasar"]], ["まちがっている", "Salah / keliru", ["Salah / keliru", "Robek / sobek", "Dasar", "Terkontaminasi / tercemar"]], ["えらびます", "Memilih", ["Memilih", "Rambut", "Menjadi kotor", "Pola pikir / konsep"]], ["やぶれます", "Robek / sobek", ["Robek / sobek", "Sabun", "Rambut", "Menjadi kotor"]], ["よごれます", "Menjadi kotor", ["Menjadi kotor", "Terkontaminasi / tercemar", "Memilih", "Kardus / kotak karton"]], ["おせんされます", "Terkontaminasi / tercemar", ["Terkontaminasi / tercemar", "Penerimaan (barang)", "Pendinginan (refrigerating)", "Pola pikir / konsep"]], ["せっけん", "Sabun", ["Sabun", "Rambut", "Suhu", "Robek / sobek"]], ["うけいれ", "Penerimaan (barang)", ["Penerimaan (barang)", "Tidak menyebarkan (kuman)", "Robek / sobek", "Terkandung di dalamnya"]], ["さっきんずみ", "Sudah disterilkan", ["Sudah disterilkan", "Benar / tepat", "Kardus / kotak karton", "Penerimaan (barang)"]]]};
+
+    const CAT_STYLE = {
+      b12: { label: 'Bab 1–2', badge: 'bg-teal-50 text-teal-700 border-teal-200' },
+      b3:  { label: 'Bab 3',   badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+      fin: { label: 'Final',   badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
+    };
+
+    const STORAGE_KEY = 'kotoba_ssw_pm_v1';
+
+    let state = {
+      activePartId: PARTS_META[0].id,
+      catFilter: 'all',
+      mode: 'exam', // 'exam' | 'instant'
+      view: 'quiz', // 'quiz' | 'table'
+      partsState: {},
+      questionsByPart: {},
+      retryOnlyIds: null
+    };
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getPartState(partId) {
+      if (!state.partsState[partId]) {
+        state.partsState[partId] = { answers: {}, submitted: false, bestScore: null };
+      }
+      return state.partsState[partId];
+    }
+
+    function buildPartQuestions(partId, shuffleOrder = false, shuffleOpts = true) {
+      const raw = RAW_BANK[partId] || [];
+      const base = raw.map((tuple, i) => ({
+        id: `${partId}_${i}`,
+        jp: tuple[0],
+        meaning: tuple[1],
+        rawOpts: tuple[2]
+      }));
+      const list = shuffleOrder ? shuffleArray(base) : base;
+      return list.map(item => {
+        const pairs = item.rawOpts.map((text, idx) => ({ text, isCorrect: idx === 0 }));
+        const finalOpts = shuffleOpts ? shuffleArray(pairs) : pairs;
+        return {
+          id: item.id,
+          jp: item.jp,
+          meaning: item.meaning,
+          displayOptions: finalOpts.map(o => o.text),
+          correctIdx: finalOpts.findIndex(o => o.isCorrect)
+        };
+      });
+    }
+
+    function saveState() {
+      try {
+        const answersMap = {};
+        const submittedMap = {};
+        const bestMap = {};
+        PARTS_META.forEach(p => {
+          const ps = getPartState(p.id);
+          answersMap[p.id] = ps.answers;
+          submittedMap[p.id] = ps.submitted;
+          bestMap[p.id] = ps.bestScore;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activePartId: state.activePartId,
+          mode: state.mode,
+          name: document.getElementById('participant-name').value || '',
+          answersMap,
+          submittedMap,
+          bestMap
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.activePartId && RAW_BANK[saved.activePartId]) {
+          state.activePartId = saved.activePartId;
+        }
+        if (saved.mode && ['exam', 'instant'].includes(saved.mode)) {
+          state.mode = saved.mode;
+        }
+        if (saved.name) {
+          document.getElementById('participant-name').value = saved.name;
+        }
+        PARTS_META.forEach(p => {
+          const ps = getPartState(p.id);
+          if (saved.answersMap && saved.answersMap[p.id]) ps.answers = saved.answersMap[p.id];
+          if (saved.submittedMap && typeof saved.submittedMap[p.id] === 'boolean') ps.submitted = saved.submittedMap[p.id];
+          if (saved.bestMap && typeof saved.bestMap[p.id] === 'number') ps.bestScore = saved.bestMap[p.id];
+        });
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => legacyCopy(text, successMsg));
+      } else {
+        legacyCopy(text, successMsg);
+      }
+    }
+
+    function legacyCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getVisibleQuestions() {
+      const list = state.questionsByPart[state.activePartId] || [];
+      if (state.retryOnlyIds) {
+        return list.filter(q => state.retryOnlyIds.has(q.id));
+      }
+      return list;
+    }
+
+    function updateCatPills() {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === state.catFilter;
+        btn.className = active
+          ? 'cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
+          : 'cat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+      });
+    }
+
+    function renderPartsGrid() {
+      const grid = document.getElementById('parts-grid');
+      const filtered = state.catFilter === 'all'
+        ? PARTS_META
+        : PARTS_META.filter(p => p.cat === state.catFilter);
+
+      const completed = PARTS_META.filter(p => getPartState(p.id).bestScore !== null).length;
+      document.getElementById('overall-stats').textContent = `${completed} / ${PARTS_META.length} selesai`;
+
+      grid.innerHTML = filtered.map(p => {
+        const isActive = p.id === state.activePartId;
+        const ps = getPartState(p.id);
+        const st = CAT_STYLE[p.cat];
+        const total = p.count;
+        const answered = Object.keys(ps.answers).length;
+        const badgeText = ps.bestScore !== null ? `Skor: ${ps.bestScore}/${total}` : `${answered}/${total}`;
+
+        return `
+          <button type="button" data-partid="${p.id}" class="part-card text-left rounded-xl border p-3 bg-white hover:border-teal-400 ${isActive ? 'border-teal-600 ring-2 ring-teal-500/20 shadow-sm' : 'border-slate-200'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${st.badge}">${p.jp}</span>
+              <span class="text-[11px] font-semibold ${ps.bestScore !== null ? 'text-emerald-700' : 'text-slate-500'}">${badgeText}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 mt-1.5 truncate">${p.label}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${p.desc}</p>
+          </button>`;
+      }).join('');
+    }
+
+    function updateActiveBanner() {
+      const idx = PARTS_META.findIndex(p => p.id === state.activePartId);
+      const p = PARTS_META[idx];
+      const st = CAT_STYLE[p.cat];
+
+      document.getElementById('header-title').textContent = `Kotoba PM — ${p.label}`;
+      const jpEl = document.getElementById('active-part-jp');
+      jpEl.textContent = p.jp;
+      jpEl.className = `text-xs font-bold px-2.5 py-1 rounded-md border shrink-0 ${st.badge}`;
+      document.getElementById('active-part-label').textContent = `${p.label} (${p.count} soal)`;
+      document.getElementById('active-part-desc').textContent = st.label + ' • Pilihan ganda arti Bahasa Indonesia';
+
+      document.getElementById('btn-prev-part').disabled = idx === 0;
+      document.getElementById('btn-prev-part').classList.toggle('opacity-40', idx === 0);
+      document.getElementById('btn-next-part').disabled = idx === PARTS_META.length - 1;
+      document.getElementById('btn-next-part').classList.toggle('opacity-40', idx === PARTS_META.length - 1);
+    }
+
+    function updateModeUI() {
+      const btn = document.getElementById('btn-mode-toggle');
+      const hint = document.getElementById('mode-hint');
+      if (state.mode === 'exam') {
+        btn.textContent = 'Mode: Ujian';
+        hint.innerHTML = 'Mode Ujian: jawab dulu, skor muncul setelah klik <strong>Kirim Jawaban</strong>.';
+      } else {
+        btn.textContent = 'Mode: Instan';
+        hint.innerHTML = 'Mode Instan: benar/salah langsung tampil saat opsi dipilih.';
+      }
+    }
+
+    function updateProgress() {
+      const visible = getVisibleQuestions();
+      const ps = getPartState(state.activePartId);
+      const total = visible.length;
+      const answered = visible.filter(q => ps.answers[q.id] !== undefined).length;
+      const pct = total === 0 ? 0 : Math.round((answered / total) * 100);
+
+      document.getElementById('header-progress-text').textContent = `${answered} / ${total} terjawab (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('footer-answered').textContent = answered;
+      document.getElementById('footer-total').textContent = total;
+    }
+
+    function renderView() {
+      const isTable = state.view === 'table';
+      document.getElementById('quiz-container').classList.toggle('hidden', isTable);
+      document.getElementById('quiz-footer-bar').classList.toggle('hidden', isTable);
+      document.getElementById('key-table-section').classList.toggle('hidden', !isTable);
+      document.getElementById('result-panel').classList.toggle('hidden', isTable || !getPartState(state.activePartId).submitted);
+      document.getElementById('btn-view-toggle').textContent = isTable ? 'Kembali Kuis' : 'Tabel Kunci';
+
+      if (isTable) {
+        renderKeyTable();
+      } else {
+        renderResultPanel();
+        renderQuiz();
+      }
+    }
+
+    function renderKeyTable() {
+      const pMeta = PARTS_META.find(p => p.id === state.activePartId);
+      const raw = RAW_BANK[state.activePartId] || [];
+      const q = (document.getElementById('key-search').value || '').trim().toLowerCase();
+      document.getElementById('key-table-title').textContent = `Kunci Kotoba — ${pMeta.label} (${raw.length} kata)`;
+
+      const rows = raw.map((t, i) => ({ no: i + 1, jp: t[0], idm: t[1] }))
+        .filter(r => !q || r.jp.toLowerCase().includes(q) || r.idm.toLowerCase().includes(q));
+
+      document.getElementById('key-table-body').innerHTML = rows.length
+        ? rows.map(r => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 text-xs text-slate-500 font-medium">${r.no}</td>
+              <td class="px-4 py-2.5 font-jp font-semibold text-slate-900">${r.jp}</td>
+              <td class="px-4 py-2.5 text-slate-700">${r.idm}</td>
+            </tr>`).join('')
+        : `<tr><td colspan="3" class="px-4 py-6 text-center text-xs text-slate-500">Tidak ada hasil untuk "${q}".</td></tr>`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const visible = getVisibleQuestions();
+      const ps = getPartState(state.activePartId);
+      const pMeta = PARTS_META.find(p => p.id === state.activePartId);
+      const st = CAT_STYLE[pMeta.cat];
+
+      container.innerHTML = visible.map((q, idx) => {
+        const userChoice = ps.answers[q.id];
+        const isAnswered = userChoice !== undefined;
+        const showFeedback = ps.submitted || (state.mode === 'instant' && isAnswered);
+        const isCorrect = isAnswered && userChoice === q.correctIdx;
+
+        let cardBorder = 'border-slate-200';
+        if (showFeedback) {
+          cardBorder = isCorrect ? 'border-emerald-300' : 'border-rose-300';
+        } else if (isAnswered) {
+          cardBorder = 'border-teal-200';
+        }
+
+        return `
+          <article id="card-${q.id}" class="bg-white rounded-xl shadow-sm border ${cardBorder} p-5 transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-500">No. ${idx + 1}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${st.badge}">${pMeta.label}</span>
+              </div>
+              ${showFeedback ? (isCorrect
+                ? '<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Benar</span>'
+                : '<span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">Salah</span>')
+                : ''}
+            </div>
+
+            <p class="text-xs text-slate-500 mt-3">Pilih arti bahasa Indonesia yang tepat:</p>
+            <div class="mt-1.5 mb-4">
+              <span class="font-jp text-2xl sm:text-3xl font-bold text-slate-900 break-words">${q.jp}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.displayOptions.map((opt, optIdx) => {
+                const selected = userChoice === optIdx;
+                let cls = 'option-card flex items-center gap-3 w-full text-left px-3.5 py-2.5 rounded-lg border text-sm font-medium cursor-pointer ';
+                if (showFeedback) {
+                  cls += 'locked ';
+                  if (optIdx === q.correctIdx) cls += 'option-correct ';
+                  else if (selected && optIdx !== q.correctIdx) cls += 'option-wrong ';
+                  else cls += 'border-slate-200 bg-slate-50/50 text-slate-500 ';
+                } else {
+                  cls += selected
+                    ? 'option-selected text-teal-900 ring-1 ring-teal-500 '
+                    : 'border-slate-200 bg-white text-slate-700 ';
+                }
+                const letter = ['A', 'B', 'C', 'D'][optIdx];
+                return `
+                  <button type="button" data-qid="${q.id}" data-opt="${optIdx}" class="opt-btn ${cls}" ${ps.submitted ? 'disabled' : ''}>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold shrink-0 ${
+                      showFeedback && optIdx === q.correctIdx ? 'bg-emerald-600 text-white' :
+                      showFeedback && selected && optIdx !== q.correctIdx ? 'bg-rose-600 text-white' :
+                      selected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'
+                    }">${letter}</span>
+                    <span>${opt}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            ${showFeedback ? `
+              <div class="mt-3.5 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
+                <strong class="text-slate-900">Arti benar:</strong> ${q.meaning}
+              </div>` : ''}
+          </article>`;
+      }).join('');
+
+      updateProgress();
+    }
+
+    function renderResultPanel() {
+      const panel = document.getElementById('result-panel');
+      const ps = getPartState(state.activePartId);
+      if (!ps.submitted) {
+        panel.classList.add('hidden');
+        return;
+      }
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
+      const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
+      const wrongCount = total - correct;
+      const pMeta = PARTS_META.find(p => p.id === state.activePartId);
+      const name = (document.getElementById('participant-name').value || '').trim();
+
+      document.getElementById('result-kicker').textContent = `Hasil ${pMeta.label}`;
+      document.getElementById('result-title').textContent = `Skor: ${correct} / ${total} (${pct}%)`;
+      document.getElementById('result-subtitle').textContent = name
+        ? `${name} — ${wrongCount === 0 ? 'Semua jawaban benar.' : `${wrongCount} soal perlu diulang.`}`
+        : (wrongCount === 0 ? 'Semua jawaban benar.' : `${wrongCount} soal perlu diulang.`);
+
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrongCount === 0);
+      panel.classList.remove('hidden');
+    }
+
+    function switchPart(partId, scroll = false) {
+      state.activePartId = partId;
+      state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
+      if (!state.questionsByPart[partId]) {
+        state.questionsByPart[partId] = buildPartQuestions(partId, false, true);
+      }
+      saveState();
+      updateActiveBanner();
+      renderPartsGrid();
+      renderView();
+      if (scroll) {
+        document.getElementById('active-part-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function formatPartBank(partId) {
+      const meta = PARTS_META.find(p => p.id === partId);
+      const items = RAW_BANK[partId] || [];
+      const letters = ['A', 'B', 'C', 'D'];
+      let out = `=== KOTOBA SSW PM: ${meta.label.toUpperCase()} (${items.length} SOAL) ===\n\n`;
+      items.forEach((tuple, i) => {
+        const [jp, meaning, opts] = tuple;
+        out += `${i + 1}. Arti dari "${jp}" adalah?\n`;
+        opts.forEach((o, oi) => { out += `   ${letters[oi]}. ${o}\n`; });
+        out += `   Kunci: A (${meaning})\n\n`;
+      });
+      return out;
+    }
+
+    // Events
+    document.getElementById('quiz-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('.opt-btn');
+      if (!btn) return;
+      const ps = getPartState(state.activePartId);
+      if (ps.submitted) return;
+      ps.answers[btn.dataset.qid] = Number(btn.dataset.opt);
+      saveState();
+      renderPartsGrid();
+      renderQuiz();
+    });
+
+    document.getElementById('parts-grid').addEventListener('click', (e) => {
+      const card = e.target.closest('.part-card');
+      if (!card) return;
+      switchPart(card.dataset.partid, true);
+    });
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.catFilter = btn.dataset.cat;
+        updateCatPills();
+        renderPartsGrid();
+      });
+    });
+
+    document.getElementById('btn-prev-part').addEventListener('click', () => {
+      const idx = PARTS_META.findIndex(p => p.id === state.activePartId);
+      if (idx > 0) switchPart(PARTS_META[idx - 1].id, true);
+    });
+
+    document.getElementById('btn-next-part').addEventListener('click', () => {
+      const idx = PARTS_META.findIndex(p => p.id === state.activePartId);
+      if (idx < PARTS_META.length - 1) switchPart(PARTS_META[idx + 1].id, true);
+    });
+
+    document.getElementById('btn-view-toggle').addEventListener('click', () => {
+      state.view = state.view === 'quiz' ? 'table' : 'quiz';
+      renderView();
+    });
+
+    document.getElementById('key-search').addEventListener('input', renderKeyTable);
+
+    document.getElementById('btn-mode-toggle').addEventListener('click', () => {
+      state.mode = state.mode === 'exam' ? 'instant' : 'exam';
+      saveState();
+      updateModeUI();
+      if (state.view === 'quiz') renderQuiz();
+      showToast(state.mode === 'exam' ? 'Beralih ke Mode Ujian' : 'Beralih ke Mode Instan');
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      const ps = getPartState(state.activePartId);
+      state.questionsByPart[state.activePartId] = buildPartQuestions(state.activePartId, true, true);
+      ps.answers = {};
+      ps.submitted = false;
+      state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
+      saveState();
+      renderPartsGrid();
+      renderView();
+      showToast('Urutan soal & pilihan diacak.');
+    });
+
+    document.getElementById('btn-submit').addEventListener('click', () => {
+      const visible = getVisibleQuestions();
+      if (visible.length === 0) return;
+      const ps = getPartState(state.activePartId);
+      const wasSubmitted = Boolean(ps.submitted);
+      const unanswered = visible.filter(q => ps.answers[q.id] === undefined).length;
+      if (unanswered > 0 && !wasSubmitted) {
+        showToast(`Masih ada ${unanswered} soal belum dijawab. Menampilkan skor saat ini.`);
+      }
+      ps.submitted = true;
+      const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
+      if (!state.retryOnlyIds && visible.length === (RAW_BANK[state.activePartId] || []).length) {
+        if (ps.bestScore === null || correct > ps.bestScore) ps.bestScore = correct;
+      }
+      saveState();
+      renderPartsGrid();
+      renderResultPanel();
+      renderQuiz();
+      document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!wasSubmitted && !state.retryOnlyIds && typeof window.__onKotobaFirstSubmit === 'function') {
+        window.__onKotobaFirstSubmit({ visible, correct });
+      }
+    });
+
+    function resetActivePart() {
+      const ps = getPartState(state.activePartId);
+      ps.answers = {};
+      ps.submitted = false;
+      state.retryOnlyIds = null;
+      window.__kotobaPartStartedAt = Date.now();
+      saveState();
+      renderPartsGrid();
+      renderView();
+      document.getElementById('active-part-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Bagian ini berhasil direset.');
+    }
+    document.getElementById('btn-reset').addEventListener('click', resetActivePart);
+    document.getElementById('btn-reset-top').addEventListener('click', resetActivePart);
+
+    document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+      const ps = getPartState(state.activePartId);
+      const visible = getVisibleQuestions();
+      const wrongIds = visible.filter(q => ps.answers[q.id] !== q.correctIdx).map(q => q.id);
+      if (wrongIds.length === 0) return;
+      state.retryOnlyIds = new Set(wrongIds);
+      wrongIds.forEach(id => delete ps.answers[id]);
+      ps.submitted = false;
+      saveState();
+      renderView();
+      document.getElementById('active-part-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Menampilkan ${wrongIds.length} soal yang salah.`);
+    });
+
+    document.getElementById('btn-copy-result').addEventListener('click', () => {
+      const ps = getPartState(state.activePartId);
+      const visible = getVisibleQuestions();
+      const correct = visible.filter(q => ps.answers[q.id] === q.correctIdx).length;
+      const pct = visible.length === 0 ? 0 : Math.round((correct / visible.length) * 100);
+      const pMeta = PARTS_META.find(p => p.id === state.activePartId);
+      const name = (document.getElementById('participant-name').value || 'Peserta').trim();
+      copyTextFallback(`Hasil Kuis Kotoba SSW PM — ${pMeta.label}\nPeserta: ${name}\nSkor: ${correct}/${visible.length} (${pct}%)`, 'Hasil disalin.');
+    });
+
+    document.getElementById('btn-copy-part').addEventListener('click', () => {
+      copyTextFallback(formatPartBank(state.activePartId).trim(), 'Soal bagian aktif berhasil disalin.');
+    });
+
+    document.getElementById('btn-copy-bank').addEventListener('click', () => {
+      const allText = PARTS_META.map(p => formatPartBank(p.id)).join('\n');
+      copyTextFallback(allText.trim(), 'Seluruh bank soal berhasil disalin.');
+    });
+
+    document.getElementById('participant-name').addEventListener('input', saveState);
+
+    // Init
+    loadState();
+    PARTS_META.forEach(p => {
+      state.questionsByPart[p.id] = buildPartQuestions(p.id, false, true);
+    });
+    updateCatPills();
+    updateModeUI();
+    updateActiveBanner();
+    renderPartsGrid();
+    renderView();
+  </script>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script>
+    // Terhubung penuh ke login utama Portal LPK DNS (tidak perlu login dua kali).
+    // Nilai kuis otomatis tercatat ke Supabase (atau lokal) & tab "Rekap Nilai" Google Sheets.
+    (function () {
+      if (!LpkAuth.requireLogin('../../index.html')) return;
+
+      const session = LpkAuth.getSession();
+      const bar = document.getElementById('user-session-bar');
+      const labelEl = document.getElementById('user-session-label');
+      const badgeEl = document.getElementById('sync-status-badge');
+      const nameInput = document.getElementById('participant-name');
+      const logoutBtn = document.getElementById('btn-logout');
+
+      const sbLive = typeof LpkAuth.isSupabaseEnabled === 'function' && LpkAuth.isSupabaseEnabled();
+      const sheetLive = typeof LpkAuth.isSheetsSyncEnabled === 'function' && LpkAuth.isSheetsSyncEnabled();
+
+      if (bar) bar.classList.remove('hidden');
+      if (labelEl) labelEl.textContent = `${session.name} (${session.email})`;
+      if (badgeEl) {
+        if (sbLive && sheetLive) {
+          badgeEl.textContent = 'Supabase + Sheets';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (sbLive) {
+          badgeEl.textContent = 'Terhubung Supabase';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (sheetLive) {
+          badgeEl.textContent = 'Lokal + Sheets';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-teal-50 text-teal-700 border-teal-200';
+        } else {
+          badgeEl.textContent = 'Tersinkron Portal (Lokal)';
+          badgeEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200';
+        }
+      }
+      if (nameInput) {
+        nameInput.value = session.name || '';
+        nameInput.readOnly = true;
+        nameInput.classList.add('bg-slate-50', 'text-slate-700');
+      }
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => LpkAuth.logout('../../index.html'));
+      }
+
+      window.__kotobaPartStartedAt = Date.now();
+      window.__onKotobaFirstSubmit = async ({ visible, correct }) => {
+        if (!visible || !visible.length) return;
+        const total = visible.length;
+        const scorePct = Math.round((correct / total) * 100);
+        const pMeta = (typeof PARTS_META !== 'undefined' ? PARTS_META : []).find(p => p.id === state.activePartId);
+        const partLabel = pMeta ? pMeta.label : String(state.activePartId || 'Kotoba');
+        const durationSec = Math.max(0, Math.round((Date.now() - (window.__kotobaPartStartedAt || Date.now())) / 1000));
+
+        if (typeof showToast === 'function') showToast('Menyimpan nilai Kotoba...');
+        const res = await LpkAuth.recordExamResult({
+          category: 'PM',
+          mode: 'Kotoba',
+          part: partLabel,
+          correct,
+          total,
+          scorePct,
+          durationSec,
+          violations: 0,
+          finishedAt: new Date().toISOString()
+        });
+
+        if (typeof showToast === 'function') {
+          if (res.savedTo === 'supabase' && res.sheetSynced) {
+            showToast('Nilai tersimpan ke Supabase & Google Sheets (Rekap Nilai).');
+          } else if (res.savedTo === 'supabase' && sheetLive && !res.sheetSynced) {
+            showToast('Tersimpan di Supabase, tapi gagal kirim ke Sheets.');
+          } else if (res.savedTo === 'supabase') {
+            showToast('Nilai Kotoba tersimpan ke Supabase.');
+          } else if (res.sheetSynced) {
+            showToast('Tersimpan lokal & Google Sheets (Rekap Nilai).');
+          } else if (sheetLive && !res.sheetSynced) {
+            showToast('Tersimpan lokal; gagal kirim ke Sheets.');
+          } else {
+            showToast('Nilai Kotoba tersimpan ke Portal LPK (Lokal).');
+          }
+        }
+      };
+    })();
+  </script>
+
+</body>
+</html>

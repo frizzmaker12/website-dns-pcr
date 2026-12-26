@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mode Belajar Kanji JFT — Portal LPK DNS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/style.css" />
+  <style>
+    .kanji-big { font-family: 'Noto Sans JP', sans-serif; line-height: 1.25; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Kanji JFT</a>
+        <span class="text-sm font-bold text-slate-900 truncate">Belajar Kanji JFT (Arti)</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="tab-latihan" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Latihan</button>
+        <button id="tab-daftar" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tabel (613)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+    <div id="loading" class="p-8 text-center text-sm text-slate-500">Memuat 613 kanji...</div>
+
+    <!-- VIEW: HOME / PILIH BAGIAN -->
+    <section id="view-home" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Pilih Bagian Kanji</h1>
+          <p class="text-sm text-slate-600">Langsung tebak arti bahasa Indonesia dari kanji (tanpa hiragana / furigana).</p>
+        </div>
+        <button id="btn-random-40" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold transition shrink-0">
+          Acak 40 Soal
+        </button>
+      </div>
+      <div id="parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- VIEW: QUIZ -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-back-home" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Pilih Bagian</button>
+          <span id="qz-title" class="text-sm font-bold text-slate-900"></span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span id="qz-prog" class="text-slate-600">1 / 50</span>
+          <span id="qz-score" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Benar: 0</span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center space-y-2 py-3">
+          <div id="qz-num" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">No. 1</div>
+          <div id="qz-kanji" class="kanji-big text-5xl sm:text-6xl font-bold text-slate-900"></div>
+          <div class="text-xs text-slate-500">Pilih arti yang tepat:</div>
+        </div>
+
+        <div id="qz-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div id="qz-feedback" class="hidden rounded-xl px-4 py-3 text-sm font-semibold"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button id="btn-prev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">← Sebelumnya</button>
+          <button id="btn-next" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: RESULT -->
+    <section id="view-res" class="hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm text-center space-y-4 max-w-lg mx-auto">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Hasil Latihan</div>
+        <div id="res-pct" class="text-5xl font-extrabold text-indigo-700">0%</div>
+        <div id="res-det" class="text-sm text-slate-600"></div>
+        <div id="res-saved" class="text-xs text-emerald-700 font-semibold"></div>
+        <div class="flex flex-wrap justify-center gap-2 pt-3">
+          <button id="btn-retry-wrong" type="button" class="hidden px-4 py-2 rounded-xl bg-amber-500 text-slate-900 text-sm font-bold hover:bg-amber-400">Ulangi yang Salah</button>
+          <button id="btn-res-restart" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Ulangi Bagian</button>
+          <button id="btn-res-home" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">Pilih Bagian Lain</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DAFTAR KANJI & ARTI -->
+    <section id="view-daftar" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Tabel Kanji &amp; Arti (613 Item)</h2>
+          <p class="text-xs text-slate-500">Tanpa hiragana / furigana sesuai format latihan.</p>
+        </div>
+        <input id="inp-search" type="text" placeholder="Cari nomor, kanji, atau arti..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3 w-16">No</th>
+                <th class="px-4 py-3">Kanji</th>
+                <th class="px-4 py-3">Arti</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-daftar" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../../js/config.js"></script>
+  <script src="../../../js/auth.js"></script>
+  <script>
+    if (LpkAuth.requireLogin('../../../index.html')) {
+      const $ = id => document.getElementById(id);
+      const BATCH_SIZE = 50;
+      let ALL = [];
+      let PARTS = [];
+      let sessionQ = null; // { title, partId, qs, ans, idx, startedAt, isRetry }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildOptions(item) {
+        const distractors = [];
+        const used = new Set([item.arti.trim().toLowerCase()]);
+        const pool = shuffle(ALL);
+        for (const p of pool) {
+          if (distractors.length >= 3) break;
+          const key = p.arti.trim().toLowerCase();
+          if (p.id === item.id || used.has(key)) continue;
+          used.add(key);
+          distractors.push(p.arti);
+        }
+        return shuffle([item.arti, ...distractors]);
+      }
+
+      function showView(name) {
+        ['view-home', 'view-quiz', 'view-res', 'view-daftar'].forEach(id => {
+          $(id).classList.toggle('hidden', id !== 'view-' + name);
+        });
+        const isDaftar = name === 'daftar';
+        $('tab-latihan').className = isDaftar
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white';
+        $('tab-daftar').className = isDaftar
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      }
+
+      function renderParts() {
+        const grid = $('parts-grid');
+        grid.innerHTML = PARTS.map(p => `
+          <button type="button" data-part="${p.id}"
+            class="text-left bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-indigo-500 hover:shadow transition flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-900">${p.title}</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${p.items.length} soal</span>
+            </div>
+            <div class="text-xs text-slate-500">Nomor ${p.start} – ${p.end}</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-part]').forEach(btn => {
+          btn.onclick = () => {
+            const p = PARTS.find(x => x.id === btn.dataset.part);
+            if (p) startQuiz(p.title, p.items, false);
+          };
+        });
+      }
+
+      function startQuiz(title, items, isRetry) {
+        const qs = shuffle(items).map(it => ({
+          ...it,
+          options: buildOptions(it)
+        }));
+        sessionQ = { title, qs, ans: {}, idx: 0, startedAt: Date.now(), isRetry };
+        $('qz-title').textContent = title;
+        showView('quiz');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = sessionQ.qs[sessionQ.idx];
+        const chosen = sessionQ.ans[q.id];
+        const okCount = sessionQ.qs.filter(x => sessionQ.ans[x.id] === x.arti).length;
+        $('qz-prog').textContent = `${sessionQ.idx + 1} / ${sessionQ.qs.length}`;
+        $('qz-score').textContent = `Benar: ${okCount}`;
+        $('qz-num').textContent = `Kanji No. ${q.id}`;
+        $('qz-kanji').textContent = q.kanji;
+
+        const optsEl = $('qz-opts');
+        optsEl.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const isPicked = chosen === opt;
+          const isRight = opt === q.arti;
+          let cls = 'bg-white border-slate-200 hover:border-indigo-400 text-slate-800';
+          if (chosen !== undefined) {
+            if (isRight) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+            else if (isPicked) cls = 'bg-rose-50 border-rose-500 text-rose-900';
+            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left px-4 py-3.5 rounded-xl border-2 text-sm flex items-center gap-3 transition ${cls}`;
+          b.innerHTML = `<span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0">${'ABCD'[i]}</span><span>${opt}</span>`;
+          if (chosen === undefined) {
+            b.onclick = () => {
+              sessionQ.ans[q.id] = opt;
+              renderQuestion();
+            };
+          }
+          optsEl.appendChild(b);
+        });
+
+        const fb = $('qz-feedback');
+        if (chosen !== undefined) {
+          const right = chosen === q.arti;
+          fb.classList.remove('hidden');
+          fb.className = right
+            ? 'rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800'
+            : 'rounded-xl px-4 py-3 text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+          fb.textContent = right ? `Benar! ${q.kanji} = ${q.arti}` : `Salah. Arti yang benar: ${q.kanji} = ${q.arti}`;
+        } else {
+          fb.classList.add('hidden');
+        }
+
+        $('btn-prev').disabled = sessionQ.idx === 0;
+        $('btn-next').textContent = sessionQ.idx === sessionQ.qs.length - 1 ? 'Selesai & Lihat Skor' : 'Berikutnya →';
+      }
+
+      function finishQuiz() {
+        const total = sessionQ.qs.length;
+        const ok = sessionQ.qs.filter(q => sessionQ.ans[q.id] === q.arti).length;
+        const wrong = sessionQ.qs.filter(q => sessionQ.ans[q.id] !== q.arti);
+        const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+
+        $('res-pct').textContent = `${pct}%`;
+        $('res-pct').className = `text-5xl font-extrabold ${pct < 50 ? 'text-rose-600' : pct >= 65 ? 'text-emerald-600' : 'text-amber-600'}`;
+        $('res-det').textContent = `Benar ${ok} dari ${total} soal (${sessionQ.title}).`;
+
+        const rw = $('btn-retry-wrong');
+        if (wrong.length > 0) {
+          rw.classList.remove('hidden');
+          rw.textContent = `Ulangi yang Salah (${wrong.length})`;
+          rw.onclick = () => startQuiz(`Ulangi Salah — ${sessionQ.title}`, wrong, true);
+        } else {
+          rw.classList.add('hidden');
+        }
+
+        if (!sessionQ.isRetry) {
+          LpkAuth.recordExamResult({
+            category: 'KANJI-JFT',
+            mode: 'Belajar',
+            part: sessionQ.title,
+            correct: ok,
+            total,
+            scorePct: pct,
+            durationSec: Math.max(0, Math.round((Date.now() - sessionQ.startedAt) / 1000)),
+            violations: 0,
+            finishedAt: new Date().toISOString()
+          });
+          $('res-saved').textContent = 'Hasil latihan tercatat di Portal LPK.';
+        } else {
+          $('res-saved').textContent = 'Mode ulangi salah (tidak menambah log baru).';
+        }
+        showView('res');
+      }
+
+      function renderDaftar(q = '') {
+        const kw = q.trim().toLowerCase();
+        const rows = ALL.filter(it => !kw || String(it.id).includes(kw) || it.kanji.includes(q.trim()) || it.arti.toLowerCase().includes(kw));
+        $('tbody-daftar').innerHTML = rows.map(it => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 text-xs font-semibold text-slate-400">${it.id}</td>
+            <td class="px-4 py-2.5 text-xl font-bold kanji-big text-slate-900">${it.kanji}</td>
+            <td class="px-4 py-2.5 text-slate-700">${it.arti}</td>
+          </tr>
+        `).join('');
+      }
+
+      $('tab-latihan').onclick = () => showView('home');
+      $('tab-daftar').onclick = () => { showView('daftar'); renderDaftar($('inp-search').value); };
+      $('inp-search').addEventListener('input', e => renderDaftar(e.target.value));
+      $('btn-back-home').onclick = () => showView('home');
+      $('btn-res-home').onclick = () => showView('home');
+      $('btn-res-restart').onclick = () => {
+        if (sessionQ) startQuiz(sessionQ.title, sessionQ.qs.map(({ options, ...r }) => r), false);
+      };
+      $('btn-prev').onclick = () => { if (sessionQ && sessionQ.idx > 0) { sessionQ.idx--; renderQuestion(); } };
+      $('btn-next').onclick = () => {
+        if (!sessionQ) return;
+        if (sessionQ.idx < sessionQ.qs.length - 1) { sessionQ.idx++; renderQuestion(); }
+        else finishQuiz();
+      };
+      $('btn-random-40').onclick = () => startQuiz('Acak 40 Kanji', shuffle(ALL).slice(0, 40), false);
+
+      fetch('./data/kanji_jft.json').then(r => r.json()).then(data => {
+        ALL = data;
+        PARTS = [];
+        for (let i = 0; i < ALL.length; i += BATCH_SIZE) {
+          const slice = ALL.slice(i, i + BATCH_SIZE);
+          const idx = Math.floor(i / BATCH_SIZE) + 1;
+          PARTS.push({
+            id: `b${idx}`,
+            title: `Bagian ${idx}`,
+            start: slice[0].id,
+            end: slice[slice.length - 1].id,
+            items: slice
+          });
+        }
+        $('loading').classList.add('hidden');
+        renderParts();
+        if (window.location.hash === '#daftar') {
+          showView('daftar');
+          renderDaftar('');
+        } else {
+          showView('home');
+        }
+      }).catch(() => {
+        $('loading').textContent = 'Gagal memuat ./data/kanji_jft.json. Jalankan lewat web server (mis. Live Server atau GitHub Pages).';
+      });
+    }
+  </script>
+</body>
+</html>

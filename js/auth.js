@@ -5,6 +5,20 @@
 //   (Kotoba -> tab "Rekap Nilai", Ujian PM -> tab "Rekap Ujian PM").
 const LPK_AUTH_KEY = 'lpk_portal_session_v1';
 const LPK_RESULTS_KEY = 'lpk_exam_results_v1';
+const LPK_DEVICE_KEY = 'lpk_device_token_v1';
+
+function getOrCreateDeviceToken() {
+  try {
+    let t = localStorage.getItem(LPK_DEVICE_KEY);
+    if (!t) {
+      t = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+      localStorage.setItem(LPK_DEVICE_KEY, t);
+    }
+    return t;
+  } catch (e) {
+    return 'dev-mem-' + Date.now();
+  }
+}
 
 const LPK_DEMO_USERS = [
   { email: 'admin@demo.lpk', pass: 'admin123', name: 'Admin LPK', role: 'admin', status: 'Aktif', categories: ['pm'] },
@@ -143,6 +157,18 @@ const LpkAuth = {
       await sb.auth.signOut();
       return { ok: false, error: 'Akun nonaktif atau belum terdaftar di profil.' };
     }
+    // Kunci login 1 perangkat (melewati cek jika RPC migrasi belum dipasang di Supabase)
+    const deviceToken = getOrCreateDeviceToken();
+    try {
+      const { data: claim, error: claimErr } = await sb.rpc('claim_device_session', { p_session_id: deviceToken });
+      if (!claimErr && claim && claim.ok === false && claim.reason === 'session_active_other_device') {
+        await sb.auth.signOut();
+        return {
+          ok: false,
+          error: 'Akun ini sedang aktif di perangkat lain. Silakan logout dulu di perangkat sebelumnya atau hubungi admin untuk Reset Sesi.'
+        };
+      }
+    } catch (e) { /* migrasi SQL belum dijalankan */ }
     const { data: cats } = await sb
       .from('user_categories')
       .select('category_id')
@@ -214,6 +240,7 @@ const LpkAuth = {
   async logout(redirectTo = '../index.html') {
     const sb = getSupabase();
     if (sb) {
+      try { await sb.rpc('release_device_session', { p_session_id: getOrCreateDeviceToken() }); } catch (e) {}
       try { await sb.auth.signOut(); } catch (e) {}
     }
     try { localStorage.removeItem(LPK_AUTH_KEY); } catch (e) {}
@@ -248,10 +275,15 @@ const LpkAuth = {
     if (!sb) return this.getStudents().map(s => ({ ...s, statusKey: s.status === 'Aktif' ? 'active' : 'disabled' }));
     const { data: profs, error } = await sb
       .from('profiles')
-      .select('id, name, email, role, status, user_categories(category_id)')
+      .select('id, name, email, role, status, active_session_at, user_categories(category_id)')
       .eq('role', 'student')
       .order('name', { ascending: true });
-    if (error || !profs) return [];
+    if (error) {
+      const fb = await sb.from('profiles').select('id, name, email, role, status, user_categories(category_id)').eq('role', 'student').order('name', { ascending: true });
+      if (fb.error || !fb.data) return [];
+      return fb.data.map(p => ({ id: p.id, name: p.name, email: p.email, role: p.role || 'student', statusKey: p.status, status: p.status === 'active' ? 'Aktif' : 'Nonaktif', activeSessionAt: null, categories: (p.user_categories || []).map(c => c.category_id) }));
+    }
+    if (!profs) return [];
     return profs.map(p => ({
       id: p.id,
       name: p.name,
@@ -259,8 +291,18 @@ const LpkAuth = {
       role: p.role || 'student',
       statusKey: p.status,
       status: p.status === 'active' ? 'Aktif' : 'Nonaktif',
+      activeSessionAt: p.active_session_at || null,
       categories: (p.user_categories || []).map(c => c.category_id)
     }));
+  },
+  async resetStudentSession(userId) {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: 'Fitur Reset Sesi membutuhkan koneksi Supabase.' };
+    const { error } = await sb.rpc('admin_reset_device_session', { p_user_id: userId });
+    if (error) {
+      return { ok: false, error: error.message || 'Gagal mereset sesi. Pastikan supabase/migration_single_device.sql sudah dijalankan.' };
+    }
+    return { ok: true };
   },
   async setStudentStatus(userId, nextStatus) {
     const sb = getSupabase();

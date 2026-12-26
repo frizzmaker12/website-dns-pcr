@@ -351,7 +351,10 @@
             ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Aktif</span>'
             : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Nonaktif</span>';
           const actionBtn = sbEnabled && st.id
-            ? `<button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${isAktif ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
+            ? `<div class="flex items-center gap-1.5">
+                <button type="button" data-reset-uid="${escHtml(st.id)}" class="px-2 py-1 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 text-[11px] font-bold" title="Buka kunci jika siswa lupa logout / ganti HP">Reset Sesi</button>
+                <button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${isAktif ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+              </div>`
             : '<span class="text-[11px] text-slate-400">-</span>';
           return `
             <tr class="${isRed ? 'bg-rose-50 hover:bg-rose-100/80 border-l-4 border-l-rose-600' : 'hover:bg-slate-50/80'}">
@@ -392,6 +395,16 @@
       });
 
       $('tbody-siswa').addEventListener('click', async (e) => {
+        const rbtn = e.target.closest('button[data-reset-uid]');
+        if (rbtn) {
+          if (!confirm('Reset sesi perangkat siswa ini? Siswa bisa login kembali di HP baru.')) return;
+          rbtn.disabled = true;
+          const rr = await LpkAuth.resetStudentSession(rbtn.getAttribute('data-reset-uid'));
+          alert(rr.ok ? 'Sesi perangkat berhasil direset.' : ('Gagal reset sesi: ' + rr.error));
+          rbtn.disabled = false;
+          await reloadData();
+          return;
+        }
         const btn = e.target.closest('button[data-toggle-uid]');
         if (!btn) return;
         const uid = btn.getAttribute('data-toggle-uid');

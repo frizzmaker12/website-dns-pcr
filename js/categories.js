@@ -1,6 +1,6 @@
 // Konfigurasi terpusat kategori ujian & menu dropdown header Portal LPK.
 // Untuk menambah kategori baru:
-// 1. Duplikasi folder _template-kategori/ menjadi nama folder baru (mis. kaigo/).
+// 1. Duplikasi folder kategori/_template-kategori/ menjadi nama folder baru (mis. kaigo/).
 // 2. Ubah status kategori di bawah menjadi status: 'active'.
 const LPK_CATEGORIES = [
   {
@@ -10,19 +10,34 @@ const LPK_CATEGORIES = [
     badge: 'AKTIF',
     status: 'active',
     summary: '16 Paket • 639 Soal • 282 Kotoba',
-    folder: 'pm',
+    folder: 'kategori/pm',
     links: [
-      { label: 'Ringkasan Kategori PM', path: 'pm/index.html', tag: '' },
-      { label: 'Mode Belajar', path: 'pm/belajar.html', tag: 'Penjelasan' },
-      { label: 'Mode Ujian', path: 'pm/ujian.html', tag: '80 Menit' },
-      { label: 'Latihan Kotoba', path: 'pm/kotoba.html', tag: '282 Kata' }
+      { label: 'Ringkasan Kategori PM', path: 'kategori/pm/index.html', tag: '' },
+      { label: 'Mode Belajar', path: 'kategori/pm/belajar.html', tag: 'Penjelasan' },
+      { label: 'Mode Ujian', path: 'kategori/pm/ujian.html', tag: '80 Menit' },
+      { label: 'Latihan Kotoba', path: 'kategori/pm/kotoba.html', tag: '282 Kata' }
     ]
   },
-  { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'pertanian', links: [] },
-  { id: 'peternakan', name: 'Peternakan', jp: '畜産業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'peternakan', links: [] },
-  { id: 'konstruksi', name: 'Konstruksi', jp: '建設業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'konstruksi', links: [] },
-  { id: 'perhotelan', name: 'Perhotelan', jp: '宿泊業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'perhotelan', links: [] },
-  { id: 'kaigo', name: 'Kaigo / Perawat', jp: '介護', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kaigo', links: [] }
+  {
+    id: 'jft',
+    name: 'JFT-Basic',
+    jp: '国際交流基金日本語基礎テスト',
+    badge: 'AKTIF',
+    status: 'active',
+    summary: 'Kanji JFT (613 Kanji • Arti)',
+    folder: 'kategori/jft',
+    links: [
+      { label: 'Ringkasan JFT', path: 'kategori/jft/index.html', tag: '' },
+      { label: 'Kanji JFT — Belajar', path: 'kategori/jft/kanji/belajar.html', tag: '613 Kanji' },
+      { label: 'Kanji JFT — Ujian', path: 'kategori/jft/kanji/ujian.html', tag: '30 Menit' },
+      { label: 'Tabel Kanji & Arti', path: 'kategori/jft/kanji/belajar.html#daftar', tag: 'Cari' }
+    ]
+  },
+  { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/pertanian', links: [] },
+  { id: 'peternakan', name: 'Peternakan', jp: '畜産業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/peternakan', links: [] },
+  { id: 'konstruksi', name: 'Konstruksi', jp: '建設業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/konstruksi', links: [] },
+  { id: 'perhotelan', name: 'Perhotelan', jp: '宿泊業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/perhotelan', links: [] },
+  { id: 'kaigo', name: 'Kaigo / Perawat', jp: '介護', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/kaigo', links: [] }
 ];
 
 function _bindDropdown(host, btn, menu, chev) {
