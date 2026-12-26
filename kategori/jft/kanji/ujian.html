@@ -216,7 +216,7 @@
           label = `${p.title} (${p.items.length} soal)`;
         }
         const qs = shuffle(items).map(it => ({ ...it, options: buildOptions(it) }));
-        ex = { qs, ans: {}, i: 0, sec: 80 * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
+        ex = { qs, ans: {}, i: 0, sec: 40 * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
         $('viol-b').classList.remove('hidden');
         $('viol-b').textContent = 'Tab: 0';
         $('timer-b').classList.remove('hidden');
