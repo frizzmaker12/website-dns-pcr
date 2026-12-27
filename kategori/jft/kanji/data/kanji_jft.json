@@ -1387,7 +1387,7 @@
   {
     "id": 278,
     "kanji": "受付",
-    "arti": "Penerima tamu"
+    "arti": "Penerima tamu / Resepsionis"
   },
   {
     "id": 279,
@@ -1946,1121 +1946,1101 @@
   },
   {
     "id": 390,
-    "kanji": "日曜日",
-    "arti": "Minggu"
-  },
-  {
-    "id": 391,
     "kanji": "強い",
     "arti": "Kuat"
   },
   {
-    "id": 392,
+    "id": 391,
     "kanji": "弱い",
     "arti": "Lemah"
   },
   {
-    "id": 393,
+    "id": 392,
     "kanji": "勝ちます",
     "arti": "Menang"
   },
   {
-    "id": 394,
+    "id": 393,
     "kanji": "負けます",
     "arti": "Kalah"
   },
   {
-    "id": 395,
+    "id": 394,
     "kanji": "～対～（２対１）",
     "arti": "~lawan~ ( 2 lawan 1 )"
   },
   {
-    "id": 396,
+    "id": 395,
     "kanji": "庭",
     "arti": "Halaman"
   },
   {
-    "id": 397,
+    "id": 396,
     "kanji": "公園",
     "arti": "Taman"
   },
   {
-    "id": 398,
+    "id": 397,
     "kanji": "病院",
     "arti": "Rumah sakit"
   },
   {
-    "id": 399,
+    "id": 398,
     "kanji": "交通",
     "arti": "Lalu lintas"
   },
   {
-    "id": 400,
+    "id": 399,
     "kanji": "通勤",
     "arti": "Perjalanan ke kantor"
   },
   {
-    "id": 401,
+    "id": 400,
     "kanji": "安全",
     "arti": "Keselamatan"
   },
   {
-    "id": 402,
+    "id": 401,
     "kanji": "危ない",
     "arti": "Bahaya"
   },
   {
-    "id": 403,
+    "id": 402,
     "kanji": "遠い",
     "arti": "Jauh"
   },
   {
-    "id": 404,
+    "id": 403,
     "kanji": "努めます",
     "arti": "Bekerja"
   },
   {
-    "id": 405,
+    "id": 404,
     "kanji": "～以上（２時間以上）",
     "arti": "~ lebih ( 2 jam lebih )"
   },
   {
-    "id": 406,
+    "id": 405,
     "kanji": "～以下（６万円以下）",
     "arti": "~kurang ( kurang dari 6 man yen )"
   },
   {
-    "id": 407,
+    "id": 406,
     "kanji": "海外",
     "arti": "Luar negri"
   },
   {
-    "id": 408,
+    "id": 407,
     "kanji": "食生活",
     "arti": "Susunan makanan"
   },
   {
-    "id": 409,
+    "id": 408,
     "kanji": "健康",
     "arti": "Kesehatan"
   },
   {
-    "id": 410,
+    "id": 409,
     "kanji": "家庭料理",
     "arti": "Masakan rumah tangga"
   },
   {
-    "id": 411,
+    "id": 410,
     "kanji": "材料",
     "arti": "Bahan"
   },
   {
-    "id": 412,
+    "id": 411,
     "kanji": "量",
     "arti": "Jumlah, kuantitas, banyaknya"
   },
   {
-    "id": 413,
+    "id": 412,
     "kanji": "米",
     "arti": "Beras"
   },
   {
-    "id": 414,
+    "id": 413,
     "kanji": "～食",
     "arti": "Makan ~"
   },
   {
-    "id": 415,
+    "id": 414,
     "kanji": "朝食",
     "arti": "Makan pagi"
   },
   {
-    "id": 416,
+    "id": 415,
     "kanji": "昼食",
     "arti": "Makan siang"
   },
   {
-    "id": 417,
+    "id": 416,
     "kanji": "夕食",
     "arti": "Makan malam"
   },
   {
-    "id": 418,
+    "id": 417,
     "kanji": "外食",
     "arti": "Makan di luar"
   },
   {
-    "id": 419,
+    "id": 418,
     "kanji": "定食",
     "arti": "Makanan dengan menu tetap"
   },
   {
-    "id": 420,
+    "id": 419,
     "kanji": "住所",
     "arti": "Alamat"
   },
   {
-    "id": 421,
+    "id": 420,
     "kanji": "訪問",
     "arti": "Kunjungan"
   },
   {
-    "id": 422,
+    "id": 421,
     "kanji": "経験",
     "arti": "Pengalaman"
   },
   {
-    "id": 423,
+    "id": 422,
     "kanji": "親切",
     "arti": "Ramah"
   },
   {
-    "id": 424,
+    "id": 423,
     "kanji": "座ります",
     "arti": "Duduk"
   },
   {
-    "id": 425,
+    "id": 424,
     "kanji": "立ちます",
     "arti": "Berdiri"
   },
   {
-    "id": 426,
+    "id": 425,
     "kanji": "～観（人生観）",
     "arti": "Pandangan ~ ( pandangan hidup )"
   },
   {
-    "id": 427,
+    "id": 426,
     "kanji": "約～（約６年間）",
     "arti": "Kira2, sekitar ( sekitar 6 tahun )"
   },
   {
-    "id": 428,
+    "id": 427,
     "kanji": "計画",
     "arti": "Rencana, program"
   },
   {
-    "id": 429,
+    "id": 428,
     "kanji": "自信",
     "arti": "Percaya diri"
   },
   {
-    "id": 430,
+    "id": 429,
     "kanji": "方法",
     "arti": "Cara"
   },
   {
-    "id": 431,
+    "id": 430,
     "kanji": "目的",
     "arti": "Tujuan"
   },
   {
-    "id": 432,
+    "id": 431,
     "kanji": "難しい",
     "arti": "Sulit"
   },
   {
-    "id": 433,
+    "id": 432,
     "kanji": "通じます",
     "arti": "Mengalirkan,menguasai,berhubungan"
   },
   {
-    "id": 434,
+    "id": 433,
     "kanji": "習います",
     "arti": "Belajar kepada"
   },
   {
-    "id": 435,
+    "id": 434,
     "kanji": "学びます",
     "arti": "Belajar"
   },
   {
-    "id": 436,
+    "id": 435,
     "kanji": "～級",
     "arti": "Kelas,tingkat ~"
   },
   {
-    "id": 437,
+    "id": 436,
     "kanji": "初級",
     "arti": "Kelas dasar"
   },
   {
-    "id": 438,
+    "id": 437,
     "kanji": "中級",
     "arti": "Kelas menengah"
   },
   {
-    "id": 439,
+    "id": 438,
     "kanji": "上級",
     "arti": "Kelas atas"
   },
   {
-    "id": 440,
+    "id": 439,
     "kanji": "相手",
     "arti": "Pasangan, lawan"
   },
   {
-    "id": 441,
+    "id": 440,
     "kanji": "気持ち",
     "arti": "Perasaan enak"
   },
   {
-    "id": 442,
+    "id": 441,
     "kanji": "恋人",
     "arti": "Pacar"
   },
   {
-    "id": 443,
+    "id": 442,
     "kanji": "出会い",
     "arti": "Pertemuan"
   },
   {
-    "id": 444,
+    "id": 443,
     "kanji": "最近",
     "arti": "Akhir-akhir ini"
   },
   {
-    "id": 445,
+    "id": 444,
     "kanji": "最高",
     "arti": "Teratas, tertinggi"
   },
   {
-    "id": 446,
+    "id": 445,
     "kanji": "出席",
     "arti": "Kehadiran"
   },
   {
-    "id": 447,
+    "id": 446,
     "kanji": "招待",
     "arti": "Undangan"
   },
   {
-    "id": 448,
+    "id": 447,
     "kanji": "～合う（知り合う）",
     "arti": "Cocok ~ ( kenal mengenal )"
   },
   {
-    "id": 449,
+    "id": 448,
     "kanji": "社会人",
     "arti": "Anggota masyarakat"
   },
   {
-    "id": 450,
+    "id": 449,
     "kanji": "職場",
     "arti": "Tempat kerja"
   },
   {
-    "id": 451,
+    "id": 450,
     "kanji": "給料",
     "arti": "Gaji"
   },
   {
-    "id": 452,
+    "id": 451,
     "kanji": "人間関係",
     "arti": "Hubungan antar manusia"
   },
   {
-    "id": 453,
+    "id": 452,
     "kanji": "親友",
     "arti": "Teman karib"
   },
   {
-    "id": 454,
+    "id": 453,
     "kanji": "恋愛",
     "arti": "Percintaan, asmara"
   },
   {
-    "id": 455,
+    "id": 454,
     "kanji": "相談",
     "arti": "Musyawarah"
   },
   {
-    "id": 456,
+    "id": 455,
     "kanji": "心",
     "arti": "Hati"
   },
   {
-    "id": 457,
+    "id": 456,
     "kanji": "心配",
     "arti": "Khawatir"
   },
   {
-    "id": 458,
+    "id": 457,
     "kanji": "不安",
     "arti": "Kegelisahan, kekhawatiran"
   },
   {
-    "id": 459,
+    "id": 458,
     "kanji": "お客様",
     "arti": "Tamu"
   },
   {
-    "id": 460,
+    "id": 459,
     "kanji": "手続き",
     "arti": "Prosedur"
   },
   {
-    "id": 461,
+    "id": 460,
     "kanji": "飛行機",
     "arti": "Pesawat terbang"
   },
   {
-    "id": 462,
+    "id": 461,
     "kanji": "変更",
     "arti": "Perubahan"
   },
   {
-    "id": 463,
+    "id": 462,
     "kanji": "予定",
     "arti": "Rencana"
   },
   {
-    "id": 464,
+    "id": 463,
     "kanji": "利用",
     "arti": "Penggunaan, pemakaian"
   },
   {
-    "id": 465,
+    "id": 464,
     "kanji": "忘れ物",
     "arti": "Benda yang tertinggal"
   },
   {
-    "id": 466,
+    "id": 465,
     "kanji": "助けます",
     "arti": "Menolong"
   },
   {
-    "id": 467,
+    "id": 466,
     "kanji": "～航空（ＪＦ航空）",
     "arti": "Penerbangan ~ ( penerbangan JF )"
   },
   {
-    "id": 468,
+    "id": 467,
     "kanji": "～便（１１５便）",
     "arti": "Penerbangan, pos ( pos 115 )"
   },
   {
-    "id": 469,
+    "id": 468,
     "kanji": "体力",
     "arti": "Kekuatan"
   },
   {
-    "id": 470,
+    "id": 469,
     "kanji": "協力",
     "arti": "Kerjasama"
   },
   {
-    "id": 471,
+    "id": 470,
     "kanji": "担当",
     "arti": "Petugas"
   },
   {
-    "id": 472,
+    "id": 471,
     "kanji": "報告",
     "arti": "Melapor"
   },
   {
-    "id": 473,
+    "id": 472,
     "kanji": "連絡",
     "arti": "Menghubungi"
   },
   {
-    "id": 474,
+    "id": 473,
     "kanji": "募集",
     "arti": "Penerimaan, perekrutan"
   },
   {
-    "id": 475,
+    "id": 474,
     "kanji": "輸出",
     "arti": "Ekspor"
   },
   {
-    "id": 476,
+    "id": 475,
     "kanji": "輸入",
     "arti": "Impor"
   },
   {
-    "id": 477,
+    "id": 476,
     "kanji": "会話",
     "arti": "Percakapan"
   },
   {
-    "id": 478,
+    "id": 477,
     "kanji": "形",
     "arti": "Bentuk"
   },
   {
-    "id": 479,
+    "id": 478,
     "kanji": "漢字",
     "arti": "Kanji"
   },
   {
-    "id": 480,
+    "id": 479,
     "kanji": "答え",
     "arti": "Jawaban"
   },
   {
-    "id": 481,
+    "id": 480,
     "kanji": "質問",
     "arti": "Pertanyaan"
   },
   {
-    "id": 482,
+    "id": 481,
     "kanji": "正しい",
     "arti": "Benar"
   },
   {
-    "id": 483,
+    "id": 482,
     "kanji": "読解",
     "arti": "Bacaan"
   },
   {
-    "id": 484,
+    "id": 483,
     "kanji": "表現",
     "arti": "Pengucapan"
   },
   {
-    "id": 485,
+    "id": 484,
     "kanji": "文",
     "arti": "Kalimat"
   },
   {
-    "id": 486,
+    "id": 485,
     "kanji": "文型",
     "arti": "Pola kalimat"
   },
   {
-    "id": 487,
+    "id": 486,
     "kanji": "文法",
     "arti": "Tata Bahasa"
   },
   {
-    "id": 488,
+    "id": 487,
     "kanji": "もう一度",
     "arti": "Sekali lagi"
   },
   {
-    "id": 489,
+    "id": 488,
     "kanji": "例",
     "arti": "Contoh"
   },
   {
-    "id": 490,
+    "id": 489,
     "kanji": "練習",
     "arti": "latihan"
   },
   {
-    "id": 491,
+    "id": 490,
     "kanji": "～枚",
     "arti": "～lembar"
   },
   {
-    "id": 492,
+    "id": 491,
     "kanji": "今週",
     "arti": "Minggu ini"
   },
   {
-    "id": 493,
+    "id": 492,
     "kanji": "今度",
     "arti": "Lain kali, yang akan datang"
   },
   {
-    "id": 494,
+    "id": 493,
     "kanji": "横",
     "arti": "Sebelah"
   },
   {
-    "id": 495,
+    "id": 494,
     "kanji": "押します",
     "arti": "Menekan, mendorong"
   },
   {
-    "id": 496,
+    "id": 495,
     "kanji": "引きます",
     "arti": "Menarik"
   },
   {
-    "id": 497,
+    "id": 496,
     "kanji": "温泉",
     "arti": "Pemandian air panas"
   },
   {
-    "id": 498,
+    "id": 497,
     "kanji": "来週",
     "arti": "Minggu depan"
   },
   {
-    "id": 499,
+    "id": 498,
     "kanji": "犬",
     "arti": "Anjing"
   },
   {
-    "id": 500,
+    "id": 499,
     "kanji": "夕方",
     "arti": "Sore"
   },
   {
-    "id": 501,
+    "id": 500,
     "kanji": "季節",
     "arti": "Musim"
   },
   {
-    "id": 502,
+    "id": 501,
     "kanji": "昨日",
     "arti": "Kemarin"
   },
   {
-    "id": 503,
+    "id": 502,
     "kanji": "明日",
     "arti": "Besok"
   },
   {
-    "id": 504,
+    "id": 503,
     "kanji": "食堂",
     "arti": "Kantin"
   },
   {
-    "id": 505,
+    "id": 504,
     "kanji": "銀行",
     "arti": "Bank"
   },
   {
-    "id": 506,
-    "kanji": "受付",
-    "arti": "Resepsionis"
-  },
-  {
-    "id": 507,
+    "id": 505,
     "kanji": "門",
     "arti": "Pintu gerbang"
   },
   {
-    "id": 508,
+    "id": 506,
     "kanji": "登ります",
     "arti": "Mendaki"
   },
   {
-    "id": 509,
+    "id": 507,
     "kanji": "教科書",
     "arti": "Buku panduan"
   },
   {
-    "id": 510,
+    "id": 508,
     "kanji": "教室",
     "arti": "Ruang kelas"
   },
   {
-    "id": 511,
+    "id": 509,
     "kanji": "参加します",
     "arti": "Berpartisipasi"
   },
   {
-    "id": 512,
+    "id": 510,
     "kanji": "用意します",
     "arti": "Menyiapkan"
   },
   {
-    "id": 513,
-    "kanji": "牛肉",
-    "arti": "Daging sapi"
-  },
-  {
-    "id": 514,
+    "id": 511,
     "kanji": "豚肉",
     "arti": "Daging babi"
   },
   {
-    "id": 515,
+    "id": 512,
     "kanji": "皿",
     "arti": "Piring"
   },
   {
-    "id": 516,
+    "id": 513,
     "kanji": "お湯",
     "arti": "Air panas"
   },
   {
-    "id": 517,
+    "id": 514,
     "kanji": "調理方法",
     "arti": "Cara memasak"
   },
   {
-    "id": 518,
+    "id": 515,
     "kanji": "甘い",
     "arti": "Manis"
   },
   {
-    "id": 519,
+    "id": 516,
     "kanji": "辛い",
     "arti": "Pedas"
   },
   {
-    "id": 520,
+    "id": 517,
     "kanji": "数字",
     "arti": "Angka, bilangan"
   },
   {
-    "id": 521,
+    "id": 518,
     "kanji": "机",
     "arti": "Meja"
   },
   {
-    "id": 522,
+    "id": 519,
     "kanji": "都合",
     "arti": "Keadaan"
   },
   {
-    "id": 523,
+    "id": 520,
     "kanji": "用事",
     "arti": "Keperluan"
   },
   {
-    "id": 524,
+    "id": 521,
     "kanji": "氏名",
     "arti": "Nama lengkap"
   },
   {
-    "id": 525,
+    "id": 522,
     "kanji": "理由",
     "arti": "Alasan"
   },
   {
-    "id": 526,
+    "id": 523,
     "kanji": "別に",
     "arti": "Beda-beda"
   },
   {
-    "id": 527,
+    "id": 524,
     "kanji": "連絡先",
     "arti": "Alamat yang dapat dihubungi"
   },
   {
-    "id": 528,
+    "id": 525,
     "kanji": "吸います",
     "arti": "Menghisap"
   },
   {
-    "id": 529,
+    "id": 526,
     "kanji": "取ります",
     "arti": "Mengambil"
   },
   {
-    "id": 530,
+    "id": 527,
     "kanji": "伝えます",
     "arti": "Menyampaikan"
   },
   {
-    "id": 531,
+    "id": 528,
     "kanji": "熱",
     "arti": "Demam"
   },
   {
-    "id": 532,
+    "id": 529,
     "kanji": "薬",
     "arti": "Obat"
   },
   {
-    "id": 533,
+    "id": 530,
     "kanji": "医者",
     "arti": "Dokter"
   },
   {
-    "id": 534,
+    "id": 531,
     "kanji": "～才",
     "arti": "Bakat ～ ／ umur ～"
   },
   {
-    "id": 535,
+    "id": 532,
     "kanji": "眠い",
     "arti": "Ngantuk"
   },
   {
-    "id": 536,
+    "id": 533,
     "kanji": "記入します",
     "arti": "Mengisi di kertas"
   },
   {
-    "id": 537,
+    "id": 534,
     "kanji": "顔",
     "arti": "Wajah"
   },
   {
-    "id": 538,
+    "id": 535,
     "kanji": "泣きます",
     "arti": "Menangis"
   },
   {
-    "id": 539,
+    "id": 536,
     "kanji": "会計",
     "arti": "Pembayaran"
   },
   {
-    "id": 540,
+    "id": 537,
     "kanji": "電話番号",
     "arti": "Nomor telepon"
   },
   {
-    "id": 541,
+    "id": 538,
     "kanji": "牛乳",
     "arti": "Susu sapi"
   },
   {
-    "id": 542,
+    "id": 539,
     "kanji": "禁煙",
     "arti": "Larangan merokok"
   },
   {
-    "id": 543,
+    "id": 540,
     "kanji": "自由",
     "arti": "Bebas"
   },
   {
-    "id": 544,
+    "id": 541,
     "kanji": "切ります",
     "arti": "Memotong"
   },
   {
-    "id": 545,
+    "id": 542,
     "kanji": "焼きます",
     "arti": "Memanggang"
   },
   {
-    "id": 546,
+    "id": 543,
     "kanji": "旅館",
     "arti": "Penginapan"
   },
   {
-    "id": 547,
+    "id": 544,
     "kanji": "遊びます",
     "arti": "Bermain"
   },
   {
-    "id": 548,
+    "id": 545,
     "kanji": "調べます",
     "arti": "Memeriksa"
   },
   {
-    "id": 549,
+    "id": 546,
     "kanji": "事故",
     "arti": "Kecelakaan"
   },
   {
-    "id": 550,
+    "id": 547,
     "kanji": "故障",
     "arti": "Kerusakan"
   },
   {
-    "id": 551,
+    "id": 548,
     "kanji": "指定席",
     "arti": "Tempat duduk yang ditetapkan"
   },
   {
-    "id": 552,
+    "id": 549,
     "kanji": "光ります",
     "arti": "Bercahaya, bersinar"
   },
   {
-    "id": 553,
+    "id": 550,
     "kanji": "お知らせ",
     "arti": "Pengumuman"
   },
   {
-    "id": 554,
+    "id": 551,
     "kanji": "水道",
     "arti": "Ledeng"
   },
   {
-    "id": 555,
+    "id": 552,
     "kanji": "工事",
     "arti": "Konstruksi"
   },
   {
-    "id": 556,
+    "id": 553,
     "kanji": "場合",
     "arti": "Kesempatan"
   },
   {
-    "id": 557,
+    "id": 554,
     "kanji": "条件",
     "arti": "Syarat-syarat, kondisi"
   },
   {
-    "id": 558,
+    "id": 555,
     "kanji": "開きます",
-    "arti": "Membuka"
+    "arti": "Membuka / Terbuka"
   },
   {
-    "id": 559,
+    "id": 556,
     "kanji": "生産します",
     "arti": "Memproduksi"
   },
   {
-    "id": 560,
+    "id": 557,
     "kanji": "体験",
     "arti": "Percobaan"
   },
   {
-    "id": 561,
+    "id": 558,
     "kanji": "国際交流",
     "arti": "Pertukaran budaya internasional"
   },
   {
-    "id": 562,
+    "id": 559,
     "kanji": "申し込みます",
     "arti": "Melamar (pekerjaan)"
   },
   {
-    "id": 563,
+    "id": 560,
     "kanji": "昨年",
     "arti": "Tahun lalu"
   },
   {
-    "id": 564,
+    "id": 561,
     "kanji": "毎年",
     "arti": "Setiap tahun"
   },
   {
-    "id": 565,
+    "id": 562,
     "kanji": "袋",
     "arti": "Kantong plastik"
   },
   {
-    "id": 566,
+    "id": 563,
     "kanji": "店長",
     "arti": "Manajer toko"
   },
   {
-    "id": 567,
+    "id": 564,
     "kanji": "全員",
     "arti": "Semuanya"
   },
   {
-    "id": 568,
+    "id": 565,
     "kanji": "習慣",
     "arti": "Kebiasaan"
   },
   {
-    "id": 569,
+    "id": 566,
     "kanji": "普通",
     "arti": "Biasa"
   },
   {
-    "id": 570,
+    "id": 567,
     "kanji": "暗い",
     "arti": "Gelap"
   },
   {
-    "id": 571,
+    "id": 568,
     "kanji": "怒ります",
     "arti": "Marah"
   },
   {
-    "id": 572,
+    "id": 569,
     "kanji": "入院します",
     "arti": "Masuk rumah sakit"
   },
   {
-    "id": 573,
+    "id": 570,
     "kanji": "退院します",
     "arti": "Keluar rumah sakit"
   },
   {
-    "id": 574,
+    "id": 571,
     "kanji": "急に",
     "arti": "Tiba-tiba"
   },
   {
-    "id": 575,
+    "id": 572,
     "kanji": "営業します",
     "arti": "Buka"
   },
   {
-    "id": 576,
+    "id": 573,
     "kanji": "案内します",
     "arti": "Memandu"
   },
   {
-    "id": 577,
+    "id": 574,
     "kanji": "値段",
     "arti": "Harga"
   },
   {
-    "id": 578,
+    "id": 575,
     "kanji": "価格",
     "arti": "Harga"
   },
   {
-    "id": 579,
+    "id": 576,
     "kanji": "消費税",
     "arti": "Pajak konsumen"
   },
   {
-    "id": 580,
+    "id": 577,
     "kanji": "税別",
     "arti": "Harga belum termasuk pajak"
   },
   {
-    "id": 581,
+    "id": 578,
     "kanji": "図書館",
     "arti": "Perpustakaan"
   },
   {
-    "id": 582,
-    "kanji": "開きます",
-    "arti": "Terbuka"
-  },
-  {
-    "id": 583,
+    "id": 579,
     "kanji": "閉まります",
     "arti": "Tertutup"
   },
   {
-    "id": 584,
+    "id": 580,
     "kanji": "利用します",
     "arti": "Menggunakan"
   },
   {
-    "id": 585,
+    "id": 581,
     "kanji": "窓口",
     "arti": "Konter, loket"
   },
   {
-    "id": 586,
+    "id": 582,
     "kanji": "郵便局",
     "arti": "Kantor pos"
   },
   {
-    "id": 587,
+    "id": 583,
     "kanji": "近所",
     "arti": "Tetangga"
   },
   {
-    "id": 588,
+    "id": 584,
     "kanji": "自動",
     "arti": "Otomatis"
   },
   {
-    "id": 589,
+    "id": 585,
     "kanji": "危険",
     "arti": "Bahaya"
   },
   {
-    "id": 590,
+    "id": 586,
     "kanji": "～種類",
     "arti": "～macam, jenis"
   },
   {
-    "id": 591,
+    "id": 587,
     "kanji": "消します",
     "arti": "Memadamkan"
   },
   {
-    "id": 592,
+    "id": 588,
     "kanji": "捨てます",
     "arti": "Membuang"
   },
   {
-    "id": 593,
+    "id": 589,
     "kanji": "分けます",
     "arti": "Membagi"
   },
   {
-    "id": 594,
+    "id": 590,
     "kanji": "燃えます",
     "arti": "Terbakar"
   },
   {
-    "id": 595,
+    "id": 591,
     "kanji": "設定します",
     "arti": "Mengeset,menyeting"
   },
   {
-    "id": 596,
+    "id": 592,
     "kanji": "地震",
     "arti": "Gempa"
   },
   {
-    "id": 597,
+    "id": 593,
     "kanji": "台風",
     "arti": "Angin topan"
   },
   {
-    "id": 598,
+    "id": 594,
     "kanji": "声",
     "arti": "Suara (benda hidup)"
   },
   {
-    "id": 599,
+    "id": 595,
     "kanji": "大切な",
     "arti": "Penting"
   },
   {
-    "id": 600,
+    "id": 596,
     "kanji": "進みます",
     "arti": "Rekomendasi"
   },
   {
-    "id": 601,
+    "id": 597,
     "kanji": "授業",
     "arti": "Pelajaran"
   },
   {
-    "id": 602,
+    "id": 598,
     "kanji": "大変な",
     "arti": "Berat (perasaan)"
   },
   {
-    "id": 603,
+    "id": 599,
     "kanji": "困ります",
     "arti": "Susah"
   },
   {
-    "id": 604,
+    "id": 600,
     "kanji": "違います",
     "arti": "Salah, berbeda"
   },
   {
-    "id": 605,
+    "id": 601,
     "kanji": "慣れます",
     "arti": "terbiasa"
   },
   {
-    "id": 606,
+    "id": 602,
     "kanji": "増えます",
     "arti": "Bertambah"
   },
   {
-    "id": 607,
+    "id": 603,
     "kanji": "笑います",
     "arti": "Tertawa"
   },
   {
-    "id": 608,
+    "id": 604,
     "kanji": "苦労します",
     "arti": "Bersakit-sakit ( dalam usaha)"
   },
   {
-    "id": 609,
+    "id": 605,
     "kanji": "希望",
     "arti": "Harapan, keinginan"
   },
   {
-    "id": 610,
+    "id": 606,
     "kanji": "特に",
     "arti": "Terutama"
   },
   {
-    "id": 611,
+    "id": 607,
     "kanji": "建てます",
     "arti": "Mendirikan"
   },
   {
-    "id": 612,
+    "id": 608,
     "kanji": "続けます",
     "arti": "Melanjutkan"
   },
   {
-    "id": 613,
+    "id": 609,
     "kanji": "役に立ちます",
     "arti": "Bermanfaat"
   }

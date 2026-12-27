@@ -26,7 +26,7 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span id="viol-b" class="hidden px-2.5 py-1 rounded-lg bg-rose-950 border border-rose-700 text-rose-300 text-xs font-bold">Tab: 0</span>
-        <span id="timer-b" class="hidden px-3 py-1 rounded-lg bg-indigo-950 border border-indigo-700 text-indigo-200 text-xs font-extrabold">30:00</span>
+        <span id="timer-b" class="hidden px-3 py-1 rounded-lg bg-indigo-950 border border-indigo-700 text-indigo-200 text-xs font-extrabold tabular-nums">40:00</span>
       </div>
     </div>
   </header>
@@ -48,16 +48,20 @@
         </div>
       </div>
       <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">
-        Mulai Ujian (80 Menit)
+        Mulai Ujian (40 Menit)
       </button>
     </section>
 
     <!-- EXAM -->
     <section id="view-exam" class="hidden space-y-4">
-      <div class="flex items-center justify-between text-xs text-slate-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
         <span id="ex-prog" class="font-bold">Soal 1 / 40</span>
-        <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">Kumpulkan Sekarang</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-ex-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-700">Daftar Soal</button>
+          <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">Kumpulkan Sekarang</button>
+        </div>
       </div>
+      <div id="ex-nav-panel" class="hidden bg-slate-800 border border-slate-700 rounded-2xl p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
       <div class="bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2 py-2">
           <div id="ex-num" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">No. 1</div>
@@ -85,6 +89,7 @@
       </div>
     </section>
   </main>
+  <footer class="border-t border-slate-800 bg-slate-950 py-4 text-center text-xs text-slate-500">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
 
   <!-- MODAL PELANGGARAN TAB -->
   <div id="viol-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
@@ -102,6 +107,7 @@
     if (LpkAuth.requireLogin('../../../index.html')) {
       const $ = id => document.getElementById(id);
       const BATCH_SIZE = 50;
+      const EXAM_MINUTES = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 40;
       let ALL = [];
       let PARTS = [];
       let ex = null;
@@ -175,6 +181,22 @@
         });
         $('btn-prev').disabled = ex.i === 0;
         $('btn-next').textContent = ex.i === ex.qs.length - 1 ? 'Kumpulkan' : 'Berikutnya →';
+        if (!$('ex-nav-panel').classList.contains('hidden')) renderExNav();
+      }
+      function renderExNav() {
+        const p = $('ex-nav-panel');
+        p.innerHTML = '';
+        ex.qs.forEach((q, idx) => {
+          const answered = ex.ans[q.id] !== undefined;
+          let cls = answered ? 'bg-indigo-600/80 text-white font-bold' : 'bg-slate-700 text-slate-300';
+          if (idx === ex.i) cls = 'bg-rose-600 text-white font-bold ring-2 ring-white/60';
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `h-8 rounded text-xs tabular-nums ${cls}`;
+          b.textContent = idx + 1;
+          b.onclick = () => { ex.i = idx; renderEx(); };
+          p.appendChild(b);
+        });
       }
 
       function finish() {
@@ -218,7 +240,7 @@
           label = `${p.title} (${p.items.length} soal)`;
         }
         const qs = shuffle(items).map(it => ({ ...it, options: buildOptions(it) }));
-        ex = { qs, ans: {}, i: 0, sec: 40 * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
+        ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
         $('viol-b').classList.remove('hidden');
         $('viol-b').textContent = 'Tab: 0';
         $('timer-b').classList.remove('hidden');
@@ -236,6 +258,11 @@
       $('btn-prev').onclick = () => { if (ex && ex.i > 0) { ex.i--; renderEx(); } };
       $('btn-next').onclick = () => { if (!ex) return; if (ex.i < ex.qs.length - 1) { ex.i++; renderEx(); } else finish(); };
       $('btn-sub').onclick = finish;
+      $('btn-ex-nav').onclick = () => { $('ex-nav-panel').classList.toggle('hidden'); if (!$('ex-nav-panel').classList.contains('hidden')) renderExNav(); };
+      $('lnk-exit').addEventListener('click', (e) => {
+        if (ex && ex.active && !confirm('Keluar dari ujian? Progres yang belum dikumpulkan tidak akan disimpan.')) e.preventDefault();
+      });
+      $('btn-start').textContent = `Mulai Ujian (${EXAM_MINUTES} Menit)`;
       $('btn-again').onclick = () => show('setup');
       $('btn-viol-ok').onclick = () => {
         $('viol-modal').classList.add('hidden');
@@ -246,7 +273,7 @@
         ALL = data;
         PARTS = [];
         const sel = $('sel-part');
-        sel.innerHTML = '<option value="random40">Acak 40 Kanji (Semua 613)</option>';
+        sel.innerHTML = '<option value="random40">Acak 40 Kanji (Semua)</option>';
         for (let i = 0; i < ALL.length; i += BATCH_SIZE) {
           const slice = ALL.slice(i, i + BATCH_SIZE);
           const idx = Math.floor(i / BATCH_SIZE) + 1;

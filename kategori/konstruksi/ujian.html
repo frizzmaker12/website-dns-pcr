@@ -19,7 +19,7 @@
   <header class="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 text-white">
     <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <a href="./index.html" id="hdr-back" class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 shrink-0">←</a>
+        <a href="./index.html" id="hdr-back" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold hover:bg-slate-700 shrink-0">← Keluar</a>
         <span class="px-2 py-0.5 rounded bg-rose-600 text-[11px] font-bold shrink-0">UJIAN SSW</span>
         <span id="hdr-title" class="text-sm font-bold truncate">建設分野（建築）本番模擬</span>
       </div>
@@ -104,6 +104,7 @@
       </div>
     </section>
   </main>
+  <footer class="border-t border-slate-800 bg-slate-900 py-4 text-center text-xs text-slate-400">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
 
   <div id="viol-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-3 border-2 border-rose-500">
@@ -300,7 +301,7 @@
 
       ex = { qs, ans: {}, i: 0, sec: mins * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, startedAt: Date.now() };
       $('hdr-title').textContent = sec === 'gakka' ? '学科試験（建築）' : '実技試験（建築）';
-      $('hdr-back').classList.add('hidden');
+      /* keep exit button visible with confirmation */
       $('btn-sub').disabled = false;
       $('ex-nav').classList.add('hidden');
       $('viol-b').textContent = 'Pelanggaran: 0';
@@ -325,6 +326,9 @@
     $('btn-prev').onclick = () => { if (ex && ex.i > 0) { ex.i--; renderEx(); } };
     $('btn-next').onclick = () => { if (ex) { if (ex.i < ex.qs.length - 1) { ex.i++; renderEx(); } else finish(); } };
     $('btn-sub').onclick = finish;
+    $('hdr-back').addEventListener('click', (e) => {
+      if (ex && ex.active && !confirm('Keluar dari ujian? Progres yang belum dikumpulkan tidak akan disimpan.')) e.preventDefault();
+    });
     $('btn-retry').onclick = () => {
       $('viol-b').classList.add('hidden');
       $('timer-b').classList.add('hidden');

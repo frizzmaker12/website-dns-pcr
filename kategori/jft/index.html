@@ -37,9 +37,9 @@
     <section id="view-modules" class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <button type="button" data-open="kanji" class="text-left bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between gap-5">
         <div class="space-y-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">AKTIF • 613 KANJI</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">AKTIF • 609 KANJI</span>
           <h2 class="text-xl font-extrabold text-slate-900">Kanji JFT (Arti)</h2>
-          <p class="text-sm text-slate-600">613 kanji JFT-Basic tanpa furigana untuk latihan tebak arti bahasa Indonesia &amp; simulasi ujian 30 menit.</p>
+          <p class="text-sm text-slate-600">609 kanji JFT-Basic tanpa furigana untuk latihan tebak arti bahasa Indonesia &amp; simulasi ujian 40 menit.</p>
         </div>
         <div class="text-sm font-bold text-amber-700">Pilih Mode Belajar / Ujian →</div>
       </button>
@@ -48,7 +48,7 @@
         <div class="space-y-2">
           <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">SEGERA</span>
           <h2 class="text-xl font-bold text-slate-700">Kotoba JFT</h2>
-          <p class="text-sm text-slate-500">Latihan kosakata JFT-Basic (Mode Belajar &amp; Mode Ujian) menyusul di folder <code>kategori/jft/</code>.</p>
+          <p class="text-sm text-slate-500">Latihan kosakata JFT-Basic (Mode Belajar &amp; Mode Ujian). Segera hadir.</p>
         </div>
         <div class="text-xs font-semibold text-slate-400">Belum tersedia</div>
       </div>
@@ -61,7 +61,7 @@
         <a href="./kanji/belajar.html" class="bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 transition flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">MODE BELAJAR</span>
-            <h2 class="text-xl font-extrabold text-slate-900">Belajar 613 Kanji &amp; Tabel</h2>
+            <h2 class="text-xl font-extrabold text-slate-900">Belajar 609 Kanji &amp; Tabel</h2>
             <p class="text-sm text-slate-600">13 bagian latihan kanji tanpa hiragana/furigana, simpan progres per akun, dan tabel pencarian semua kanji.</p>
           </div>
           <div class="text-sm font-bold text-amber-700">Buka Mode Belajar →</div>
@@ -70,7 +70,7 @@
         <a href="./kanji/ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN</span>
-            <h2 class="text-xl font-extrabold">Simulasi Terkunci (30 Menit)</h2>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (40 Menit)</h2>
             <p class="text-sm text-slate-300">Ujian arti kanji berbatas waktu tanpa kunci jawaban selama pengerjaan dan pencatatan pindah tab.</p>
           </div>
           <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
@@ -78,6 +78,7 @@
       </div>
     </section>
   </main>
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../../js/config.js"></script>
@@ -98,7 +99,7 @@
         Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
         if (name === 'kanji') {
           titleEl.textContent = 'Kanji JFT (Arti)';
-          descEl.textContent = 'Pilih Mode Belajar (13 bagian & tabel) atau Mode Ujian Terkunci (30 menit).';
+          descEl.textContent = 'Pilih Mode Belajar (13 bagian & tabel) atau Mode Ujian Terkunci (40 menit).';
         } else {
           titleEl.textContent = 'Pilih Modul JFT-Basic';
           descEl.innerHTML = 'Pilih antara <strong>Kanji JFT</strong> atau <strong>Kotoba JFT</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.';

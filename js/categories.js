@@ -2,6 +2,8 @@
 // Untuk menambah kategori baru:
 // 1. Duplikasi folder kategori/_template-kategori/ menjadi nama folder baru (mis. kaigo/).
 // 2. Ubah status kategori di bawah menjadi status: 'active'.
+const _LPK_JFT_MIN = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 40;
+const _LPK_JFT_CNT = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_COUNT)) || 609;
 const LPK_CATEGORIES = [
   {
     id: 'pm',
@@ -13,9 +15,9 @@ const LPK_CATEGORIES = [
     folder: 'kategori/pm',
     links: [
       { label: 'Ringkasan Kategori PM', path: 'kategori/pm/index.html', tag: '' },
-      { label: 'Mode Belajar', path: 'kategori/pm/belajar.html', tag: 'Penjelasan' },
-      { label: 'Mode Ujian', path: 'kategori/pm/ujian.html', tag: '80 Menit' },
-      { label: 'Latihan Kotoba', path: 'kategori/pm/kotoba.html', tag: '282 Kata' }
+      { label: 'Mode Belajar', path: 'kategori/pm/belajar.html', tag: 'Penjelasan', shortLabel: 'Belajar' },
+      { label: 'Mode Ujian', path: 'kategori/pm/ujian.html', tag: '80 Menit', shortLabel: 'Ujian' },
+      { label: 'Latihan Kotoba', path: 'kategori/pm/kotoba.html', tag: '282 Kata', shortLabel: 'Kotoba' }
     ]
   },
   {
@@ -24,13 +26,13 @@ const LPK_CATEGORIES = [
     jp: '国際交流基金日本語基礎テスト',
     badge: 'AKTIF',
     status: 'active',
-    summary: 'Kanji JFT (613 Kanji • Arti)',
+    summary: `${_LPK_JFT_CNT} Kanji • Arti`,
     folder: 'kategori/jft',
     links: [
       { label: 'Ringkasan JFT', path: 'kategori/jft/index.html', tag: '' },
-      { label: 'Kanji JFT — Belajar', path: 'kategori/jft/kanji/belajar.html', tag: '613 Kanji' },
-      { label: 'Kanji JFT — Ujian', path: 'kategori/jft/kanji/ujian.html', tag: '30 Menit' },
-      { label: 'Tabel Kanji & Arti', path: 'kategori/jft/kanji/belajar.html#daftar', tag: 'Cari' }
+      { label: 'Kanji JFT — Belajar', path: 'kategori/jft/kanji/belajar.html', tag: `${_LPK_JFT_CNT} Kanji`, shortLabel: 'Belajar' },
+      { label: 'Kanji JFT — Ujian', path: 'kategori/jft/kanji/ujian.html', tag: `${_LPK_JFT_MIN} Menit`, shortLabel: 'Ujian' },
+      { label: 'Tabel Kanji & Arti', path: 'kategori/jft/kanji/belajar.html#daftar', tag: 'Cari', shortLabel: 'Tabel' }
     ]
   },
   { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/pertanian', links: [] },
@@ -45,9 +47,9 @@ const LPK_CATEGORIES = [
     folder: 'kategori/konstruksi',
     links: [
       { label: 'Ringkasan Konstruksi', path: 'kategori/konstruksi/index.html', tag: '' },
-      { label: 'Mode Belajar', path: 'kategori/konstruksi/belajar.html', tag: '850 Soal' },
-      { label: 'Mode Ujian (Full JP)', path: 'kategori/konstruksi/ujian.html', tag: '60/40 Mnt' },
-      { label: 'Kosakata Konstruksi', path: 'kategori/konstruksi/kosakata.html', tag: '523 Kata' }
+      { label: 'Mode Belajar', path: 'kategori/konstruksi/belajar.html', tag: '850 Soal', shortLabel: 'Belajar' },
+      { label: 'Mode Ujian (Full JP)', path: 'kategori/konstruksi/ujian.html', tag: '60/40 Mnt', shortLabel: 'Ujian' },
+      { label: 'Kosakata Konstruksi', path: 'kategori/konstruksi/kosakata.html', tag: '523 Kata', shortLabel: 'Kosakata' }
     ]
   },
   { id: 'perhotelan', name: 'Perhotelan', jp: '宿泊業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/perhotelan', links: [] },
@@ -219,10 +221,10 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
               <span>→</span>
             </a>
           ` : `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-slate-400 cursor-not-allowed">
-              <span class="flex items-center gap-2"><span>📊</span><span>Riwayat &amp; Nilai</span></span>
-              <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Backend</span>
-            </div>
+            <a href="${basePath}index.html#riwayat" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
+              <span class="flex items-center gap-2"><svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Riwayat &amp; Nilai</span></span>
+              <span class="text-slate-400">→</span>
+            </a>
           `}
           <a href="${basePath}index.html#kontak" class="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
             <span>💬</span><span>Bantuan &amp; Kontak LPK</span>
@@ -248,42 +250,59 @@ function renderCategoryGrid(containerId, { basePath = './' } = {}) {
   const host = document.getElementById(containerId);
   if (!host) return;
 
-  host.innerHTML = LPK_CATEGORIES.map(cat => {
-    if (cat.status === 'active') {
-      const subLinks = cat.links.slice(1, 4).map((l, idx) => {
-        const cls = idx === 0
-          ? 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
-          : idx === 1
-            ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
-            : 'bg-teal-50 text-teal-700 hover:bg-teal-100';
-        const shortLbl = l.label.replace(/^Mode\s+/i, '').replace(/\s*\(.*\)$/, '').replace(/^Latihan\s+/i, '');
-        return `<a href="${basePath}${l.path}" class="text-center py-1.5 rounded-lg truncate px-1 ${cls}">${shortLbl}</a>`;
-      }).join('');
-      return `
-        <div class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-4">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${cat.badge}</span>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-2">${cat.name}</h2>
-            <p class="text-xs text-slate-500 mt-1">${cat.jp} • ${cat.summary}</p>
-          </div>
-          <div class="space-y-2">
-            <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${cat.id.toUpperCase()} →</a>
-            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
-              ${subLinks}
-            </div>
-          </div>
-        </div>
-      `;
-    }
+  const activeCats = LPK_CATEGORIES.filter(c => c.status === 'active');
+  const soonCats = LPK_CATEGORIES.filter(c => c.status !== 'active');
+
+  const renderActiveCard = (cat) => {
+    const subLinks = cat.links.slice(1, 4).map((l, idx) => {
+      const cls = idx === 0
+        ? 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
+        : idx === 1
+          ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+          : 'bg-teal-50 text-teal-700 hover:bg-teal-100';
+      const shortLbl = l.shortLabel || l.label.replace(/^Mode\s+/i, '').replace(/\s*\(.*\)$/, '').replace(/^Latihan\s+/i, '');
+      return `<a href="${basePath}${l.path}" class="text-center py-1.5 rounded-lg px-1.5 whitespace-nowrap ${cls}">${shortLbl}</a>`;
+    }).join('');
     return `
-      <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between gap-4">
+      <div class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-4">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">${cat.badge}</span>
-          <h2 class="text-lg font-bold text-slate-700 mt-2">${cat.name}</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${cat.badge}</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">${cat.name}</h2>
           <p class="text-xs text-slate-500 mt-1">${cat.jp} • ${cat.summary}</p>
         </div>
-        <div class="text-xs font-semibold text-slate-400">Belum tersedia</div>
+        <div class="space-y-2">
+          <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${cat.id.toUpperCase()} →</a>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+            ${subLinks}
+          </div>
+        </div>
       </div>
     `;
-  }).join('');
+  };
+
+  const renderSoonCard = (cat) => `
+    <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-5 flex flex-col justify-between gap-3">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">${cat.badge}</span>
+        <h2 class="text-base font-bold text-slate-700 mt-2">${cat.name}</h2>
+        <p class="text-xs text-slate-500 mt-0.5">${cat.jp}</p>
+      </div>
+      <div class="text-[11px] font-semibold text-slate-400">Segera hadir</div>
+    </div>
+  `;
+
+  host.className = 'space-y-6';
+  host.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      ${activeCats.map(renderActiveCard).join('')}
+    </div>
+    ${soonCats.length ? `
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Program Segera Hadir</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${soonCats.map(renderSoonCard).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
 }

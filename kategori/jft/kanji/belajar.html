@@ -25,13 +25,13 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="tab-latihan" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Latihan</button>
-        <button id="tab-daftar" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tabel (613)</button>
+        <button id="tab-daftar" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tabel (609)</button>
       </div>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
-    <div id="loading" class="p-8 text-center text-sm text-slate-500">Memuat 613 kanji...</div>
+    <div id="loading" class="p-8 text-center text-sm text-slate-500">Memuat 609 kanji...</div>
 
     <!-- VIEW: HOME / PILIH BAGIAN -->
     <section id="view-home" class="hidden space-y-5">
@@ -99,7 +99,7 @@
     <section id="view-daftar" class="hidden space-y-4">
       <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Tabel Kanji &amp; Arti (613 Item)</h2>
+          <h2 class="text-lg font-extrabold text-slate-900">Tabel Kanji &amp; Arti (609 Item)</h2>
           <p class="text-xs text-slate-500">Tanpa hiragana / furigana sesuai format latihan.</p>
         </div>
         <input id="inp-search" type="text" placeholder="Cari nomor, kanji, atau arti..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -118,9 +118,18 @@
             <tbody id="tbody-daftar" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
+        <div id="daftar-pager" class="px-4 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="pager-info" class="text-slate-600 font-medium"></span>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-pg-prev" type="button" class="px-3 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">← Prev</button>
+            <span id="pager-num" class="px-2 font-bold text-slate-800 tabular-nums">1</span>
+            <button id="btn-pg-next" type="button" class="px-3 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">Next →</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../../../js/config.js"></script>
@@ -330,21 +339,34 @@
         showView('res');
       }
 
-      function renderDaftar(q = '') {
+      let daftarPage = 1;
+      const DAFTAR_PER_PAGE = 50;
+      function renderDaftar(q = '', resetPage = false) {
+        if (resetPage) daftarPage = 1;
         const kw = q.trim().toLowerCase();
         const rows = ALL.filter(it => !kw || String(it.id).includes(kw) || it.kanji.includes(q.trim()) || it.arti.toLowerCase().includes(kw));
-        $('tbody-daftar').innerHTML = rows.map(it => `
+        const totalPages = Math.max(1, Math.ceil(rows.length / DAFTAR_PER_PAGE));
+        if (daftarPage > totalPages) daftarPage = totalPages;
+        const start = (daftarPage - 1) * DAFTAR_PER_PAGE;
+        const slice = rows.slice(start, start + DAFTAR_PER_PAGE);
+        $('tbody-daftar').innerHTML = slice.map(it => `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-2.5 text-xs font-semibold text-slate-400">${it.id}</td>
             <td class="px-4 py-2.5 text-xl font-bold kanji-big text-slate-900">${it.kanji}</td>
             <td class="px-4 py-2.5 text-slate-700">${it.arti}</td>
           </tr>
-        `).join('');
+        `).join('') || '<tr><td colspan="3" class="px-4 py-6 text-center text-xs text-slate-400">Tidak ada kanji yang cocok.</td></tr>';
+        $('pager-info').textContent = rows.length ? `Menampilkan ${start + 1}–${start + slice.length} dari ${rows.length} kanji` : '0 kanji';
+        $('pager-num').textContent = `${daftarPage} / ${totalPages}`;
+        $('btn-pg-prev').disabled = daftarPage <= 1;
+        $('btn-pg-next').disabled = daftarPage >= totalPages;
       }
+      $('btn-pg-prev').onclick = () => { if (daftarPage > 1) { daftarPage--; renderDaftar($('inp-search').value); } };
+      $('btn-pg-next').onclick = () => { daftarPage++; renderDaftar($('inp-search').value); };
 
       $('tab-latihan').onclick = () => showView('home');
       $('tab-daftar').onclick = () => { showView('daftar'); renderDaftar($('inp-search').value); };
-      $('inp-search').addEventListener('input', e => renderDaftar(e.target.value));
+      $('inp-search').addEventListener('input', e => renderDaftar(e.target.value, true));
       $('btn-back-home').onclick = () => { renderParts(); showView('home'); };
       $('btn-res-home').onclick = () => { renderParts(); showView('home'); };
       $('btn-reset-part').onclick = () => {
@@ -390,6 +412,7 @@
             items: slice
           });
         }
+        $('tab-daftar').textContent = `Tabel (${ALL.length})`;
         $('loading').classList.add('hidden');
         renderParts();
         if (window.location.hash === '#daftar') {

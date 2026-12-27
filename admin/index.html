@@ -38,10 +38,10 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button id="btn-sync-sheets" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
-          ↻ Sync Nilai ke Sheets
+          <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Sync Nilai ke Sheets</span></span>
         </button>
         <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
-          ⬇ Export CSV
+          <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Export CSV</span></span>
         </button>
       </div>
     </div>
@@ -50,23 +50,23 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Siswa Terdaftar</div>
-        <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">—</div>
         <div class="text-[11px] text-slate-500 mt-0.5">Status aktif</div>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Pengerjaan</div>
-        <div id="kpi-attempts" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+        <div id="kpi-attempts" class="text-2xl font-extrabold text-indigo-700 mt-1">—</div>
         <div class="text-[11px] text-slate-500 mt-0.5">Ujian &amp; latihan tercatat</div>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
-        <div id="kpi-avg" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
+        <div id="kpi-avg" class="text-2xl font-extrabold text-emerald-700 mt-1">—</div>
         <div id="kpi-penalty-sub" class="text-[11px] text-slate-500 mt-0.5">Lulus ≥65% • Penalty &lt;50%</div>
       </div>
       <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Penalty (&lt;50%)</div>
-        <div id="kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
-        <div id="kpi-viol-sub" class="text-[11px] text-rose-600/80 mt-0.5">0× pindah tab tercatat</div>
+        <div id="kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">—</div>
+        <div id="kpi-viol-sub" class="text-[11px] text-rose-600/80 mt-0.5">Memuat...</div>
       </div>
     </section>
 
@@ -88,23 +88,29 @@
 
     <!-- Tab 1: Hasil Ujian per Bagian -->
     <section id="tab-hasil" class="space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <input id="flt-search" type="text" placeholder="Cari nama / email siswa..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-        <select id="flt-part" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-          <option value="">Semua Bagian / Paket</option>
-        </select>
-        <select id="flt-mode" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-          <option value="">Semua Mode</option>
-          <option value="Ujian">Ujian</option>
-          <option value="Kotoba">Kotoba</option>
-        </select>
-        <select id="flt-status" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-          <option value="">Semua Status</option>
-          <option value="penalty">✕ Penalty (&lt;50%)</option>
-          <option value="belum">Belum Lulus (50–64%)</option>
-          <option value="lulus">Lulus (≥65%)</option>
-        </select>
-        <input id="flt-date" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="flt-search" type="text" placeholder="Cari nama / email siswa..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          <select id="flt-part" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+            <option value="">Semua Bagian / Paket</option>
+          </select>
+          <select id="flt-mode" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+            <option value="">Semua Mode</option>
+            <option value="Ujian">Ujian</option>
+            <option value="Kotoba">Kotoba</option>
+          </select>
+          <select id="flt-status" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+            <option value="">Semua Status</option>
+            <option value="penalty">Penalty (&lt;50%)</option>
+            <option value="belum">Belum Lulus (50–64%)</option>
+            <option value="lulus">Lulus (≥65%)</option>
+          </select>
+          <input id="flt-date" type="date" lang="id-ID" title="Format tanggal: dd/mm/yyyy" placeholder="dd/mm/yyyy" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
+          <span id="flt-date-hint">Filter tanggal menggunakan format lokal Indonesia (dd/mm/yyyy).</span>
+          <button id="btn-reset-filter" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold transition">Reset Filter</button>
+        </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -122,7 +128,7 @@
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
               </tr>
             </thead>
-            <tbody id="tbody-hasil" class="divide-y divide-slate-100"></tbody>
+            <tbody id="tbody-hasil" class="divide-y divide-slate-100"><tr><td colspan="8" class="px-4 py-8 text-center text-xs text-slate-400">Memuat hasil ujian...</td></tr></tbody>
           </table>
         </div>
         <div id="empty-hasil" class="hidden p-8 text-center text-sm text-slate-500">
@@ -137,8 +143,9 @@
         <input id="flt-siswa-search" type="text" placeholder="Cari nama / email siswa..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] text-slate-500">Sync ke <strong>Akun latsol</strong> (tanpa password)</span>
+          <button id="btn-add-student" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Siswa</span></button>
           <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
-            ↻ Sync Siswa ke Sheets
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Sync Siswa ke Sheets</span></span>
           </button>
         </div>
       </div>
@@ -148,17 +155,17 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="px-4 py-3 whitespace-nowrap">Nama Siswa</th>
-                <th class="px-4 py-3 whitespace-nowrap">Email / ID</th>
+                <th class="px-4 py-3 whitespace-nowrap">Email / Username</th>
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
                 <th class="px-4 py-3 whitespace-nowrap">Akses</th>
                 <th class="px-4 py-3 whitespace-nowrap text-center">Kotoba</th>
                 <th class="px-4 py-3 whitespace-nowrap text-center">Ujian PM</th>
                 <th class="px-4 py-3 whitespace-nowrap text-center">Rata-rata</th>
-                <th class="px-4 py-3 whitespace-nowrap">Terakhir Mengerjakan</th>
-                <th class="px-4 py-3 whitespace-nowrap">Aksi</th>
+                <th class="px-3 py-3 whitespace-nowrap">Terakhir</th>
+                <th class="px-3 py-3 whitespace-nowrap text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody id="tbody-siswa" class="divide-y divide-slate-100"></tbody>
+            <tbody id="tbody-siswa" class="divide-y divide-slate-100"><tr><td colspan="9" class="px-4 py-8 text-center text-xs text-slate-400">Memuat daftar siswa...</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -181,6 +188,45 @@
         <button type="button" id="btn-edit-cat-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">Batal</button>
         <button type="button" id="btn-edit-cat-save" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Simpan Akses</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Siswa -->
+  <div id="modal-add-student" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Tambah Akun Siswa Baru</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Buat akun baru dengan aman tanpa mengekspos kunci admin di browser.</p>
+        </div>
+        <button type="button" id="btn-add-student-close" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
+      </div>
+      <form id="form-add-student" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+          <input id="inp-new-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email / ID Login</label>
+          <input id="inp-new-email" type="email" required placeholder="contoh@dns.lpk" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Akses Kategori Awal</label>
+          <div class="flex flex-wrap gap-3 pt-1 text-xs">
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="pm" checked class="accent-indigo-600" /> PM</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="jft" class="accent-indigo-600" /> JFT-Basic</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="konstruksi" class="accent-indigo-600" /> Konstruksi</label>
+          </div>
+        </div>
+        <div id="add-student-note" class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-[11px] text-amber-900">
+          Untuk keamanan produksi, pembuatan password akun dilakukan di <strong>Supabase Dashboard → Authentication → Users</strong>. Form ini menghasilkan SQL siap salin untuk mengaktifkan profil &amp; akses kategori siswa.
+        </div>
+        <pre id="add-student-sql" class="hidden rounded-xl bg-slate-900 text-emerald-300 p-3 text-[11px] overflow-x-auto whitespace-pre-wrap"></pre>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btn-add-student-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">Tutup</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Buat Panduan SQL</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -242,7 +288,7 @@
         const banner = $('data-mode-banner');
         if (sbLive && sheetLive) {
           banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
-          $('data-mode-note').innerHTML = '<strong>Hybrid Aktif (Supabase + Google Sheets):</strong> Kotoba → tab <code>Rekap Nilai</code>, Ujian PM → tab <code>Rekap Ujian PM</code>.';
+          $('data-mode-note').innerHTML = '<strong>Sinkronisasi Aktif:</strong> Kotoba → tab <span class="font-sans font-bold">Rekap Nilai</span>, Ujian PM → tab <span class="font-sans font-bold">Rekap Ujian PM</span>.';
         } else if (sbLive) {
           banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
           $('data-mode-note').innerHTML = '<strong>Terhubung ke Supabase:</strong> Isi <code>GSHEET_WEBHOOK_URL</code> di <code>js/config.js</code> untuk mengaktifkan sinkronisasi Google Sheets.';
@@ -256,10 +302,12 @@
           $('btn-seed').classList.add('hidden');
           $('btn-clear').classList.add('hidden');
         }
-        [CACHED_STUDENTS, CACHED_RESULTS] = await Promise.all([
+        const [rawStudents, rawResults] = await Promise.all([
           LpkAuth.fetchStudents(),
           LpkAuth.fetchExamResults()
         ]);
+        CACHED_STUDENTS = rawStudents.filter(st => !LpkAuth.isExcludedFromStats(st));
+        CACHED_RESULTS = rawResults.filter(r => !LpkAuth.isExcludedFromStats(r));
         renderAll();
       }
 
@@ -297,10 +345,12 @@
         $('kpi-attempts').textContent = allRes.length;
         const avg = allRes.length ? Math.round(allRes.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / allRes.length) : 0;
         $('kpi-avg').textContent = avg + '%';
-        const penCount = allRes.filter(r => (Number(r.scorePct) || 0) < 50).length;
-        const violCount = allRes.reduce((a, b) => a + (Number(b.violations) || 0), 0);
+        const penRows = allRes.filter(r => (Number(r.scorePct) || 0) < 50);
+        const penCount = penRows.length;
+        const penViolCount = penRows.reduce((a, b) => a + (Number(b.violations) || 0), 0);
+        const totalViolCount = allRes.reduce((a, b) => a + (Number(b.violations) || 0), 0);
         $('kpi-penalty').textContent = penCount;
-        $('kpi-viol-sub').textContent = `${violCount}× pindah tab tercatat`;
+        $('kpi-viol-sub').textContent = `${penViolCount}× pindah tab di baris Penalty • ${totalViolCount}× total`;
 
         populateParts();
 
@@ -319,9 +369,9 @@
               : 'hover:bg-slate-50/80';
             const scoreCls = isPenalty ? 'text-rose-700' : (st === 'lulus' ? 'text-slate-900' : 'text-amber-700');
             const badgeHtml = isPenalty
-              ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-sm">✕ PENALTY</span><div class="text-[10px] font-bold text-rose-600 mt-0.5">Di bawah 50%</div>'
+              ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-sm"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>PENALTY</span></span><div class="text-[10px] font-bold text-rose-600 mt-0.5">Di bawah 50%</div>'
               : st === 'lulus'
-                ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">◯ Lulus</span>'
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold"><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span>Lulus</span></span></span>'
                 : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Belum Lulus</span>';
             const violCls = r.violations > 0 ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200';
             return `
@@ -367,25 +417,26 @@
           const statusBadge = isAktif
             ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Aktif</span>'
             : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Nonaktif</span>';
-          const actionBtn = sbEnabled && st.id
-            ? `<div class="flex items-center gap-1.5">
-                <button type="button" data-reset-uid="${escHtml(st.id)}" class="px-2 py-1 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 text-[11px] font-bold" title="Buka kunci jika siswa lupa logout / ganti HP">Reset Sesi</button>
-                <button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${isAktif ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
-              </div>`
-            : '<span class="text-[11px] text-slate-400">-</span>';
+          const actionBtn = `<div class="relative inline-block text-left">
+              <button type="button" data-menu-btn class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600" aria-label="Menu aksi siswa">$<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+              <div data-menu-panel class="hidden absolute right-0 mt-1 w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-30 text-xs">
+                <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="w-full text-left px-3 py-2 font-semibold text-indigo-700 hover:bg-indigo-50">Edit Akses</button>
+                ${sbEnabled && st.id ? `
+                  <button type="button" data-reset-uid="${escHtml(st.id)}" class="w-full text-left px-3 py-2 font-semibold text-amber-800 hover:bg-amber-50">Reset Sesi</button>
+                  <button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="w-full text-left px-3 py-2 font-semibold ${isAktif ? 'text-rose-700 hover:bg-rose-50' : 'text-emerald-700 hover:bg-emerald-50'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                ` : ''}
+              </div>
+            </div>`;
           return `
             <tr class="${isRed ? 'bg-rose-50 hover:bg-rose-100/80 border-l-4 border-l-rose-600' : 'hover:bg-slate-50/80'}">
               <td class="px-4 py-3 font-semibold ${isRed ? 'text-rose-900' : 'text-slate-900'} whitespace-nowrap">
                 ${escHtml(st.name)}
-                ${isRed ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">✕ Penalty ${penS}×</span>` : ''}
+                ${isRed ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold"><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Penalty ${penS}×</span></span></span>` : ''}
               </td>
               <td class="px-4 py-3 text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'} whitespace-nowrap">${escHtml(st.email)}</td>
               <td class="px-4 py-3 whitespace-nowrap">${statusBadge}</td>
               <td class="px-4 py-3 whitespace-nowrap text-xs">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-bold text-indigo-700">${(st.categories || []).map(c => escHtml(c.toUpperCase())).join(', ') || '-'}</span>
-                  <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="px-1.5 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-[10px] font-bold">Edit</button>
-                </div>
+<span class="font-bold text-indigo-700">${(st.categories || []).map(c => escHtml(c.toUpperCase())).join(', ') || '-'}</span>
               </td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-teal-700">${kCnt}×</td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-indigo-700">${uCnt}×</td>
@@ -453,7 +504,54 @@
         await reloadData();
       });
 
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-menu-btn]') && !e.target.closest('[data-menu-panel]')) {
+          document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
+        }
+      });
+      $('btn-reset-filter').addEventListener('click', () => {
+        ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date'].forEach(id => { $(id).value = ''; });
+        renderAll();
+      });
+      const closeAddStudent = () => $('modal-add-student').classList.add('hidden');
+      $('btn-add-student').addEventListener('click', () => {
+        $('form-add-student').reset();
+        $('add-student-sql').classList.add('hidden');
+        $('modal-add-student').classList.remove('hidden');
+      });
+      $('btn-add-student-close').addEventListener('click', closeAddStudent);
+      $('btn-add-student-cancel').addEventListener('click', closeAddStudent);
+      $('form-add-student').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nm = $('inp-new-name').value.trim().replace(/'/g, "''");
+        const em = $('inp-new-email').value.trim().toLowerCase().replace(/'/g, "''");
+        const cats = [...document.querySelectorAll('input[name="new-cat"]:checked')].map(el => el.value);
+        const catSql = cats.map(c => `((select id from public.profiles where email = '${em}'), '${c}')`).join(',
+  ');
+        const sql = `-- 1. Buat user "${em}" di Supabase Authentication -> Users
+-- 2. Jalankan SQL ini di SQL Editor:
+insert into public.profiles (id, name, email, role, status)
+select id, '${nm}', email, 'student', 'active' from auth.users where email = '${em}'
+on conflict (id) do update set name = excluded.name, status = 'active';` + (catSql ? `
+
+insert into public.user_categories (user_id, category_id) values
+  ${catSql}
+on conflict do nothing;` : '');
+        const box = $('add-student-sql');
+        box.textContent = sql;
+        box.classList.remove('hidden');
+      });
+
       $('tbody-siswa').addEventListener('click', async (e) => {
+        const mbtn = e.target.closest('[data-menu-btn]');
+        if (mbtn) {
+          const panel = mbtn.parentElement.querySelector('[data-menu-panel]');
+          const wasHidden = panel.classList.contains('hidden');
+          document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
+          if (wasHidden) panel.classList.remove('hidden');
+          return;
+        }
+        document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
         const cbtn = e.target.closest('button[data-edit-cat-id]');
         if (cbtn) {
           openEditCatModal(

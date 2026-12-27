@@ -197,7 +197,17 @@ const LpkAuth = {
         .single();
       if (profErr || !prof || prof.status !== 'active') {
         await sb.auth.signOut();
-        try { localStorage.removeItem(LPK_AUTH_KEY); } catch (e) {}
+        try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith('lpk_study_prog_v1:') || k === 'pm_belajar_wrong_v1' || k === 'konstruksi_belajar_wrong_v1')) {
+          toRemove.push(k);
+        }
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem(LPK_AUTH_KEY);
+    } catch (e) {}
         return null;
       }
       const { data: cats } = await sb
@@ -264,8 +274,13 @@ const LpkAuth = {
       return false;
     }
     if (!this.isAdmin()) {
-      alert('Halaman ini khusus Admin LPK.');
-      window.location.href = redirectTo;
+      try {
+        const ov = document.createElement('div');
+        ov.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4';
+        ov.innerHTML = '<div class="bg-white rounded-2xl border border-rose-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-3"><div class="w-11 h-11 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-lg">!</div><h2 class="text-base font-extrabold text-slate-900">Akses Terbatas</h2><p class="text-xs text-slate-600">Halaman ini khusus Admin LPK. Mengalihkan kembali ke dashboard...</p></div>';
+        document.body.appendChild(ov);
+      } catch (e) {}
+      setTimeout(() => { window.location.href = redirectTo; }, 900);
       return false;
     }
     return true;
@@ -360,6 +375,43 @@ const LpkAuth = {
     }
     return { ok: true, status: data.status };
   },
+  isExcludedFromStats(entry) {
+    if (!entry) return false;
+    const role = String(entry.role || '').toLowerCase();
+    if (role === 'admin') return true;
+    const email = String(entry.email || '').trim().toLowerCase();
+    const cfgList = (window.LPK_CONFIG && Array.isArray(window.LPK_CONFIG.EXCLUDED_STAT_EMAILS))
+      ? window.LPK_CONFIG.EXCLUDED_STAT_EMAILS.map(e => String(e).trim().toLowerCase())
+      : ['test@dns.lpk'];
+    if (email && cfgList.includes(email)) return true;
+    return false;
+  },
+  async fetchMyExamResults() {
+    const s = this.getSession();
+    const sb = getSupabase();
+    if (!sb || !s || !s.id) {
+      return this.getExamResults().filter(r => s && r.email === s.email);
+    }
+    const { data, error } = await sb
+      .from('exam_results')
+      .select('id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at')
+      .eq('user_id', s.id)
+      .order('finished_at', { ascending: false })
+      .limit(100);
+    if (error || !data) return [];
+    return data.map(r => ({
+      id: r.id,
+      category: String(r.category_id || 'pm').toUpperCase(),
+      mode: r.mode,
+      part: r.part_label,
+      correct: r.correct_count,
+      total: r.total_count,
+      scorePct: r.score_pct,
+      durationSec: r.duration_sec,
+      violations: r.violations,
+      finishedAt: r.finished_at
+    }));
+  },
   getExamResults() {
     try {
       const raw = localStorage.getItem(LPK_RESULTS_KEY);
@@ -376,17 +428,28 @@ const LpkAuth = {
   async fetchExamResults() {
     const sb = getSupabase();
     if (!sb) return this.getExamResults();
-    const { data, error } = await sb
+    let { data, error } = await sb
       .from('exam_results')
-      .select('id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email)')
+      .select('id, user_id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email, role)')
       .order('finished_at', { ascending: false })
       .limit(500);
+    if (error) {
+      const fb = await sb
+        .from('exam_results')
+        .select('id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email)')
+        .order('finished_at', { ascending: false })
+        .limit(500);
+      data = fb.data;
+      error = fb.error;
+    }
     if (error || !data) return [];
     return data.map(r => ({
       id: r.id,
+      userId: r.user_id || null,
       isDemo: false,
       name: (r.profiles && r.profiles.name) || 'Siswa',
       email: (r.profiles && r.profiles.email) || '',
+      role: (r.profiles && r.profiles.role) || 'student',
       category: String(r.category_id || 'pm').toUpperCase(),
       mode: r.mode,
       part: r.part_label,

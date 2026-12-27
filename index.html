@@ -20,7 +20,7 @@
         <img src="./assets/logo-dns.png" alt="Logo LPK DNS" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full object-contain bg-white border border-slate-200" />
         <div class="leading-tight min-w-0">
           <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">LPK Duta Nusantara Sejahtera</div>
-          <div class="text-[10px] sm:text-[11px] text-slate-500 truncate">DNS Indramayu • Portal Siswa</div>
+          <div id="hdr-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 truncate">DNS Indramayu • Portal Siswa</div>
         </div>
       </a>
       <nav id="pub-nav" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
@@ -222,22 +222,22 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akun Siswa</div>
-          <div id="adm-kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div id="adm-kpi-students-sub" class="text-[11px] text-slate-500 mt-0.5">0 aktif</div>
+          <div id="adm-kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">—</div>
+          <div id="adm-kpi-students-sub" class="text-[11px] text-slate-500 mt-0.5">Memuat...</div>
         </div>
         <div class="bg-white rounded-2xl border border-teal-200 p-4 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Submisi Kotoba</div>
-          <div id="adm-kpi-kotoba" class="text-2xl font-extrabold text-teal-700 mt-1">0</div>
+          <div id="adm-kpi-kotoba" class="text-2xl font-extrabold text-teal-700 mt-1">—</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Tab Rekap Nilai</div>
         </div>
         <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Submisi Ujian PM</div>
-          <div id="adm-kpi-ujian" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+          <div id="adm-kpi-ujian" class="text-2xl font-extrabold text-indigo-700 mt-1">—</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Tab Rekap Ujian PM</div>
         </div>
         <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-4 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Penalty (&lt;50%)</div>
-          <div id="adm-kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          <div id="adm-kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">—</div>
           <div class="text-[11px] text-rose-600/80 mt-0.5">Perlu evaluasi</div>
         </div>
       </div>
@@ -310,16 +310,38 @@
       </div>
       <form id="login-form" class="space-y-3">
         <input id="inp-email" type="text" required placeholder="Email / ID" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <input id="inp-pass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="relative">
+          <input id="inp-pass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btn-toggle-pass" type="button" aria-label="Tampilkan atau sembunyikan password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700">
+            <svg id="ico-eye-show" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="ico-eye-hide" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+          </button>
+        </div>
         <div id="login-err" class="hidden px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
         <button type="submit" class="w-full py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Masuk</button>
       </form>
-      <div class="pt-2 border-t border-slate-100 space-y-2">
+      <div id="demo-login-box" class="hidden pt-2 border-t border-slate-100 space-y-2">
         <div class="text-[11px] text-slate-400 text-center">Akun uji coba</div>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-fill-demo" type="button" class="py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100">Siswa</button>
           <button id="btn-fill-admin" type="button" class="py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100">Admin</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL RIWAYAT & NILAI SISWA -->
+  <div id="modal-riwayat" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Riwayat &amp; Nilai Saya</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Rekap hasil ujian yang tercatat pada akun kamu.</p>
+        </div>
+        <button id="btn-close-riwayat" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
+      </div>
+      <div id="riwayat-body" class="flex-1 overflow-y-auto text-xs sm:text-sm space-y-2">
+        <div class="py-8 text-center text-slate-400">Memuat riwayat nilai...</div>
       </div>
     </div>
   </div>
@@ -347,10 +369,12 @@
 
     let _admLoadedFor = null;
     async function loadAdminPreview() {
-      const [students, results] = await Promise.all([
+      const [rawStudents, rawResults] = await Promise.all([
         LpkAuth.fetchStudents(),
         LpkAuth.fetchExamResults()
       ]);
+      const students = rawStudents.filter(st => !LpkAuth.isExcludedFromStats(st));
+      const results = rawResults.filter(r => !LpkAuth.isExcludedFromStats(r));
       const activeCount = students.filter(st => st.status === 'Aktif').length;
       const kotobaRes = results.filter(r => String(r.mode).toLowerCase() === 'kotoba');
       const ujianRes = results.filter(r => String(r.mode).toLowerCase() !== 'kotoba');
@@ -438,6 +462,9 @@
       $('btn-header-admin').classList.toggle('hidden', !isAdmin);
       $('admin-dashboard-section').classList.toggle('hidden', !isAdmin);
       $('cat-heading').textContent = isAdmin ? 'Pratinjau Kategori Ujian (Sebagai Admin)' : 'Pilih Kategori Ujian';
+      $('hdr-subtitle').textContent = isAdmin ? 'DNS Indramayu • Portal Admin' : 'DNS Indramayu • Portal Siswa';
+      const demoBox = $('demo-login-box');
+      if (demoBox) demoBox.classList.toggle('hidden', LpkAuth.isSupabaseEnabled());
       if (logged) {
         renderCategoryDropdown('header-cat-dropdown', { basePath: './' });
         renderUserMenu('header-user-menu', { basePath: './', session: s });
@@ -486,6 +513,49 @@
         if (btn) { btn.disabled = false; btn.textContent = origText; }
       }
     });
+    $('btn-toggle-pass').addEventListener('click', () => {
+      const inp = $('inp-pass');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      $('ico-eye-show').classList.toggle('hidden', show);
+      $('ico-eye-hide').classList.toggle('hidden', !show);
+    });
+    async function openRiwayatModal() {
+      $('modal-riwayat').classList.remove('hidden');
+      const body = $('riwayat-body');
+      body.innerHTML = '<div class="py-8 text-center text-slate-400">Memuat riwayat nilai...</div>';
+      const rows = await LpkAuth.fetchMyExamResults();
+      if (!rows.length) {
+        body.innerHTML = '<div class="py-8 px-4 text-center space-y-2 rounded-xl bg-slate-50 border border-dashed border-slate-300"><div class="font-bold text-slate-700">Belum ada riwayat ujian</div><p class="text-xs text-slate-500">Mulai kerjakan Mode Ujian di kategori PM, JFT-Basic, atau Konstruksi untuk melihat rekap nilaimu di sini.</p></div>';
+        return;
+      }
+      body.innerHTML = rows.map(r => {
+        const pct = Number(r.scorePct) || 0;
+        const badge = pct < 50
+          ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">Penalty</span>'
+          : pct >= 65
+            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lulus</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Belum Lulus</span>';
+        return `<div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 truncate">${escHtml(r.category)} • ${escHtml(r.part)}</div>
+            <div class="text-[11px] text-slate-500">${fmtShortDate(r.finishedAt)} • ${escHtml(r.mode)}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-extrabold ${pct < 50 ? 'text-rose-700' : 'text-slate-900'}">${pct}% <span class="text-[10px] font-normal text-slate-500">(${r.correct}/${r.total})</span></div>
+            <div class="mt-0.5">${badge}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    $('btn-close-riwayat').addEventListener('click', () => {
+      $('modal-riwayat').classList.add('hidden');
+      if (window.location.hash === '#riwayat') history.replaceState(null, '', window.location.pathname);
+    });
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#riwayat' && LpkAuth.isLoggedIn()) openRiwayatModal();
+    });
+    if (window.location.hash === '#riwayat' && LpkAuth.isLoggedIn()) openRiwayatModal();
     if (new URLSearchParams(window.location.search).get('login') === '1' && !LpkAuth.isLoggedIn()) openLogin();
     renderAuth();
     // Sinkronkan ulang role/status dari Supabase agar perubahan menjadi admin langsung terbaca tanpa relogin
