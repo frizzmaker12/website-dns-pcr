@@ -664,12 +664,17 @@ const LpkAuth = {
         return { ok: false, error: (e && e.message) || 'Gagal menghapus data lokal.' };
       }
     }
-    const { error } = await sb
+    const targetId = /^\d+$/.test(String(resultId).trim()) ? Number(String(resultId).trim()) : resultId;
+    const { data, error } = await sb
       .from('exam_results')
       .delete()
-      .eq('id', resultId);
+      .eq('id', targetId)
+      .select('id');
     if (error) {
       return { ok: false, error: error.message || 'Gagal menghapus hasil ujian.' };
+    }
+    if (!data || !data.length) {
+      return { ok: false, error: 'Baris tidak terhapus di Supabase (policy DELETE admin kemungkinan belum aktif). Jalankan supabase/migration_admin_delete.sql di SQL Editor Supabase.' };
     }
     return { ok: true };
   },
