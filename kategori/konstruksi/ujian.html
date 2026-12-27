@@ -37,7 +37,7 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE UJIAN • 50 SOAL GABUNGAN • 60 MENIT</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-2">Aturan Ujian SSW Konstruksi 1号</h1>
-        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Mode Acak mengikuti siklus rotasi paket otomatis. Di Mode Ujian hanya ditampilkan <strong>Kanji + Furigana saja</strong> (tanpa Romaji &amp; tanpa arti Indonesia). Kunci jawaban &amp; pembahasan hanya muncul di akhir. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥65%</strong> (Teori &amp; Praktik).</p>
+        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Mode Acak mengikuti siklus rotasi paket otomatis. Di Mode Ujian hanya ditampilkan <strong>Kanji + Furigana saja</strong> (tanpa Romaji &amp; tanpa arti Indonesia). Tanpa kunci jawaban atau pembahasan (pembahasan hanya tersedia di Mode Belajar). Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥65%</strong> (Teori &amp; Praktik).</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-4">
@@ -95,7 +95,6 @@
       <p id="res-det" class="text-sm text-slate-600"></p>
       <p id="res-viol" class="text-xs font-bold"></p>
       <div id="res-save-status" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block">Menyimpan hasil ujian...</div>
-      <div id="res-review" class="hidden text-left max-h-96 overflow-y-auto border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3 text-xs sm:text-sm"></div>
       <div class="flex flex-wrap justify-center gap-2 pt-2">
         <button id="btn-retry" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-bold hover:bg-amber-500">Ujian Paket Lain</button>
         <a href="./index.html" class="inline-block px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Kembali ke Konstruksi</a>
@@ -300,26 +299,6 @@
       $('res-pass').className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`;
       $('res-det').textContent = `Teori: ${gOk}/${gQs.length} = ${gPct}% (${gPass ? 'Lulus' : 'Belum'}) • Praktik: ${jOk}/${jQs.length} = ${jPct}% (${jPass ? 'Lulus' : 'Belum'}) — ${ex.partLabel}.`;
 
-      const revBox = $('res-review');
-      const wrongQs = ex.qs.map((q, idx) => ({ q, num: idx + 1, picked: ex.ans[q.key] })).filter(x => x.picked === undefined || Number(x.picked) !== Number(x.q.a));
-      if (revBox) {
-        if (!wrongQs.length) {
-          revBox.innerHTML = '<div class="font-bold text-emerald-700 text-center">Semua jawaban benar! Tidak ada pembahasan salah.</div>';
-        } else {
-          revBox.innerHTML = `<div class="font-extrabold text-slate-900">Kunci Jawaban &amp; Penjelasan (${wrongQs.length} soal salah/kosong)</div>` +
-            wrongQs.map(({ q, num, picked }) => {
-              const yourLbl = picked === undefined ? 'Kosong' : (OPT_LABELS[picked] || String(picked + 1));
-              const ansLbl = OPT_LABELS[q.a] || String(q.a + 1);
-              const ansTxt = (q.o_id && q.o_id[q.a]) ? ` — ${escHtml(q.o_id[q.a])}` : '';
-              return `<div class="border-t border-slate-200 pt-2.5 space-y-1">
-                <div class="font-bold text-slate-800">No. ${num} (${q._sec === 'gakka' ? 'Teori' : 'Praktik'}) — Jawabanmu: <span class="text-rose-600">${yourLbl}</span> • Kunci: <span class="text-emerald-700">${ansLbl}</span>${ansTxt}</div>
-                <div class="text-slate-600">${escHtml(q.id || '')}</div>
-                <div class="text-slate-700"><strong>Penjelasan:</strong> ${escHtml(q.exp || '-')}</div>
-              </div>`;
-            }).join('');
-        }
-        revBox.classList.remove('hidden');
-      }
       $('res-viol').textContent = `Pelanggaran pindah layar: ${ex.viol}`;
       $('res-viol').className = `text-xs font-bold ${ex.viol === 0 ? 'text-emerald-700' : 'text-rose-700'}`;
 
