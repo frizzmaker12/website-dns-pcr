@@ -526,8 +526,7 @@
         const nm = $('inp-new-name').value.trim().replace(/'/g, "''");
         const em = $('inp-new-email').value.trim().toLowerCase().replace(/'/g, "''");
         const cats = [...document.querySelectorAll('input[name="new-cat"]:checked')].map(el => el.value);
-        const catSql = cats.map(c => `((select id from public.profiles where email = '${em}'), '${c}')`).join(',
-  ');
+        const catSql = cats.map(c => `((select id from public.profiles where email = '${em}'), '${c}')`).join(',\n  ');
         const sql = `-- 1. Buat user "${em}" di Supabase Authentication -> Users
 -- 2. Jalankan SQL ini di SQL Editor:
 insert into public.profiles (id, name, email, role, status)
