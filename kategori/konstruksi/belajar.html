@@ -355,7 +355,8 @@
           else cls = 'bg-slate-50 border-slate-200 text-slate-500';
         }
         const label = OPT_LABELS[oi] || String(oi + 1);
-        const oid = (q.o_id && q.o_id[oi]) ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(q.o_id[oi])}</div>` : '';
+        const orom = (q.o_romaji && q.o_romaji[oi]) ? `<div class="text-[11px] italic text-slate-500 mt-0.5">${escapeHtml(q.o_romaji[oi])}</div>` : '';
+        const oid = (q.o_id && q.o_id[oi]) ? `<div class="text-xs text-slate-600 mt-0.5">${escapeHtml(q.o_id[oi])}</div>` : '';
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-start gap-3 transition ${cls}`;
@@ -363,7 +364,7 @@
           <span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white mt-0.5">${label}</span>
           <div class="flex-1 min-w-0">
             <div class="jp-text-tight text-sm sm:text-base">${oHtml}</div>
-            ${showId ? oid : ''}
+            ${showId ? orom + oid : ''}
           </div>`;
         b.onclick = () => {
           session.ans[q.key] = oi;
