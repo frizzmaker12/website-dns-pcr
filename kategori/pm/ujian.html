@@ -22,7 +22,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="viol-b" class="hidden px-2 py-1 rounded bg-rose-950 border border-rose-500 text-rose-200 text-[11px] font-bold tabular-nums">Pelanggaran: 0</span>
-        <span id="timer-b" class="hidden px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-bold tabular-nums">80:00</span>
+        <span id="timer-b" class="hidden px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-bold tabular-nums">60:00</span>
       </div>
     </div>
   </header>
@@ -31,13 +31,19 @@
     <div id="loading" class="text-center py-14 text-sm text-slate-400">Memuat bank soal ujian PM...</div>
 
     <section id="view-setup" class="hidden bg-white rounded-2xl p-6 shadow-xl space-y-4">
-      <h1 class="text-xl font-extrabold text-slate-900">Aturan Ujian PM</h1>
-      <p class="text-sm text-slate-600">Durasi 60 menit. Tanpa kunci jawaban atau pembahasan selama ujian. Pindah tab/keluar layar dicatat sebagai pelanggaran.</p>
-      <div class="grid sm:grid-cols-2 gap-3">
-        <select id="sel-pkt" aria-label="Pilih paket soal" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm"><option value="random">Acak 40 Soal (Semua Paket)</option></select>
-        <select id="sel-furi" aria-label="Pengaturan furigana" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm"><option value="on">Furigana ON (dikunci)</option><option value="off">Furigana OFF (dikunci)</option></select>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE SIMULASI ACAK • 60 MENIT</span>
+        <h1 class="text-xl font-extrabold text-slate-900 mt-2">Simulasi SSW Pengolahan Makanan (PM)</h1>
+        <p class="text-sm text-slate-600 mt-1">40 soal diambil secara acak dari seluruh 16 paket pembelajaran (tanpa duplikat) dalam durasi <strong>60 menit</strong>. Tanpa kunci jawaban atau pembahasan selama ujian, pindah tab dicatat sebagai pelanggaran.</p>
       </div>
-      <button id="btn-start" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500">Mulai Ujian &amp; Kunci Layar</button>
+      <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
+      <div id="exam-start-controls" class="space-y-3">
+        <div>
+          <label for="sel-furi" class="block text-xs font-bold text-slate-700 mb-1">Furigana</label>
+          <select id="sel-furi" aria-label="Pengaturan furigana" class="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-slate-300 text-sm"><option value="on">Furigana ON (dikunci)</option><option value="off">Furigana OFF (dikunci)</option></select>
+        </div>
+        <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Simulasi Acak (60 Menit)</button>
+      </div>
     </section>
 
     <section id="view-exam" class="hidden space-y-4">
@@ -212,12 +218,37 @@
       }
     }
 
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    let EXAM_LOCKED = false;
+    function applyLockUI(st) {
+      EXAM_LOCKED = Boolean(st && st.locked);
+      const box = $('exam-lock-box');
+      const ctrl = $('exam-start-controls');
+      if (EXAM_LOCKED) {
+        const lr = st.lastResult || {};
+        const dt = lr.finishedAt ? new Date(lr.finishedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-';
+        box.innerHTML = `<div class="font-extrabold text-sm">Simulasi sudah digunakan</div><div>Hasil terakhir: <strong>${lr.part || 'Simulasi Acak'}</strong> • Skor <strong>${lr.scorePct ?? 0}%</strong> (${dt}).</div><div>Hubungi Admin LPK untuk menekan <strong>Reset Ujian</strong> jika ingin mengulang simulasi.</div>`;
+        box.classList.remove('hidden');
+        ctrl.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        ctrl.classList.remove('hidden');
+      }
+    }
+
     $('btn-start').onclick = () => {
-      const v = $('sel-pkt').value, sf = $('sel-furi').value === 'on';
-      const qs = v === 'random' ? [...ALL_Q].sort(()=>Math.random()-0.5).slice(0,40) : SETS.find(s=>String(s.id)===v).questions.map(q=>({...q,setId:Number(v),key:`${v}-${q.num}`}));
-      const partLabel = v === 'random'
-        ? 'Acak (40 soal)'
-        : (SETS.find(s => String(s.id) === v)?.title || ('Paket ' + v)) + ` (${qs.length} soal)`;
+      if (EXAM_LOCKED) return;
+      const sf = $('sel-furi').value === 'on';
+      const qs = shuffleArr(ALL_Q).slice(0, 40);
+      const srcIds = [...new Set(qs.map(q => Number(q.setId)))].sort((a, b) => a - b);
+      const partLabel = `Simulasi Acak (Paket ${srcIds.join(',')})`;
       ex = { qs, ans: {}, i: 0, sec: 60*60, viol: 0, active: true, tid: null, partLabel, startedAt: Date.now() };
       document.body.classList.toggle('hide-furigana', !sf);
       $('viol-b').classList.remove('hidden'); $('timer-b').classList.remove('hidden');
@@ -236,12 +267,15 @@
     });
     $('btn-viol-ok').onclick = () => { $('viol-modal').classList.add('hidden'); try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} };
 
-    fetch('./data/pm_questions.json').then(r => r.json()).then(d => {
+    Promise.all([
+      fetch('./data/pm_questions.json').then(r => r.json()),
+      (LpkAuth.getExamLockStatus ? LpkAuth.getExamLockStatus('pm') : Promise.resolve({ locked: false }))
+    ]).then(([d, lockSt]) => {
       SETS = d;
       SETS.forEach(s => {
         s.questions.forEach(q => ALL_Q.push({ ...q, setId: s.id, key: `${s.id}-${q.num}` }));
-        const o = document.createElement('option'); o.value = String(s.id); o.textContent = `${s.title} (${s.total} soal)`; $('sel-pkt').appendChild(o);
       });
+      applyLockUI(lockSt);
       $('loading').classList.add('hidden'); show('setup');
     }).catch(() => {
       $('loading').textContent = 'Gagal memuat ./data/pm_questions.json. Jalankan lewat web server.';

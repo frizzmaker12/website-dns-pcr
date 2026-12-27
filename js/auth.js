@@ -379,6 +379,84 @@ const LpkAuth = {
     }
     return { ok: true };
   },
+  _normalizeExamLockKey(categoryId) {
+    const c = String(categoryId || '').trim().toLowerCase();
+    if (c === 'kanji-jft' || c === 'jft-kanji') return 'jft';
+    return c;
+  },
+  async getExamLockStatus(categoryId) {
+    const s = this.getSession();
+    if (!s || !s.loggedIn) return { locked: false, lastResult: null };
+    if (s.role === 'admin') return { locked: false, isAdmin: true, lastResult: null };
+    const catKey = this._normalizeExamLockKey(categoryId);
+    const matchCats = catKey === 'jft' ? ['jft', 'kanji-jft'] : [catKey];
+
+    const sb = getSupabase();
+    if (!sb || !s.id) {
+      try {
+        const localUnlocks = JSON.parse(localStorage.getItem('lpk_exam_unlock_v1:' + String(s.email || 'anon').toLowerCase()) || '{}');
+        const unlockTs = localUnlocks[catKey] ? Date.parse(localUnlocks[catKey]) : 0;
+        const rows = this.getExamResults().filter(r =>
+          String(r.email || '').trim().toLowerCase() === String(s.email || '').trim().toLowerCase() &&
+          String(r.mode || '').toLowerCase() === 'ujian' &&
+          matchCats.includes(String(r.category || '').trim().toLowerCase())
+        ).sort((a, b) => Date.parse(b.finishedAt || 0) - Date.parse(a.finishedAt || 0));
+        if (!rows.length) return { locked: false, lastResult: null };
+        const latest = rows[0];
+        const latestTs = Date.parse(latest.finishedAt || 0) || 0;
+        return { locked: latestTs > unlockTs, lastResult: latest };
+      } catch (e) {
+        return { locked: false, lastResult: null };
+      }
+    }
+
+    try {
+      let unlockTs = 0;
+      const { data: prof, error: profErr } = await sb
+        .from('profiles')
+        .select('exam_unlocks')
+        .eq('id', s.id)
+        .single();
+      if (!profErr && prof && prof.exam_unlocks && typeof prof.exam_unlocks === 'object') {
+        const rawTs = prof.exam_unlocks[catKey];
+        if (rawTs) unlockTs = Date.parse(rawTs) || 0;
+      }
+
+      const { data: resRows, error: resErr } = await sb
+        .from('exam_results')
+        .select('id, category_id, mode, part_label, correct_count, total_count, score_pct, finished_at')
+        .eq('user_id', s.id)
+        .eq('mode', 'Ujian')
+        .in('category_id', matchCats)
+        .order('finished_at', { ascending: false })
+        .limit(1);
+      if (resErr || !resRows || !resRows.length) return { locked: false, lastResult: null };
+      const r = resRows[0];
+      const latest = {
+        id: r.id,
+        category: String(r.category_id || '').toUpperCase(),
+        part: r.part_label,
+        correct: r.correct_count,
+        total: r.total_count,
+        scorePct: r.score_pct,
+        finishedAt: r.finished_at
+      };
+      const latestTs = Date.parse(r.finished_at || 0) || 0;
+      return { locked: latestTs > unlockTs, lastResult: latest };
+    } catch (e) {
+      return { locked: false, lastResult: null };
+    }
+  },
+  async resetStudentExamLock(userId, categoryId = 'all') {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: 'Fitur Reset Ujian membutuhkan koneksi Supabase.' };
+    const cat = this._normalizeExamLockKey(categoryId || 'all') || 'all';
+    const { error } = await sb.rpc('admin_reset_exam_lock', { p_user_id: userId, p_category_id: cat });
+    if (error) {
+      return { ok: false, error: error.message || 'Gagal mereset kunci ujian. Pastikan supabase/migration_exam_lock.sql sudah dijalankan.' };
+    }
+    return { ok: true };
+  },
   async setStudentCategories(userId, categoryIds) {
     const cleanIds = [...new Set((categoryIds || []).map(c => String(c || '').trim().toLowerCase()).filter(Boolean))];
     const sb = getSupabase();

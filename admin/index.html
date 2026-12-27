@@ -121,7 +121,7 @@
                 <th class="px-4 py-3 whitespace-nowrap">Tanggal &amp; Jam</th>
                 <th class="px-4 py-3 whitespace-nowrap">Siswa</th>
                 <th class="px-4 py-3 whitespace-nowrap">Kategori</th>
-                <th class="px-4 py-3 whitespace-nowrap">Bagian / Paket</th>
+                <th class="px-4 py-3 whitespace-nowrap">Judul Ujian / Paket</th>
                 <th class="px-4 py-3 whitespace-nowrap">Skor</th>
                 <th class="px-4 py-3 whitespace-nowrap">Durasi</th>
                 <th class="px-4 py-3 whitespace-nowrap">Pindah Tab</th>
@@ -175,6 +175,26 @@
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
     © 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu — Panel Admin
   </footer>
+
+  <!-- Modal Reset Kunci Ujian -->
+  <div id="modal-reset-exam" role="dialog" aria-modal="true" aria-labelledby="reset-exam-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 id="reset-exam-title" class="text-base font-extrabold text-slate-900">Reset Kunci Simulasi Ujian</h3>
+        <p id="reset-exam-student" class="text-xs text-slate-500 mt-0.5"></p>
+        <p class="text-[11px] text-slate-500 mt-1.5">Riwayat nilai lama tetap tersimpan aman. Siswa hanya dibuka kembali akses untuk mengerjakan 1× simulasi baru.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <button type="button" data-reset-exam-cat="pm" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian PM</button>
+        <button type="button" data-reset-exam-cat="konstruksi" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Konstruksi</button>
+        <button type="button" data-reset-exam-cat="jft" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Kanji JFT</button>
+        <button type="button" data-reset-exam-cat="all" class="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold">Reset Semua Kategori</button>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button type="button" id="btn-reset-exam-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Edit Akses Kategori -->
   <div id="modal-edit-cat" role="dialog" aria-modal="true" aria-labelledby="edit-cat-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
@@ -385,7 +405,14 @@
                   <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escHtml(r.category)}</span>
                   <div class="text-[10px] text-slate-400 mt-0.5">${escHtml(r.mode)}</div>
                 </td>
-                <td class="px-4 py-3 whitespace-nowrap ${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'}">${escHtml(r.part)}</td>
+                <td class="px-4 py-3 min-w-[180px] max-w-[260px]">${(() => {
+                  const rawPart = String(r.part || '-');
+                  const m = rawPart.match(/^(.+?)\s*\((.+)\)$/);
+                  if (m) {
+                    return `<div class="font-semibold ${isPenalty ? 'text-rose-900' : 'text-slate-800'} leading-snug">${escHtml(m[1])}</div><div class="text-[11px] ${isPenalty ? 'text-rose-700/90' : 'text-slate-500'} mt-0.5 leading-snug break-words">${escHtml(m[2])}</div>`;
+                  }
+                  return `<div class="${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'} leading-snug break-words">${escHtml(rawPart)}</div>`;
+                })()}</td>
                 <td class="px-4 py-3 whitespace-nowrap">
                   <div class="font-extrabold ${scoreCls}">${pct}%</div>
                   <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${Number(r.correct) || 0}/${Number(r.total) || 0} benar</div>
@@ -425,6 +452,7 @@
               <div data-menu-panel class="hidden fixed w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-50 text-xs">
                 <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="w-full text-left px-3 py-2 font-semibold text-indigo-700 hover:bg-indigo-50">Edit Akses</button>
                 ${sbEnabled && st.id ? `
+                  <button type="button" data-reset-exam-uid="${escHtml(st.id)}" data-reset-exam-name="${escHtml(st.name)}" class="w-full text-left px-3 py-2 font-semibold text-teal-700 hover:bg-teal-50">Reset Ujian</button>
                   <button type="button" data-reset-uid="${escHtml(st.id)}" class="w-full text-left px-3 py-2 font-semibold text-amber-800 hover:bg-amber-50">Reset Sesi</button>
                   <button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="w-full text-left px-3 py-2 font-semibold ${isAktif ? 'text-rose-700 hover:bg-rose-50' : 'text-emerald-700 hover:bg-emerald-50'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
                 ` : ''}
@@ -468,6 +496,39 @@
       ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date', 'flt-siswa-search'].forEach(id => {
         $(id).addEventListener('input', renderAll);
         $(id).addEventListener('change', renderAll);
+      });
+
+      let resetExamUserId = null;
+      let resetExamUserName = '';
+      const closeResetExamModal = () => {
+        $('modal-reset-exam').classList.add('hidden');
+        resetExamUserId = null;
+        resetExamUserName = '';
+      };
+      const openResetExamModal = (uid, name) => {
+        resetExamUserId = uid;
+        resetExamUserName = name || 'Siswa';
+        $('reset-exam-student').textContent = resetExamUserName;
+        $('modal-reset-exam').classList.remove('hidden');
+      };
+      $('btn-reset-exam-cancel').addEventListener('click', closeResetExamModal);
+      $('modal-reset-exam').addEventListener('click', (e) => { if (e.target === $('modal-reset-exam')) closeResetExamModal(); });
+      document.querySelectorAll('[data-reset-exam-cat]').forEach(b => {
+        b.addEventListener('click', async () => {
+          if (!resetExamUserId) return;
+          const cat = b.getAttribute('data-reset-exam-cat');
+          const catLabel = cat === 'all' ? 'SEMUA kategori' : cat.toUpperCase();
+          if (!confirm(`Reset kunci simulasi ujian (${catLabel}) untuk ${resetExamUserName}? Riwayat nilai lama tidak akan dihapus.`)) return;
+          b.disabled = true;
+          const rr = await LpkAuth.resetStudentExamLock(resetExamUserId, cat);
+          b.disabled = false;
+          if (!rr.ok) {
+            alert('Gagal reset kunci ujian: ' + rr.error);
+            return;
+          }
+          alert(`Kunci ujian ${catLabel} untuk ${resetExamUserName} berhasil direset.`);
+          closeResetExamModal();
+        });
       });
 
       let editingCatUserId = null;
@@ -533,6 +594,7 @@
         if (e.key !== 'Escape') return;
         closeAllActionMenus();
         if (!$('modal-edit-cat').classList.contains('hidden')) closeEditCatModal();
+        if (!$('modal-reset-exam').classList.contains('hidden')) closeResetExamModal();
         if (!$('modal-add-student').classList.contains('hidden')) closeAddStudent();
       });
       $('form-add-student').addEventListener('submit', (e) => {
@@ -582,6 +644,11 @@ on conflict do nothing;` : '');
             cbtn.getAttribute('data-edit-cat-name'),
             cbtn.getAttribute('data-edit-cat-list')
           );
+          return;
+        }
+        const rebtn = e.target.closest('button[data-reset-exam-uid]');
+        if (rebtn) {
+          openResetExamModal(rebtn.getAttribute('data-reset-exam-uid'), rebtn.getAttribute('data-reset-exam-name'));
           return;
         }
         const rbtn = e.target.closest('button[data-reset-uid]');
