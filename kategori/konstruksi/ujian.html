@@ -37,7 +37,7 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE UJIAN • 50 SOAL GABUNGAN • 60 MENIT</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-2">Aturan Ujian SSW Konstruksi 1号</h1>
-        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Mode Acak mengikuti siklus rotasi paket otomatis. Format <strong>4 baris</strong> dipertahankan (Jepang+Furigana, <em>Romaji</em>, arti Indonesia, dan pilihan lengkap). Kunci jawaban &amp; pembahasan hanya muncul di akhir. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥65%</strong> (Teori &amp; Praktik).</p>
+        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Mode Acak mengikuti siklus rotasi paket otomatis. Di Mode Ujian hanya ditampilkan <strong>Kanji + Furigana saja</strong> (tanpa Romaji &amp; tanpa arti Indonesia). Kunci jawaban &amp; pembahasan hanya muncul di akhir. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥65%</strong> (Teori &amp; Praktik).</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-4">
@@ -76,14 +76,9 @@
       <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
         <div id="ex-svg-wrap" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
           <div id="ex-img-desc" class="jp-text-tight text-xs sm:text-sm text-slate-700 text-center font-medium"></div>
-          <div id="ex-img-desc-id" class="text-xs text-slate-600 text-center italic"></div>
           <div id="ex-svg" class="svg-box"></div>
         </div>
-        <div class="space-y-1">
-          <div id="ex-prompt" class="jp-text text-base sm:text-lg font-medium text-slate-900"></div>
-          <div id="ex-prompt-romaji" class="text-xs sm:text-sm italic text-slate-500"></div>
-          <div id="ex-prompt-id" class="text-xs sm:text-sm text-slate-700"></div>
-        </div>
+        <div id="ex-prompt" class="jp-text text-base sm:text-lg font-medium text-slate-900"></div>
         <div id="ex-opts" class="space-y-2.5"></div>
       </article>
 
@@ -249,26 +244,22 @@
         $('ex-svg-wrap').classList.remove('hidden');
         $('ex-svg').innerHTML = DB.svgs[q.svg];
         $('ex-img-desc').innerHTML = q.img_desc_jp || '';
-        $('ex-img-desc-id').textContent = q.img_desc || '';
       } else {
         $('ex-svg-wrap').classList.add('hidden');
       }
 
+      // Mode Ujian: hanya Kanji + Furigana (tanpa Romaji & tanpa arti Indonesia)
       $('ex-prompt').innerHTML = q.jp || '';
-      $('ex-prompt-romaji').textContent = q.romaji || '';
-      $('ex-prompt-id').textContent = q.id || '';
 
       const opts = $('ex-opts');
       opts.innerHTML = '';
       q.o_jp.forEach((oHtml, oi) => {
         const sel = ch !== undefined && Number(ch) === oi;
         const label = OPT_LABELS[oi] || String(oi + 1);
-        const orom = (q.o_romaji && q.o_romaji[oi]) ? `<div class="text-[11px] italic text-slate-500 mt-0.5">${escHtml(q.o_romaji[oi])}</div>` : '';
-        const oid = (q.o_id && q.o_id[oi]) ? `<div class="text-xs text-slate-600 mt-0.5">${escHtml(q.o_id[oi])}</div>` : '';
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-start gap-3 transition ${sel ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-slate-200 hover:border-slate-300'}`;
-        b.innerHTML = `<span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white mt-0.5">${label}</span><div class="flex-1 min-w-0"><div class="jp-text-tight text-sm sm:text-base">${oHtml}</div>${orom}${oid}</div>`;
+        b.innerHTML = `<span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 bg-white mt-0.5">${label}</span><div class="flex-1 min-w-0 jp-text-tight text-sm sm:text-base">${oHtml}</div>`;
         b.onclick = () => { ex.ans[q.key] = oi; renderEx(); };
         opts.appendChild(b);
       });
