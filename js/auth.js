@@ -94,9 +94,24 @@ async function postToSheets(payload) {
   const url = getSheetsWebhookUrl();
   if (!url) return { ok: false, skipped: true, error: 'GSHEET_WEBHOOK_URL belum diisi di js/config.js.' };
   try {
+    const isEdgeFn = /\/functions\/v1\//.test(url);
+    const headers = isEdgeFn
+      ? { 'Content-Type': 'application/json' }
+      : { 'Content-Type': 'text/plain;charset=utf-8' };
+    if (isEdgeFn) {
+      const cfg = window.LPK_CONFIG || {};
+      if (cfg.SUPABASE_ANON_KEY) headers['apikey'] = cfg.SUPABASE_ANON_KEY;
+      const sb = getSupabase();
+      if (sb && sb.auth && sb.auth.getSession) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.access_token) {
+          headers['Authorization'] = `Bearer ${session.access_token}`;
+        }
+      }
+    }
     const resp = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers,
       body: JSON.stringify(payload),
       redirect: 'follow'
     });
