@@ -35,21 +35,27 @@
 
     <section id="view-setup" class="hidden bg-white rounded-2xl p-6 shadow-xl space-y-5">
       <div>
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE SIMULASI ACAK • 60 MENIT</span>
-        <h1 class="text-xl font-extrabold text-slate-900 mt-2">Simulasi SSW Konstruksi</h1>
-        <p class="text-sm text-slate-600 mt-1">Sistem memilih <strong>1 set Teori &amp; 1 set Praktik secara acak</strong> (50 soal gabungan: 30 Teori + 20 Praktik, urutan diacak) dalam durasi <strong>60 menit</strong>. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong>. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE UJIAN • 50 SOAL GABUNGAN • 60 MENIT</span>
+        <h1 class="text-xl font-extrabold text-slate-900 mt-2">Aturan Ujian SSW Konstruksi 1号</h1>
+        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Mode Acak mengikuti siklus rotasi paket otomatis. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong> tanpa terjemahan Indonesia. Pindah tab atau keluar layar dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-4">
-        <div id="exam-rem-info" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
-        <div>
-          <label for="sel-furi" class="block text-xs font-bold text-slate-700 mb-1">Furigana</label>
-          <select id="sel-furi" class="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
-            <option value="on">Furigana ON (dikunci)</option>
-            <option value="off">Furigana OFF (dikunci)</option>
-          </select>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="sel-pkt" class="block text-xs font-bold text-slate-700 mb-1">Paket Soal</label>
+            <select id="sel-pkt" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"></select>
+          </div>
+          <div>
+            <label for="sel-furi" class="block text-xs font-bold text-slate-700 mb-1">Furigana</label>
+            <select id="sel-furi" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <option value="on">Furigana ON (dikunci)</option>
+              <option value="off">Furigana OFF (dikunci)</option>
+            </select>
+          </div>
         </div>
-        <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Simulasi Acak (60 Menit)</button>
+        <div id="exam-rem-info" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+        <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Ujian &amp; Kunci Layar (60 Menit)</button>
       </div>
     </section>
 
@@ -129,6 +135,39 @@
       return a;
     }
 
+    function populatePackets() {
+      const sel = $('sel-pkt');
+      if (!sel || !DB) return;
+      const prev = sel.value || 'random';
+      sel.innerHTML = '';
+      const randOpt = document.createElement('option');
+      randOpt.value = 'random';
+      randOpt.textContent = 'ランダム 50問（学科30＋実技20・自動ローテーション）';
+      sel.appendChild(randOpt);
+      const maxPaired = Math.min(DB.gakka.length, DB.jitsugi.length);
+      for (let idx = 0; idx < maxPaired; idx++) {
+        const gp = DB.gakka[idx];
+        const jp = DB.jitsugi[idx];
+        const o = document.createElement('option');
+        o.value = `${gp.id}-${jp.id}`;
+        o.textContent = `模擬セット ${idx + 1}（学科${gp.id}＋実技${jp.id}・${gp.qs.length + jp.qs.length}問）`;
+        sel.appendChild(o);
+      }
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'random';
+    }
+    function updateModeInfo() {
+      const info = $('exam-rem-info');
+      const sel = $('sel-pkt');
+      if (!info || !DB) return;
+      if (sel && sel.value !== 'random') {
+        info.classList.add('hidden');
+        return;
+      }
+      info.classList.remove('hidden');
+      const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
+      const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
+      info.innerHTML = `${fmtPhase('Teori', pG, DB.gakka.length)} • ${fmtPhase('Praktik', pJ, DB.jitsugi.length)}. Setelah semua terpakai: acak bonus 2× lalu ulang dari set pertama.`;
+    }
     let EXAM_LOCKED = false, G_HISTORY_IDS = [], J_HISTORY_IDS = [];
     function parseKonstruksiHistory(labels) {
       const g = [], j = [];
@@ -161,12 +200,8 @@
       EXAM_LOCKED = false;
       $('exam-lock-box').classList.add('hidden');
       $('exam-start-controls').classList.remove('hidden');
-      const info = $('exam-rem-info');
-      if (info && DB) {
-        const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
-        const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
-        info.innerHTML = `${fmtPhase('Teori', pG, DB.gakka.length)} • ${fmtPhase('Praktik', pJ, DB.jitsugi.length)}. Setelah semua terpakai: acak bonus 2× lalu ulang dari set pertama.`;
-      }
+      populatePackets();
+      updateModeInfo();
     }
 
     function onViol() {
@@ -312,14 +347,23 @@
       if (EXAM_LOCKED) return;
       const sf = $('sel-furi').value === 'on';
 
-      const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
-      const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
-      const chosenG = DB.gakka.find(x => Number(x.id) === Number(pG.nextId)) || DB.gakka[0];
-      const chosenJ = DB.jitsugi.find(x => Number(x.id) === Number(pJ.nextId)) || DB.jitsugi[0];
+      const selVal = ($('sel-pkt') && $('sel-pkt').value) || 'random';
+      let chosenG = null, chosenJ = null, partLabel = '';
+      if (selVal === 'random') {
+        const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
+        const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
+        chosenG = DB.gakka.find(x => Number(x.id) === Number(pG.nextId)) || DB.gakka[0];
+        chosenJ = DB.jitsugi.find(x => Number(x.id) === Number(pJ.nextId)) || DB.jitsugi[0];
+        partLabel = `Simulasi Acak (T:${chosenG.id} | P:${chosenJ.id})`;
+      } else {
+        const [gid, jid] = selVal.split('-');
+        chosenG = DB.gakka.find(x => String(x.id) === gid) || DB.gakka[0];
+        chosenJ = DB.jitsugi.find(x => String(x.id) === jid) || DB.jitsugi[0];
+        partLabel = `Simulasi Set (T:${chosenG.id} | P:${chosenJ.id})`;
+      }
       const pickG = chosenG.qs.map(q => ({ ...q, _sec: 'gakka', _setId: chosenG.id, key: `gakka-${chosenG.id}-${q.no}` }));
       const pickJ = chosenJ.qs.map(q => ({ ...q, _sec: 'jitsugi', _setId: chosenJ.id, key: `jitsugi-${chosenJ.id}-${q.no}` }));
       const qs = shuffle([...pickG, ...pickJ]);
-      const partLabel = `Simulasi Acak (T:${chosenG.id} | P:${chosenJ.id})`;
 
       ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, chosenGId: Number(chosenG.id), chosenJId: Number(chosenJ.id), startedAt: Date.now() };
       $('hdr-title').textContent = '学科＋実技 本番模擬（建築）';
@@ -371,6 +415,8 @@
       .then(([d, lockSt]) => {
         DB = d;
         applyLockUI(lockSt);
+        const selPkt = $('sel-pkt');
+        if (selPkt) selPkt.addEventListener('change', updateModeInfo);
         $('loading').classList.add('hidden');
         show('setup');
       })
