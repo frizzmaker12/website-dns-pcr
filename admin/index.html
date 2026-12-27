@@ -16,11 +16,11 @@
 
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2 min-w-0">
         <a href="../index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Portal</a>
-        <div class="leading-tight truncate">
-          <div class="text-sm font-extrabold text-slate-900 truncate">Panel Admin LPK</div>
-          <div class="text-[11px] text-slate-500 truncate">Monitoring Siswa &amp; Hasil Ujian per Bagian</div>
+        <div class="leading-tight min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Admin<span class="hidden sm:inline"> Panel LPK</span></div>
+          <div class="hidden sm:block text-[11px] text-slate-500 truncate">Monitoring Siswa &amp; Hasil Ujian per Bagian</div>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -90,25 +90,25 @@
     <section id="tab-hasil" class="space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input id="flt-search" type="text" placeholder="Cari nama / email siswa..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-          <select id="flt-part" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <input id="flt-search" type="text" aria-label="Cari nama atau email siswa" placeholder="Cari nama / email siswa..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          <select id="flt-part" aria-label="Filter bagian atau paket" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
             <option value="">Semua Bagian / Paket</option>
           </select>
-          <select id="flt-mode" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <select id="flt-mode" aria-label="Filter mode ujian" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
             <option value="">Semua Mode</option>
             <option value="Ujian">Ujian</option>
             <option value="Kotoba">Kotoba</option>
           </select>
-          <select id="flt-status" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+          <select id="flt-status" aria-label="Filter status kelulusan" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
             <option value="">Semua Status</option>
             <option value="penalty">Penalty (&lt;50%)</option>
             <option value="belum">Belum Lulus (50–64%)</option>
             <option value="lulus">Lulus (≥65%)</option>
           </select>
-          <input id="flt-date" type="date" lang="id-ID" title="Format tanggal: dd/mm/yyyy" placeholder="dd/mm/yyyy" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          <input id="flt-date" type="date" aria-label="Filter tanggal pengerjaan" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-500">
-          <span id="flt-date-hint">Filter tanggal menggunakan format lokal Indonesia (dd/mm/yyyy).</span>
+          <span id="flt-date-hint">Filter tanggal mengikuti format kalender browser Anda.</span>
           <button id="btn-reset-filter" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold transition">Reset Filter</button>
         </div>
       </div>
@@ -140,7 +140,7 @@
     <!-- Tab 2: Daftar Siswa -->
     <section id="tab-siswa" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <input id="flt-siswa-search" type="text" placeholder="Cari nama / email siswa..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+        <input id="flt-siswa-search" type="text" aria-label="Cari nama atau email siswa di daftar siswa" placeholder="Cari nama / email siswa..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] text-slate-500">Sync ke <strong>Akun latsol</strong> (tanpa password)</span>
           <button id="btn-add-student" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Siswa</span></button>
@@ -159,7 +159,7 @@
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
                 <th class="px-4 py-3 whitespace-nowrap">Akses</th>
                 <th class="px-4 py-3 whitespace-nowrap text-center">Kotoba</th>
-                <th class="px-4 py-3 whitespace-nowrap text-center">Ujian PM</th>
+                <th class="px-4 py-3 whitespace-nowrap text-center">Ujian</th>
                 <th class="px-4 py-3 whitespace-nowrap text-center">Rata-rata</th>
                 <th class="px-3 py-3 whitespace-nowrap">Terakhir</th>
                 <th class="px-3 py-3 whitespace-nowrap text-right">Aksi</th>
@@ -177,10 +177,10 @@
   </footer>
 
   <!-- Modal Edit Akses Kategori -->
-  <div id="modal-edit-cat" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+  <div id="modal-edit-cat" role="dialog" aria-modal="true" aria-labelledby="edit-cat-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-5 space-y-4">
       <div>
-        <h3 class="text-base font-extrabold text-slate-900">Edit Akses Kategori</h3>
+        <h3 id="edit-cat-title" class="text-base font-extrabold text-slate-900">Edit Akses Kategori</h3>
         <p id="edit-cat-student" class="text-xs text-slate-500 mt-0.5"></p>
       </div>
       <div id="edit-cat-options" class="space-y-2"></div>
@@ -192,22 +192,22 @@
   </div>
 
   <!-- Modal Tambah Siswa -->
-  <div id="modal-add-student" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+  <div id="modal-add-student" role="dialog" aria-modal="true" aria-labelledby="add-student-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Tambah Akun Siswa Baru</h3>
+          <h3 id="add-student-title" class="text-base font-extrabold text-slate-900">Tambah Akun Siswa Baru</h3>
           <p class="text-xs text-slate-500 mt-0.5">Buat akun baru dengan aman tanpa mengekspos kunci admin di browser.</p>
         </div>
-        <button type="button" id="btn-add-student-close" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
+        <button type="button" id="btn-add-student-close" aria-label="Tutup" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
       </div>
       <form id="form-add-student" class="space-y-3 text-xs sm:text-sm">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+          <label for="inp-new-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
           <input id="inp-new-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email / ID Login</label>
+          <label for="inp-new-email" class="block text-xs font-semibold text-slate-700 mb-1">Email / ID Login</label>
           <input id="inp-new-email" type="email" required placeholder="contoh@dns.lpk" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
         </div>
         <div>
@@ -332,7 +332,7 @@
         const cur = sel.value;
         const parts = [...new Set(CACHED_RESULTS.map(r => r.part))];
         sel.innerHTML = '<option value="">Semua Bagian / Paket</option>' +
-          parts.map(p => `<option value="${p}">${p}</option>`).join('');
+          parts.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('');
         sel.value = parts.includes(cur) ? cur : '';
       }
 
@@ -378,21 +378,21 @@
               <tr class="${rowCls}">
                 <td class="px-4 py-3 whitespace-nowrap text-xs font-medium ${isPenalty ? 'text-rose-800' : 'text-slate-700'}">${fmtDateTime(r.finishedAt)}</td>
                 <td class="px-4 py-3">
-                  <div class="font-semibold ${isPenalty ? 'text-rose-900' : 'text-slate-900'}">${r.name}${r.isDemo ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">DEMO</span>' : ''}</div>
-                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${r.email}</div>
+                  <div class="font-semibold ${isPenalty ? 'text-rose-900' : 'text-slate-900'}">${escHtml(r.name)}${r.isDemo ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">DEMO</span>' : ''}</div>
+                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${escHtml(r.email)}</div>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${r.category}</span>
-                  <div class="text-[10px] text-slate-400 mt-0.5">${r.mode}</div>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escHtml(r.category)}</span>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${escHtml(r.mode)}</div>
                 </td>
-                <td class="px-4 py-3 whitespace-nowrap ${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'}">${r.part}</td>
+                <td class="px-4 py-3 whitespace-nowrap ${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'}">${escHtml(r.part)}</td>
                 <td class="px-4 py-3 whitespace-nowrap">
                   <div class="font-extrabold ${scoreCls}">${pct}%</div>
-                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${r.correct}/${r.total} benar</div>
+                  <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${Number(r.correct) || 0}/${Number(r.total) || 0} benar</div>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap text-xs ${isPenalty ? 'text-rose-800' : 'text-slate-600'}">${fmtDur(r.durationSec)}</td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${violCls}">${r.violations}×</span>
+                  <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${violCls}">${Number(r.violations) || 0}×</span>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">${badgeHtml}</td>
               </tr>
@@ -418,8 +418,8 @@
             ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Aktif</span>'
             : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Nonaktif</span>';
           const actionBtn = `<div class="relative inline-block text-left">
-              <button type="button" data-menu-btn class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600" aria-label="Menu aksi siswa">$<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
-              <div data-menu-panel class="hidden absolute right-0 mt-1 w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-30 text-xs">
+              <button type="button" data-menu-btn class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600" aria-label="Menu aksi siswa"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+              <div data-menu-panel class="hidden fixed w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-50 text-xs">
                 <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="w-full text-left px-3 py-2 font-semibold text-indigo-700 hover:bg-indigo-50">Edit Akses</button>
                 ${sbEnabled && st.id ? `
                   <button type="button" data-reset-uid="${escHtml(st.id)}" class="w-full text-left px-3 py-2 font-semibold text-amber-800 hover:bg-amber-50">Reset Sesi</button>
@@ -442,7 +442,7 @@
               <td class="px-4 py-3 whitespace-nowrap text-center font-bold text-indigo-700">${uCnt}×</td>
               <td class="px-4 py-3 whitespace-nowrap text-center font-extrabold ${avgS !== null && avgS < 50 ? 'text-rose-700' : 'text-slate-900'}">${avgS === null ? '-' : avgS + '%'}</td>
               <td class="px-4 py-3 whitespace-nowrap text-xs ${isRed ? 'text-rose-800' : 'text-slate-600'}">${last ? fmtDateTime(last) : 'Belum pernah'}</td>
-              <td class="px-4 py-3 whitespace-nowrap">${actionBtn}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right">${actionBtn}</td>
             </tr>
           `;
         }).join('') || '<tr><td colspan="9" class="px-4 py-8 text-center text-sm text-slate-500">Tidak ada akun siswa yang cocok.</td></tr>';
@@ -468,6 +468,10 @@
       });
 
       let editingCatUserId = null;
+      const closeEditCatModal = () => {
+        $('modal-edit-cat').classList.add('hidden');
+        editingCatUserId = null;
+      };
       const openEditCatModal = (uid, name, currentList) => {
         editingCatUserId = uid;
         $('edit-cat-student').textContent = name;
@@ -484,10 +488,8 @@
         `).join('');
         $('modal-edit-cat').classList.remove('hidden');
       };
-      $('btn-edit-cat-cancel').addEventListener('click', () => {
-        $('modal-edit-cat').classList.add('hidden');
-        editingCatUserId = null;
-      });
+      $('btn-edit-cat-cancel').addEventListener('click', closeEditCatModal);
+      $('modal-edit-cat').addEventListener('click', (e) => { if (e.target === $('modal-edit-cat')) closeEditCatModal(); });
       $('btn-edit-cat-save').addEventListener('click', async () => {
         if (!editingCatUserId) return;
         const checked = [...$('edit-cat-options').querySelectorAll('input[type="checkbox"]:checked')].map(el => el.value);
@@ -499,16 +501,18 @@
           alert('Gagal menyimpan akses: ' + (res.error || 'Cek policy RLS tabel user_categories di Supabase.'));
           return;
         }
-        $('modal-edit-cat').classList.add('hidden');
-        editingCatUserId = null;
+        closeEditCatModal();
         await reloadData();
       });
 
+      const closeAllActionMenus = () => document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
       document.addEventListener('click', (e) => {
         if (!e.target.closest('[data-menu-btn]') && !e.target.closest('[data-menu-panel]')) {
-          document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
+          closeAllActionMenus();
         }
       });
+      window.addEventListener('scroll', closeAllActionMenus, true);
+      window.addEventListener('resize', closeAllActionMenus);
       $('btn-reset-filter').addEventListener('click', () => {
         ['flt-search', 'flt-part', 'flt-mode', 'flt-status', 'flt-date'].forEach(id => { $(id).value = ''; });
         renderAll();
@@ -521,6 +525,13 @@
       });
       $('btn-add-student-close').addEventListener('click', closeAddStudent);
       $('btn-add-student-cancel').addEventListener('click', closeAddStudent);
+      $('modal-add-student').addEventListener('click', (e) => { if (e.target === $('modal-add-student')) closeAddStudent(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        closeAllActionMenus();
+        if (!$('modal-edit-cat').classList.contains('hidden')) closeEditCatModal();
+        if (!$('modal-add-student').classList.contains('hidden')) closeAddStudent();
+      });
       $('form-add-student').addEventListener('submit', (e) => {
         e.preventDefault();
         const nm = $('inp-new-name').value.trim().replace(/'/g, "''");
@@ -546,11 +557,21 @@ on conflict do nothing;` : '');
         if (mbtn) {
           const panel = mbtn.parentElement.querySelector('[data-menu-panel]');
           const wasHidden = panel.classList.contains('hidden');
-          document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
-          if (wasHidden) panel.classList.remove('hidden');
+          closeAllActionMenus();
+          if (wasHidden) {
+            panel.classList.remove('hidden');
+            const rect = mbtn.getBoundingClientRect();
+            const pw = panel.offsetWidth || 160;
+            const ph = panel.offsetHeight || 120;
+            const left = Math.max(8, Math.min(window.innerWidth - pw - 8, rect.right - pw));
+            const openUp = rect.bottom + ph + 8 > window.innerHeight && rect.top - ph - 8 > 0;
+            const top = openUp ? (rect.top - ph - 4) : (rect.bottom + 4);
+            panel.style.left = left + 'px';
+            panel.style.top = top + 'px';
+          }
           return;
         }
-        document.querySelectorAll('[data-menu-panel]').forEach(p => p.classList.add('hidden'));
+        closeAllActionMenus();
         const cbtn = e.target.closest('button[data-edit-cat-id]');
         if (cbtn) {
           openEditCatModal(

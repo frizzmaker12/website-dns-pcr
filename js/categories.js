@@ -4,6 +4,8 @@
 // 2. Ubah status kategori di bawah menjadi status: 'active'.
 const _LPK_JFT_MIN = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 40;
 const _LPK_JFT_CNT = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_COUNT)) || 609;
+const _escHtml = (v) => String(v === null || v === undefined ? '' : v)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const LPK_CATEGORIES = [
   {
     id: 'pm',
@@ -113,7 +115,7 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
       </button>
 
       <div data-lpk-menu
-        class="hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-50">
+        class="hidden absolute right-0 mt-2 w-72 sm:w-80 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-50">
         <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
           Kategori Aktif
         </div>
@@ -124,8 +126,8 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
               <div class="rounded-xl border ${isCurrent ? 'border-indigo-300 bg-indigo-50/50' : 'border-slate-200/80 bg-slate-50/60'} p-2.5">
                 <a href="${basePath}${cat.folder}/index.html" class="flex items-start justify-between gap-2 group">
                   <div>
-                    <div class="text-xs font-bold text-slate-900 group-hover:text-indigo-700">${cat.name}</div>
-                    <div class="text-[11px] text-slate-500">${cat.jp} • ${cat.summary}</div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-indigo-700">${_escHtml(cat.name)}</div>
+                    <div class="text-[11px] text-slate-500">${_escHtml(cat.jp)} • ${_escHtml(cat.summary)}</div>
                   </div>
                   <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-bold">AKTIF</span>
                 </a>
@@ -133,8 +135,8 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
                   <div class="mt-2 pt-2 border-t border-slate-200/80 space-y-0.5">
                     ${cat.links.slice(1).map(l => `
                       <a href="${basePath}${l.path}" class="px-2 py-1.5 rounded-lg text-[11px] font-medium text-slate-700 hover:bg-white hover:text-indigo-700 flex items-center justify-between gap-2 transition">
-                        <span>${l.label}</span>
-                        <span class="text-[10px] text-slate-400 font-semibold">${l.tag} →</span>
+                        <span>${_escHtml(l.label)}</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">${_escHtml(l.tag)} →</span>
                       </a>
                     `).join('')}
                   </div>
@@ -153,8 +155,8 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
               ${soonCats.map(cat => `
                 <div class="px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 opacity-60 cursor-not-allowed">
                   <div class="min-w-0">
-                    <div class="text-[11px] font-semibold text-slate-700 truncate">${cat.name}</div>
-                    <div class="text-[10px] text-slate-400">${cat.jp}</div>
+                    <div class="text-[11px] font-semibold text-slate-700 truncate">${_escHtml(cat.name)}</div>
+                    <div class="text-[10px] text-slate-400">${_escHtml(cat.jp)}</div>
                   </div>
                   <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold">SEGERA</span>
                 </div>
@@ -193,8 +195,8 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
     <div class="relative">
       <button type="button" data-lpk-btn aria-expanded="false"
         class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-slate-300 bg-white hover:bg-slate-50 hover:border-indigo-400 transition">
-        <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">${initials}</span>
-        <span class="hidden sm:inline text-xs font-semibold text-slate-700 max-w-[120px] truncate">${session.name || 'Siswa'}</span>
+        <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">${_escHtml(initials)}</span>
+        <span class="hidden sm:inline text-xs font-semibold text-slate-700 max-w-[120px] truncate">${_escHtml(session.name || 'Siswa')}</span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform" data-lpk-chev viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
         </svg>
@@ -203,11 +205,11 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
       <div data-lpk-menu
         class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden z-50">
         <div class="p-3.5 bg-slate-50 border-b border-slate-200">
-          <div class="text-xs font-bold text-slate-900 truncate">${session.name || 'Siswa'}</div>
-          <div class="text-[11px] text-slate-500 truncate">${session.email || ''}</div>
+          <div class="text-xs font-bold text-slate-900 truncate">${_escHtml(session.name || 'Siswa')}</div>
+          <div class="text-[11px] text-slate-500 truncate">${_escHtml(session.email || '')}</div>
           <div class="mt-2 flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-full ${session.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'} text-[10px] font-bold">● ${session.role === 'admin' ? 'Admin' : 'Aktif'}</span>
-            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Akses: ${accessList}</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Akses: ${_escHtml(accessList)}</span>
           </div>
         </div>
 
@@ -261,17 +263,18 @@ function renderCategoryGrid(containerId, { basePath = './' } = {}) {
           ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
           : 'bg-teal-50 text-teal-700 hover:bg-teal-100';
       const shortLbl = l.shortLabel || l.label.replace(/^Mode\s+/i, '').replace(/\s*\(.*\)$/, '').replace(/^Latihan\s+/i, '');
-      return `<a href="${basePath}${l.path}" class="text-center py-1.5 rounded-lg px-1.5 whitespace-nowrap ${cls}">${shortLbl}</a>`;
+      return `<a href="${basePath}${l.path}" class="text-center py-1.5 rounded-lg px-1.5 whitespace-nowrap ${cls}">${_escHtml(shortLbl)}</a>`;
     }).join('');
+    const roomTitle = cat.id === 'konstruksi' ? 'Konstruksi' : cat.id.toUpperCase();
     return `
       <div class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-4">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${cat.badge}</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-2">${cat.name}</h2>
-          <p class="text-xs text-slate-500 mt-1">${cat.jp} • ${cat.summary}</p>
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${_escHtml(cat.badge)}</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">${_escHtml(cat.name)}</h2>
+          <p class="text-xs text-slate-500 mt-1">${_escHtml(cat.jp)} • ${_escHtml(cat.summary)}</p>
         </div>
         <div class="space-y-2">
-          <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${cat.id.toUpperCase()} →</a>
+          <a href="${basePath}${cat.folder}/index.html" class="block w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">Buka Ruang ${_escHtml(roomTitle)}</a>
           <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
             ${subLinks}
           </div>
