@@ -1643,7 +1643,7 @@
         const partLabel = (lessonsUsed.length > 4 ? `${lessonsUsed.length} Pelajaran` : `Pel. ${lessonsUsed.join(", ")}`) + ` (${modeMap[exam.mode] || exam.mode})`;
         LpkAuth.recordExamResult({
           category: 'KONSTRUKSI',
-          mode: 'Kosakata',
+          mode: 'Kotoba',
           part: partLabel,
           correct,
           total,
@@ -1651,10 +1651,19 @@
           durationSec,
           violations: exam.violations || 0
         }).then(res => {
-          if (res && res.savedTo === 'supabase') {
+          if (!res) return;
+          if (res.savedTo === 'admin_skip') {
+            showToast('Sesi admin: nilai Kosakata tidak disimpan (mode pantau).');
+          } else if (res.savedTo === 'supabase') {
             showToast(res.sheetSynced ? 'Nilai tersimpan ke Supabase & Sheets.' : 'Nilai tersimpan ke Supabase.');
+          } else if (res.supabaseError) {
+            showToast('Gagal simpan ke Supabase: ' + res.supabaseError);
+          } else if (res.sheetSynced) {
+            showToast('Tersimpan lokal & Google Sheets.');
           }
-        }).catch(() => {});
+        }).catch(err => {
+          showToast('Gagal menyimpan nilai: ' + ((err && err.message) || err));
+        });
       }
 
       // Render Summary

@@ -9,7 +9,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const ALLOWED_ORIGIN = Deno.env.get('ALLOWED_ORIGIN') || '*';
+const ALLOWED_ORIGIN = (Deno.env.get('ALLOWED_ORIGIN') || 'https://frizzmaker12.github.io').replace(/\/+$/, '');
 const ALLOWED_ACTIONS = new Set(['sync_result', 'sync_batch', 'sync_users', 'sync_results_bulk']);
 
 const corsHeaders = {
@@ -71,11 +71,11 @@ Deno.serve(async (req) => {
   // 2. Cek role & status user di tabel profiles (source of truth di server)
   const { data: profile } = await supabase
     .from('profiles')
-    .select('role, full_name, status')
+    .select('role, name, status')
     .eq('id', user.id)
     .single();
 
-  if (!profile || profile.status === 'disabled') {
+  if (!profile || profile.status !== 'active') {
     return jsonRes({ error: 'Account disabled' }, 403);
   }
 
@@ -119,14 +119,16 @@ Deno.serve(async (req) => {
     }
 
     const expectedPct = Math.round((correct / total) * 100);
-    const verifiedName = cleanStr(profile.full_name || user.email, 120, 'Siswa');
+    const computedStatus = expectedPct < 50 ? 'Penalty (<50%)' : (expectedPct >= 65 ? 'Lulus' : 'Belum Lulus');
+    const verifiedName = cleanStr(profile.name || user.email, 120, 'Siswa');
     const verifiedEmail = cleanStr(user.email, 160);
     const finishedAtRaw = cleanStr(rawRec.finishedAt, 40, new Date().toISOString());
     const finishedAt = Number.isNaN(Date.parse(finishedAtRaw)) ? new Date().toISOString() : finishedAtRaw;
+    const rawResultId = cleanStr(rawRec.resultId || rawRec.id, 100, '');
 
     const sanitizedRecord: Record<string, unknown> = {
-      ...rawRec,
-      // Paksa identitas sesuai JWT & profil Supabase (anti-spoofing)
+      // Allowlist eksplisit + identitas dipaksa dari JWT & profil Supabase (anti-spoofing & anti-mass-assignment)
+      ...(rawResultId ? { resultId: rawResultId, id: rawResultId } : {}),
       email: verifiedEmail,
       username: verifiedEmail,
       name: verifiedName,
@@ -139,7 +141,7 @@ Deno.serve(async (req) => {
       scorePct: expectedPct,
       durationSec,
       violations,
-      status: cleanStr(rawRec.status, 40, expectedPct >= 70 ? 'LULUS' : 'BELUM LULUS'),
+      status: computedStatus,
       finishedAt,
     };
 

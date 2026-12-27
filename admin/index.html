@@ -406,7 +406,10 @@
         );
         const sbEnabled = LpkAuth.isSupabaseEnabled();
         $('tbody-siswa').innerHTML = filteredStudents.map(st => {
-          const mine = allRes.filter(r => r.email === st.email);
+          const stEmail = String(st.email || '').trim().toLowerCase();
+          const mine = allRes.filter(r =>
+            (r.userId && st.id) ? r.userId === st.id : String(r.email || '').trim().toLowerCase() === stEmail
+          );
           const kCnt = mine.filter(r => String(r.mode).toLowerCase() === 'kotoba').length;
           const uCnt = mine.filter(r => String(r.mode).toLowerCase() !== 'kotoba').length;
           const avgS = mine.length ? Math.round(mine.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / mine.length) : null;

@@ -82,7 +82,7 @@
       <div id="res-pct" class="text-5xl font-extrabold text-indigo-700">0%</div>
       <div id="res-det" class="text-sm text-slate-600"></div>
       <div id="res-viol" class="text-xs font-bold"></div>
-      <div class="text-xs text-slate-500">Nilai &amp; tanggal mengerjakan sudah dicatat ke Portal LPK.</div>
+      <div id="res-save-status" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block">Menyimpan hasil ujian...</div>
       <div class="flex justify-center gap-2 pt-2">
         <a href="./index.html" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Kembali</a>
         <button id="btn-again" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">Ujian Lagi</button>
@@ -199,7 +199,7 @@
         });
       }
 
-      function finish() {
+      async function finish() {
         if (!ex || !ex.active) return;
         clearInterval(ex.tid);
         ex.active = false;
@@ -214,18 +214,50 @@
         $('res-viol').textContent = `Pelanggaran pindah tab: ${ex.viol}`;
         $('res-viol').className = `text-xs font-bold ${ex.viol === 0 ? 'text-emerald-700' : 'text-rose-700'}`;
 
-        LpkAuth.recordExamResult({
-          category: 'KANJI-JFT',
-          mode: 'Ujian',
-          part: ex.partLabel,
-          correct: ok,
-          total: ex.qs.length,
-          scorePct: pct,
-          durationSec: Math.max(0, Math.round((Date.now() - ex.startedAt) / 1000)),
-          violations: ex.viol,
-          finishedAt: new Date().toISOString()
-        });
+        const statusEl = $('res-save-status');
+        statusEl.textContent = 'Menyimpan hasil ujian...';
+        statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block';
         show('res');
+
+        try {
+          const res = await LpkAuth.recordExamResult({
+            category: 'KANJI-JFT',
+            mode: 'Ujian',
+            part: ex.partLabel,
+            correct: ok,
+            total: ex.qs.length,
+            scorePct: pct,
+            durationSec: Math.max(0, Math.round((Date.now() - ex.startedAt) / 1000)),
+            violations: ex.viol,
+            finishedAt: new Date().toISOString()
+          });
+          const sheetLive = LpkAuth.isSheetsSyncEnabled && LpkAuth.isSheetsSyncEnabled();
+          if (res.savedTo === 'admin_skip') {
+            statusEl.textContent = 'Sesi admin: hasil ujian tidak disimpan (hanya mode pantau).';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 inline-block';
+          } else if (res.savedTo === 'supabase' && res.sheetSynced) {
+            statusEl.textContent = `Tersimpan ke Supabase & Google Sheets (${res.sheetTab || 'Rekap Ujian'}).`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
+          } else if (res.savedTo === 'supabase' && sheetLive && !res.sheetSynced) {
+            statusEl.textContent = `Tersimpan di Supabase (gagal sinkron Sheets: ${res.sheetError || 'cek URL'}).`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 inline-block';
+          } else if (res.savedTo === 'supabase') {
+            statusEl.textContent = 'Tersimpan ke Supabase.';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
+          } else if (res.supabaseError) {
+            statusEl.textContent = `Gagal simpan ke Supabase: ${res.supabaseError}`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 inline-block';
+          } else if (res.sheetSynced) {
+            statusEl.textContent = 'Tersimpan lokal & Google Sheets.';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 inline-block';
+          } else {
+            statusEl.textContent = 'Tersimpan di browser lokal (mode demo).';
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block';
+          }
+        } catch (err) {
+          statusEl.textContent = `Gagal menyimpan hasil ujian: ${(err && err.message) || err}`;
+          statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 inline-block';
+        }
       }
 
       $('btn-start').onclick = () => {

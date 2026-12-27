@@ -29,8 +29,8 @@ const CONFIG = {
 
   TIMEZONE: 'Asia/Jakarta',
 
-  // Opsional: isi token rahasia jika dipanggil dari server/Edge Function.
-  // Biarkan kosong '' jika dipanggil langsung dari browser Portal LPK (GitHub Pages).
+  // WAJIB di Apps Script produksi: isi dengan nilai secret GSHEET_SYNC_TOKEN di Supabase Edge Functions.
+  // JANGAN commit token asli ke repository GitHub publik!
   SYNC_TOKEN: ''
 };
 

@@ -443,21 +443,33 @@ const LpkAuth = {
   async fetchExamResults() {
     const sb = getSupabase();
     if (!sb) return this.getExamResults();
-    let { data, error } = await sb
-      .from('exam_results')
-      .select('id, user_id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email, role)')
-      .order('finished_at', { ascending: false })
-      .limit(500);
-    if (error) {
-      const fb = await sb
+    const pageSize = 500;
+    const maxRows = 5000;
+    let useFallbackSelect = false;
+    let data = [];
+    for (let from = 0; from < maxRows; from += pageSize) {
+      const cols = useFallbackSelect
+        ? 'id, user_id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email)'
+        : 'id, user_id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email, role)';
+      const resp = await sb
         .from('exam_results')
-        .select('id, category_id, mode, part_label, correct_count, total_count, score_pct, duration_sec, violations, finished_at, profiles(name, email)')
+        .select(cols)
         .order('finished_at', { ascending: false })
-        .limit(500);
-      data = fb.data;
-      error = fb.error;
+        .range(from, from + pageSize - 1);
+      if (resp.error) {
+        if (!useFallbackSelect && from === 0) {
+          useFallbackSelect = true;
+          from -= pageSize;
+          continue;
+        }
+        if (from === 0) return [];
+        break;
+      }
+      const chunk = resp.data || [];
+      data = data.concat(chunk);
+      if (chunk.length < pageSize) break;
     }
-    if (error || !data) return [];
+    if (!data.length) return [];
     return data.map(r => ({
       id: r.id,
       userId: r.user_id || null,
