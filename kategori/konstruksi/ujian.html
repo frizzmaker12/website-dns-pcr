@@ -41,6 +41,7 @@
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-4">
+        <div id="exam-rem-info" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
         <div>
           <label for="sel-furi" class="block text-xs font-bold text-slate-700 mb-1">Furigana</label>
           <select id="sel-furi" class="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
@@ -128,20 +129,43 @@
       return a;
     }
 
-    let EXAM_LOCKED = false;
+    let EXAM_LOCKED = false, G_HISTORY_IDS = [], J_HISTORY_IDS = [];
+    function parseKonstruksiHistory(labels) {
+      const g = [], j = [];
+      (labels || []).forEach(lbl => {
+        const s = String(lbl || '');
+        const mg = s.match(/T:([0-9,\s]+)/i);
+        if (mg) {
+          const nums = mg[1].split(',').map(v => Number(v.trim())).filter(n => n > 0);
+          if (nums.length) g.push(nums[0]);
+        }
+        const mj = s.match(/P:([0-9,\s]+)/i);
+        if (mj) {
+          const nums = mj[1].split(',').map(v => Number(v.trim())).filter(n => n > 0);
+          if (nums.length) j.push(nums[0]);
+        }
+      });
+      return { g, j };
+    }
+    function fmtPhase(label, plan, total) {
+      if (plan.phase === 'unique') return `${label}: <strong>${plan.remainingUnique}/${total} belum dipakai</strong>`;
+      if (plan.phase === 'bonus') return `${label}: <strong>Acak bonus (sisa ${plan.bonusLeft}×)</strong>`;
+      return `${label}: <strong>Siklus ulang</strong>`;
+    }
     function applyLockUI(st) {
-      EXAM_LOCKED = Boolean(st && st.locked);
-      const box = $('exam-lock-box');
-      const ctrl = $('exam-start-controls');
-      if (EXAM_LOCKED) {
-        const lr = st.lastResult || {};
-        const dt = lr.finishedAt ? new Date(lr.finishedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-';
-        box.innerHTML = `<div class="font-extrabold text-sm">Simulasi sudah digunakan</div><div>Hasil terakhir: <strong>${lr.part || 'Simulasi Acak'}</strong> • Skor <strong>${lr.scorePct ?? 0}%</strong> (${dt}).</div><div>Hubungi Admin LPK untuk menekan <strong>Reset Ujian</strong> jika ingin mengulang simulasi.</div>`;
-        box.classList.remove('hidden');
-        ctrl.classList.add('hidden');
-      } else {
-        box.classList.add('hidden');
-        ctrl.classList.remove('hidden');
+      if (st && Array.isArray(st.usedPartLabels)) {
+        const parsed = parseKonstruksiHistory(st.usedPartLabels);
+        G_HISTORY_IDS = parsed.g;
+        J_HISTORY_IDS = parsed.j;
+      }
+      EXAM_LOCKED = false;
+      $('exam-lock-box').classList.add('hidden');
+      $('exam-start-controls').classList.remove('hidden');
+      const info = $('exam-rem-info');
+      if (info && DB) {
+        const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
+        const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
+        info.innerHTML = `${fmtPhase('Teori', pG, DB.gakka.length)} • ${fmtPhase('Praktik', pJ, DB.jitsugi.length)}. Setelah semua terpakai: acak bonus 2× lalu ulang dari set pertama.`;
       }
     }
 
@@ -240,6 +264,8 @@
       const statusEl = $('res-save-status');
       statusEl.textContent = 'Menyimpan hasil ujian...';
       statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block';
+      if (ex.chosenGId) G_HISTORY_IDS.push(ex.chosenGId);
+      if (ex.chosenJId) J_HISTORY_IDS.push(ex.chosenJId);
       show('res');
 
       if (typeof LpkAuth !== 'undefined' && LpkAuth.recordExamResult) {
@@ -286,14 +312,16 @@
       if (EXAM_LOCKED) return;
       const sf = $('sel-furi').value === 'on';
 
-      const chosenG = DB.gakka[Math.floor(Math.random() * DB.gakka.length)];
-      const chosenJ = DB.jitsugi[Math.floor(Math.random() * DB.jitsugi.length)];
+      const pG = LpkAuth.pickNextRotatedId(DB.gakka.map(x => Number(x.id)), G_HISTORY_IDS, 2);
+      const pJ = LpkAuth.pickNextRotatedId(DB.jitsugi.map(x => Number(x.id)), J_HISTORY_IDS, 2);
+      const chosenG = DB.gakka.find(x => Number(x.id) === Number(pG.nextId)) || DB.gakka[0];
+      const chosenJ = DB.jitsugi.find(x => Number(x.id) === Number(pJ.nextId)) || DB.jitsugi[0];
       const pickG = chosenG.qs.map(q => ({ ...q, _sec: 'gakka', _setId: chosenG.id, key: `gakka-${chosenG.id}-${q.no}` }));
       const pickJ = chosenJ.qs.map(q => ({ ...q, _sec: 'jitsugi', _setId: chosenJ.id, key: `jitsugi-${chosenJ.id}-${q.no}` }));
       const qs = shuffle([...pickG, ...pickJ]);
       const partLabel = `Simulasi Acak (T:${chosenG.id} | P:${chosenJ.id})`;
 
-      ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, startedAt: Date.now() };
+      ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, chosenGId: Number(chosenG.id), chosenJId: Number(chosenJ.id), startedAt: Date.now() };
       $('hdr-title').textContent = '学科＋実技 本番模擬（建築）';
       $('btn-sub').disabled = false;
       $('ex-nav').classList.add('hidden');

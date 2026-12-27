@@ -42,6 +42,7 @@
         <p class="text-xs text-slate-300">Sistem memilih <strong>1 bagian secara acak</strong> dari 13 bagian pembelajaran (hingga 40 soal kanji, tanpa furigana dan urutan diacak). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/60 p-4 text-xs text-amber-100 space-y-1"></div>
+      <div id="exam-rem-info" class="text-xs text-slate-300 bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2"></div>
       <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">
         Mulai Simulasi Acak (30 Menit)
       </button>
@@ -212,6 +213,7 @@
         const statusEl = $('res-save-status');
         statusEl.textContent = 'Menyimpan hasil ujian...';
         statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block';
+        if (ex.chosenBag) BAG_HISTORY_IDS.push(ex.chosenBag);
         show('res');
 
         try {
@@ -255,32 +257,51 @@
         }
       }
 
-      let EXAM_LOCKED = false;
+      let EXAM_LOCKED = false, BAG_HISTORY_IDS = [];
+      function parseBagHistoryIds(labels) {
+        const list = [];
+        (labels || []).forEach(lbl => {
+          const m = String(lbl || '').match(/Bag(?:ian)?\.?\s*([0-9,\s]+)/i);
+          if (!m) return;
+          const nums = m[1].split(',').map(v => Number(v.trim())).filter(n => n > 0);
+          if (nums.length) list.push(nums[0]);
+        });
+        return list;
+      }
       function applyLockUI(st) {
-        EXAM_LOCKED = Boolean(st && st.locked);
-        const box = $('exam-lock-box');
-        const btn = $('btn-start');
-        if (EXAM_LOCKED) {
-          const lr = st.lastResult || {};
-          const dt = lr.finishedAt ? new Date(lr.finishedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-';
-          box.innerHTML = `<div class="font-extrabold text-sm">Simulasi sudah digunakan</div><div>Hasil terakhir: <strong>${lr.part || 'Simulasi Acak'}</strong> • Skor <strong>${lr.scorePct ?? 0}%</strong> (${dt}).</div><div>Hubungi Admin LPK untuk menekan <strong>Reset Ujian</strong> jika ingin mengulang simulasi.</div>`;
-          box.classList.remove('hidden');
-          btn.classList.add('hidden');
-        } else {
-          box.classList.add('hidden');
-          btn.classList.remove('hidden');
+        if (st && Array.isArray(st.usedPartLabels)) {
+          BAG_HISTORY_IDS = parseBagHistoryIds(st.usedPartLabels);
+        }
+        EXAM_LOCKED = false;
+        $('exam-lock-box').classList.add('hidden');
+        $('btn-start').classList.remove('hidden');
+        const info = $('exam-rem-info');
+        const totalParts = Math.ceil(ALL.length / BATCH_SIZE);
+        if (info && totalParts > 0) {
+          info.classList.remove('hidden');
+          const allBagIds = Array.from({ length: totalParts }, (_, i) => i + 1);
+          const plan = LpkAuth.pickNextRotatedId(allBagIds, BAG_HISTORY_IDS, 2);
+          if (plan.phase === 'unique') {
+            info.innerHTML = `Sisa bagian putaran ini: <strong>${plan.remainingUnique} dari ${totalParts} bagian</strong> (tidak berulang sebelum semua terpakai).`;
+          } else if (plan.phase === 'bonus') {
+            info.innerHTML = `Semua ${totalParts} bagian sudah terpakai • <strong>Putaran acak bonus</strong> (sisa ${plan.bonusLeft}× sebelum ulang dari bagian pertama).`;
+          } else {
+            info.innerHTML = `Siklus ulang aktif: mengikuti urutan bagian dari yang <strong>pertama kali kamu kerjakan</strong>.`;
+          }
         }
       }
 
       $('btn-start').onclick = () => {
         if (EXAM_LOCKED) return;
         const totalParts = Math.ceil(ALL.length / BATCH_SIZE);
-        const chosenBag = Math.floor(Math.random() * totalParts) + 1;
+        const allBagIds = Array.from({ length: totalParts }, (_, i) => i + 1);
+        const plan = LpkAuth.pickNextRotatedId(allBagIds, BAG_HISTORY_IDS, 2);
+        const chosenBag = plan.nextId || 1;
         const pool = ALL.slice((chosenBag - 1) * BATCH_SIZE, chosenBag * BATCH_SIZE);
         const items = shuffle(pool).slice(0, 40);
         const label = `Simulasi Acak (Bag. ${chosenBag})`;
         const qs = shuffle(items).map(it => ({ ...it, options: buildOptions(it) }));
-        ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
+        ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, tid: null, partLabel: label, chosenBag, startedAt: Date.now() };
         $('viol-b').classList.remove('hidden');
         $('viol-b').textContent = 'Tab: 0';
         $('timer-b').classList.remove('hidden');

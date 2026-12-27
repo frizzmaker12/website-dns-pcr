@@ -401,10 +401,14 @@ const LpkAuth = {
           String(r.mode || '').toLowerCase() === 'ujian' &&
           matchCats.includes(String(r.category || '').trim().toLowerCase())
         ).sort((a, b) => Date.parse(b.finishedAt || 0) - Date.parse(a.finishedAt || 0));
-        if (!rows.length) return { locked: false, lastResult: null };
+        if (!rows.length) return { locked: false, usedPartLabels: [], lastResult: null };
         const latest = rows[0];
-        const latestTs = Date.parse(latest.finishedAt || 0) || 0;
-        return { locked: latestTs > unlockTs, lastResult: latest };
+        const usedRows = rows.filter(r => (Date.parse(r.finishedAt || 0) || 0) > unlockTs).reverse();
+        return {
+          locked: false,
+          usedPartLabels: usedRows.map(r => String(r.part || '')),
+          lastResult: latest
+        };
       } catch (e) {
         return { locked: false, lastResult: null };
       }
@@ -429,8 +433,8 @@ const LpkAuth = {
         .eq('mode', 'Ujian')
         .in('category_id', matchCats)
         .order('finished_at', { ascending: false })
-        .limit(1);
-      if (resErr || !resRows || !resRows.length) return { locked: false, lastResult: null };
+        .limit(500);
+      if (resErr || !resRows || !resRows.length) return { locked: false, usedPartLabels: [], lastResult: null };
       const r = resRows[0];
       const latest = {
         id: r.id,
@@ -441,11 +445,49 @@ const LpkAuth = {
         scorePct: r.score_pct,
         finishedAt: r.finished_at
       };
-      const latestTs = Date.parse(r.finished_at || 0) || 0;
-      return { locked: latestTs > unlockTs, lastResult: latest };
+      const usedRows = resRows.filter(row => (Date.parse(row.finished_at || 0) || 0) > unlockTs).reverse();
+      return {
+        locked: false,
+        usedPartLabels: usedRows.map(row => String(row.part_label || '')),
+        lastResult: latest
+      };
     } catch (e) {
       return { locked: false, lastResult: null };
     }
+  },
+  pickNextRotatedId(allIds, historyIds, maxBonus = 2) {
+    const pool = [...new Set((allIds || []).map(Number).filter(n => n > 0))];
+    if (!pool.length) return { nextId: null, phase: 'unique', remainingUnique: 0, bonusLeft: 0 };
+    const validSet = new Set(pool);
+    const hist = (historyIds || []).map(Number).filter(n => validSet.has(n));
+    const seen = new Set();
+    const seenOrder = [];
+    let fullAtIdx = -1;
+    for (let i = 0; i < hist.length; i++) {
+      const id = hist[i];
+      if (!seen.has(id)) {
+        seen.add(id);
+        seenOrder.push(id);
+        if (seenOrder.length === pool.length) {
+          fullAtIdx = i;
+        }
+      }
+    }
+    if (seenOrder.length < pool.length) {
+      const rem = pool.filter(id => !seen.has(id));
+      const pick = rem[Math.floor(Math.random() * rem.length)];
+      return { nextId: pick, phase: 'unique', remainingUnique: rem.length, bonusLeft: maxBonus };
+    }
+    const sinceFull = hist.length - 1 - fullAtIdx;
+    if (sinceFull < maxBonus) {
+      const bonusUsed = new Set(hist.slice(fullAtIdx + 1));
+      const bonusPool = pool.filter(id => !bonusUsed.has(id));
+      const pickFrom = bonusPool.length ? bonusPool : pool;
+      const pick = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      return { nextId: pick, phase: 'bonus', remainingUnique: 0, bonusLeft: maxBonus - sinceFull };
+    }
+    const replayIdx = (sinceFull - maxBonus) % seenOrder.length;
+    return { nextId: seenOrder[replayIdx], phase: 'replay', remainingUnique: 0, bonusLeft: 0 };
   },
   async resetStudentExamLock(userId, categoryId = 'all') {
     const sb = getSupabase();
@@ -605,6 +647,31 @@ const LpkAuth = {
       violations: r.violations,
       finishedAt: r.finished_at
     }));
+  },
+  async deleteExamResult(resultId) {
+    if (!this.isAdmin()) return { ok: false, error: 'Khusus admin.' };
+    if (resultId === null || resultId === undefined || resultId === '') {
+      return { ok: false, error: 'ID hasil ujian tidak valid.' };
+    }
+    const sb = getSupabase();
+    if (!sb) {
+      try {
+        const list = this.getExamResults();
+        const next = list.filter(r => String(r.id) !== String(resultId));
+        localStorage.setItem(LPK_RESULTS_KEY, JSON.stringify(next));
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, error: (e && e.message) || 'Gagal menghapus data lokal.' };
+      }
+    }
+    const { error } = await sb
+      .from('exam_results')
+      .delete()
+      .eq('id', resultId);
+    if (error) {
+      return { ok: false, error: error.message || 'Gagal menghapus hasil ujian.' };
+    }
+    return { ok: true };
   },
   async recordExamResult(entry) {
     const sb = getSupabase();
