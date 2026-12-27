@@ -10,6 +10,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const ALLOWED_ORIGIN = Deno.env.get('ALLOWED_ORIGIN') || '*';
+const ALLOWED_ACTIONS = new Set(['sync_result', 'sync_users', 'sync_results_bulk']);
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -21,6 +23,23 @@ function jsonRes(body: unknown, status = 200) {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
+}
+
+function cleanStr(val: unknown, maxLen: number, fallback = ''): string {
+  const s = typeof val === 'string' ? val.trim() : (val == null ? '' : String(val).trim());
+  return (s || fallback).slice(0, maxLen);
+}
+
+function toFiniteInt(val: unknown, min: number, max: number): number | null {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return null;
+  const r = Math.round(n);
+  if (r < min || r > max) return null;
+  return r;
+}
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
 Deno.serve(async (req) => {
@@ -49,7 +68,7 @@ Deno.serve(async (req) => {
   const { data: { user }, error: userErr } = await supabase.auth.getUser();
   if (userErr || !user) return jsonRes({ error: 'Invalid session' }, 401);
 
-  // 2. Cek role user di tabel profiles (source of truth di server)
+  // 2. Cek role & status user di tabel profiles (source of truth di server)
   const { data: profile } = await supabase
     .from('profiles')
     .select('role, full_name, status')
@@ -62,36 +81,93 @@ Deno.serve(async (req) => {
 
   const isAdmin = profile.role === 'admin';
 
+  // 3. Parse & validasi body JSON
   let payload: Record<string, unknown>;
   try {
-    payload = await req.json();
+    const parsed = await req.json();
+    if (!isPlainObject(parsed)) return jsonRes({ error: 'Invalid JSON object' }, 400);
+    payload = parsed;
   } catch {
     return jsonRes({ error: 'Invalid JSON body' }, 400);
   }
 
-  const action = String(payload.action || '');
-
-  // 3. Otorisasi berbasis aksi (jangan percaya email/role kiriman client)
-  if (action === 'sync_users' || action === 'sync_results_bulk') {
-    if (!isAdmin) return jsonRes({ error: 'Forbidden: admin only' }, 403);
-  } else {
-    // Pengiriman hasil ujian tunggal: paksa identitas sesuai JWT yang terverifikasi
-    payload.email = user.email;
-    payload.username = user.email;
-    if (!payload.name) payload.name = profile.full_name || user.email;
+  const action = cleanStr(payload.action, 40);
+  if (!ALLOWED_ACTIONS.has(action)) {
+    return jsonRes({ error: 'Unsupported action' }, 400);
   }
 
-  // 4. Teruskan ke Google Apps Script dengan SYNC_TOKEN rahasia
-  const forwardBody = { ...payload, token: syncToken };
-  const gsRes = await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(forwardBody),
-  });
+  let forwardBody: Record<string, unknown>;
 
-  const text = await gsRes.text();
-  return new Response(text, {
-    status: gsRes.ok ? 200 : 502,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
+  // 4. Otorisasi & sanitasi berbasis aksi
+  if (action === 'sync_users' || action === 'sync_results_bulk') {
+    if (!isAdmin) return jsonRes({ error: 'Forbidden: admin only' }, 403);
+    forwardBody = { ...payload, action, token: syncToken };
+  } else {
+    // action === 'sync_result'
+    const rawRec = payload.record;
+    if (!isPlainObject(rawRec)) {
+      return jsonRes({ error: 'Missing or invalid record object' }, 400);
+    }
+
+    const total = toFiniteInt(rawRec.total, 1, 500);
+    const correct = total !== null ? toFiniteInt(rawRec.correct, 0, total) : null;
+    const durationSec = toFiniteInt(rawRec.durationSec ?? 0, 0, 86400);
+    const violations = toFiniteInt(rawRec.violations ?? 0, 0, 1000);
+
+    if (total === null || correct === null || durationSec === null || violations === null) {
+      return jsonRes({ error: 'Invalid numeric exam metrics' }, 400);
+    }
+
+    const expectedPct = Math.round((correct / total) * 100);
+    const verifiedName = cleanStr(profile.full_name || user.email, 120, 'Siswa');
+    const verifiedEmail = cleanStr(user.email, 160);
+    const finishedAtRaw = cleanStr(rawRec.finishedAt, 40, new Date().toISOString());
+    const finishedAt = Number.isNaN(Date.parse(finishedAtRaw)) ? new Date().toISOString() : finishedAtRaw;
+
+    const sanitizedRecord: Record<string, unknown> = {
+      ...rawRec,
+      // Paksa identitas sesuai JWT & profil Supabase (anti-spoofing)
+      email: verifiedEmail,
+      username: verifiedEmail,
+      name: verifiedName,
+      role: isAdmin ? 'admin' : 'student',
+      category: cleanStr(rawRec.category, 40, 'UMUM'),
+      mode: cleanStr(rawRec.mode, 30, 'Ujian'),
+      part: cleanStr(rawRec.part, 120, '-'),
+      correct,
+      total,
+      scorePct: expectedPct,
+      durationSec,
+      violations,
+      status: cleanStr(rawRec.status, 40, expectedPct >= 70 ? 'LULUS' : 'BELUM LULUS'),
+      finishedAt,
+    };
+
+    forwardBody = {
+      action: 'sync_result',
+      email: verifiedEmail,
+      username: verifiedEmail,
+      name: verifiedName,
+      record: sanitizedRecord,
+      token: syncToken,
+    };
+  }
+
+  // 5. Teruskan ke Google Apps Script dengan SYNC_TOKEN rahasia
+  try {
+    const gsRes = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(forwardBody),
+      signal: AbortSignal.timeout(15000),
+    });
+
+    const text = await gsRes.text();
+    return new Response(text, {
+      status: gsRes.ok ? 200 : 502,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  } catch (err) {
+    return jsonRes({ error: `Webhook request failed: ${(err as Error)?.message || 'unknown'}` }, 502);
+  }
 });
