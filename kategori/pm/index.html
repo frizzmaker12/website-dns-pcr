@@ -68,8 +68,8 @@
         <a href="./ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN</span>
-            <h2 class="text-xl font-extrabold">Simulasi Terkunci (80 Menit)</h2>
-            <p class="text-sm text-slate-300">Timer 80 menit tanpa kunci jawaban selama mengerjakan, layar penuh, kalkulator pecahan di bawah soal, dan pencatatan pindah tab.</p>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (60 Menit)</h2>
+            <p class="text-sm text-slate-300">Timer 60 menit tanpa kunci jawaban selama mengerjakan, layar penuh, kalkulator pecahan di bawah soal, dan pencatatan pindah tab.</p>
           </div>
           <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
         </a>
@@ -106,7 +106,7 @@
   <script src="../../js/auth.js"></script>
   <script src="../../js/categories.js"></script>
   <script>
-    if (LpkAuth.requireLogin('../../index.html')) {
+    if (LpkAuth.requireCategory('pm', '../../index.html')) {
       const s = LpkAuth.getSession();
       if (s && s.role === 'admin') document.getElementById('btn-header-admin').classList.remove('hidden');
       renderCategoryDropdown('header-cat-dropdown', { basePath: '../../', activeId: 'pm' });
@@ -123,7 +123,7 @@
         Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
         if (name === 'ssw') {
           titleEl.textContent = 'Ujian SSW PM';
-          descEl.textContent = 'Pilih Mode Belajar untuk latihan dengan penjelasan atau Mode Ujian untuk simulasi 80 menit.';
+          descEl.textContent = 'Pilih Mode Belajar untuk latihan dengan penjelasan atau Mode Ujian untuk simulasi 60 menit.';
         } else if (name === 'kotoba') {
           titleEl.textContent = 'Kotoba PM';
           descEl.textContent = 'Pilih Mode Belajar untuk koreksi langsung & tabel kunci atau Mode Ujian (Submit) untuk rekap nilai.';

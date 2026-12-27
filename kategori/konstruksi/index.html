@@ -70,8 +70,8 @@
         <a href="./ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN • FULL JEPANG</span>
-            <h2 class="text-xl font-extrabold">Simulasi Terkunci (60/40 Menit)</h2>
-            <p class="text-sm text-slate-300">100% bahasa Jepang tanpa terjemahan Indonesia. Timer 60 menit (学科) / 40 menit (実技), anti pindah tab, batas lulus ≥70%.</p>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (60 Menit)</h2>
+            <p class="text-sm text-slate-300">100% bahasa Jepang tanpa terjemahan Indonesia. Timer 60 menit (50 soal gabungan), anti pindah tab, batas lulus ≥70%.</p>
           </div>
           <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
         </a>
@@ -84,7 +84,7 @@
   <script src="../../js/auth.js"></script>
   <script src="../../js/categories.js"></script>
   <script>
-    if (LpkAuth.requireLogin('../../index.html')) {
+    if (LpkAuth.requireCategory('konstruksi', '../../index.html')) {
       renderCategoryDropdown('header-cat-dropdown', { basePath: '../../', activeId: 'konstruksi' });
       renderUserMenu('header-user-menu', { basePath: '../../', session: LpkAuth.getSession() });
 

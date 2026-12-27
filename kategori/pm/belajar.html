@@ -97,7 +97,7 @@
   <script src="../../js/auth.js"></script>
   <script src="../../js/explain.js"></script>
   <script>
-    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    if (!LpkAuth.requireCategory('pm', '../../index.html')) throw new Error('redirect');
     const $ = id => document.getElementById(id);
     const _s = LpkAuth.getSession(); const W_KEY = `lpk_study_prog_v1:${(_s && (_s.id || _s.email)) ? String(_s.id || _s.email).toLowerCase() : 'anon'}:pm_wrong`;
     const CAT_ID = 'pm';

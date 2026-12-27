@@ -147,7 +147,7 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/auth.js"></script>
   <script>
-    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    if (!LpkAuth.requireCategory('konstruksi', '../../index.html')) throw new Error('redirect');
     const $ = id => document.getElementById(id);
     const CAT_ID = 'konstruksi';
     const _s = LpkAuth.getSession();

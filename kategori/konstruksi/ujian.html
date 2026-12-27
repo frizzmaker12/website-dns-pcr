@@ -37,7 +37,7 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE UJIAN • 50 SOAL GABUNGAN • 80 MENIT</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-2">Aturan Ujian SSW Konstruksi 1号</h1>
-        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>80 menit</strong>. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong> tanpa terjemahan Indonesia. Pindah tab atau keluar layar dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
+        <p class="text-sm text-slate-600 mt-1">1 paket berisi <strong>50 soal gabungan</strong> (30 Teori + 20 Praktik) yang diacak dalam durasi <strong>60 menit</strong>. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong> tanpa terjemahan Indonesia. Pindah tab atau keluar layar dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
       </div>
       <div class="grid sm:grid-cols-2 gap-3">
         <div>
@@ -52,7 +52,7 @@
           </select>
         </div>
       </div>
-      <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Ujian &amp; Kunci Layar (80 Menit)</button>
+      <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500 transition">Mulai Ujian &amp; Kunci Layar (60 Menit)</button>
     </section>
 
     <section id="view-exam" class="hidden space-y-4">
@@ -111,10 +111,10 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/auth.js"></script>
   <script>
-    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    if (!LpkAuth.requireCategory('konstruksi', '../../index.html')) throw new Error('redirect');
     const $ = id => document.getElementById(id);
     const OPT_LABELS = ['A', 'B', 'C', 'D', 'E'];
-    const EXAM_MINUTES = 80;
+    const EXAM_MINUTES = 60;
 
     let DB = null;
     let ex = null;

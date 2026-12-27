@@ -135,7 +135,7 @@
   <script src="../../../js/config.js"></script>
   <script src="../../../js/auth.js"></script>
   <script>
-    if (LpkAuth.requireLogin('../../../index.html')) {
+    if (LpkAuth.requireCategory('jft', '../../../index.html')) {
       const $ = id => document.getElementById(id);
       const BATCH_SIZE = 50;
       const CAT_ID = 'kanji-jft';

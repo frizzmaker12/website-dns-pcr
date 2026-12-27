@@ -32,7 +32,7 @@
 
     <section id="view-setup" class="hidden bg-white rounded-2xl p-6 shadow-xl space-y-4">
       <h1 class="text-xl font-extrabold text-slate-900">Aturan Ujian PM</h1>
-      <p class="text-sm text-slate-600">Durasi 80 menit. Tanpa kunci jawaban atau pembahasan selama ujian. Pindah tab/keluar layar dicatat sebagai pelanggaran.</p>
+      <p class="text-sm text-slate-600">Durasi 60 menit. Tanpa kunci jawaban atau pembahasan selama ujian. Pindah tab/keluar layar dicatat sebagai pelanggaran.</p>
       <div class="grid sm:grid-cols-2 gap-3">
         <select id="sel-pkt" aria-label="Pilih paket soal" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm"><option value="random">Acak 40 Soal (Semua Paket)</option></select>
         <select id="sel-furi" aria-label="Pengaturan furigana" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm"><option value="on">Furigana ON (dikunci)</option><option value="off">Furigana OFF (dikunci)</option></select>
@@ -86,7 +86,7 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/auth.js"></script>
   <script>
-    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    if (!LpkAuth.requireCategory('pm', '../../index.html')) throw new Error('redirect');
     const $ = id => document.getElementById(id);
     let SETS = [], ALL_Q = [], ex = null;
     const fmt = s => `${String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')}:${String(Math.max(0,s)%60).padStart(2,'0')}`;
@@ -218,7 +218,7 @@
       const partLabel = v === 'random'
         ? 'Acak (40 soal)'
         : (SETS.find(s => String(s.id) === v)?.title || ('Paket ' + v)) + ` (${qs.length} soal)`;
-      ex = { qs, ans: {}, i: 0, sec: 80*60, viol: 0, active: true, tid: null, partLabel, startedAt: Date.now() };
+      ex = { qs, ans: {}, i: 0, sec: 60*60, viol: 0, active: true, tid: null, partLabel, startedAt: Date.now() };
       document.body.classList.toggle('hide-furigana', !sf);
       $('viol-b').classList.remove('hidden'); $('timer-b').classList.remove('hidden');
       try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}

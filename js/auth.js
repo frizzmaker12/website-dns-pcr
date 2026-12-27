@@ -153,6 +153,15 @@ const LpkAuth = {
     const s = this.getSession();
     return Boolean(s && s.loggedIn && s.role === 'admin');
   },
+  hasCategory(categoryId) {
+    const s = this.getSession();
+    if (!s || !s.loggedIn) return false;
+    if (s.role === 'admin') return true;
+    const target = String(categoryId || '').trim().toLowerCase();
+    if (!target) return false;
+    const list = Array.isArray(s.categories) ? s.categories.map(c => String(c || '').trim().toLowerCase()) : [];
+    return list.includes(target);
+  },
   async login(email, password) {
     const sb = getSupabase();
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -280,6 +289,37 @@ const LpkAuth = {
     if (!this.isLoggedIn()) {
       window.location.href = redirectTo + '?login=1';
       return false;
+    }
+    return true;
+  },
+  requireCategory(categoryId, redirectTo = '../index.html') {
+    if (!this.requireLogin(redirectTo)) return false;
+    const target = String(categoryId || '').trim().toLowerCase();
+    const deny = () => {
+      try {
+        if (document.getElementById('lpk-cat-denied-overlay')) return;
+        const ov = document.createElement('div');
+        ov.id = 'lpk-cat-denied-overlay';
+        ov.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4';
+        ov.innerHTML = '<div class="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-3"><div class="w-11 h-11 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">🔒</div><h2 class="text-base font-extrabold text-slate-900">Akses Kategori Dibatasi</h2><p class="text-xs text-slate-600">Akun kamu belum memiliki akses ke kategori <strong>' + target.toUpperCase() + '</strong>. Hubungi Admin LPK untuk membuka akses.</p></div>';
+        document.body.appendChild(ov);
+      } catch (e) {}
+      setTimeout(() => { window.location.href = redirectTo; }, 1100);
+    };
+    if (!this.hasCategory(target)) {
+      deny();
+      return false;
+    }
+    // Sinkronkan ulang izin terbaru dari Supabase di latar belakang (kalau admin baru mencabut akses)
+    if (this.isSupabaseEnabled() && !this.isAdmin()) {
+      this.refreshSession().then(fresh => {
+        if (!fresh) {
+          window.location.href = redirectTo + '?login=1';
+          return;
+        }
+        const freshList = Array.isArray(fresh.categories) ? fresh.categories.map(c => String(c || '').trim().toLowerCase()) : [];
+        if (fresh.role !== 'admin' && !freshList.includes(target)) deny();
+      }).catch(() => {});
     }
     return true;
   },

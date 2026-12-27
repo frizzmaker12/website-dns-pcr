@@ -48,7 +48,7 @@
         </div>
       </div>
       <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">
-        Mulai Ujian (40 Menit)
+        Mulai Ujian (30 Menit)
       </button>
     </section>
 
@@ -104,10 +104,10 @@
   <script src="../../../js/config.js"></script>
   <script src="../../../js/auth.js"></script>
   <script>
-    if (LpkAuth.requireLogin('../../../index.html')) {
+    if (LpkAuth.requireCategory('jft', '../../../index.html')) {
       const $ = id => document.getElementById(id);
       const BATCH_SIZE = 50;
-      const EXAM_MINUTES = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 40;
+      const EXAM_MINUTES = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 30;
       let ALL = [];
       let PARTS = [];
       let ex = null;

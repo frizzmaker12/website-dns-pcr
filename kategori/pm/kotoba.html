@@ -241,7 +241,7 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/auth.js"></script>
   <script>
-    if (!LpkAuth.requireLogin('../../index.html')) throw new Error('redirect');
+    if (!LpkAuth.requireCategory('pm', '../../index.html')) throw new Error('redirect');
   </script>
   <script>
     const PARTS_META = [{"id": "b12_1", "cat": "b12", "label": "Bab 1–2 — Bag. 1", "jp": "1–2 #1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b12_2", "cat": "b12", "label": "Bab 1–2 — Bag. 2", "jp": "1–2 #2", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b12_3", "cat": "b12", "label": "Bab 1–2 — Bag. 3", "jp": "1–2 #3", "desc": "28 soal kosakata SSW PM", "count": 28}, {"id": "b3_1", "cat": "b3", "label": "Bab 3 — Bag. 1", "jp": "3章 #1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "b3_2", "cat": "b3", "label": "Bab 3 — Bag. 2", "jp": "3章 #2", "desc": "26 soal kosakata SSW PM", "count": 26}, {"id": "fin_1", "cat": "fin", "label": "Final Modul — Bag. 1", "jp": "総復習 #1", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "fin_2", "cat": "fin", "label": "Final Modul — Bag. 2", "jp": "総復習 #2", "desc": "40 soal kosakata SSW PM", "count": 40}, {"id": "fin_3", "cat": "fin", "label": "Final Modul — Bag. 3", "jp": "総復習 #3", "desc": "28 soal kosakata SSW PM", "count": 28}];
@@ -812,7 +812,7 @@
     // Terhubung penuh ke login utama Portal LPK DNS (tidak perlu login dua kali).
     // Nilai kuis otomatis tercatat ke Supabase (atau lokal) & tab "Rekap Nilai" Google Sheets.
     (function () {
-      if (!LpkAuth.requireLogin('../../index.html')) return;
+      if (!LpkAuth.requireCategory('pm', '../../index.html')) return;
 
       const session = LpkAuth.getSession();
       const bar = document.getElementById('user-session-bar');

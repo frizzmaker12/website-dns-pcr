@@ -498,7 +498,7 @@
   <script src="../../js/auth.js"></script>
   <script>
     // Guard login portal LPK DNS
-    const LPK_KOSAKATA_ALLOWED = (typeof LpkAuth !== "undefined") ? LpkAuth.requireLogin("../../index.html") : true;
+    const LPK_KOSAKATA_ALLOWED = (typeof LpkAuth !== "undefined") ? LpkAuth.requireCategory("konstruksi", "../../index.html") : true;
 
     // =========================================================================
     // DATA KOSAKATA DARI kosa kata kontruksi.pdf (PELAJARAN 1 - 24)

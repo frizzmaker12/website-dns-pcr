@@ -2,7 +2,7 @@
 // Untuk menambah kategori baru:
 // 1. Duplikasi folder kategori/_template-kategori/ menjadi nama folder baru (mis. kaigo/).
 // 2. Ubah status kategori di bawah menjadi status: 'active'.
-const _LPK_JFT_MIN = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 40;
+const _LPK_JFT_MIN = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 30;
 const _LPK_JFT_CNT = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_COUNT)) || 609;
 const _escHtml = (v) => String(v === null || v === undefined ? '' : v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,7 +18,7 @@ const LPK_CATEGORIES = [
     links: [
       { label: 'Ringkasan Kategori PM', path: 'kategori/pm/index.html', tag: '' },
       { label: 'Mode Belajar', path: 'kategori/pm/belajar.html', tag: 'Penjelasan', shortLabel: 'Belajar' },
-      { label: 'Mode Ujian', path: 'kategori/pm/ujian.html', tag: '80 Menit', shortLabel: 'Ujian' },
+      { label: 'Mode Ujian', path: 'kategori/pm/ujian.html', tag: '60 Menit', shortLabel: 'Ujian' },
       { label: 'Latihan Kotoba', path: 'kategori/pm/kotoba.html', tag: '282 Kata', shortLabel: 'Kotoba' }
     ]
   },
@@ -50,7 +50,7 @@ const LPK_CATEGORIES = [
     links: [
       { label: 'Ringkasan Konstruksi', path: 'kategori/konstruksi/index.html', tag: '' },
       { label: 'Mode Belajar', path: 'kategori/konstruksi/belajar.html', tag: '850 Soal', shortLabel: 'Belajar' },
-      { label: 'Mode Ujian (Full JP)', path: 'kategori/konstruksi/ujian.html', tag: '60/40 Mnt', shortLabel: 'Ujian' },
+      { label: 'Mode Ujian (Full JP)', path: 'kategori/konstruksi/ujian.html', tag: '60 Menit', shortLabel: 'Ujian' },
       { label: 'Kosakata Konstruksi', path: 'kategori/konstruksi/kosakata.html', tag: '523 Kata', shortLabel: 'Kosakata' }
     ]
   },
@@ -122,6 +122,20 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
         <div class="space-y-1.5">
           ${activeCats.map(cat => {
             const isCurrent = cat.id === activeId;
+            const allowed = (typeof LpkAuth === 'undefined' || !LpkAuth.hasCategory) ? true : LpkAuth.hasCategory(cat.id);
+            if (!allowed) {
+              return `
+                <div class="rounded-xl border border-slate-200 bg-slate-100/80 p-2.5 opacity-60 cursor-not-allowed">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-slate-700">${_escHtml(cat.name)}</div>
+                      <div class="text-[11px] text-slate-500">${_escHtml(cat.jp)} • Belum dibuka untuk akun ini</div>
+                    </div>
+                    <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold">🔒 TERKUNCI</span>
+                  </div>
+                </div>
+              `;
+            }
             return `
               <div class="rounded-xl border ${isCurrent ? 'border-indigo-300 bg-indigo-50/50' : 'border-slate-200/80 bg-slate-50/60'} p-2.5">
                 <a href="${basePath}${cat.folder}/index.html" class="flex items-start justify-between gap-2 group">
@@ -187,9 +201,11 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
     .slice(0, 2)
     .map(w => w[0]?.toUpperCase() || '')
     .join('') || 'S';
-  const accessList = Array.isArray(session.categories) && session.categories.length
-    ? session.categories.map(c => c.toUpperCase()).join(', ')
-    : 'PM';
+  const accessList = session.role === 'admin'
+    ? 'SEMUA'
+    : (Array.isArray(session.categories) && session.categories.length
+        ? session.categories.map(c => String(c || '').toUpperCase()).join(', ')
+        : 'Belum ada');
 
   host.innerHTML = `
     <div class="relative">
@@ -256,6 +272,21 @@ function renderCategoryGrid(containerId, { basePath = './' } = {}) {
   const soonCats = LPK_CATEGORIES.filter(c => c.status !== 'active');
 
   const renderActiveCard = (cat) => {
+    const allowed = (typeof LpkAuth === 'undefined' || !LpkAuth.hasCategory) ? true : LpkAuth.hasCategory(cat.id);
+    if (!allowed) {
+      return `
+        <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-6 opacity-70 flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">🔒 TERKUNCI</span>
+            <h2 class="text-lg font-extrabold text-slate-700 mt-2">${_escHtml(cat.name)}</h2>
+            <p class="text-xs text-slate-500 mt-1">${_escHtml(cat.jp)} • ${_escHtml(cat.summary)}</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-center">
+            Belum dibuka untuk akun ini. Hubungi Admin LPK.
+          </div>
+        </div>
+      `;
+    }
     const subLinks = cat.links.slice(1, 4).map((l, idx) => {
       const cls = idx === 0
         ? 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
