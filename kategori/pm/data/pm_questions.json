@@ -6082,15 +6082,15 @@
         "options": [
           {
             "label": "A",
-            "html": "の"
+            "html": "<ruby>毒素型<rt>どくそがた</rt></ruby><ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の"
           },
           {
             "label": "B",
-            "html": "の"
+            "html": "<ruby>感染型<rt>かんせんがた</rt></ruby><ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の"
           },
           {
             "label": "C",
-            "html": "ウイルスによる。"
+            "html": "ウイルスによる<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -6202,15 +6202,15 @@
         "options": [
           {
             "label": "A",
-            "html": "お<ruby>や<rt>かね</rt></ruby>タバコ"
+            "html": "お<ruby>金<rt>かね</rt></ruby>やタバコ"
           },
           {
             "label": "B",
-            "html": "<ruby>や<rt>あめ</rt></ruby>"
+            "html": "<ruby>飴<rt>あめ</rt></ruby>や<ruby>薬<rt>くすり</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "ロッカー<ruby>の<rt>かぎ</rt></ruby>"
+            "html": "ロッカーの<ruby>鍵<rt>かぎ</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -8604,7 +8604,7 @@
           },
           {
             "label": "B",
-            "html": "しゅうかん"
+            "html": "<ruby>習慣<rt>しゅうかん</rt></ruby>"
           },
           {
             "label": "C",
