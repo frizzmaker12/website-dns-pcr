@@ -221,16 +221,13 @@
         calcWrap.classList.add('hidden');
       }
       const opts = $('q-opts'); opts.innerHTML = '';
-      const revealed = Boolean(session && session.revealed);
       q.options.forEach(o => {
         const isOk = o.label === q.answer, isSel = ch === o.label;
         let cls = 'bg-white border-slate-200 hover:border-indigo-300';
-        if (revealed && ch !== undefined) {
+        if (ch !== undefined) {
           if (isOk) cls = 'bg-emerald-50 border-emerald-500';
           else if (isSel) cls = 'bg-rose-50 border-rose-500';
           else cls = 'bg-slate-50 border-slate-200 text-slate-500';
-        } else if (isSel) {
-          cls = 'bg-indigo-50 border-indigo-600';
         }
         const b = document.createElement('button');
         b.className = `w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 ${cls}`;
@@ -244,7 +241,7 @@
       });
 
       const fb = $('q-fb');
-      if (revealed && ch !== undefined) {
+      if (ch !== undefined) {
         const ok = ch === q.answer;
         fb.classList.remove('hidden');
         fb.className = `mt-4 rounded-xl border p-4 space-y-1.5 text-xs sm:text-sm ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
@@ -279,13 +276,12 @@
         const pct = session.qs.length ? Math.round((ok / session.qs.length) * 100) : 0;
         $('res-pct').textContent = pct + '%';
         $('res-pct').className = `text-5xl font-extrabold tabular-nums ${pct < 50 ? 'text-rose-600' : pct >= 65 ? 'text-emerald-600' : 'text-amber-600'}`;
-        session.revealed = true;
         $('res-det').textContent = `Benar ${ok} dari ${session.qs.length} soal (${session.title}).`;
         show('res');
       }
     };
     $('btn-res-back').onclick = renderHome;
-    $('btn-res-review').onclick = () => { if (session) session.revealed = true; renderQ(); show('quiz'); };
+    $('btn-res-review').onclick = () => show('quiz');
     $('btn-rand').onclick = () => start('Acak 40 Soal', [...ALL_Q].sort(() => Math.random() - 0.5).slice(0, 40));
     $('btn-wrong').onclick = () => start('Ulangi Salah', ALL_Q.filter(q => wrongSet.has(q.key)));
     $('btn-open-search').onclick = () => { show('search'); $('s-inp').focus(); };

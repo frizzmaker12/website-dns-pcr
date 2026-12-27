@@ -345,17 +345,14 @@
 
       const opts = $('q-opts');
       opts.innerHTML = '';
-      const revealed = Boolean(session && session.revealed);
       q.o_jp.forEach((oHtml, oi) => {
         const isOk = oi === Number(q.a);
         const isSel = ch !== undefined && Number(ch) === oi;
         let cls = 'bg-white border-slate-200 hover:border-amber-400';
-        if (revealed && ch !== undefined) {
+        if (ch !== undefined) {
           if (isOk) cls = 'bg-emerald-50 border-emerald-500';
           else if (isSel) cls = 'bg-rose-50 border-rose-500';
           else cls = 'bg-slate-50 border-slate-200 text-slate-500';
-        } else if (isSel) {
-          cls = 'bg-amber-50 border-amber-500';
         }
         const label = OPT_LABELS[oi] || String(oi + 1);
         const orom = (q.o_romaji && q.o_romaji[oi]) ? `<div class="text-[11px] italic text-slate-500 mt-0.5">${escapeHtml(q.o_romaji[oi])}</div>` : '';
@@ -381,7 +378,7 @@
       });
 
       const fb = $('q-fb');
-      if (revealed && ch !== undefined) {
+      if (ch !== undefined) {
         const ok = Number(ch) === Number(q.a);
         const ansLabel = OPT_LABELS[q.a] || String(q.a + 1);
         const ansId = (q.o_id && q.o_id[q.a]) ? ` — ${escapeHtml(q.o_id[q.a])}` : '';
