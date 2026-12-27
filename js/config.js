@@ -9,7 +9,7 @@
 window.LPK_CONFIG = {
   SUPABASE_URL: 'https://ulxwdwetbetppkdguepo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_TajTXZfLapOoZoUiqWfsAA_Nu0vE7TL',
-  GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbzJR7-JK5RbhFYbuaqAuEggMdEtzWIyvriAHirXiW0K7GzP8bAWIP8no88OiIYRJon-/exec',
+  GSHEET_WEBHOOK_URL: 'https://ulxwdwetbetppkdguepo.supabase.co/functions/v1/gsheet-sync',
   JFT_KANJI_EXAM_MINUTES: 40,
   JFT_KANJI_COUNT: 609,
   EXCLUDED_STAT_EMAILS: ['test@dns.lpk']
