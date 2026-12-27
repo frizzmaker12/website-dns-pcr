@@ -37,7 +37,7 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE SIMULASI ACAK • 60 MENIT</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-2">Simulasi SSW Konstruksi</h1>
-        <p class="text-sm text-slate-600 mt-1">Soal diambil secara acak dari <strong>15 set pembelajaran</strong> (50 soal gabungan: 30 Teori + 20 Praktik, tanpa duplikat) dalam durasi <strong>60 menit</strong>. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong>. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
+        <p class="text-sm text-slate-600 mt-1">Sistem memilih <strong>1 set Teori &amp; 1 set Praktik secara acak</strong> (50 soal gabungan: 30 Teori + 20 Praktik, urutan diacak) dalam durasi <strong>60 menit</strong>. Soal, pilihan jawaban, dan keterangan gambar ditampilkan <strong>100% dalam bahasa Jepang</strong>. Pindah tab dicatat sebagai pelanggaran. Batas lulus: <strong>≥70%</strong>.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-4">
@@ -286,16 +286,12 @@
       if (EXAM_LOCKED) return;
       const sf = $('sel-furi').value === 'on';
 
-      const allG = [];
-      const allJ = [];
-      DB.gakka.forEach(p => p.qs.forEach(q => allG.push({ ...q, _sec: 'gakka', _setId: p.id, key: `gakka-${p.id}-${q.no}` })));
-      DB.jitsugi.forEach(p => p.qs.forEach(q => allJ.push({ ...q, _sec: 'jitsugi', _setId: p.id, key: `jitsugi-${p.id}-${q.no}` })));
-      const pickG = shuffle(allG).slice(0, 30);
-      const pickJ = shuffle(allJ).slice(0, 20);
+      const chosenG = DB.gakka[Math.floor(Math.random() * DB.gakka.length)];
+      const chosenJ = DB.jitsugi[Math.floor(Math.random() * DB.jitsugi.length)];
+      const pickG = chosenG.qs.map(q => ({ ...q, _sec: 'gakka', _setId: chosenG.id, key: `gakka-${chosenG.id}-${q.no}` }));
+      const pickJ = chosenJ.qs.map(q => ({ ...q, _sec: 'jitsugi', _setId: chosenJ.id, key: `jitsugi-${chosenJ.id}-${q.no}` }));
       const qs = shuffle([...pickG, ...pickJ]);
-      const gSets = [...new Set(pickG.map(q => Number(q._setId)))].sort((a, b) => a - b);
-      const jSets = [...new Set(pickJ.map(q => Number(q._setId)))].sort((a, b) => a - b);
-      const partLabel = `Simulasi Acak (T:${gSets.join(',')} | P:${jSets.join(',')})`;
+      const partLabel = `Simulasi Acak (T:${chosenG.id} | P:${chosenJ.id})`;
 
       ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, startedAt: Date.now() };
       $('hdr-title').textContent = '学科＋実技 本番模擬（建築）';

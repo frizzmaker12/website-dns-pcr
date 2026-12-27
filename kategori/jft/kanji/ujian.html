@@ -39,7 +39,7 @@
       <div class="space-y-1">
         <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">MODE SIMULASI ACAK • 30 MENIT</span>
         <h1 class="text-2xl font-extrabold text-white mt-2">Simulasi Kanji JFT</h1>
-        <p class="text-xs text-slate-300">40 kanji diambil secara acak dari seluruh 13 bagian pembelajaran (609 kanji, tanpa furigana dan tanpa duplikat). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
+        <p class="text-xs text-slate-300">Sistem memilih <strong>1 bagian secara acak</strong> dari 13 bagian pembelajaran (hingga 40 soal kanji, tanpa furigana dan urutan diacak). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/60 p-4 text-xs text-amber-100 space-y-1"></div>
       <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">
@@ -274,9 +274,11 @@
 
       $('btn-start').onclick = () => {
         if (EXAM_LOCKED) return;
-        const items = shuffle(ALL).slice(0, 40);
-        const bagIds = [...new Set(items.map(it => Math.floor((Number(it.id) - 1) / BATCH_SIZE) + 1))].sort((a, b) => a - b);
-        const label = `Simulasi Acak (Bag. ${bagIds.join(',')})`;
+        const totalParts = Math.ceil(ALL.length / BATCH_SIZE);
+        const chosenBag = Math.floor(Math.random() * totalParts) + 1;
+        const pool = ALL.slice((chosenBag - 1) * BATCH_SIZE, chosenBag * BATCH_SIZE);
+        const items = shuffle(pool).slice(0, 40);
+        const label = `Simulasi Acak (Bag. ${chosenBag})`;
         const qs = shuffle(items).map(it => ({ ...it, options: buildOptions(it) }));
         ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, tid: null, partLabel: label, startedAt: Date.now() };
         $('viol-b').classList.remove('hidden');

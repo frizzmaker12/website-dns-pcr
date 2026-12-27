@@ -34,7 +34,7 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">MODE SIMULASI ACAK • 60 MENIT</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-2">Simulasi SSW Pengolahan Makanan (PM)</h1>
-        <p class="text-sm text-slate-600 mt-1">40 soal diambil secara acak dari seluruh 16 paket pembelajaran (tanpa duplikat) dalam durasi <strong>60 menit</strong>. Tanpa kunci jawaban atau pembahasan selama ujian, pindah tab dicatat sebagai pelanggaran.</p>
+        <p class="text-sm text-slate-600 mt-1">Sistem memilih <strong>1 paket secara acak</strong> dari 16 paket pembelajaran (urutan soal diacak) dalam durasi <strong>60 menit</strong>. Tanpa kunci jawaban atau pembahasan selama ujian, pindah tab dicatat sebagai pelanggaran.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1"></div>
       <div id="exam-start-controls" class="space-y-3">
@@ -246,9 +246,9 @@
     $('btn-start').onclick = () => {
       if (EXAM_LOCKED) return;
       const sf = $('sel-furi').value === 'on';
-      const qs = shuffleArr(ALL_Q).slice(0, 40);
-      const srcIds = [...new Set(qs.map(q => Number(q.setId)))].sort((a, b) => a - b);
-      const partLabel = `Simulasi Acak (Paket ${srcIds.join(',')})`;
+      const chosenSet = SETS[Math.floor(Math.random() * SETS.length)];
+      const qs = shuffleArr(chosenSet.questions.map(q => ({ ...q, setId: chosenSet.id, key: `${chosenSet.id}-${q.num}` })));
+      const partLabel = `Simulasi Acak (Paket ${chosenSet.id})`;
       ex = { qs, ans: {}, i: 0, sec: 60*60, viol: 0, active: true, tid: null, partLabel, startedAt: Date.now() };
       document.body.classList.toggle('hide-furigana', !sf);
       $('viol-b').classList.remove('hidden'); $('timer-b').classList.remove('hidden');
