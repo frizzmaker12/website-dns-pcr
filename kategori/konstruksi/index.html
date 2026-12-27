@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori Konstruksi — Portal LPK DNS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="icon" type="image/png" href="../../assets/logo-dns.png" />
+  <link rel="apple-touch-icon" href="../../assets/logo-dns.png" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../../index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">← Portal</a>
+        <span class="text-sm font-bold text-slate-900 truncate">Kategori: Konstruksi</span>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="header-cat-dropdown"></div>
+        <div id="header-user-menu"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-10 space-y-6">
+    <div>
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">建設業 • SSW Konstruksi 1号（建築）</span>
+      <h1 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Modul Konstruksi</h1>
+      <p id="page-desc" class="text-sm text-slate-600 mt-1">Pilih antara <strong>Ujian SSW Konstruksi</strong> atau <strong>Kotoba Konstruksi</strong>, lalu pilih mode di dalamnya.</p>
+    </div>
+
+    <!-- Step 1: 2 Kartu Utama -->
+    <section id="view-modules" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <button type="button" data-open="ssw" class="text-left bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 hover:shadow-md transition flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">UJIAN SSW • 850 SOAL</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Ujian SSW Konstruksi</h2>
+          <p class="text-sm text-slate-600">15 Paket Teori (学科 • 450 soal) &amp; 20 Paket Praktik (実技 • 400 soal) + 20 ilustrasi SVG, full bahasa Jepang + furigana.</p>
+        </div>
+        <div class="text-sm font-bold text-indigo-700">Pilih Mode Belajar / Ujian →</div>
+      </button>
+
+      <a href="./kosakata.html" class="bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">KOTOBA • 523 KATA</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Kotoba Konstruksi</h2>
+          <p class="text-sm text-slate-600">Kosakata Pelajaran 1–24 dengan kuis belajar &amp; evaluasi (JP → ID, ID → JP, Kanji → Hiragana), Flashcard, Kamus audio, dan Riwayat nilai.</p>
+        </div>
+        <div class="text-sm font-bold text-amber-700">Buka Kotoba Konstruksi →</div>
+      </a>
+    </section>
+
+    <!-- Step 2: Sub-menu Ujian SSW Konstruksi -->
+    <section id="view-ssw" class="hidden space-y-4">
+      <button type="button" data-back class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">← Kembali ke Pilih Modul</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="./belajar.html" class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm hover:border-indigo-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">MODE BELAJAR</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Latihan JP + Terjemahan ID</h2>
+            <p class="text-sm text-slate-600">Semua 15 paket 学科 &amp; 20 paket 実技 dengan toggle furigana, toggle terjemahan ID, ilustrasi SVG, kunci jawaban langsung, dan simpan progres per akun.</p>
+          </div>
+          <div class="text-sm font-bold text-indigo-700">Buka Mode Belajar →</div>
+        </a>
+
+        <a href="./ujian.html" class="bg-slate-900 text-white rounded-2xl border-2 border-slate-800 p-6 shadow-lg hover:border-rose-500 transition flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">MODE UJIAN • FULL JEPANG</span>
+            <h2 class="text-xl font-extrabold">Simulasi Terkunci (60/40 Menit)</h2>
+            <p class="text-sm text-slate-300">100% bahasa Jepang tanpa terjemahan Indonesia. Timer 60 menit (学科) / 40 menit (実技), anti pindah tab, batas lulus ≥70%.</p>
+          </div>
+          <div class="text-sm font-bold text-rose-400">Buka Mode Ujian →</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/categories.js"></script>
+  <script>
+    if (LpkAuth.requireLogin('../../index.html')) {
+      renderCategoryDropdown('header-cat-dropdown', { basePath: '../../', activeId: 'konstruksi' });
+      renderUserMenu('header-user-menu', { basePath: '../../', session: LpkAuth.getSession() });
+
+      const views = {
+        modules: document.getElementById('view-modules'),
+        ssw: document.getElementById('view-ssw')
+      };
+      const titleEl = document.getElementById('page-title');
+      const descEl = document.getElementById('page-desc');
+      function showView(name) {
+        Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
+        if (name === 'ssw') {
+          titleEl.textContent = 'Ujian SSW Konstruksi';
+          descEl.textContent = 'Pilih Mode Belajar (JP + tombol terjemahan ID) atau Mode Ujian Terkunci (100% bahasa Jepang).';
+        } else {
+          titleEl.textContent = 'Pilih Modul Konstruksi';
+          descEl.innerHTML = 'Pilih antara <strong>Ujian SSW Konstruksi</strong> atau <strong>Kotoba Konstruksi</strong>, lalu pilih mode di dalamnya.';
+        }
+      }
+      document.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => showView(btn.dataset.open));
+      });
+      document.querySelectorAll('[data-back]').forEach(btn => {
+        btn.addEventListener('click', () => showView('modules'));
+      });
+    }
+  </script>
+</body>
+</html>
