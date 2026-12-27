@@ -2604,15 +2604,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>くするため<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>わないものを<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まないようにするため"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>くするため"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>わないものを<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まないようにするため"
           },
           {
             "label": "C",
-            "html": "で<ruby>い<rt>つか</rt></ruby>やすくするため作業場使"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>いやすくするため"
           }
         ],
         "answer": "B",
@@ -2684,11 +2684,11 @@
         "options": [
           {
             "label": "A",
-            "html": "をきれい<ruby>に<rt>たも</rt></ruby>つため容器保<ruby>食品<rt>しょくひん</rt></ruby>が<ruby>正<rt>ただ</rt></ruby>しく<ruby>包装<rt>ほうそう</rt></ruby>されていることを<ruby>確認<rt>かくにん</rt></ruby>するため"
+            "html": "<ruby>容器<rt>ようき</rt></ruby>をきれいに<ruby>保<rt>たも</rt></ruby>つため"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>が<ruby>正<rt>ただ</rt></ruby>しく<ruby>包装<rt>ほうそう</rt></ruby>されていることを<ruby>確認<rt>かくにん</rt></ruby>するため"
           },
           {
             "label": "C",
@@ -3684,11 +3684,11 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>鉄<rt>てつ</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "<ruby>や<rt>いし</rt></ruby>ガラス"
+            "html": "<ruby>石<rt>いし</rt></ruby>やガラス"
           },
           {
             "label": "C",
@@ -3784,15 +3784,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>密集<rt>みっしゅう</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>秘密<rt>ひみつ</rt></ruby>"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>密度<rt>みつど</rt></ruby>"
           }
         ],
         "answer": "A",
@@ -5406,11 +5406,11 @@
           },
           {
             "label": "B",
-            "html": "<ruby>重要管理点<rt>じゅうようかんりてん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby><ruby>加熱殺菌<rt>かねつさっきん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>"
+            "html": "<ruby>重要管理点<rt>じゅうようかんりてん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>加熱殺菌<rt>かねつさっきん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -5442,11 +5442,11 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>石<rt>いし</rt></ruby><ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>"
+            "html": "<ruby>石<rt>いし</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>"
           },
           {
             "label": "C",
@@ -5782,7 +5782,7 @@
         "options": [
           {
             "label": "A",
-            "html": "ブドウ"
+            "html": "<ruby>黄色<rt>おうしょく</rt></ruby>ブドウ<ruby>球菌<rt>きゅうきん</rt></ruby>"
           },
           {
             "label": "B",
@@ -5790,7 +5790,7 @@
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>大腸菌<rt>だいちょうきん</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -5942,15 +5942,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>金属検知機<rt>きんぞくけんき</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "X"
+            "html": "X<ruby>線検査機<rt>せんけんさき</rt></ruby>"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>日付検査機<rt>ひづけけんさき</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -6002,15 +6002,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>食中毒菌<rt>しょくちゅうどくきん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "の"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>の<ruby>故障<rt>こしょう</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "やなど<ruby>を<rt>あやま</rt></ruby>って<ruby>い<rt>つか</rt></ruby>、にしたり<ruby>、<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby>する。"
+            "html": "<ruby>洗浄剤<rt>せんじょうざい</rt></ruby>や<ruby>農薬<rt>のうやく</rt></ruby>などを<ruby>誤<rt>あやま</rt></ruby>って<ruby>使<rt>つか</rt></ruby>い、<ruby>食品<rt>しょくひん</rt></ruby>に<ruby>混入<rt>こんにゅう</rt></ruby>したり、<ruby>事故<rt>じこ</rt></ruby>を<ruby>発生<rt>はっせい</rt></ruby>する。"
           }
         ],
         "answer": "B",
@@ -6122,15 +6122,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>私物紛失予防<rt>しぶつふんしつよぼう</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>腰痛症予防<rt>ようつうしょうよぼう</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "<ruby>ま<rt>はさ</rt></ruby>れ<ruby>・<rt>ま</rt></ruby>き<ruby>れ<rt>こま</rt></ruby>・など"
+            "html": "<ruby>挟<rt>はさ</rt></ruby>まれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ・<ruby>転倒<rt>てんとう</rt></ruby>など"
           }
         ],
         "answer": "A",
@@ -7117,15 +7117,15 @@
         "options": [
           {
             "label": "A",
-            "html": "(HA)"
+            "html": "<ruby>危害要因分析<rt>きがいよういんぶんせき</rt></ruby>(HA)"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>健康管理<rt>けんこうかんり</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "<ruby>の<rt>い</rt></ruby>"
+            "html": "<ruby>記録<rt>きろく</rt></ruby>の<ruby>維持管理<rt>いじかんり</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -7219,15 +7219,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>金属検出機<rt>きんぞくけんしゅつき</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "X"
+            "html": "X<ruby>線異物検査機<rt>せんいぶつけんさき</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "レントゲ<ruby>ン<rt>け</rt></ruby>"
+            "html": "レントゲン<ruby>検査機<rt>けんさき</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -8200,15 +8200,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>室温<rt>しつおん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "10<ruby>℃<rt>ど</rt></ruby>"
+            "html": "10℃<ruby>以下<rt>いか</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "－<ruby>18<rt>１８</rt></ruby><ruby>℃<rt>ど</rt></ruby><ruby>以<rt>い</rt></ruby><ruby>下<rt>か</rt></ruby>"
+            "html": "－18℃<ruby>以下<rt>いか</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -8300,15 +8300,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>激<rt>はげ</rt></ruby>しいげり"
+            "html": "<ruby>激<rt>はげ</rt></ruby>しい<ruby>腹痛<rt>ふくつう</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>激<rt>はげ</rt></ruby>しいげり"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>腹痛<rt>ふくつう</rt></ruby>・げり"
           }
         ],
         "answer": "A",
@@ -8360,11 +8360,11 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>混<rt>ま</rt></ruby>ぜる<ruby>機械<rt>きかい</rt></ruby>"
+            "html": "<ruby>排水溝<rt>はいすいこう</rt></ruby>や<ruby>大<rt>おお</rt></ruby>きな<ruby>機械<rt>きかい</rt></ruby>の<ruby>下<rt>した</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>混<rt>ま</rt></ruby>ぜる<ruby>機械<rt>きかい</rt></ruby>"
           },
           {
             "label": "C",
@@ -8380,15 +8380,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>物理的危害要因<rt>ぶつりてききがいよういん</rt></ruby>、<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>、<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>"
+            "html": "<ruby>安全食品<rt>あんぜんしょくひん</rt></ruby>、<ruby>化学的危害要因<rt>かがくてききがいよういん</rt></ruby>、<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>物理的危害要因<rt>ぶつりてききがいよういん</rt></ruby>、<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>、<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>物理的危害要因<rt>ぶつりてききがいよういん</rt></ruby>、<ruby>化学的危害要因<rt>かがくてききがいよういん</rt></ruby>、<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -8400,11 +8400,11 @@
         "options": [
           {
             "label": "A",
-            "html": "10℃<ruby>以<rt>い</rt></ruby><ruby>下<rt>か</rt></ruby>"
+            "html": "10℃<ruby>前後<rt>ぜんご</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "10℃<ruby>以下<rt>いか</rt></ruby>"
           },
           {
             "label": "C",
@@ -8420,11 +8420,11 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>食<rt>た</rt></ruby>べた<ruby>人<rt>ひと</rt></ruby>が<ruby>病気<rt>びょうき</rt></ruby>になったりケガをしない<ruby>食品<rt>しょくひん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "<ruby>が<rt>ひと</rt></ruby><ruby>に<rt>びょうき</rt></ruby>なったり<ruby>ケ<rt>け</rt></ruby><ruby>ガ<rt>が</rt></ruby>をしたりす<ruby>る<rt>げんいん</rt></ruby>。"
+            "html": "<ruby>人<rt>ひと</rt></ruby>が<ruby>病気<rt>びょうき</rt></ruby>になったりケガをしたりする<ruby>原因<rt>げんいん</rt></ruby>"
           },
           {
             "label": "C",
@@ -8440,11 +8440,11 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>す<rt>さっきん</rt></ruby>る<ruby>の<rt>まえ</rt></ruby><ruby>を<rt>と</rt></ruby>り<ruby>う<rt>あつか</rt></ruby><ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れなど、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まれた<ruby>原材料<rt>げんざいりょう</rt></ruby>などを<ruby>扱<rt>あつか</rt></ruby>う。"
+            "html": "<ruby>殺菌<rt>さっきん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>の<ruby>原材料<rt>げんざいりょう</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う。"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れなど、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まれた<ruby>原材料<rt>げんざいりょう</rt></ruby>などを<ruby>扱<rt>あつか</rt></ruby>う。"
           },
           {
             "label": "C",
@@ -8540,15 +8540,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>不要<rt>ふよう</rt></ruby>なものをなくして、<ruby>必要<rt>ひつよう</rt></ruby>なものだけにすること。"
+            "html": "<ruby>器具<rt>きぐ</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>を、<ruby>必要<rt>ひつよう</rt></ruby>なときにすぐ<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるようにすること"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>不要<rt>ふよう</rt></ruby>なものをなくして、<ruby>必要<rt>ひつよう</rt></ruby>なものだけにすること。"
           },
           {
             "label": "C",
-            "html": "<ruby>め<rt>き</rt></ruby>られたこと<ruby>を<rt>き</rt></ruby>められたとおりにできること"
+            "html": "<ruby>決<rt>き</rt></ruby>められたことを<ruby>決<rt>き</rt></ruby>められたとおりにできること"
           }
         ],
         "answer": "B",
@@ -8600,11 +8600,11 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>す<rt>ころ</rt></ruby>。"
+            "html": "<ruby>殺<rt>ころ</rt></ruby>す。"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "しゅうかん"
           },
           {
             "label": "C",
@@ -8640,15 +8640,15 @@
         "options": [
           {
             "label": "A",
-            "html": "が -10°<ruby>C<rt>い</rt></ruby>が10°<ruby>C<rt>い</rt></ruby><ruby>冷凍庫<rt>れいとうこ</rt></ruby>が -15°C<ruby>以<rt>い</rt></ruby><ruby>下<rt>か</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>が10°C<ruby>以<rt>い</rt></ruby><ruby>下<rt>か</rt></ruby>"
+            "html": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>が-10℃<ruby>以下<rt>いか</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>が10℃<ruby>以下<rt>いか</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>が-15℃<ruby>以下<rt>いか</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>が10℃<ruby>以下<rt>いか</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "が 15°<ruby>C<rt>い</rt></ruby>が−10°<ruby>C<rt>い</rt></ruby>"
+            "html": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>が15℃<ruby>以下<rt>いか</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>が-10℃<ruby>以下<rt>いか</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -8680,15 +8680,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>う</rt></ruby><ruby>け<rt>い</rt></ruby>れ<ruby>を<rt>さき</rt></ruby>"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れ<ruby>先<rt>さき</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>健康管理<rt>けんこうかんり</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "<ruby>な<rt>ぐ</rt></ruby>どの"
+            "html": "<ruby>施設<rt>しせつ</rt></ruby>・<ruby>設備<rt>せつび</rt></ruby>・<ruby>器具<rt>きぐ</rt></ruby>などの<ruby>衛生管理<rt>えいせいかんり</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -8720,15 +8720,15 @@
         "options": [
           {
             "label": "A",
-            "html": ""
+            "html": "<ruby>物理的危害要因<rt>ぶつりてききがいよういん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": ""
+            "html": "<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>"
           },
           {
             "label": "C",
-            "html": ""
+            "html": "<ruby>化学的危害要因<rt>かがくてききがいよういん</rt></ruby>"
           }
         ],
         "answer": "A",
