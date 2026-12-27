@@ -73,7 +73,7 @@ function getSupabase() {
 function getSheetsWebhookUrl() {
   const cfg = window.LPK_CONFIG || {};
   const url = String(cfg.GSHEET_WEBHOOK_URL || '').trim();
-  return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url) ? url : '';
+  return (/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url) || /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/[a-zA-Z0-9_-]+/.test(url)) ? url : '';
 }
 
 function getUsernameFromEmail(email) {

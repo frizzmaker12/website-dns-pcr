@@ -10,7 +10,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const ALLOWED_ORIGIN = Deno.env.get('ALLOWED_ORIGIN') || '*';
-const ALLOWED_ACTIONS = new Set(['sync_result', 'sync_users', 'sync_results_bulk']);
+const ALLOWED_ACTIONS = new Set(['sync_result', 'sync_batch', 'sync_users', 'sync_results_bulk']);
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
   let forwardBody: Record<string, unknown>;
 
   // 4. Otorisasi & sanitasi berbasis aksi
-  if (action === 'sync_users' || action === 'sync_results_bulk') {
+  if (action === 'sync_batch' || action === 'sync_users' || action === 'sync_results_bulk') {
     if (!isAdmin) return jsonRes({ error: 'Forbidden: admin only' }, 403);
     forwardBody = { ...payload, action, token: syncToken };
   } else {
