@@ -301,7 +301,7 @@ const LpkAuth = {
         const ov = document.createElement('div');
         ov.id = 'lpk-cat-denied-overlay';
         ov.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4';
-        ov.innerHTML = '<div class="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-3"><div class="w-11 h-11 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">🔒</div><h2 class="text-base font-extrabold text-slate-900">Akses Kategori Dibatasi</h2><p class="text-xs text-slate-600">Akun kamu belum memiliki akses ke kategori <strong>' + target.toUpperCase() + '</strong>. Hubungi Admin LPK untuk membuka akses.</p></div>';
+        ov.innerHTML = '<div class="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-3"><div class="w-11 h-11 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg"></div><h2 class="text-base font-extrabold text-slate-900">Akses Kategori Dibatasi</h2><p class="text-xs text-slate-600">Akun kamu belum memiliki akses ke kategori <strong>' + target.toUpperCase() + '</strong>. Hubungi Admin LPK untuk membuka akses.</p></div>';
         document.body.appendChild(ov);
       } catch (e) {}
       setTimeout(() => { window.location.href = redirectTo; }, 1100);
@@ -951,3 +951,87 @@ const LpkAuth = {
   }
 };
 window.LpkAuth = LpkAuth;
+
+
+// --- LPK DNS Inline Toast & Confirm Modal (replaces native alert/confirm) ---
+window.dnsToast = function (message, type = 'info', duration = 4200) {
+  let c = document.getElementById('dns-toast-container');
+  if (!c) {
+    c = document.createElement('div');
+    c.id = 'dns-toast-container';
+    c.setAttribute('role', 'status');
+    c.setAttribute('aria-live', 'polite');
+    document.body.appendChild(c);
+  }
+  const el = document.createElement('div');
+  el.className = 'dns-toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+  el.style.whiteSpace = 'pre-line';
+  el.textContent = String(message || '');
+  c.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 180ms ease';
+    setTimeout(() => el.remove(), 200);
+  }, duration);
+};
+
+window.dnsConfirm = function (message, opts = {}) {
+  return new Promise((resolve) => {
+    const title = opts.title || 'Konfirmasi';
+    const confirmText = opts.confirmText || 'Ya, lanjutkan';
+    const cancelText = opts.cancelText || 'Batal';
+    const danger = opts.danger !== false;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'fixed inset-0 z-[10000] flex items-center justify-center p-4 modal-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+
+    const card = document.createElement('div');
+    card.className = 'w-full max-w-md bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-2xl';
+    card.style.boxShadow = 'var(--shadow-modal, 0 24px 50px -12px rgba(0,0,0,0.25))';
+
+    const h = document.createElement('h3');
+    h.className = 'font-display text-lg font-bold text-[#111111] mb-2';
+    h.textContent = title;
+
+    const p = document.createElement('p');
+    p.className = 'text-sm text-[#4A4A4A] leading-relaxed mb-5 whitespace-pre-line';
+    p.textContent = String(message || '');
+
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-end gap-2';
+
+    const btnCancel = document.createElement('button');
+    btnCancel.type = 'button';
+    btnCancel.className = 'btn-dns-secondary px-4 py-2 text-sm';
+    btnCancel.textContent = cancelText;
+
+    const btnOk = document.createElement('button');
+    btnOk.type = 'button';
+    btnOk.className = (danger ? 'btn-dns-danger' : 'btn-dns-primary') + ' px-4 py-2 text-sm';
+    btnOk.textContent = confirmText;
+
+    const close = (val) => {
+      document.removeEventListener('keydown', onKey);
+      backdrop.remove();
+      resolve(val);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close(false);
+    };
+    btnCancel.onclick = () => close(false);
+    btnOk.onclick = () => close(true);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(false); });
+    document.addEventListener('keydown', onKey);
+
+    row.appendChild(btnCancel);
+    row.appendChild(btnOk);
+    card.appendChild(h);
+    card.appendChild(p);
+    card.appendChild(row);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+    btnOk.focus();
+  });
+};

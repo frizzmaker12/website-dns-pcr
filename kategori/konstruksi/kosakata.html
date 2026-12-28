@@ -8,10 +8,10 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .font-jp {
       font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
@@ -40,6 +40,7 @@
   </style>
   <link rel="icon" type="image/png" href="../../assets/logo-dns.png" />
   <link rel="apple-touch-icon" href="../../assets/logo-dns.png" />
+  <link rel="stylesheet" href="../../css/style.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
   <!-- DNS Accent Bar -->
@@ -63,19 +64,19 @@
       </div>
 
       <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <button data-view="setup" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+        <button type="button" data-view="setup" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
           <i data-lucide="clipboard-list" class="w-4 h-4"></i>
           <span>Ujian</span>
         </button>
-        <button data-view="flashcard" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+        <button type="button" data-view="flashcard" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
           <i data-lucide="layers" class="w-4 h-4"></i>
           <span>Flashcard</span>
         </button>
-        <button data-view="vocab" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+        <button type="button" data-view="vocab" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
           <i data-lucide="book-open" class="w-4 h-4"></i>
           <span>Kamus</span>
         </button>
-        <button data-view="history" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+        <button type="button" data-view="history" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
           <i data-lucide="history" class="w-4 h-4"></i>
           <span>Riwayat</span>
         </button>
@@ -216,7 +217,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 min-w-0">
-            <button id="exitExamBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition" title="Keluar Ujian">
+            <button id="exitExamBtn" type="button" class="p-2.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition" title="Keluar Ujian">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <span id="examProgressText" class="text-sm font-bold text-slate-900">Soal 1 / 20</span>
@@ -500,9 +501,7 @@
     // Guard login portal LPK DNS
     const LPK_KOSAKATA_ALLOWED = (typeof LpkAuth !== "undefined") ? LpkAuth.requireCategory("konstruksi", "../../index.html") : true;
 
-    // =========================================================================
     // DATA KOSAKATA DARI kosa kata kontruksi.pdf (PELAJARAN 1 - 24)
-    // =========================================================================
     const LESSONS = [
       { id: 1, title: "Dasar 30 (1)", jp: "第1課 基礎30", group: "basic" },
       { id: 2, title: "Dasar 30 (2)", jp: "第2課 基礎30", group: "basic" },
@@ -1115,9 +1114,7 @@
       exId: row[6] || ""
     }));
 
-    // =========================================================================
     // STATE & STORAGE
-    // =========================================================================
     const STORE_KEY = "kensetsu_quiz_state_v1";
     let state = {
       bookmarks: [],
@@ -1229,9 +1226,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    // =========================================================================
     // NAVIGATION
-    // =========================================================================
     function switchView(view) {
       if (view !== "exam") clearTimer();
       state.currentView = view;
@@ -1252,9 +1247,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // =========================================================================
     // SETUP VIEW
-    // =========================================================================
     function renderLessonGrid() {
       const grid = document.getElementById("lessonGrid");
       const countByLesson = {};
@@ -1266,7 +1259,7 @@
           <label class="lesson-item flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition select-none ${
             checked ? "border-amber-400 bg-amber-50/70" : "border-slate-200 bg-white hover:bg-slate-50"
           }">
-            <input type="checkbox" data-lesson="${l.id}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-amber-500 rounded shrink-0">
+            <input type="checkbox" aria-label="Pilih pelajaran ${l.id}" data-lesson="${l.id}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-amber-500 rounded shrink-0">
             <div class="min-w-0 flex-1 leading-tight">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-bold text-slate-900">Pel. ${l.id}</span>
@@ -1322,9 +1315,7 @@
       document.getElementById("vocabLessonFilter").innerHTML = optionsHtml;
     }
 
-    // =========================================================================
     // EXAM ENGINE
-    // =========================================================================
     function buildQuestion(item, mode) {
       let actualMode = mode;
       if (mode === "mixed") {
@@ -1605,9 +1596,7 @@
       });
     }
 
-    // =========================================================================
     // RESULTS VIEW
-    // =========================================================================
     function finishExam() {
       clearTimer();
       let correctCount = 0;
@@ -1778,9 +1767,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // =========================================================================
     // FLASHCARD VIEW
-    // =========================================================================
     function initFlashcards(customList = null) {
       const filterVal = document.getElementById("fcLessonFilter").value;
       if (customList) {
@@ -1845,9 +1832,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // =========================================================================
     // VOCAB TABLE VIEW
-    // =========================================================================
     function renderVocabTable() {
       const q = document.getElementById("vocabSearch").value.trim().toLowerCase();
       const filter = document.getElementById("vocabLessonFilter").value;
@@ -1882,10 +1867,10 @@
             ${v.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(v.note)}</div>` : ""}
           </td>
           <td class="px-4 py-3 text-right whitespace-nowrap">
-            <button type="button" data-speak="${escapeHtml(v.jp)}" class="p-1.5 rounded-lg hover:bg-amber-100 text-slate-500 hover:text-amber-800 transition" title="Dengarkan">
+            <button type="button" data-speak="${escapeHtml(v.jp)}" class="p-2.5 rounded-lg hover:bg-amber-100 text-slate-500 hover:text-amber-800 transition" title="Dengarkan">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
             </button>
-            <button type="button" data-bm="${v.uid}" class="p-1.5 rounded-lg hover:bg-rose-50 transition ${isBookmarked(v.uid) ? "text-rose-600" : "text-slate-400"}" title="Tandai sulit">
+            <button type="button" data-bm="${v.uid}" class="p-2.5 rounded-lg hover:bg-rose-50 transition ${isBookmarked(v.uid) ? "text-rose-600" : "text-slate-400"}" title="Tandai sulit">
               <i data-lucide="bookmark" class="w-4 h-4"></i>
             </button>
           </td>
@@ -1900,9 +1885,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // =========================================================================
     // HISTORY VIEW
-    // =========================================================================
     function renderHistory() {
       const el = document.getElementById("historyList");
       if (state.history.length === 0) {
@@ -1931,9 +1914,7 @@
       }).join("");
     }
 
-    // =========================================================================
     // EVENT WIRING
-    // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       if (!LPK_KOSAKATA_ALLOWED) return;
       ['copy', 'cut', 'paste', 'contextmenu', 'selectstart'].forEach(evt => {

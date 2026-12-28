@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
   <style>
     .svg-box svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
@@ -431,9 +431,9 @@
       items.forEach(({ q, idx, ch, status }) => {
         const secLbl = q.section === 'gakka' ? '学科 Teori' : '実技 Praktik';
         const badgeHtml = status === 'ok'
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Benar</span>`
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>`
           : status === 'bad'
-            ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">✕ Salah</span>`
+            ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Belum Dijawab</span>`;
 
         const borderCls = status === 'ok'
@@ -546,9 +546,9 @@
       if (!$('nav-panel').classList.contains('hidden')) renderGrid();
     };
     $('btn-finish').onclick = openSummary;
-    $('btn-reset-pkt').onclick = () => {
+    $('btn-reset-pkt').onclick = async () => {
       if (!session || !session.packetId) return;
-      if (!confirm(`Reset semua progres ${session.title}?`)) return;
+      if (!(await dnsConfirm(`Reset semua progres ${session.title}?`, { title: 'Reset Progres', confirmText: 'Reset' }))) return;
       const pid = session.packetId;
       session.ans = {};
       session.i = 0;

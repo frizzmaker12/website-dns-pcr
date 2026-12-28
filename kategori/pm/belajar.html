@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
   <link rel="icon" type="image/png" href="../../assets/logo-dns.png" />
   <link rel="apple-touch-icon" href="../../assets/logo-dns.png" />
@@ -21,7 +21,7 @@
         <h1 id="hdr-title" class="text-sm font-bold text-slate-900 truncate">Mode Belajar PM</h1>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-furi" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold shrink-0">Furigana: ON</button>
+        <button type="button" id="btn-furi" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold shrink-0">Furigana: ON</button>
         <div id="header-cat-dropdown"></div>
         <div id="header-user-menu"></div>
       </div>
@@ -34,9 +34,9 @@
     <section id="view-home" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap gap-2 items-center justify-between">
         <div class="flex flex-wrap gap-2">
-          <button id="btn-rand" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Acak 40 Soal</button>
-          <button id="btn-wrong" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed">Ulangi Salah (<span id="w-cnt">0</span>)</button>
-          <button id="btn-open-search" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Cari Soal</button>
+          <button type="button" id="btn-rand" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Acak 40 Soal</button>
+          <button type="button" id="btn-wrong" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed">Ulangi Salah (<span id="w-cnt">0</span>)</button>
+          <button type="button" id="btn-open-search" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Cari Soal</button>
         </div>
         <span class="text-xs text-slate-500">Paket 7 tidak ada kunci PDF • Paket 15 kunci standar SSW</span>
       </div>
@@ -45,14 +45,14 @@
 
     <section id="view-quiz" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
-        <button id="btn-back-list" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-600">← Daftar Paket</button>
+        <button type="button" id="btn-back-list" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-600">← Daftar Paket</button>
         <div class="flex items-center gap-2">
           <span id="q-counter" class="font-bold tabular-nums">1 / 40</span>
           <span id="q-save-stat" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Tersimpan</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btn-reset-pkt" class="hidden px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Reset</button>
-          <button id="btn-grid" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
+          <button type="button" id="btn-reset-pkt" class="hidden px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Reset</button>
+          <button type="button" id="btn-grid" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Nomor Soal</button>
         </div>
       </div>
       <div id="nav-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
@@ -65,8 +65,8 @@
         <div id="q-fb" class="hidden mt-4 rounded-xl border p-4 space-y-2 text-xs sm:text-sm"></div>
       </article>
       <div class="flex justify-between gap-3">
-        <button id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
-        <button id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Berikutnya →</button>
+        <button type="button" id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
+        <button type="button" id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Berikutnya →</button>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
     <section id="view-search" class="hidden space-y-3">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 flex gap-2">
         <input id="s-inp" type="text" placeholder="Cari kanji/kana/topik..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        <button id="btn-s-close" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Tutup</button>
+        <button type="button" id="btn-s-close" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Tutup</button>
       </div>
       <div id="s-res" class="space-y-3"></div>
     </section>
@@ -259,9 +259,9 @@
     $('btn-furi').onclick = () => { furi = !furi; document.body.classList.toggle('hide-furigana', !furi); $('btn-furi').textContent = `Furigana: ${furi ? 'ON' : 'OFF'}`; };
     $('btn-back-list').onclick = renderHome;
     $('btn-grid').onclick = () => { $('nav-panel').classList.toggle('hidden'); if (!$('nav-panel').classList.contains('hidden')) renderGrid(); };
-    $('btn-reset-pkt').onclick = () => {
+    $('btn-reset-pkt').onclick = async () => {
       if (!session || !session.packetId) return;
-      if (!confirm(`Reset semua progres ${session.title}?`)) return;
+      if (!(await dnsConfirm(`Reset semua progres ${session.title}?`, { title: 'Reset Progres', confirmText: 'Reset' }))) return;
       const pid = session.packetId;
       session.ans = {};
       session.i = 0;

@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../css/style.css" />
   <style>
     .kanji-big { font-family: 'Noto Sans JP', sans-serif; line-height: 1.25; }
@@ -16,12 +16,12 @@
   <link rel="icon" type="image/png" href="../../../assets/logo-dns.png" />
   <link rel="apple-touch-icon" href="../../../assets/logo-dns.png" />
 </head>
-<body class="min-h-screen flex flex-col bg-slate-900 text-slate-100 no-copy">
+<body class="min-h-screen flex flex-col bg-white text-[#111111] no-copy">
 
-  <header class="sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800">
+  <header class="sticky top-0 z-30 bg-[#FAFAFA]/95 border-b border-[#E5E5E5]">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <a id="lnk-exit" href="./index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800">← Keluar</a>
+        <a id="lnk-exit" href="./index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-[#D4D4D4] text-xs font-semibold text-[#4A4A4A] hover:bg-[#F2F2F2]">← Keluar</a>
         <span class="text-sm font-bold truncate">Ujian Kanji JFT</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -32,67 +32,67 @@
   </header>
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-5">
-    <div id="loading" class="p-8 text-center text-sm text-slate-400">Memuat bank soal Kanji JFT...</div>
+    <div id="loading" class="p-8 text-center text-sm text-[#666666]">Memuat bank soal Kanji JFT...</div>
 
     <!-- SETUP -->
-    <section id="view-setup" class="hidden max-w-lg mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-5">
+    <section id="view-setup" class="hidden max-w-lg mx-auto bg-[#F2F2F2] border border-[#D4D4D4] rounded-2xl p-6 space-y-5">
       <div class="space-y-1">
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">MODE SIMULASI ACAK • 30 MENIT</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#C81E1E] text-white text-[10px] font-bold">MODE SIMULASI ACAK • 30 MENIT</span>
         <h1 class="text-2xl font-extrabold text-white mt-2">Simulasi Kanji JFT</h1>
-        <p class="text-xs text-slate-300">Sistem memilih <strong>1 bagian secara acak</strong> dari 13 bagian pembelajaran (hingga 40 soal kanji, tanpa furigana dan urutan diacak). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
+        <p class="text-xs text-[#4A4A4A]">Sistem memilih <strong>1 bagian secara acak</strong> dari 13 bagian pembelajaran (hingga 40 soal kanji, tanpa furigana dan urutan diacak). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/60 p-4 text-xs text-amber-100 space-y-1"></div>
-      <div id="exam-rem-info" class="text-xs text-slate-300 bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2"></div>
-      <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">
+      <div id="exam-rem-info" class="text-xs text-[#4A4A4A] bg-white/60 border border-[#D4D4D4] rounded-xl px-3 py-2"></div>
+      <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-[#C81E1E] hover:bg-rose-500 text-white text-sm font-extrabold transition">
         Mulai Simulasi Acak (30 Menit)
       </button>
     </section>
 
     <!-- EXAM -->
     <section id="view-exam" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A4A4A]">
         <span id="ex-prog" class="font-bold">Soal 1 / 40</span>
         <div class="flex items-center gap-2">
-          <button id="btn-ex-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-700">Daftar Soal</button>
-          <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">Kumpulkan Sekarang</button>
+          <button id="btn-ex-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#F2F2F2] border border-[#D4D4D4] text-[#111111] font-semibold hover:bg-slate-700">Daftar Soal</button>
+          <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-[#C81E1E] hover:bg-rose-500 text-white font-bold">Kumpulkan Sekarang</button>
         </div>
       </div>
-      <div id="ex-nav-panel" class="hidden bg-slate-800 border border-slate-700 rounded-2xl p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+      <div id="ex-nav-panel" class="hidden bg-[#F2F2F2] border border-[#D4D4D4] rounded-2xl p-3 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
       <div class="bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2 py-2">
-          <div id="ex-num" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">No. 1</div>
+          <div id="ex-num" class="text-xs font-semibold text-[#666666] uppercase tracking-wider">No. 1</div>
           <div id="ex-kanji" class="kanji-big text-5xl sm:text-6xl font-bold text-slate-900"></div>
           <div class="text-xs text-slate-500">Pilih arti bahasa Indonesia yang tepat:</div>
         </div>
         <div id="ex-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
           <button id="btn-prev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 disabled:opacity-40">← Sebelumnya</button>
-          <button id="btn-next" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">Berikutnya →</button>
+          <button id="btn-next" type="button" class="px-5 py-2 rounded-xl bg-[#00873D] text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">Berikutnya →</button>
         </div>
       </div>
     </section>
 
     <!-- RESULT -->
     <section id="view-res" class="hidden max-w-lg mx-auto bg-white text-slate-900 rounded-2xl p-8 shadow-xl text-center space-y-4">
-      <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Hasil Ujian Kanji JFT</div>
+      <div class="text-xs font-bold uppercase tracking-wider text-[#666666]">Hasil Ujian Kanji JFT</div>
       <div id="res-pct" class="text-5xl font-extrabold text-indigo-700">0%</div>
       <div id="res-det" class="text-sm text-slate-600"></div>
       <div id="res-viol" class="text-xs font-bold"></div>
       <div id="res-save-status" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 inline-block">Menyimpan hasil ujian...</div>
       <div class="flex justify-center gap-2 pt-2">
         <a href="./index.html" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Kembali</a>
-        <button id="btn-again" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">Ujian Lagi</button>
+        <button id="btn-again" type="button" class="px-4 py-2 rounded-xl bg-[#00873D] text-white text-sm font-bold hover:bg-indigo-700">Ujian Lagi</button>
       </div>
     </section>
   </main>
-  <footer class="border-t border-slate-800 bg-slate-950 py-4 text-center text-xs text-slate-500">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
+  <footer class="border-t border-[#E5E5E5] bg-[#FAFAFA] py-4 text-center text-xs text-slate-500">© 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu</footer>
 
   <!-- MODAL PELANGGARAN TAB -->
-  <div id="viol-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+  <div id="viol-modal" class="hidden fixed inset-0 z-50 bg-[#FAFAFA]/80 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-3 text-center">
       <div class="text-lg font-extrabold text-rose-600">Peringatan Pindah Tab</div>
       <p class="text-xs text-slate-600">Kamu terdeteksi keluar dari halaman ujian. Kejadian ini dicatat pada hasil ujian admin.</p>
-      <button id="btn-viol-ok" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold">Kembali ke Ujian</button>
+      <button id="btn-viol-ok" type="button" class="w-full py-2.5 rounded-xl bg-[#C81E1E] text-white text-sm font-bold">Kembali ke Ujian</button>
     </div>
   </div>
 
@@ -184,8 +184,8 @@
         p.innerHTML = '';
         ex.qs.forEach((q, idx) => {
           const answered = ex.ans[q.id] !== undefined;
-          let cls = answered ? 'bg-indigo-600/80 text-white font-bold' : 'bg-slate-700 text-slate-300';
-          if (idx === ex.i) cls = 'bg-rose-600 text-white font-bold ring-2 ring-white/60';
+          let cls = answered ? 'bg-[#00873D]/80 text-white font-bold' : 'bg-slate-700 text-[#4A4A4A]';
+          if (idx === ex.i) cls = 'bg-[#C81E1E] text-white font-bold ring-2 ring-white/60';
           const b = document.createElement('button');
           b.type = 'button';
           b.className = `h-8 rounded text-xs tabular-nums ${cls}`;
@@ -320,8 +320,12 @@
       $('btn-next').onclick = () => { if (!ex) return; if (ex.i < ex.qs.length - 1) { ex.i++; renderEx(); } else finish(); };
       $('btn-sub').onclick = finish;
       $('btn-ex-nav').onclick = () => { $('ex-nav-panel').classList.toggle('hidden'); if (!$('ex-nav-panel').classList.contains('hidden')) renderExNav(); };
-      $('lnk-exit').addEventListener('click', (e) => {
-        if (ex && ex.active && !confirm('Keluar dari ujian? Progres yang belum dikumpulkan tidak akan disimpan.')) e.preventDefault();
+      $('lnk-exit').addEventListener('click', async (e) => {
+        if (!ex || !ex.active) return;
+        e.preventDefault();
+        if (await dnsConfirm('Keluar dari ujian? Progres yang belum dikumpulkan tidak akan disimpan.', { title: 'Keluar dari Ujian', confirmText: 'Keluar' })) {
+          window.location.href = e.currentTarget.getAttribute('href');
+        }
       });
       $('btn-start').textContent = `Mulai Simulasi Acak (${EXAM_MINUTES} Menit)`;
       $('btn-again').onclick = async () => {

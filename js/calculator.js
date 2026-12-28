@@ -201,19 +201,19 @@
     root.style.fontFamily = "'Inter', system-ui, sans-serif";
 
     const panelBg = isDark
-      ? 'bg-slate-900 border-slate-700 text-slate-100'
+      ? 'bg-[#FAFAFA] border-[#D4D4D4] text-[#111111]'
       : 'bg-white border-slate-200 text-slate-900';
     const screenBg = isDark
-      ? 'bg-slate-950 border-slate-700 text-white'
+      ? 'bg-white border-[#D4D4D4] text-white'
       : 'bg-slate-50 border-slate-200 text-slate-900';
     const numBtn = isDark
-      ? 'bg-slate-800 hover:bg-slate-700 text-white border-slate-700'
+      ? 'bg-slate-800 hover:bg-slate-700 text-white border-[#D4D4D4]'
       : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-200';
     const opBtn = isDark
       ? 'bg-indigo-600/90 hover:bg-indigo-500 text-white border-indigo-500'
       : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200';
     const fnBtn = isDark
-      ? 'bg-slate-700 hover:bg-slate-600 text-slate-100 border-slate-600'
+      ? 'bg-slate-700 hover:bg-slate-600 text-[#111111] border-slate-600'
       : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200';
     const fracBtn = isDark
       ? 'bg-amber-600/90 hover:bg-amber-500 text-white border-amber-500'
@@ -226,7 +226,7 @@
     const panelCls = useInline
       ? `${startOpen ? '' : 'hidden '}mt-2 w-full rounded-2xl border shadow-sm overflow-hidden ${panelBg}`
       : `hidden mb-2 w-72 rounded-2xl border shadow-2xl overflow-hidden ${panelBg}`;
-    const headerCls = `flex items-center justify-between px-3.5 py-2 border-b ${isDark ? 'border-slate-700 bg-slate-800/80' : 'border-slate-200 bg-slate-50'} ${useInline ? '' : 'cursor-move'}`;
+    const headerCls = `flex items-center justify-between px-3.5 py-2 border-b ${isDark ? 'border-[#D4D4D4] bg-slate-800/80' : 'border-slate-200 bg-slate-50'} ${useInline ? '' : 'cursor-move'}`;
     const closeBtnHtml = alwaysOpen
       ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isDark ? 'bg-slate-700 text-slate-300' : 'bg-amber-100 text-amber-800'}">Pecahan • Desimal</span>`
       : `<button type="button" id="lpk-calc-close"
@@ -236,7 +236,7 @@
       ? `<div class="flex justify-start">
         <button type="button" id="lpk-calc-toggle"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${isDark ? 'bg-slate-800 hover:bg-slate-700 text-indigo-300 border-slate-600' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'}">
-          <span>🧮</span><span id="lpk-calc-toggle-label">Buka Kalkulator</span>
+          <span></span><span id="lpk-calc-toggle-label">Buka Kalkulator</span>
         </button>
       </div>`
       : '';
@@ -246,7 +246,7 @@
       <div class="flex justify-end">
         <button type="button" id="lpk-calc-toggle"
           class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border shadow-lg text-xs sm:text-sm font-bold transition ${fabBg}">
-          <span>🧮</span><span>Kalkulator</span>
+          <span></span><span>Kalkulator</span>
         </button>
       </div>`;
 
@@ -255,7 +255,7 @@
       <div id="lpk-calc-panel" class="${panelCls}">
         <div id="lpk-calc-drag" class="${headerCls}">
           <div class="flex items-center gap-1.5 text-xs font-bold">
-            <span>🧮</span><span>Kalkulator Pecahan</span>
+            <span></span><span>Kalkulator Pecahan</span>
           </div>
           ${closeBtnHtml}
         </div>

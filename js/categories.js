@@ -131,7 +131,7 @@ function renderCategoryDropdown(containerId, { basePath = './', activeId = '' } 
                       <div class="text-xs font-bold text-slate-700">${_escHtml(cat.name)}</div>
                       <div class="text-[11px] text-slate-500">${_escHtml(cat.jp)} • Belum dibuka untuk akun ini</div>
                     </div>
-                    <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold">🔒 TERKUNCI</span>
+                    <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold">TERKUNCI</span>
                   </div>
                 </div>
               `;
@@ -231,11 +231,11 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
 
         <div class="p-1.5 space-y-0.5 text-xs">
           <a href="${basePath}index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
-            <span>🏠</span><span>Dashboard Kategori</span>
+            <span></span><span>Dashboard Kategori</span>
           </a>
           ${session.role === 'admin' ? `
             <a href="${basePath}admin/index.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100">
-              <span class="flex items-center gap-2"><span>🛡️</span><span>Panel Admin &amp; Nilai</span></span>
+              <span class="flex items-center gap-2"><span></span><span>Panel Admin &amp; Nilai</span></span>
               <span>→</span>
             </a>
           ` : `
@@ -245,13 +245,13 @@ function renderUserMenu(containerId, { basePath = './', session = null } = {}) {
             </a>
           `}
           <a href="${basePath}index.html#kontak" class="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-100">
-            <span>💬</span><span>Bantuan &amp; Kontak LPK</span>
+            <span></span><span>Bantuan &amp; Kontak LPK</span>
           </a>
         </div>
 
         <div class="p-1.5 border-t border-slate-200">
           <button type="button" data-lpk-logout class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-            <span>🚪</span><span>Logout</span>
+            <span></span><span>Logout</span>
           </button>
         </div>
       </div>
@@ -277,7 +277,7 @@ function renderCategoryGrid(containerId, { basePath = './' } = {}) {
       return `
         <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-6 opacity-70 flex flex-col justify-between gap-4">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">🔒 TERKUNCI</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold">TERKUNCI</span>
             <h2 class="text-lg font-extrabold text-slate-700 mt-2">${_escHtml(cat.name)}</h2>
             <p class="text-xs text-slate-500 mt-1">${_escHtml(cat.jp)} • ${_escHtml(cat.summary)}</p>
           </div>

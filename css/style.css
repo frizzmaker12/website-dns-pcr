@@ -1,7 +1,47 @@
-/* Global Style Portal LPK & Ujian SSW */
+/* Global Design System — LPK Duta Nusantara Sejahtera (DNS) Indramayu */
 :root {
-  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Tipografi */
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+
+  /* Permukaan Netral Murni */
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #F2F2F2;
+  --bg-hero-dark: #111111;
+  --border-ink: #E5E5E5;
+  --border-tactile: #D4D4D4;
+
+  /* Teks (WCAG AA >= 4.5:1) */
+  --ink: #111111;
+  --ink-muted: #4A4A4A;
+  --ink-soft: #666666;
+
+  /* Brand Asli Logo LPK DNS */
+  --dns-green: #00873D;
+  --dns-green-dark: #006B30;
+  --dns-green-soft: #E8F5ED;
+  --dns-red: #C81E1E;
+  --dns-red-dark: #A31616;
+  --dns-red-soft: #FEECEB;
+
+  /* Status Semantik Nilai */
+  --status-pass-bg: #E5F4EB;
+  --status-pass-text: #007A37;
+  --status-warn-bg: #FDF3DF;
+  --status-warn-text: #9A5B0A;
+  --status-fail-bg: #FEECEB;
+  --status-fail-text: #C81E1E;
+
+  /* Geometri Taktil */
+  --r-btn: 10px;
+  --r-card: 14px;
+  --r-pill: 9999px;
+  --shadow-tactile: 0 3px 0 #DFDFDF;
+  --shadow-green: 0 3px 0 #005425;
+  --shadow-red: 0 3px 0 #8A1212;
+  --shadow-modal: 0 24px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
 html, body {
@@ -11,11 +51,16 @@ html, body {
 
 body {
   font-family: var(--font-ui);
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--bg-canvas);
+  color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Aksara Jepang & Furigana */
 .jp-text {
   font-family: var(--font-jp);
   line-height: 2.38;
@@ -38,7 +83,7 @@ ruby {
 rt {
   font-size: 0.54em;
   line-height: 1.05;
-  color: #475569;
+  color: #555555;
   font-weight: 500;
   user-select: none;
 }
@@ -57,15 +102,122 @@ rt {
   font-variant-numeric: tabular-nums;
 }
 
+/* Permukaan Hero & Kartu Taktil (tanpa radial-gradient dekoratif) */
 .hero-bg {
-  background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
-              radial-gradient(circle at 15% 80%, rgba(16, 185, 129, 0.10), transparent 40%),
-              #0f172a;
+  background: var(--bg-hero-dark);
+}
+
+.card-tactile {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-tactile);
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.card-tactile:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-tactile);
+}
+
+/* Tombol Taktil Brand DNS */
+.btn-dns-primary {
+  background: var(--dns-green);
+  color: #FFFFFF;
+  border-radius: var(--r-btn);
+  box-shadow: var(--shadow-green);
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.btn-dns-primary:hover { background: var(--dns-green-dark); }
+.btn-dns-primary:active { transform: translateY(1px); }
+
+.btn-dns-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid var(--border-tactile);
+  border-radius: var(--r-btn);
+  box-shadow: var(--shadow-tactile);
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.btn-dns-secondary:hover { background: var(--bg-tint); }
+.btn-dns-secondary:active { transform: translateY(1px); }
+
+.btn-dns-danger {
+  background: var(--dns-red);
+  color: #FFFFFF;
+  border-radius: var(--r-btn);
+  box-shadow: var(--shadow-red);
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.btn-dns-danger:hover { background: var(--dns-red-dark); }
+.btn-dns-danger:active { transform: translateY(1px); }
+
+/* Badge Status Semantik */
+.badge-pass {
+  background: var(--status-pass-bg);
+  color: var(--status-pass-text);
+}
+.badge-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-text);
+}
+.badge-fail {
+  background: var(--status-fail-bg);
+  color: var(--status-fail-text);
+}
+
+/* Fokus Keyboard Aksesibel */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--dns-green);
+  outline-offset: 2px;
 }
 
 .modal-backdrop {
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(17, 17, 17, 0.58);
   backdrop-filter: blur(4px);
+}
+
+/* Inline Toast & Confirm Modal */
+#dns-toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.dns-toast {
+  pointer-events: auto;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid var(--border-ink);
+  border-left: 4px solid var(--dns-green);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.18);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 600;
+  animation: dnsToastIn 160ms ease-out;
+}
+.dns-toast.error { border-left-color: var(--dns-red); }
+.dns-toast.warn { border-left-color: #B45309; }
+
+@keyframes dnsToastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
