@@ -200,6 +200,10 @@
           } else if (res.savedTo === 'supabase') {
             statusEl.textContent = 'Tersimpan ke Supabase.';
             statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block';
+          } else if (res.supabaseError) {
+            const shMsg = res.sheetSynced ? ' (Google Sheets masuk)' : (sheetLive && res.sheetError ? ` • Sheets: ${res.sheetError}` : '');
+            statusEl.textContent = `Gagal simpan ke Supabase: ${res.supabaseError}${shMsg}`;
+            statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 inline-block';
           } else if (res.sheetSynced) {
             statusEl.textContent = `Tersimpan lokal & Google Sheets (${res.sheetTab || 'Rekap Ujian PM'}).`;
             statusEl.className = 'text-xs px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 inline-block';
