@@ -106,6 +106,8 @@ async function postToSheets(payload) {
         const { data: { session } } = await sb.auth.getSession();
         if (session && session.access_token) {
           headers['Authorization'] = `Bearer ${session.access_token}`;
+        } else {
+          return { ok: false, error: 'Sesi login Supabase sudah habis. Silakan keluar lalu login ulang.' };
         }
       }
     }
@@ -725,33 +727,51 @@ const LpkAuth = {
     let savedTo = 'local';
     let supabaseError = null;
 
-    if (sb && s && s.id) {
-      const { data, error } = await sb
-        .from('exam_results')
-        .insert({
-          user_id: s.id,
-          category_id: rec.category.toLowerCase(),
-          mode: rec.mode,
-          part_label: rec.part,
-          correct_count: rec.correct,
-          total_count: rec.total,
-          score_pct: rec.scorePct,
-          duration_sec: rec.durationSec,
-          violations: rec.violations
-        })
-        .select('id, finished_at')
-        .single();
-
-      if (error) {
-        supabaseError = error.message || 'Gagal menyimpan ke Supabase.';
-      } else {
-        savedTo = 'supabase';
-        if (data && data.id !== undefined) {
-          rec.id = data.id;
-          rec.resultId = 'sb-' + data.id;
+    if (sb) {
+      let activeUserId = s && s.id ? s.id : null;
+      let hasLiveAuth = false;
+      try {
+        if (sb.auth && sb.auth.getSession) {
+          const { data: sessData } = await sb.auth.getSession();
+          const liveUser = sessData && sessData.session && sessData.session.user;
+          if (liveUser && liveUser.id) {
+            activeUserId = liveUser.id;
+            hasLiveAuth = true;
+          }
         }
-        if (data && data.finished_at) {
-          rec.finishedAt = data.finished_at;
+      } catch (e) {}
+
+      if (!activeUserId || !hasLiveAuth) {
+        supabaseError = 'Sesi login Supabase sudah habis. Silakan keluar lalu login ulang.';
+      } else {
+        const { data, error } = await sb
+          .from('exam_results')
+          .insert({
+            user_id: activeUserId,
+            category_id: rec.category.toLowerCase(),
+            mode: rec.mode,
+            part_label: rec.part,
+            correct_count: rec.correct,
+            total_count: rec.total,
+            score_pct: rec.scorePct,
+            duration_sec: rec.durationSec,
+            violations: rec.violations
+          })
+          .select('id, finished_at')
+          .single();
+
+        if (error) {
+          console.error('[LpkAuth] insert exam_results failed:', error);
+          supabaseError = error.message || 'Gagal menyimpan ke Supabase.';
+        } else {
+          savedTo = 'supabase';
+          if (data && data.id !== undefined) {
+            rec.id = data.id;
+            rec.resultId = 'sb-' + data.id;
+          }
+          if (data && data.finished_at) {
+            rec.finishedAt = data.finished_at;
+          }
         }
       }
     }
