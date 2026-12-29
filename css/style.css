@@ -404,16 +404,14 @@ html[data-theme="dark"] button.rev-filter.bg-slate-900 {
   border-color: var(--dns-green) !important;
 }
 
-
 /* ==========================================================================
-   Modern Landing Layer (.mk-dns) — Terinspirasi ritme visual modern,
-   100% warna asli brand LPK DNS Indramayu (Hijau #00873D, Merah #C81E1E)
+   Modern Landing Layer — Terbuka, bersih, selaras warna asli LPK DNS
    ========================================================================== */
 :root {
   --font-jp-accent: 'Klee One', 'Noto Sans JP', sans-serif;
   --sore-shadow-sm: 0 2px 6px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.04);
-  --sore-shadow-md: 0 14px 34px -14px rgba(17, 17, 17, 0.14);
-  --sore-shadow-lg: 0 28px 64px -26px rgba(0, 84, 37, 0.28);
+  --sore-shadow-md: 0 14px 36px -16px rgba(17, 17, 17, 0.14);
+  --sore-shadow-lg: 0 26px 60px -24px rgba(0, 84, 37, 0.22);
   --sore-surface: #F7F8F7;
   --sore-panel: #111613;
 }
@@ -426,26 +424,55 @@ html[data-theme="dark"] {
   --sore-panel: #111B16;
 }
 
+/* Hapus tombol melayang duplikat khusus di landing page (sudah ada di navbar) */
+body.landing-modern #dns-theme-toggle {
+  display: none !important;
+}
+
 .font-jp-accent {
   font-family: var(--font-jp-accent);
 }
 
 .mk-nav-shell {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.07);
 }
 
 html[data-theme="dark"] .mk-nav-shell {
-  background: rgba(22, 27, 30, 0.86);
+  background: rgba(22, 27, 30, 0.88);
   border-bottom-color: var(--border-ink);
+}
+
+.mk-hero-open {
+  position: relative;
+  overflow: hidden;
+  background: var(--sore-surface);
+}
+
+.mk-hero-watermark {
+  font-family: var(--font-jp-accent);
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(10rem, 22vw, 19rem);
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(0, 135, 61, 0.055);
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-theme="dark"] .mk-hero-watermark {
+  color: rgba(74, 222, 128, 0.05);
 }
 
 .mk-card-soft {
   background: var(--bg-surface);
   border: 1px solid var(--border-ink);
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow: var(--sore-shadow-md);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
 }
@@ -456,26 +483,12 @@ html[data-theme="dark"] .mk-nav-shell {
   border-color: rgba(0, 135, 61, 0.35);
 }
 
-.mk-hero-surface {
-  background: var(--sore-panel);
-  border-radius: 28px;
+.mk-kotoba-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-ink);
+  border-radius: 24px;
   box-shadow: var(--sore-shadow-lg);
-  position: relative;
   overflow: hidden;
-}
-
-.mk-hero-kanji {
-  font-family: var(--font-jp-accent);
-  position: absolute;
-  right: -12px;
-  bottom: -28px;
-  font-size: clamp(7rem, 16vw, 13rem);
-  font-weight: 600;
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.055);
-  pointer-events: none;
-  user-select: none;
-  letter-spacing: -0.04em;
 }
 
 .mk-cta-panel {
@@ -484,6 +497,19 @@ html[data-theme="dark"] .mk-nav-shell {
   box-shadow: var(--sore-shadow-lg);
   position: relative;
   overflow: hidden;
+}
+
+.mk-cta-kanji {
+  font-family: var(--font-jp-accent);
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+  font-size: clamp(7rem, 15vw, 12rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* Marquee strip berjalan */
@@ -572,7 +598,7 @@ html[data-theme="dark"] .mk-nav-shell {
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
-  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .dns-faq details[open] summary::after {
@@ -588,7 +614,6 @@ html[data-theme="dark"] .mk-nav-shell {
   color: var(--ink-muted);
 }
 
-/* Pill label section */
 .mk-eyebrow {
   display: inline-flex;
   align-items: center;
