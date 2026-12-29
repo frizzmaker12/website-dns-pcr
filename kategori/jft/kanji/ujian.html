@@ -18,7 +18,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-white text-[#111111] no-copy">
 
-  <header class="sticky top-0 z-30 bg-[#FAFAFA]/95 border-b border-[#E5E5E5]">
+  <header class="sticky top-0 z-30 bg-white border-b border-[#E5E5E5]">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <a id="lnk-exit" href="./index.html" class="shrink-0 px-2.5 py-1 rounded-lg border border-[#D4D4D4] text-xs font-semibold text-[#4A4A4A] hover:bg-[#F2F2F2]">← Keluar</a>
@@ -38,11 +38,11 @@
     <section id="view-setup" class="hidden max-w-lg mx-auto bg-[#F2F2F2] border border-[#D4D4D4] rounded-2xl p-6 space-y-5">
       <div class="space-y-1">
         <span class="px-2.5 py-0.5 rounded-full bg-[#C81E1E] text-white text-[10px] font-bold">MODE SIMULASI ACAK • 30 MENIT</span>
-        <h1 class="text-2xl font-extrabold text-white mt-2">Simulasi Kanji JFT</h1>
+        <h1 class="text-2xl font-extrabold text-slate-900 mt-2">Simulasi Kanji JFT</h1>
         <p class="text-xs text-[#4A4A4A]">Sistem memilih <strong>1 bagian secara acak</strong> dari 13 bagian pembelajaran (hingga 40 soal kanji, tanpa furigana dan urutan diacak). Selama ujian tidak ada kunci jawaban, layar penuh aktif, dan pindah tab dicatat.</p>
       </div>
       <div id="exam-lock-box" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/60 p-4 text-xs text-amber-100 space-y-1"></div>
-      <div id="exam-rem-info" class="text-xs text-[#4A4A4A] bg-white/60 border border-[#D4D4D4] rounded-xl px-3 py-2"></div>
+      <div id="exam-rem-info" class="text-xs text-[#4A4A4A] bg-white border border-[#D4D4D4] rounded-xl px-3 py-2"></div>
       <button id="btn-start" type="button" class="w-full py-3 rounded-xl bg-[#C81E1E] hover:bg-rose-500 text-white text-sm font-extrabold transition">
         Mulai Simulasi Acak (30 Menit)
       </button>
@@ -53,7 +53,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A4A4A]">
         <span id="ex-prog" class="font-bold">Soal 1 / 40</span>
         <div class="flex items-center gap-2">
-          <button id="btn-ex-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#F2F2F2] border border-[#D4D4D4] text-[#111111] font-semibold hover:bg-slate-700">Daftar Soal</button>
+          <button id="btn-ex-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#F2F2F2] border border-[#D4D4D4] text-[#111111] font-semibold hover:bg-slate-200">Daftar Soal</button>
           <button id="btn-sub" type="button" class="px-3 py-1.5 rounded-lg bg-[#C81E1E] hover:bg-rose-500 text-white font-bold">Kumpulkan Sekarang</button>
         </div>
       </div>
