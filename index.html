@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="icon" type="image/png" href="./assets/logo-dns.png" />
   <link rel="apple-touch-icon" href="./assets/logo-dns.png" />
@@ -516,7 +517,7 @@
         </div>
         <button id="btn-close-riwayat" type="button" aria-label="Tutup" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
       </div>
-      <div id="riwayat-body" class="flex-1 overflow-y-auto text-xs sm:text-sm space-y-2">
+      <div id="riwayat-body" data-lenis-prevent class="flex-1 overflow-y-auto text-xs sm:text-sm space-y-2">
         <div class="py-8 text-center text-slate-400">Memuat riwayat nilai...</div>
       </div>
     </div>
@@ -811,6 +812,160 @@
       btnN.addEventListener('click', () => { idx = (idx + 1) % SAMPLE_KOTOBA.length; shown = false; render(); });
       render();
     })();
+  </script>
+
+
+  <!-- Animasi Landing Page: Lenis + GSAP ScrollTrigger + Motion -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (function initScrollAndHeadings() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pubMain = document.getElementById('sec-public');
+      if (reduced || !pubMain || pubMain.classList.contains('hidden')) return;
+
+      // 1. Lenis smooth scroll + sync ke GSAP ScrollTrigger
+      let lenis = null;
+      if (window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          touchMultiplier: 1.4
+        });
+        window.__dnsLenis = lenis;
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+
+        // Smooth scroll anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const href = a.getAttribute('href');
+            if (!href || href === '#' || href === '#riwayat') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -72 });
+          });
+        });
+
+        // Pause Lenis ketika modal terbuka
+        const syncModalScroll = () => {
+          const loginOpen = !document.getElementById('login-modal')?.classList.contains('hidden');
+          const riwayatOpen = !document.getElementById('modal-riwayat')?.classList.contains('hidden');
+          if (loginOpen || riwayatOpen) lenis.stop();
+          else lenis.start();
+        };
+        const mo = new MutationObserver(syncModalScroll);
+        ['login-modal', 'modal-riwayat'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+      }
+
+      // 2. GSAP + ScrollTrigger: split heading & muncul per kata saat discroll
+      if (!window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      function splitHeadingIntoWords(el) {
+        const frag = document.createDocumentFragment();
+        const words = [];
+        el.childNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const parts = node.textContent.split(/(\s+)/);
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(' '));
+              } else {
+                const mask = document.createElement('span');
+                mask.className = 'dns-word-mask';
+                const inner = document.createElement('span');
+                inner.className = 'dns-word';
+                inner.textContent = part;
+                mask.appendChild(inner);
+                frag.appendChild(mask);
+                words.push(inner);
+              }
+            });
+          } else {
+            frag.appendChild(node.cloneNode(true));
+          }
+        });
+        el.textContent = '';
+        el.appendChild(frag);
+        return words;
+      }
+
+      pubMain.querySelectorAll('h1, h2').forEach((heading, idx) => {
+        const words = splitHeadingIntoWords(heading);
+        if (!words.length) return;
+        const isHero = idx === 0;
+        gsap.from(words, {
+          yPercent: 115,
+          opacity: 0,
+          duration: isHero ? 0.72 : 0.62,
+          stagger: isHero ? 0.055 : 0.045,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: isHero ? undefined : {
+            trigger: heading,
+            start: 'top 86%',
+            once: true
+          }
+        });
+      });
+    })();
+  </script>
+  <script type="module">
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pubMain = document.getElementById('sec-public');
+    if (!reduced && pubMain && !pubMain.classList.contains('hidden')) {
+      try {
+        const { animate, inView, hover } = await import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm');
+        const cards = Array.from(pubMain.querySelectorAll('.mk-card-soft, #cara-mulai .rounded-2xl, .dns-faq details'));
+
+        cards.forEach((card, i) => {
+          // Matikan transisi CSS bawaan agar spring Motion tidak bentrok
+          card.style.transition = 'border-color 200ms ease, box-shadow 200ms ease';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(22px)';
+
+          inView(card, () => {
+            animate(
+              card,
+              { opacity: [0, 1], y: [22, 0] },
+              { duration: 0.55, delay: Math.min((i % 3) * 0.08, 0.24), ease: [0.22, 1, 0.36, 1] }
+            );
+          }, { amount: 0.15 });
+
+          // Hover spring lift
+          if (card.classList.contains('mk-card-soft')) {
+            hover(card, () => {
+              animate(card, { y: -5, scale: 1.012 }, { type: 'spring', stiffness: 360, damping: 24 });
+              return () => {
+                animate(card, { y: 0, scale: 1 }, { type: 'spring', stiffness: 320, damping: 26 });
+              };
+            });
+          }
+        });
+      } catch (e) {
+        // Fallback aman: pastikan semua kartu tetap terlihat jika CDN Motion gagal
+        pubMain.querySelectorAll('.mk-card-soft, #cara-mulai .rounded-2xl, .dns-faq details').forEach((c) => {
+          c.style.opacity = '1';
+          c.style.transform = 'none';
+        });
+      }
+    }
   </script>
 
 </body>

@@ -768,3 +768,22 @@ html[data-theme="dark"] tr.bg-white,
 html[data-theme="dark"] tbody tr:nth-child(even).bg-slate-50 {
   background-color: var(--bg-surface) !important;
 }
+
+/* --- GSAP Split Heading & Lenis Support --- */
+.dns-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.dns-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
