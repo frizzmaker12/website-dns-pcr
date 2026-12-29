@@ -300,7 +300,7 @@
       });
     };
 
-    fetch('./data/pm_questions.json').then(r => r.json()).then(d => {
+    fetch('./data/pm_questions.json?v=pm-fix-v2').then(r => r.json()).then(d => {
       SETS = d;
       progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
       SETS.forEach(s => s.questions.forEach(q => ALL_Q.push({ ...q, setId: s.id, key: `${s.id}-${q.num}` })));

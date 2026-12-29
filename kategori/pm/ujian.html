@@ -299,7 +299,7 @@
     $('btn-viol-ok').onclick = () => { $('viol-modal').classList.add('hidden'); try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} };
 
     Promise.all([
-      fetch('./data/pm_questions.json').then(r => r.json()),
+      fetch('./data/pm_questions.json?v=pm-fix-v2').then(r => r.json()),
       (LpkAuth.getExamLockStatus ? LpkAuth.getExamLockStatus('pm') : Promise.resolve({ locked: false }))
     ]).then(([d, lockSt]) => {
       SETS = d;

@@ -1030,11 +1030,11 @@
         "options": [
           {
             "label": "A",
-            "html": "くるみ、そば、たまご、<ruby>ー<rt>ぴ</rt></ruby><ruby>、<rt>つ</rt></ruby>こむぎ、<ruby>ね<rt>たま</rt></ruby>ぎ<ruby>、<rt>え</rt></ruby><ruby>、<rt>び</rt></ruby>ピナッツ玉エビ牛肉"
+            "html": "くるみ、そば、たまご、<ruby>ピーナッツ<rt>ぴーなっつ</rt></ruby>、こむぎ、<ruby>玉<rt>たま</rt></ruby>ねぎ、エビ、<ruby>牛肉<rt>ぎゅうにく</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "えび、かに<ruby>、<rt>か</rt></ruby><ruby>、<rt>き</rt></ruby>にんじん、、りんご、オレンジ、くるみ牡蠣牛肉"
+            "html": "えび、かに、<ruby>牡蠣<rt>かき</rt></ruby>、にんじん、<ruby>牛肉<rt>ぎゅうにく</rt></ruby>、りんご、オレンジ、くるみ"
           },
           {
             "label": "C",
@@ -2484,15 +2484,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>る<rt>かぶ</rt></ruby><ruby>に<rt>まえ</rt></ruby>は<ruby>の<rt>かみ</rt></ruby>をよくラッシングする被前髪毛"
+            "html": "<ruby>被<rt>かぶ</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>には<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>をよくブラッシングする"
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>かみ</rt></ruby>は<ruby>し<rt>すこ</rt></ruby>であ<ruby>れ<rt>で</rt></ruby>ても<ruby>わ<rt>かま</rt></ruby>ない髪毛少出構"
+            "html": "<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>しであれ<ruby>出<rt>で</rt></ruby>ても<ruby>構<rt>かま</rt></ruby>わない"
           },
           {
             "label": "C",
-            "html": "ネットを<ruby>内側<rt>うちがわ</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby>する。"
+            "html": "ネットを<ruby>内側<rt>うちがわ</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -2504,15 +2504,15 @@
         "options": [
           {
             "label": "A",
-            "html": "ローラーやエアーシャワー<ruby>を<rt>つか</rt></ruby>います粘着使"
+            "html": "<ruby>粘着<rt>ねんちゃく</rt></ruby>ローラーやエアーシャワーを<ruby>使<rt>つか</rt></ruby>います"
           },
           {
             "label": "B",
-            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>洗濯<rt>せんたく</rt></ruby>します。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>洗濯<rt>せんたく</rt></ruby>します"
           },
           {
             "label": "C",
-            "html": "<ruby>帽子<rt>ぼうし</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぎます。"
+            "html": "<ruby>帽子<rt>ぼうし</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぎます"
           }
         ],
         "answer": "A",
@@ -2900,19 +2900,19 @@
       },
       {
         "num": 23,
-        "prompt": "<ruby>整頓<rt>せいとん</rt></ruby>の <ruby>正<rt>ただ</rt></ruby>しい<ruby>意<rt>い</rt></ruby><ruby>味<rt>み</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
+        "prompt": "<ruby>整頓<rt>せいとん</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>意味<rt>いみ</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>物<rt>もの</rt></ruby>はすぐ<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるように、<ruby>置<rt>お</rt></ruby>き<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>決<rt>き</rt></ruby>めておく。"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>物<rt>もの</rt></ruby>はすぐ<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるように、<ruby>置<rt>お</rt></ruby>き<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>決<rt>き</rt></ruby>めておく"
           },
           {
             "label": "B",
-            "html": "<ruby>作業場所<rt>さぎょうばしょ</rt></ruby>とその<ruby>周辺<rt>しゅうへん</rt></ruby>をいつもきれいに<ruby>掃除<rt>そうじ</rt></ruby>する。"
+            "html": "<ruby>作業場所<rt>さぎょうばしょ</rt></ruby>とその<ruby>周辺<rt>しゅうへん</rt></ruby>をいつもきれいに<ruby>掃除<rt>そうじ</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "な<ruby>を<rt>もの</rt></ruby>し、なもの<ruby>は<rt>す</rt></ruby>てる必要物保管不要捨"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>物<rt>もの</rt></ruby>を<ruby>保管<rt>ほかん</rt></ruby>し、<ruby>不要<rt>ふよう</rt></ruby>なものは<ruby>捨<rt>す</rt></ruby>てる"
           }
         ],
         "answer": "A",
@@ -2924,15 +2924,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>金属探知機<rt>きんぞくたんちき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>検査<rt>けんさ</rt></ruby>します。"
+            "html": "<ruby>金属探知機<rt>きんぞくたんちき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>検査<rt>けんさ</rt></ruby>します"
           },
           {
             "label": "B",
-            "html": "を<ruby>っ<rt>つか</rt></ruby>てします空気清浄機使検査"
+            "html": "<ruby>空気清浄機<rt>くうきせいじょうき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>検査<rt>けんさ</rt></ruby>します"
           },
           {
             "label": "C",
-            "html": "<ruby>セ<rt>いろ</rt></ruby>ンサー<ruby>を<rt>つか</rt></ruby>ってします色使検査"
+            "html": "<ruby>色<rt>いろ</rt></ruby>センサーを<ruby>使<rt>つか</rt></ruby>って<ruby>検査<rt>けんさ</rt></ruby>します"
           }
         ],
         "answer": "A",
@@ -3024,15 +3024,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>だけで、できるだけのことをやり<ruby>始<rt>はじ</rt></ruby>める。"
+            "html": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>だけで、できるだけのことをやり<ruby>始<rt>はじ</rt></ruby>める"
           },
           {
             "label": "B",
-            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時<rt>とき</rt></ruby>は<ruby>非常停止<rt>ひじょうていし</rt></ruby>ボタンで<ruby>機会<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>める。"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時<rt>とき</rt></ruby>は<ruby>非常停止<rt>ひじょうていし</rt></ruby>ボタンで<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>める"
           },
           {
             "label": "C",
-            "html": "<ruby>の<rt>し</rt></ruby><ruby>に<rt>じ</rt></ruby><ruby>い<rt>したが</rt></ruby>、としてな<ruby>を<rt>と</rt></ruby>る責任者指示従同僚協力適切処置取"
+            "html": "<ruby>責任者<rt>せきにんしゃ</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>に<ruby>従<rt>したが</rt></ruby>い、<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>協力<rt>きょうりょく</rt></ruby>して<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>処置<rt>しょち</rt></ruby>を<ruby>取<rt>と</rt></ruby>る"
           }
         ],
         "answer": "A",
@@ -3300,19 +3300,19 @@
       },
       {
         "num": 2,
-        "prompt": "<ruby>輸送中<rt>ゆそうちゅう</rt></ruby>に<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>品質<rt>ひんしつ</rt></ruby>が<ruby>劣化<rt>れっか</rt></ruby>しないようにするために<ruby>重要<rt>じゅうよう</rt></ruby>なことは<ruby>何<rt>なん</rt></ruby>ですか？",
+        "prompt": "<ruby>輸送中<rt>ゆそうちゅう</rt></ruby>に<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>品質<rt>ひんしつ</rt></ruby>が<ruby>劣化<rt>れっか</rt></ruby>しないようにするために<ruby>重要<rt>じゅうよう</rt></ruby>なことは<ruby>何<rt>なに</rt></ruby>ですか？",
         "options": [
           {
             "label": "A",
-            "html": "をにに<ruby>つ<rt>たも</rt></ruby>食品輸送中高温保"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>輸送中<rt>ゆそうちゅう</rt></ruby>に<ruby>高温<rt>こうおん</rt></ruby>に<ruby>保<rt>たも</rt></ruby>つ"
           },
           {
             "label": "B",
-            "html": "ごと<ruby>に<rt>き</rt></ruby>められたでする食品決温度輸送"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>ごとに<ruby>決<rt>き</rt></ruby>められた<ruby>温度<rt>おんど</rt></ruby>で<ruby>輸送<rt>ゆそう</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "を<ruby>に<rt>つね</rt></ruby>でする食品常冷凍状態輸送"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>常<rt>つね</rt></ruby>に<ruby>冷凍状態<rt>れいとうじょうたい</rt></ruby>で<ruby>輸送<rt>ゆそう</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -3420,19 +3420,19 @@
       },
       {
         "num": 8,
-        "prompt": "<ruby>く<rt>おお</rt></ruby>のはで<ruby>に<rt>きゅう</rt></ruby>えますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>多<rt>おお</rt></ruby>くの<ruby>微生物<rt>びせいぶつ</rt></ruby>は<ruby>何度<rt>なんど</rt></ruby>で<ruby>急<rt>きゅう</rt></ruby>に<ruby>増<rt>ふ</rt></ruby>えますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "⁰C-10⁰C"
+            "html": "0℃〜10℃"
           },
           {
             "label": "B",
-            "html": "3⁰C-40⁰C"
+            "html": "30℃〜40℃"
           },
           {
             "label": "C",
-            "html": "6⁰- 70⁰C"
+            "html": "60℃〜70℃"
           }
         ],
         "answer": "B",
@@ -3600,19 +3600,19 @@
       },
       {
         "num": 17,
-        "prompt": "をについて<ruby>、<rt>もっと</rt></ruby><ruby>も<rt>よ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>製品<rt>せいひん</rt></ruby>の<ruby>保管管理<rt>ほかんかんり</rt></ruby>について、<ruby>最<rt>もっと</rt></ruby>も<ruby>良<rt>よ</rt></ruby>いものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "にはー15<ruby>℃<rt>ど</rt></ruby><ruby>、<rt>か</rt></ruby>は10<ruby>℃<rt>ど</rt></ruby><ruby>が<rt>か</rt></ruby>となる。"
+            "html": "<ruby>一般的<rt>いっぱんてき</rt></ruby>に<ruby>冷凍庫<rt>れいとうこ</rt></ruby>は－15℃<ruby>以下<rt>いか</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>は10℃<ruby>以下<rt>いか</rt></ruby>が<ruby>基準<rt>きじゅん</rt></ruby>となる。"
           },
           {
             "label": "B",
-            "html": "<ruby>サ<rt>さ</rt></ruby><ruby>ン<rt>ん</rt></ruby><ruby>プ<rt>ぷ</rt></ruby><ruby>ル<rt>る</rt></ruby>をで してする。"
+            "html": "<ruby>保管用<rt>ほかんよう</rt></ruby>サンプルを<ruby>適当<rt>てきとう</rt></ruby>で<ruby>抽出<rt>ちゅうしゅつ</rt></ruby>して<ruby>保管<rt>ほかん</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "のはそれぞれの<ruby>を<rt>き</rt></ruby>まる。"
+            "html": "<ruby>製品<rt>せいひん</rt></ruby>の<ruby>微生物検査項目<rt>びせいぶつけんさこうもく</rt></ruby>はそれぞれの<ruby>工場<rt>こうじょう</rt></ruby>が<ruby>決<rt>き</rt></ruby>める。"
           }
         ],
         "answer": "A",
@@ -3620,19 +3620,19 @@
       },
       {
         "num": 18,
-        "prompt": "に<ruby>る<rt>はい</rt></ruby><ruby>に<rt>とき</rt></ruby>、<ruby>ロ<rt>ろ</rt></ruby>ー<ruby>ラ<rt>ら</rt></ruby>ーを<ruby>っ<rt>つか</rt></ruby>ています。<ruby>の<rt>なん</rt></ruby>ために<ruby>ロ<rt>ろ</rt></ruby>ー<ruby>ラ<rt>ら</rt></ruby>ーを<ruby>い<rt>つか</rt></ruby>ますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby>選びなさい。",
+        "prompt": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>に、<ruby>粘着<rt>ねんちゃく</rt></ruby>ローラーを<ruby>使<rt>つか</rt></ruby>っています。<ruby>何<rt>なん</rt></ruby>のために<ruby>粘着<rt>ねんちゃく</rt></ruby>ローラーを<ruby>使<rt>つか</rt></ruby>いますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "ほこり<ruby>を<rt>お</rt></ruby>とす。"
+            "html": "ほこりを<ruby>落<rt>お</rt></ruby>とす"
           },
           {
             "label": "B",
-            "html": "<ruby>マ<rt>ま</rt></ruby><ruby>ッ<rt>っ</rt></ruby><ruby>サ<rt>さ</rt></ruby>ー<ruby>ジ<rt>じ</rt></ruby>をする。"
+            "html": "マッサージをする"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>ひ</rt></ruby>やす。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>冷<rt>ひ</rt></ruby>やす"
           }
         ],
         "answer": "A",
@@ -3660,11 +3660,11 @@
       },
       {
         "num": 20,
-        "prompt": "について<ruby>し<rt>ただ</rt></ruby>いものはどれですか。",
+        "prompt": "<ruby>作業服<rt>さぎょうふく</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "の<ruby>は<rt>そで</rt></ruby><ruby>ゴ<rt>ご</rt></ruby><ruby>ム<rt>む</rt></ruby>などで<ruby>り<rt>しぼ</rt></ruby>のあるものをする。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>の<ruby>袖<rt>そで</rt></ruby>はゴムなどで<ruby>絞<rt>しぼ</rt></ruby>りのあるものを<ruby>使用<rt>しよう</rt></ruby>する。"
           },
           {
             "label": "B",
@@ -3672,7 +3672,7 @@
           },
           {
             "label": "C",
-            "html": "きれい<ruby>な<rt>ふく</rt></ruby>ならなんでもよい。"
+            "html": "きれいな<ruby>服<rt>ふく</rt></ruby>ならなんでもよい。"
           }
         ],
         "answer": "A",
@@ -3680,7 +3680,7 @@
       },
       {
         "num": 21,
-        "prompt": "を<ruby>っ<rt>つか</rt></ruby>たらどれをできますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>金属検出機<rt>きんぞくけんしゅつき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ったらどれを<ruby>検出<rt>けんしゅつ</rt></ruby>できますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -3720,19 +3720,19 @@
       },
       {
         "num": 23,
-        "prompt": "<ruby>い<rt>うご</rt></ruby>ているへの「はさまれ<ruby>、<rt>ま</rt></ruby><ruby>き<rt>こ</rt></ruby>まれ」<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために、どうしたらいいですか、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>動<rt>うご</rt></ruby>いている<ruby>機械<rt>きかい</rt></ruby>への「はさまれ、<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ」の<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "の、は、<ruby>を<rt>と</rt></ruby>めてから<ruby>う<rt>おこな</rt></ruby>。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby>、<ruby>修理<rt>しゅうり</rt></ruby>は、<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めてから<ruby>行<rt>おこな</rt></ruby>う。"
           },
           {
             "label": "B",
-            "html": "になときは、の<ruby>い<rt>かこ</rt></ruby>や をはずす。"
+            "html": "<ruby>作業<rt>さぎょう</rt></ruby>に<ruby>邪魔<rt>じゃま</rt></ruby>なときは、<ruby>機械<rt>きかい</rt></ruby>の<ruby>囲<rt>かこ</rt></ruby>いや<ruby>安全装置<rt>あんぜんそうち</rt></ruby>をはずす。"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>と</rt></ruby>めた<ruby>は<rt>どき</rt></ruby><ruby>く<rt>はや</rt></ruby>しなければならないので<ruby>に<rt>し</rt></ruby>らせない。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めた<ruby>時<rt>とき</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>修理<rt>しゅうり</rt></ruby>しなければならないので<ruby>周囲<rt>しゅうい</rt></ruby>に<ruby>知<rt>し</rt></ruby>らせない。"
           }
         ],
         "answer": "A",
@@ -3740,19 +3740,19 @@
       },
       {
         "num": 24,
-        "prompt": "に<ruby>う<rt>おこな</rt></ruby>けで、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業後<rt>さぎょうご</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>う<ruby>後片付<rt>あとかたづ</rt></ruby>けで、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "の<ruby>も<rt>き</rt></ruby>められたとおり<ruby>に<rt>おこな</rt></ruby>い、いつもにする。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby>も<ruby>決<rt>き</rt></ruby>められたとおりに<ruby>行<rt>おこな</rt></ruby>い、いつも<ruby>清潔<rt>せいけつ</rt></ruby>にする。"
           },
           {
             "label": "B",
-            "html": "<ruby>っ<rt>つか</rt></ruby>た<ruby>、<rt>き</rt></ruby><ruby>な<rt>ぐ</rt></ruby>どは<ruby>、<rt>あ</rt></ruby><ruby>す<rt>す</rt></ruby>ぐ<ruby>え<rt>つか</rt></ruby>るようにそのままに しておく。"
+            "html": "<ruby>使<rt>つか</rt></ruby>った<ruby>機械<rt>きかい</rt></ruby>、<ruby>器具<rt>きぐ</rt></ruby>などは、<ruby>明日<rt>あす</rt></ruby>すぐ<ruby>使<rt>つか</rt></ruby>えるようにそのままにしておく。"
           },
           {
             "label": "C",
-            "html": "<ruby>れ<rt>よご</rt></ruby>たは<ruby>、<rt>かなら</rt></ruby>ずする。"
+            "html": "<ruby>汚<rt>よご</rt></ruby>れた<ruby>作業着<rt>さぎょうぎ</rt></ruby>は、<ruby>必<rt>かなら</rt></ruby>ず<ruby>洗濯<rt>せんたく</rt></ruby>する。"
           }
         ],
         "answer": "B",
@@ -3760,19 +3760,19 @@
       },
       {
         "num": 25,
-        "prompt": "で<ruby>く<rt>はたら</rt></ruby><ruby>に<rt>ひと</rt></ruby>よ<ruby>る<rt>い</rt></ruby><ruby>な<rt>き</rt></ruby>を<ruby>ぐ<rt>ふせ</rt></ruby>ためにったはどれですか。<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>食品工場<rt>しょくひんこうじょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>による<ruby>意図的<rt>いとてき</rt></ruby>な<ruby>食品汚染<rt>しょくひんおせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>間違<rt>まちが</rt></ruby>った<ruby>方法<rt>ほうほう</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>く<rt>はたら</rt></ruby><ruby>と<rt>ひと</rt></ruby>が、よいを<ruby>る<rt>つく</rt></ruby>。"
+            "html": "<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>と<ruby>責任者<rt>せきにんしゃ</rt></ruby>が、よい<ruby>関係<rt>かんけい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。"
           },
           {
             "label": "B",
-            "html": "などに<ruby>カ<rt>か</rt></ruby><ruby>メ<rt>め</rt></ruby><ruby>ラ<rt>ら</rt></ruby>をして、をしておく。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>などにカメラを<ruby>設置<rt>せっち</rt></ruby>して、<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しておく。"
           },
           {
             "label": "C",
-            "html": "に<ruby>で<rt>だれ</rt></ruby>もいつでも<ruby>に<rt>で</rt></ruby><ruby>り<rt>い</rt></ruby>できるようにする。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>誰<rt>だれ</rt></ruby>でもいつでも<ruby>自由<rt>じゆう</rt></ruby>に<ruby>出入<rt>でい</rt></ruby>りできるようにする。"
           }
         ],
         "answer": "C",
@@ -3780,7 +3780,7 @@
       },
       {
         "num": 26,
-        "prompt": "コロナウイルスのについて、の<ruby>で<rt>き</rt></ruby>をつけることは「３つ<ruby>の<rt>ひそか</rt></ruby>」にならないようにする。ともう<ruby>つ<rt>ひと</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>新型<rt>しんがた</rt></ruby>コロナウイルス<ruby>感染症<rt>かんせんしょう</rt></ruby>の<ruby>予防方法<rt>よぼうほうほう</rt></ruby>について、<ruby>普段<rt>ふだん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>で<ruby>気<rt>き</rt></ruby>をつけることは「３つの<ruby>密<rt>みつ</rt></ruby>」にならないようにする。<ruby>密閉<rt>みっぺい</rt></ruby>、<ruby>密接<rt>みっせつ</rt></ruby>ともう<ruby>一<rt>ひと</rt></ruby>つは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
@@ -3800,19 +3800,19 @@
       },
       {
         "num": 27,
-        "prompt": "をするでっているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>凍結<rt>とうけつ</rt></ruby>する<ruby>工程<rt>こうてい</rt></ruby>で<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "をする<ruby>は<rt>さい</rt></ruby>、をさせないようゆっくりする。"
+            "html": "<ruby>凍結<rt>とうけつ</rt></ruby>をする<ruby>際<rt>さい</rt></ruby>は、<ruby>風味<rt>ふうみ</rt></ruby>を<ruby>劣化<rt>れっか</rt></ruby>させないようゆっくり<ruby>凍結<rt>とうけつ</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "をするためには、の<ruby>を<rt>さ</rt></ruby>げておくことが。"
+            "html": "<ruby>急速凍結<rt>きゅうそくとうけつ</rt></ruby>をするためには、<ruby>凍結前<rt>とうけつまえ</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>を<ruby>下<rt>さ</rt></ruby>げておくことが<ruby>重要<rt>じゅうよう</rt></ruby>。"
           },
           {
             "label": "C",
-            "html": "する<ruby>は<rt>さい</rt></ruby>、でする。"
+            "html": "<ruby>凍結<rt>とうけつ</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>短時間<rt>たんじかん</rt></ruby>で<ruby>凍結<rt>とうけつ</rt></ruby>する。"
           }
         ],
         "answer": "A",
@@ -3820,19 +3820,19 @@
       },
       {
         "num": 28,
-        "prompt": "やがした<ruby>に<rt>さい</rt></ruby>やるべきことで、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>異常事態<rt>いじょうじたい</rt></ruby>や<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>した<ruby>際<rt>さい</rt></ruby>にやるべきことで、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "をしたら、まず<ruby>が<rt>なに</rt></ruby>こっているかをすばやくする。"
+            "html": "<ruby>異常事態<rt>いじょうじたい</rt></ruby>を<ruby>発見<rt>はっけん</rt></ruby>したら、まず<ruby>何<rt>なに</rt></ruby>が<ruby>起<rt>お</rt></ruby>こっているかをすばやく<ruby>確認<rt>かくにん</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "でをする。"
+            "html": "<ruby>一人<rt>ひとり</rt></ruby>で<ruby>行動<rt>こうどう</rt></ruby>をする"
           },
           {
             "label": "C",
-            "html": "<ruby>り<rt>まわ</rt></ruby>にいるやに<ruby>き<rt>おお</rt></ruby>な<ruby>で<rt>こえ</rt></ruby>らせる。"
+            "html": "<ruby>周<rt>まわ</rt></ruby>りにいる<ruby>責任者<rt>せきにんしゃ</rt></ruby>や<ruby>同僚<rt>どうりょう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>知<rt>し</rt></ruby>らせる。"
           }
         ],
         "answer": "B",
@@ -3941,19 +3941,19 @@
       },
       {
         "num": 34,
-        "prompt": "<ruby>保<rt>ほ</rt></ruby><ruby>護<rt>ご</rt></ruby><ruby>帽<rt>う</rt></ruby>(ヘルメットなど)や<ruby>耳栓<rt>みみせん</rt></ruby>、<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>などは、<ruby>体<rt>からだ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>保<rt>ほ</rt></ruby><ruby>護<rt>ご</rt></ruby><ruby>具<rt>ぐ</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれます<ruby>。<rt>ほ</rt></ruby><ruby>に<rt>ぐ</rt></ruby>ついてっているものを<ruby>つ<rt>ひと</rt></ruby>びなさい",
+        "prompt": "<ruby>保護帽<rt>ほごぼう</rt></ruby>(ヘルメットなど)や<ruby>耳栓<rt>みみせん</rt></ruby>、<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>などは、<ruby>体<rt>からだ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>保護具<rt>ほごぐ</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれます。<ruby>保護具<rt>ほごぐ</rt></ruby>について<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>を<rt>う</rt></ruby>かぶる<ruby>前<rt>まえ</rt></ruby>に、<ruby>傷<rt>きず</rt></ruby>がないかをチェックする。"
+            "html": "<ruby>保護帽<rt>ほごぼう</rt></ruby>をかぶる<ruby>前<rt>まえ</rt></ruby>に、<ruby>傷<rt>きず</rt></ruby>がないかをチェックする。"
           },
           {
             "label": "B",
-            "html": "や<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うときは、<ruby>保<rt>ほ</rt></ruby><ruby>護<rt>ご</rt></ruby><ruby>メ<rt>め</rt></ruby><ruby>ガ<rt>が</rt></ruby><ruby>ネ<rt>ね</rt></ruby>や<ruby>手袋<rt>てぶくろ</rt></ruby>をつける。"
+            "html": "<ruby>化学物質<rt>かがくぶっしつ</rt></ruby>や<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うときは、<ruby>保護<rt>ほご</rt></ruby>メガネや<ruby>手袋<rt>てぶくろ</rt></ruby>をつける。"
           },
           {
             "label": "C",
-            "html": "<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>空<rt>く</rt></ruby><ruby>気<rt>き</rt></ruby>を<ruby>入<rt>い</rt></ruby>れるため、つま<ruby>先<rt>さき</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>穴<rt>あな</rt></ruby>をあけておく。"
+            "html": "<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>空気<rt>くうき</rt></ruby>を<ruby>入<rt>い</rt></ruby>れるため、つま<ruby>先<rt>さき</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>穴<rt>あな</rt></ruby>をあけておく。"
           }
         ],
         "answer": "C",
@@ -3961,7 +3961,7 @@
       },
       {
         "num": 35,
-        "prompt": "ラインに<ruby>が<rt>つ</rt></ruby>まってしまったどうしますか<ruby>。<rt>い</rt></ruby><ruby>の<rt>か</rt></ruby><ruby>で<rt>ちゅう</rt></ruby>っているものを<ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>包装<rt>ほうそう</rt></ruby>ラインに<ruby>製品<rt>せいひん</rt></ruby>が<ruby>詰<rt>つ</rt></ruby>まってしまった<ruby>場合<rt>ばあい</rt></ruby>どうしますか。<ruby>以下<rt>いか</rt></ruby>の<ruby>中<rt>ちゅう</rt></ruby>で<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -3973,7 +3973,7 @@
           },
           {
             "label": "C",
-            "html": "でをする。"
+            "html": "<ruby>一人<rt>ひとり</rt></ruby>で<ruby>処理<rt>しょり</rt></ruby>をする"
           }
         ],
         "answer": "C",
@@ -3981,7 +3981,7 @@
       },
       {
         "num": 36,
-        "prompt": "<ruby>手洗<rt>てあら</rt></ruby>いの<ruby>手順<rt>てじゅん</rt></ruby>について、<ruby>下<rt>した</rt></ruby>の○○には<ruby>何<rt>なに</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。<ruby>水<rt>みず</rt></ruby>で<ruby>汚<rt>よご</rt></ruby>れを<ruby>落<rt>お</rt></ruby>とす ≫ <ruby>洗剤<rt>せんざい</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>う ≫ <ruby>水<rt>みず</rt></ruby>で <ruby>洗<rt>あら</rt></ruby>い<ruby>流<rt>なが</rt></ruby>す ≫ ふき<ruby>取<rt>と</rt></ruby>る ≫ ○○。",
+        "prompt": "<ruby>手洗<rt>てあら</rt></ruby>いの<ruby>手順<rt>てじゅん</rt></ruby>について、<ruby>下<rt>した</rt></ruby>の○○には<ruby>何<rt>なに</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。<ruby>水<rt>みず</rt></ruby>で<ruby>汚<rt>よご</rt></ruby>れを<ruby>落<rt>お</rt></ruby>とす ≫ <ruby>洗剤<rt>せんざい</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>う ≫ <ruby>水<rt>みず</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>い<ruby>流<rt>なが</rt></ruby>す ≫ ふき<ruby>取<rt>と</rt></ruby>る ≫ ○○。",
         "options": [
           {
             "label": "A",
@@ -3989,7 +3989,7 @@
           },
           {
             "label": "B",
-            "html": "<ruby>(<rt>しょうどくしょうどくえき</rt></ruby>を<ruby>う<rt>つか</rt></ruby>)消毒消毒液使"
+            "html": "<ruby>消毒<rt>しょうどく</rt></ruby>(<ruby>消毒液<rt>しょうどくえき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う)"
           },
           {
             "label": "C",
@@ -4001,19 +4001,19 @@
       },
       {
         "num": 37,
-        "prompt": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>をしていた<ruby>時<rt>とき</rt></ruby>、<ruby>床<rt>ゆか</rt></ruby>の<ruby>霜<rt>しも</rt></ruby>のために<ruby>足<rt>あし</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>って<ruby>転倒<rt>てんとう</rt></ruby>しました。この<ruby>事<rt>じ</rt></ruby><ruby>故<rt>こ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ選びなさい。",
+        "prompt": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>をしていた<ruby>時<rt>とき</rt></ruby>、<ruby>床<rt>ゆか</rt></ruby>の<ruby>霜<rt>しも</rt></ruby>のために<ruby>足<rt>あし</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>って<ruby>転倒<rt>てんとう</rt></ruby>しました。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>の<ruby>温<rt>お</rt></ruby><ruby>度<rt>ど</rt></ruby>をあげて、<ruby>床<rt>ゆか</rt></ruby>の<ruby>霜<rt>しも</rt></ruby>を<ruby>取<rt>と</rt></ruby>る。"
+            "html": "<ruby>冷凍庫<rt>れいとうこ</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>をあげて、<ruby>床<rt>ゆか</rt></ruby>の<ruby>霜<rt>しも</rt></ruby>を<ruby>取<rt>と</rt></ruby>る。"
           },
           {
             "label": "B",
-            "html": "<ruby>霜<rt>しも</rt></ruby>や<ruby>水<rt>み</rt></ruby><ruby>濡<rt>ぬ</rt></ruby>れを<ruby>踏<rt>ふ</rt></ruby>んで<ruby>滑<rt>すべ</rt></ruby>らないよう、<ruby>大股<rt>おおまた</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>く。"
+            "html": "<ruby>霜<rt>しも</rt></ruby>や<ruby>水濡<rt>みずぬ</rt></ruby>れを<ruby>踏<rt>ふ</rt></ruby>んで<ruby>滑<rt>すべ</rt></ruby>らないよう、<ruby>大股<rt>おおまた</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>く。"
           },
           {
             "label": "C",
-            "html": "<ruby>滑<rt>すべ</rt></ruby>りにくいくつを<ruby>履<rt>は</rt></ruby>いて、<ruby>の<rt>ゆか</rt></ruby><ruby>や<rt>しも</rt></ruby>れにする。"
+            "html": "<ruby>滑<rt>すべ</rt></ruby>りにくいくつを<ruby>履<rt>は</rt></ruby>いて、<ruby>床<rt>ゆか</rt></ruby>の<ruby>霜<rt>しも</rt></ruby>や<ruby>水濡<rt>みずぬ</rt></ruby>れに<ruby>注意<rt>ちゅうい</rt></ruby>する。"
           }
         ],
         "answer": "C",
@@ -4023,19 +4023,19 @@
       },
       {
         "num": 38,
-        "prompt": "<ruby>凍魚<rt>とうぎょ</rt></ruby>を<ruby>包丁<rt>ほうちょう</rt></ruby>で<ruby>切断<rt>せつだん</rt></ruby>する<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っていたところ、<ruby>右<rt>み</rt></ruby><ruby>手<rt>て</rt></ruby>で<ruby>持<rt>も</rt></ruby>っていた、<ruby>包丁<rt>ほうちょう</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>り<ruby>左手<rt>ひだりて</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりそうになった。<ruby>左手<rt>ひだりて</rt></ruby>に<ruby>当<rt>とう</rt></ruby>たらないためどうすればいいのか<ruby>正<rt>ただ</rt></ruby>しいものを一つ<ruby>選<rt>えら</rt></ruby>びなさい。",
+        "prompt": "<ruby>凍魚<rt>とうぎょ</rt></ruby>を<ruby>包丁<rt>ほうちょう</rt></ruby>で<ruby>切断<rt>せつだん</rt></ruby>する<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っていたところ、<ruby>右手<rt>みぎて</rt></ruby>で<ruby>持<rt>も</rt></ruby>っていた<ruby>包丁<rt>ほうちょう</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>り<ruby>左手<rt>ひだりて</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりそうになった。<ruby>左手<rt>ひだりて</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たらないためどうすればいいのか<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>し<rt>さかな</rt></ruby>っか<ruby>り<rt>も</rt></ruby>つ。"
+            "html": "<ruby>魚<rt>さかな</rt></ruby>をしっかり<ruby>持<rt>も</rt></ruby>つ"
           },
           {
             "label": "B",
-            "html": "<ruby>保<rt>ほ</rt></ruby><ruby>護<rt>て</rt></ruby><ruby>手<rt>ぶ</rt></ruby><ruby>袋<rt>ろ</rt></ruby>を<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>しない、<ruby>作業姿勢<rt>さぎょうしせい</rt></ruby>や<ruby>加<rt>か</rt></ruby><ruby>工<rt>う</rt></ruby>する<ruby>冷凍魚<rt>れいとうぎょ</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>押<rt>お</rt></ruby>さえ<ruby>方<rt>かた</rt></ruby>、<ruby>切<rt>き</rt></ruby>り<ruby>方<rt>かた</rt></ruby>をする。"
+            "html": "<ruby>保護手袋<rt>ほごてぶくろ</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>しない、<ruby>作業姿勢<rt>さぎょうしせい</rt></ruby>や<ruby>加工<rt>かこう</rt></ruby>する<ruby>冷凍魚<rt>れいとうぎょ</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>押<rt>お</rt></ruby>さえ<ruby>方<rt>かた</rt></ruby>、<ruby>切<rt>き</rt></ruby>り<ruby>方<rt>かた</rt></ruby>をする。"
           },
           {
             "label": "C",
-            "html": "<ruby>作業姿勢<rt>さぎょうしせい</rt></ruby>や<ruby>加<rt>か</rt></ruby><ruby>工<rt>う</rt></ruby>する<ruby>冷凍魚<rt>れいとうぎょ</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>押<rt>お</rt></ruby>さえ<ruby>方<rt>かた</rt></ruby>、<ruby>切<rt>き</rt></ruby>り<ruby>方<rt>かた</rt></ruby>をする。<ruby>保<rt>ほ</rt></ruby><ruby>護<rt>て</rt></ruby><ruby>手<rt>ぶ</rt></ruby><ruby>袋<rt>ろ</rt></ruby>を<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>する。"
+            "html": "<ruby>作業姿勢<rt>さぎょうしせい</rt></ruby>や<ruby>加工<rt>かこう</rt></ruby>する<ruby>冷凍魚<rt>れいとうぎょ</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>押<rt>お</rt></ruby>さえ<ruby>方<rt>かた</rt></ruby>、<ruby>切<rt>き</rt></ruby>り<ruby>方<rt>かた</rt></ruby>をする。<ruby>保護手袋<rt>ほごてぶくろ</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>する。"
           }
         ],
         "answer": "C",
@@ -4045,19 +4045,19 @@
       },
       {
         "num": 39,
-        "prompt": "エアコン<ruby>の<rt>そう</rt></ruby><ruby>が<rt>じ</rt></ruby>なときに、のでどのようながありますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "エアコンの<ruby>掃除<rt>そうじ</rt></ruby>が<ruby>不十分<rt>ふじゅうぶん</rt></ruby>なときに、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>衛生管理<rt>えいせいかんり</rt></ruby>でどのような<ruby>問題<rt>もんだい</rt></ruby>がありますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "エアコンの なかの カビや ほこりが<ruby>作業場<rt>さぎょうじょう</rt></ruby>に <ruby>広<rt>ひろ</rt></ruby>がる。"
+            "html": "エアコンのなかのカビやほこりが<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がる。"
           },
           {
             "label": "B",
-            "html": "が <ruby>く<rt>たか</rt></ruby>なって、のコストが<ruby>上<rt>あ</rt></ruby>がる。"
+            "html": "<ruby>電気料金<rt>でんきりょうきん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなって、<ruby>工場<rt>こうじょう</rt></ruby>のコストが<ruby>上<rt>あ</rt></ruby>がる。"
           },
           {
             "label": "C",
-            "html": "<ruby>荷<rt>に</rt></ruby><ruby>物<rt>つ</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねないようにする。"
+            "html": "<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねないようにする。"
           }
         ],
         "answer": "A",
@@ -4340,15 +4340,15 @@
         "options": [
           {
             "label": "A",
-            "html": "に<ruby>ず<rt>じゅん</rt></ruby>るもの（）特定原材料料準推奨"
+            "html": "<ruby>特定原材料<rt>とくていげんざいりょう</rt></ruby>に<ruby>準<rt>じゅん</rt></ruby>ずるもの（<ruby>推奨<rt>すいしょう</rt></ruby>）"
           },
           {
             "label": "B",
-            "html": "<ruby>特定原材料料<rt>とくていげんざいりょうりょう</rt></ruby>（<ruby>義<rt>ぎ</rt></ruby><ruby>務<rt>む</rt></ruby>）"
+            "html": "<ruby>特定原材料<rt>とくていげんざいりょう</rt></ruby>（<ruby>義務<rt>ぎむ</rt></ruby>）"
           },
           {
             "label": "C",
-            "html": "の原材料産地"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>産地<rt>さんち</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -4360,15 +4360,15 @@
         "options": [
           {
             "label": "A",
-            "html": "を<ruby>う<rt>つか</rt></ruby>はがない薬剤使殺菌加熱処理必要"
+            "html": "<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>殺菌<rt>さっきん</rt></ruby>は<ruby>加熱処理<rt>かねつしょり</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ない"
           },
           {
             "label": "B",
-            "html": "<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>殺菌<rt>さっきん</rt></ruby>には<ruby>薬剤<rt>やくざい</rt></ruby>の<ruby>濃度<rt>のうど</rt></ruby>と<ruby>処理時間<rt>しょりじかん</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>である。"
+            "html": "<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>殺菌<rt>さっきん</rt></ruby>には<ruby>薬剤<rt>やくざい</rt></ruby>の<ruby>濃度<rt>のうど</rt></ruby>と<ruby>処理時間<rt>しょりじかん</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>である"
           },
           {
             "label": "C",
-            "html": "<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>殺菌<rt>さっきん</rt></ruby>は、<ruby>薬剤<rt>やくざい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>なく<ruby>同<rt>おな</rt></ruby>じ<ruby>効果<rt>こうか</rt></ruby>がある。"
+            "html": "<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>殺菌<rt>さっきん</rt></ruby>は、<ruby>薬剤<rt>やくざい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>なく<ruby>同<rt>おな</rt></ruby>じ<ruby>効果<rt>こうか</rt></ruby>がある"
           }
         ],
         "answer": "B",
@@ -4380,15 +4380,15 @@
         "options": [
           {
             "label": "A",
-            "html": "にして、に<ruby>つ<rt>たも</rt></ruby>定期的清掃清潔保"
+            "html": "<ruby>定期的<rt>ていきてき</rt></ruby>に<ruby>清掃<rt>せいそう</rt></ruby>して、<ruby>清潔<rt>せいけつ</rt></ruby>に<ruby>保<rt>たも</rt></ruby>つ"
           },
           {
             "label": "B",
-            "html": "<ruby>う<rt>つか</rt></ruby><ruby>だ<rt>まえ</rt></ruby>けする使前掃除"
+            "html": "<ruby>使<rt>つか</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>だけ<ruby>掃除<rt>そうじ</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "はない掃除必要"
+            "html": "<ruby>掃除<rt>そうじ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ない"
           }
         ],
         "answer": "A",
@@ -4700,7 +4700,7 @@
         "options": [
           {
             "label": "A",
-            "html": "をしてを<ruby>め<rt>たか</rt></ruby>ること食品加熱保存性高"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>加熱<rt>かねつ</rt></ruby>して<ruby>保存性<rt>ほぞんせい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めること"
           },
           {
             "label": "B",
@@ -4737,19 +4737,19 @@
       },
       {
         "num": 33,
-        "prompt": "500 グラムのそうめん<ruby>を<rt>つく</rt></ruby>るためには、<ruby>3<rt>こな</rt></ruby>00 グラムがです。では、<ruby>3<rt>こな</rt></ruby> キログラムからどれだけのそうめん<ruby>を<rt>つく</rt></ruby>ることができるでしょうか。",
+        "prompt": "500グラムのそうめんを<ruby>作<rt>つく</rt></ruby>るためには、<ruby>粉<rt>こな</rt></ruby>300グラムが<ruby>必要<rt>ひつよう</rt></ruby>です。では、<ruby>粉<rt>こな</rt></ruby>3キログラムからどれだけのそうめんを<ruby>作<rt>つく</rt></ruby>ることができるでしょうか。",
         "options": [
           {
             "label": "A",
-            "html": "3 キログラムのそうめん"
+            "html": "3キログラムのそうめん"
           },
           {
             "label": "B",
-            "html": "5 キログラムのそうめん"
+            "html": "5キログラムのそうめん"
           },
           {
             "label": "C",
-            "html": "10 キログラムのそうめん"
+            "html": "10キログラムのそうめん"
           }
         ],
         "answer": "B",
@@ -4757,19 +4757,19 @@
       },
       {
         "num": 34,
-        "prompt": "で<ruby>パ<rt>しょく</rt></ruby>ンをスライスしている<ruby>、<rt>さい</rt></ruby>で<ruby>パ<rt>しょく</rt></ruby>ン<ruby>を<rt>お</rt></ruby>しながらスライスしていたため、<ruby>が<rt>ゆび</rt></ruby>スライサー<ruby>の<rt>は</rt></ruby><ruby>に<rt>き</rt></ruby>れそうになりました。こ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために<ruby>を<rt>なに</rt></ruby>すればいいですか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業台<rt>さぎょうだい</rt></ruby>で<ruby>食<rt>しょく</rt></ruby>パンをスライスしている<ruby>際<rt>さい</rt></ruby>、<ruby>手<rt>て</rt></ruby>で<ruby>食<rt>しょく</rt></ruby>パンを<ruby>押<rt>お</rt></ruby>しながらスライスしていたため、<ruby>指<rt>ゆび</rt></ruby>がスライサーの<ruby>刃<rt>は</rt></ruby>に<ruby>切<rt>き</rt></ruby>れそうになりました。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>何<rt>なに</rt></ruby>をすればいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "スライサーを<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>押<rt>お</rt></ruby>し<ruby>板<rt>いた</rt></ruby>を<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>してパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す。"
+            "html": "スライサーを<ruby>使用<rt>しよう</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>押<rt>お</rt></ruby>し<ruby>板<rt>いた</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>してパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す"
           },
           {
             "label": "B",
-            "html": "スライサーを<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>両手<rt>りょうて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す。"
+            "html": "スライサーを<ruby>使用<rt>しよう</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>両手<rt>りょうて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す"
           },
           {
             "label": "C",
-            "html": "スライサーを<ruby>使<rt>し</rt></ruby><ruby>用<rt>う</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>左手<rt>ひだりて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す。"
+            "html": "スライサーを<ruby>使用<rt>しよう</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は、<ruby>左手<rt>ひだりて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってパンを<ruby>押<rt>お</rt></ruby>し<ruby>出<rt>だ</rt></ruby>す"
           }
         ],
         "answer": "A",
@@ -4779,19 +4779,19 @@
       },
       {
         "num": 35,
-        "prompt": "をビックスにするは<ruby>で<rt>なん</rt></ruby>すか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>用具<rt>ようぐ</rt></ruby>を<ruby>専用<rt>せんよう</rt></ruby>ボックスに<ruby>保管<rt>ほかん</rt></ruby>する<ruby>理由<rt>りゆう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "かざりためです。"
+            "html": "かざるためです"
           },
           {
             "label": "B",
-            "html": "ネジや<ruby>し<rt>こわ</rt></ruby>たがにしないためです。"
+            "html": "ネジや<ruby>壊<rt>こわ</rt></ruby>れた<ruby>用具<rt>ようぐ</rt></ruby>が<ruby>製品<rt>せいひん</rt></ruby>に<ruby>混入<rt>こんにゅう</rt></ruby>しないためです。"
           },
           {
             "label": "C",
-            "html": "どこにしているかすぐわかるためです。"
+            "html": "どこに<ruby>保存<rt>ほぞん</rt></ruby>しているかすぐわかるためです。"
           }
         ],
         "answer": "B",
@@ -4801,19 +4801,19 @@
       },
       {
         "num": 36,
-        "prompt": "のについて、<ruby>い<rt>せい</rt></ruby>ものを<ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>清掃用具<rt>せいそうようぐ</rt></ruby>の<ruby>整理整頓<rt>せいりせいとん</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "スポンジなどのを「<ruby>れ<rt>よご</rt></ruby>たまま」<ruby>「<rt>ぬ</rt></ruby>れたまま」にしておく。"
+            "html": "スポンジなどの<ruby>清掃用具<rt>せいそうようぐ</rt></ruby>を「<ruby>汚<rt>よご</rt></ruby>れたまま」「<ruby>濡<rt>ぬ</rt></ruby>れたまま」に<ruby>保管<rt>ほかん</rt></ruby>しておく"
           },
           {
             "label": "B",
-            "html": "からできるだけ<ruby>れ<rt>はな</rt></ruby>た、しのよりにする。"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>からできるだけ<ruby>離<rt>はな</rt></ruby>れた、<ruby>風通<rt>かぜとお</rt></ruby>しのよい<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "ナイフとにする。"
+            "html": "ナイフと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -4823,7 +4823,7 @@
       },
       {
         "num": 37,
-        "prompt": "なぜパイプ<ruby>の<rt>した</rt></ruby>にもしなければならない。",
+        "prompt": "なぜパイプの<ruby>下<rt>した</rt></ruby>も<ruby>清掃<rt>せいそう</rt></ruby>しなければならないですか。",
         "options": [
           {
             "label": "A",
@@ -4831,11 +4831,11 @@
           },
           {
             "label": "B",
-            "html": "の<ruby>れ<rt>おそ</rt></ruby>があるから"
+            "html": "<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の<ruby>恐<rt>おそ</rt></ruby>れがあるから"
           },
           {
             "label": "C",
-            "html": "<ruby>カ<rt>か</rt></ruby><ruby>ビ<rt>び</rt></ruby>などの<ruby>微生物<rt>びせいぶつ</rt></ruby>や<ruby>虫<rt>むし</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>する<ruby>恐<rt>おそ</rt></ruby>れがあるから"
+            "html": "カビなどの<ruby>微生物<rt>びせいぶつ</rt></ruby>や<ruby>虫<rt>むし</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>する<ruby>恐<rt>おそ</rt></ruby>れがあるから"
           }
         ],
         "answer": "C",
@@ -4889,19 +4889,19 @@
       },
       {
         "num": 40,
-        "prompt": "<ruby>の<rt>か</rt></ruby>は<ruby>か<rt>たな</rt></ruby>ら<ruby>を<rt>と</rt></ruby><ruby>り<rt>だ</rt></ruby>し<ruby>、<rt>て</rt></ruby><ruby>で<rt>も</rt></ruby>っ<ruby>て<rt>お</rt></ruby>ろそうとしたときに、がぐらついてバランスを<ruby>し<rt>くず</rt></ruby><ruby>、<rt>お</rt></ruby>ちそうになったです。こ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために、どうしたらいいですか<ruby>い<rt>せい</rt></ruby>ものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>以下<rt>いか</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>は<ruby>棚<rt>たな</rt></ruby>から<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>し、<ruby>手<rt>て</rt></ruby>で<ruby>持<rt>も</rt></ruby>って<ruby>下<rt>お</rt></ruby>ろそうとしたときに、<ruby>脚立<rt>きゃたつ</rt></ruby>がぐらついてバランスを<ruby>崩<rt>くず</rt></ruby>し、<ruby>落<rt>お</rt></ruby>ちそうになった<ruby>様子<rt>ようす</rt></ruby>です。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "は<ruby>、<rt>かなら</rt></ruby>ず<ruby>き<rt>ひら</rt></ruby>めを<ruby>ト<rt>せ</rt></ruby><ruby>セ<rt>っ</rt></ruby><ruby>ッ<rt>と</rt></ruby>してする。"
+            "html": "<ruby>脚立<rt>きゃたつ</rt></ruby>は、<ruby>必<rt>かなら</rt></ruby>ず<ruby>開<rt>ひら</rt></ruby>き<ruby>止<rt>ど</rt></ruby>めをセットして<ruby>使用<rt>しよう</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "<ruby>る<rt>ふ</rt></ruby>ときにでをつかむため、を<ruby>に<rt>ゆか</rt></ruby>げる。"
+            "html": "<ruby>降<rt>お</rt></ruby>りるときに<ruby>両手<rt>りょうて</rt></ruby>で<ruby>脚立<rt>きゃたつ</rt></ruby>をつかむため、<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>床<rt>ゆか</rt></ruby>に<ruby>投<rt>な</rt></ruby>げる"
           },
           {
             "label": "C",
-            "html": "はなので、できるだけ<ruby>わ<rt>つか</rt></ruby>ないようにする。"
+            "html": "<ruby>脚立<rt>きゃたつ</rt></ruby>は<ruby>危険<rt>きけん</rt></ruby>なので、できるだけ<ruby>使<rt>つか</rt></ruby>わないようにする"
           }
         ],
         "answer": "A",
@@ -4922,15 +4922,15 @@
         "options": [
           {
             "label": "A",
-            "html": "のり<ruby>い<rt>あつか</rt></ruby>食品衛生的取扱"
+            "html": "<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>衛生的<rt>えいせいてき</rt></ruby><ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>い"
           },
           {
             "label": "B",
-            "html": "お<ruby>店<rt>みせ</rt></ruby>の<ruby>衛生的取<rt>えいせいてきと</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>い"
+            "html": "お<ruby>店<rt>みせ</rt></ruby>の<ruby>衛生的<rt>えいせいてき</rt></ruby><ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>い"
           },
           {
             "label": "C",
-            "html": "<ruby>店員<rt>てんいん</rt></ruby>の<ruby>衛生的取<rt>えいせいてきと</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>い"
+            "html": "<ruby>店員<rt>てんいん</rt></ruby>の<ruby>衛生的<rt>えいせいてき</rt></ruby><ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>い"
           }
         ],
         "answer": "A",
@@ -4962,7 +4962,7 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>ん<rt>やす</rt></ruby>でい<ruby>る<rt>ひと</rt></ruby>休人"
+            "html": "<ruby>休<rt>やす</rt></ruby>んでいる<ruby>人<rt>ひと</rt></ruby>"
           },
           {
             "label": "B",
@@ -4970,7 +4970,7 @@
           },
           {
             "label": "C",
-            "html": "に<ruby>く<rt>はたら</rt></ruby>一緒働人"
+            "html": "<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -5262,7 +5262,7 @@
         "options": [
           {
             "label": "A",
-            "html": "で<ruby>の<rt>よ</rt></ruby>いを<ruby>う<rt>つか</rt></ruby>こと安全品質良原材料使"
+            "html": "<ruby>安全<rt>あんぜん</rt></ruby>で<ruby>品質<rt>ひんしつ</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>原材料<rt>げんざいりょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うこと"
           },
           {
             "label": "B",
@@ -5498,19 +5498,19 @@
       },
       {
         "num": 30,
-        "prompt": "の<ruby>が<rt>ひと</rt></ruby>でたら、どうしますか。っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がでたら、どうしますか。<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>が<rt>き</rt></ruby><ruby>っ<rt>うしな</rt></ruby>た<ruby>は<rt>ひと</rt></ruby><ruby>、<rt>き</rt></ruby>がつくま<ruby>で<rt>ま</rt></ruby>つ。"
+            "html": "<ruby>気<rt>き</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>った<ruby>人<rt>ひと</rt></ruby>は、<ruby>気<rt>き</rt></ruby>がつくまで<ruby>待<rt>ま</rt></ruby>つ。"
           },
           {
             "label": "B",
-            "html": "<ruby>し<rt>すず</rt></ruby>いにさせる。"
+            "html": "<ruby>涼<rt>すず</rt></ruby>しい<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>避難<rt>ひなん</rt></ruby>させる"
           },
           {
             "label": "C",
-            "html": "<ruby>な<rt>ふく</rt></ruby>どを<ruby>め<rt>ゆる</rt></ruby><ruby>て<rt>からだ</rt></ruby><ruby>を<rt>ひ</rt></ruby>やす。"
+            "html": "<ruby>服<rt>ふく</rt></ruby>などを<ruby>緩<rt>ゆる</rt></ruby>めて<ruby>体<rt>からだ</rt></ruby>を<ruby>冷<rt>ひ</rt></ruby>やす。"
           }
         ],
         "answer": "A",
@@ -5518,19 +5518,19 @@
       },
       {
         "num": 31,
-        "prompt": "<ruby>の<rt>なん</rt></ruby>ためにエアシャワーに<ruby>り<rt>はい</rt></ruby>ますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>何<rt>なん</rt></ruby>のためにエアシャワーに<ruby>入<rt>はい</rt></ruby>りますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>かみ</rt></ruby>やほこり<ruby>を<rt>お</rt></ruby>とすため。"
+            "html": "<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>やほこりを<ruby>落<rt>お</rt></ruby>とすため。"
           },
           {
             "label": "B",
-            "html": "するため"
+            "html": "<ruby>消毒<rt>しょうどく</rt></ruby>するため"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>からだ</rt></ruby>きれいにするため。"
+            "html": "<ruby>体<rt>からだ</rt></ruby>をきれいにするため。"
           }
         ],
         "answer": "A",
@@ -5538,19 +5538,19 @@
       },
       {
         "num": 32,
-        "prompt": "を<ruby>し<rt>ただ</rt></ruby><ruby>く<rt>き</rt></ruby>るとき、<ruby>の<rt>かみ</rt></ruby>がに<ruby>ら<rt>はい</rt></ruby>ないように、<ruby>を<rt>なに</rt></ruby>つけますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>着<rt>き</rt></ruby>るとき、<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>が<ruby>食品<rt>しょくひん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないように、<ruby>何<rt>なに</rt></ruby>をつけますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "ヘアクリーム<ruby>(<rt>かみ</rt></ruby><ruby>の<rt>け</rt></ruby>をおさえる)"
+            "html": "ヘアクリーム(<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>をおさえる)"
           },
           {
             "label": "B",
-            "html": "アルコール<ruby>(<rt>かみ</rt></ruby><ruby>の<rt>け</rt></ruby>をする)"
+            "html": "アルコール(<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>を<ruby>消毒<rt>しょうどく</rt></ruby>する)"
           },
           {
             "label": "C",
-            "html": "<ruby>の<rt>かみ</rt></ruby>ネット<ruby>(<rt>かみ</rt></ruby><ruby>の<rt>け</rt></ruby>がでないようにする)"
+            "html": "<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>ネット(<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>がでないようにする)"
           }
         ],
         "answer": "C",
@@ -5558,19 +5558,19 @@
       },
       {
         "num": 33,
-        "prompt": "<ruby>1<rt>のうど</rt></ruby>0の NaCLOがあります。200 ppm の NaCLO から１L <ruby>を<rt>つく</rt></ruby>るのに、と<ruby>は<rt>みず</rt></ruby>どれぐらい<ruby>の<rt>りょう</rt></ruby>がですか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "10%<ruby>濃度<rt>のうど</rt></ruby>のNaClO<ruby>溶液<rt>ようえき</rt></ruby>があります。200ppmのNaClO<ruby>溶液<rt>ようえき</rt></ruby>を1L<ruby>作<rt>つく</rt></ruby>るのに、<ruby>溶液<rt>ようえき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>はどれぐらいの<ruby>量<rt>りょう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>4<rt>ようえき</rt></ruby>ml<ruby>9<rt>みず</rt></ruby>96ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 4ml <ruby>水<rt>みず</rt></ruby> 996ml"
           },
           {
             "label": "B",
-            "html": "<ruby>2<rt>ようえき</rt></ruby>ml<ruby>9<rt>みず</rt></ruby>98ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 2ml <ruby>水<rt>みず</rt></ruby> 998ml"
           },
           {
             "label": "C",
-            "html": "<ruby>4<rt>ようえき</rt></ruby>ml<ruby>1<rt>みず</rt></ruby>000ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 4ml <ruby>水<rt>みず</rt></ruby> 1000ml"
           }
         ],
         "answer": "B",
@@ -5579,19 +5579,19 @@
       },
       {
         "num": 34,
-        "prompt": "<ruby>浸水<rt>しんすい</rt></ruby>され、<ruby>濡<rt>ぬ</rt></ruby>れていて<ruby>見<rt>み</rt></ruby>にくくなった<ruby>掲示物<rt>けいじぶつ</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>があります。<ruby>掲示物<rt>けいじぶつ</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れていて<ruby>見<rt>み</rt></ruby>にくくなることを<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>浸水<rt>しんすい</rt></ruby>され、<ruby>濡<rt>ぬ</rt></ruby>れていて<ruby>見<rt>み</rt></ruby>にくくなった<ruby>掲示物<rt>けいじぶつ</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>があります。<ruby>掲示物<rt>けいじぶつ</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れていて<ruby>見<rt>み</rt></ruby>にくくなることを<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>い<rt>たか</rt></ruby>ところ<ruby>に<rt>は</rt></ruby>る。"
+            "html": "<ruby>高<rt>たか</rt></ruby>いところに<ruby>貼<rt>は</rt></ruby>る"
           },
           {
             "label": "B",
-            "html": "パウチ<ruby>に<rt>い</rt></ruby>れ<ruby>て<rt>は</rt></ruby>る。"
+            "html": "<ruby>透明<rt>とうめい</rt></ruby>パウチに<ruby>入<rt>い</rt></ruby>れて<ruby>貼<rt>は</rt></ruby>る"
           },
           {
             "label": "C",
-            "html": "<ruby>の<rt>かみ</rt></ruby>もの<ruby>が<rt>ぬ</rt></ruby>れることを<ruby>ぐ<rt>ふせ</rt></ruby>ためなど<ruby>に<rt>か</rt></ruby>く。"
+            "html": "<ruby>紙<rt>かみ</rt></ruby>のものが<ruby>濡<rt>ぬ</rt></ruby>れることを<ruby>防<rt>ふせ</rt></ruby>ぐため<ruby>直接壁<rt>ちょくせつかべ</rt></ruby>などに<ruby>書<rt>か</rt></ruby>く"
           }
         ],
         "answer": "B",
@@ -5601,19 +5601,19 @@
       },
       {
         "num": 35,
-        "prompt": "がでをしているがあります。がまだ<ruby>い<rt>うご</rt></ruby>ているから<ruby>、<rt>て</rt></ruby>が巻<ruby>き<rt>こ</rt></ruby>まれそうとしました。このようなを<ruby>ぐ<rt>ふせ</rt></ruby>ため、どうしますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業員<rt>さぎょういん</rt></ruby>が<ruby>雑巾<rt>ぞうきん</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>を<ruby>清掃<rt>せいそう</rt></ruby>している<ruby>写真<rt>しゃしん</rt></ruby>があります。<ruby>機械<rt>きかい</rt></ruby>がまだ<ruby>動<rt>うご</rt></ruby>いているから、<ruby>手<rt>て</rt></ruby>が<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれそうとしました。このような<ruby>災害<rt>さいがい</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐため、どうしますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "を<ruby>わ<rt>つか</rt></ruby>ないでする。"
+            "html": "<ruby>雑巾<rt>ぞうきん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わないで<ruby>清掃<rt>せいそう</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "<ruby>り<rt>まわ</rt></ruby>の<ruby>の<rt>ひと</rt></ruby><ruby>を<rt>み</rt></ruby>ながらする。"
+            "html": "<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら<ruby>清掃<rt>せいそう</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>と</rt></ruby>めてからする。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めてから<ruby>清掃<rt>せいそう</rt></ruby>する。"
           }
         ],
         "answer": "C",
@@ -5623,19 +5623,19 @@
       },
       {
         "num": 36,
-        "prompt": "から<ruby>を<rt>と</rt></ruby>ろうとしているのがあります。<ruby>に<rt>ゆか</rt></ruby><ruby>が<rt>しも</rt></ruby>あるので、すべて<ruby>ん<rt>ころ</rt></ruby>でしまいました。このようなを<ruby>ぐ<rt>ふせ</rt></ruby>ため、どうしますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>から<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>ろうとしている<ruby>作業員<rt>さぎょういん</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>があります。<ruby>床<rt>ゆか</rt></ruby>に<ruby>霜<rt>しも</rt></ruby>があるので、すべて<ruby>転<rt>ころ</rt></ruby>んでしまいました。このような<ruby>災害<rt>さいがい</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐため、どうしますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>滑<rt>すべ</rt></ruby>りにくい<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>く。"
+            "html": "<ruby>滑<rt>すべ</rt></ruby>りにくい<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>く"
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>しも</rt></ruby>れ<ruby>を<rt>さ</rt></ruby>けるため、で<ruby>く<rt>ある</rt></ruby>。"
+            "html": "<ruby>霜<rt>しも</rt></ruby>の<ruby>濡<rt>ぬ</rt></ruby>れを<ruby>避<rt>さ</rt></ruby>けるため、<ruby>大股<rt>おおまた</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>く。"
           },
           {
             "label": "C",
-            "html": "の<ruby>を<rt>さ</rt></ruby>げて、<ruby>の<rt>ゆか</rt></ruby>れ<ruby>を<rt>ふ</rt></ruby>い<ruby>て<rt>と</rt></ruby>る。"
+            "html": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>を<ruby>下<rt>さ</rt></ruby>げて、<ruby>床<rt>ゆか</rt></ruby>の<ruby>濡<rt>ぬ</rt></ruby>れを<ruby>拭<rt>ふ</rt></ruby>いて<ruby>取<rt>と</rt></ruby>る。"
           }
         ],
         "answer": "A",
@@ -5645,7 +5645,7 @@
       },
       {
         "num": 37,
-        "prompt": "450g のうどん<ruby>を<rt>つく</rt></ruby>るためのの<ruby>が<rt>れい</rt></ruby>あります。450g のうどん<ruby>を<rt>つく</rt></ruby>るのに、300g <ruby>の<rt>こ</rt></ruby><ruby>が<rt>こ</rt></ruby>となります。10 <ruby>㎏<rt>こ</rt></ruby>があれば、うどんはどれぐらいできますか。",
+        "prompt": "450gのうどんを<ruby>作<rt>つく</rt></ruby>るための<ruby>配合<rt>はいごう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>があります。450gのうどんを<ruby>作<rt>つく</rt></ruby>るのに、300gの<ruby>小麦粉<rt>こむぎこ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>となります。10㎏の<ruby>小麦粉<rt>こむぎこ</rt></ruby>があれば、うどんはどれぐらい<ruby>製造<rt>せいぞう</rt></ruby>できますか。",
         "options": [
           {
             "label": "A",
@@ -5665,19 +5665,19 @@
       },
       {
         "num": 38,
-        "prompt": "<ruby>い<rt>うご</rt></ruby>ているローラーコンベヤーの<ruby>に<rt>い</rt></ruby>きたいので、コンベヤー上<ruby>に<rt>の</rt></ruby>って<ruby>そ<rt>わた</rt></ruby>うとした<ruby>、<rt>とき</rt></ruby><ruby>っ<rt>すべ</rt></ruby>て<ruby>ん<rt>ころ</rt></ruby>でしまいました。このようなを<ruby>ぐ<rt>ふせ</rt></ruby>ため、どうしますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>動<rt>うご</rt></ruby>いているローラーコンベヤーの<ruby>反対側<rt>はんたいがわ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいので、コンベヤー<ruby>上<rt>うえ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>渡<rt>わた</rt></ruby>ろうとした<ruby>時<rt>とき</rt></ruby>、<ruby>滑<rt>すべ</rt></ruby>って<ruby>転<rt>ころ</rt></ruby>んでしまいました。このような<ruby>災害<rt>さいがい</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐため、どうしますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "コンベヤー<ruby>を<rt>の</rt></ruby>りやすくするため、カバーをつける。"
+            "html": "コンベヤーを<ruby>乗<rt>の</rt></ruby>りやすくするため、カバーをつける。"
           },
           {
             "label": "B",
-            "html": "コンベヤー<ruby>を<rt>と</rt></ruby>めてか<ruby>ら<rt>の</rt></ruby>る。"
+            "html": "コンベヤーを<ruby>止<rt>と</rt></ruby>めてから<ruby>乗<rt>の</rt></ruby>る。"
           },
           {
             "label": "C",
-            "html": "コンベヤーを<ruby>を<rt>の</rt></ruby>らないようにするため、<ruby>か<rt>わき</rt></ruby>ら<ruby>る<rt>とお</rt></ruby>。"
+            "html": "コンベヤーを<ruby>乗<rt>の</rt></ruby>らないようにするため、<ruby>脇<rt>わき</rt></ruby>から<ruby>通<rt>とお</rt></ruby>る。"
           }
         ],
         "answer": "C",
@@ -5687,19 +5687,19 @@
       },
       {
         "num": 39,
-        "prompt": "を、で<ruby>の<rt>くるま</rt></ruby>から<ruby>の<rt>べつ</rt></ruby>トラックへする、勢いよ<ruby>く<rt>ふ</rt></ruby><ruby>り<rt>む</rt></ruby>いた、<ruby>の<rt>くるま</rt></ruby>トラックのドアに<ruby>を<rt>あたま</rt></ruby>ちそうになった。こ<ruby>の<rt>じ</rt></ruby><ruby>の<rt>こ</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>荷物<rt>にもつ</rt></ruby>を、<ruby>二人<rt>ふたり</rt></ruby>で<ruby>車<rt>くるま</rt></ruby>の<ruby>荷台<rt>にだい</rt></ruby>から<ruby>別<rt>べつ</rt></ruby>のトラックへ<ruby>移動<rt>いどう</rt></ruby>する<ruby>作業中<rt>さぎょうちゅう</rt></ruby>、<ruby>勢<rt>いきお</rt></ruby>いよく<ruby>振<rt>ふ</rt></ruby>り<ruby>向<rt>む</rt></ruby>いた<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>車<rt>くるま</rt></ruby>のトラックのドアに<ruby>頭<rt>あたま</rt></ruby>を<ruby>打<rt>う</rt></ruby>ちそうになった。この<ruby>事故<rt>じこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>を<rt>う</rt></ruby>かぶらないこと。"
+            "html": "<ruby>保護帽<rt>ほごぼう</rt></ruby>をかぶらないこと。"
           },
           {
             "label": "B",
-            "html": "<ruby>ろ<rt>うし</rt></ruby>の<ruby>が<rt>ひと</rt></ruby>しないこと。"
+            "html": "<ruby>後<rt>うし</rt></ruby>ろの<ruby>人<rt>ひと</rt></ruby>が<ruby>注意<rt>ちゅうい</rt></ruby>しないこと。"
           },
           {
             "label": "C",
-            "html": "まわりをよ<ruby>く<rt>み</rt></ruby>ず、<ruby>な<rt>きゅう</rt></ruby>をしたこと。"
+            "html": "まわりをよく<ruby>見<rt>み</rt></ruby>ず、<ruby>急<rt>きゅう</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>をしたこと。"
           }
         ],
         "answer": "C",
@@ -5709,19 +5709,19 @@
       },
       {
         "num": 40,
-        "prompt": "をする<ruby>、<rt>とき</rt></ruby><ruby>に<rt>ゆか</rt></ruby>したコードに<ruby>を<rt>あし</rt></ruby>っかけそうになった。こ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために、どうしたらよいか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業場内<rt>さぎょうじょうない</rt></ruby>を<ruby>移動<rt>いどう</rt></ruby>する<ruby>時<rt>とき</rt></ruby>、<ruby>床<rt>ゆか</rt></ruby>に<ruby>散乱<rt>さんらん</rt></ruby>したコードに<ruby>足<rt>あし</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>っかけ<ruby>転倒<rt>てんとう</rt></ruby>しそうになった。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらよいか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "コードやホースなど<ruby>は<rt>ゆか</rt></ruby><ruby>に<rt>お</rt></ruby>かないで、<ruby>に<rt>お</rt></ruby>く。"
+            "html": "コードやホースなどは<ruby>床<rt>ゆか</rt></ruby>に<ruby>置<rt>お</rt></ruby>かないで、<ruby>作業台<rt>さぎょうだい</rt></ruby>に<ruby>置<rt>お</rt></ruby>く。"
           },
           {
             "label": "B",
-            "html": "コードやホースなど<ruby>は<rt>ゆか</rt></ruby><ruby>に<rt>お</rt></ruby>きっぱなしにしないで<ruby>、<rt>き</rt></ruby>められた<ruby>に<rt>ま</rt></ruby>いてする。"
+            "html": "コードやホースなどは<ruby>床<rt>ゆか</rt></ruby>に<ruby>置<rt>お</rt></ruby>きっぱなしにしないで、<ruby>決<rt>き</rt></ruby>められた<ruby>置<rt>お</rt></ruby>き<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>いて<ruby>保管<rt>ほかん</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "をしない。"
+            "html": "<ruby>作業場内<rt>さぎょうじょうない</rt></ruby>を<ruby>移動<rt>いどう</rt></ruby>しない"
           }
         ],
         "answer": "B",
@@ -5738,19 +5738,19 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "のはどれですか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>食品安全<rt>しょくひんあんぜん</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>なことはどれですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>が<rt>お</rt></ruby><ruby>し<rt>い</rt></ruby><ruby>い<rt>た</rt></ruby>べ<ruby>を<rt>もの</rt></ruby><ruby>め<rt>もと</rt></ruby>ている。"
+            "html": "<ruby>消費者<rt>しょうひしゃ</rt></ruby>がおいしい<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めている。"
           },
           {
             "label": "B",
-            "html": "になるに<ruby>す<rt>たい</rt></ruby>るを<ruby>め<rt>たか</rt></ruby>る。"
+            "html": "<ruby>病気<rt>びょうき</rt></ruby>になる<ruby>食品<rt>しょくひん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>不信感<rt>ふしんかん</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める。"
           },
           {
             "label": "C",
-            "html": "すべて<ruby>し<rt>ただ</rt></ruby>い"
+            "html": "すべて<ruby>正<rt>ただ</rt></ruby>しい"
           }
         ],
         "answer": "A",
@@ -5758,15 +5758,15 @@
       },
       {
         "num": 2,
-        "prompt": "なをするためのはどれか、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>提供<rt>ていきょう</rt></ruby>するための<ruby>全体像<rt>ぜんたいぞう</rt></ruby>はどれか、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "HACCP ,な<ruby>を<rt>く</rt></ruby><ruby>み<rt>あ</rt></ruby>わせる。"
+            "html": "HACCP、<ruby>一般的衛生管理<rt>いっぱんてきえいせいかんり</rt></ruby>を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせる"
           },
           {
             "label": "B",
-            "html": "な"
+            "html": "<ruby>一般的衛生管理<rt>いっぱんてきえいせいかんり</rt></ruby>"
           },
           {
             "label": "C",
@@ -5778,7 +5778,7 @@
       },
       {
         "num": 3,
-        "prompt": "<ruby>な<rt>き</rt></ruby>どのにし、しやすいはどれか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>牡蠣<rt>かき</rt></ruby>などの<ruby>二枚貝<rt>にまいがい</rt></ruby>に<ruby>存在<rt>そんざい</rt></ruby>し、<ruby>発生<rt>はっせい</rt></ruby>しやすい<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>はどれか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -5818,19 +5818,19 @@
       },
       {
         "num": 5,
-        "prompt": "ありますが、お腹を<ruby>し<rt>こわ</rt></ruby>たり<ruby>、<rt>は</rt></ruby>きある<ruby>。<rt>か</rt></ruby><ruby>は<rt>き</rt></ruby>どれか、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>本日出勤予定<rt>ほんじつしゅっきんよてい</rt></ruby>ありますが、お<ruby>腹<rt>なか</rt></ruby>を<ruby>壊<rt>こわ</rt></ruby>したり、<ruby>吐<rt>は</rt></ruby>き<ruby>気<rt>け</rt></ruby>がある。<ruby>正<rt>ただ</rt></ruby>しいものはどれか、<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "そのままします。"
+            "html": "そのまま<ruby>出勤<rt>しゅっきん</rt></ruby>します。"
           },
           {
             "label": "B",
-            "html": "にし<ruby>、<rt>し</rt></ruby><ruby>に<rt>じ</rt></ruby><ruby>い<rt>したが</rt></ruby>ます。"
+            "html": "<ruby>責任者<rt>せきにんしゃ</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>し、<ruby>指示<rt>しじ</rt></ruby>に<ruby>従<rt>したが</rt></ruby>います。"
           },
           {
             "label": "C",
-            "html": "で<ruby>み<rt>やす</rt></ruby>ます。"
+            "html": "<ruby>自己判断<rt>じこはんだん</rt></ruby>で<ruby>休<rt>やす</rt></ruby>みます"
           }
         ],
         "answer": "B",
@@ -5858,19 +5858,19 @@
       },
       {
         "num": 7,
-        "prompt": "に<ruby>う<rt>おこな</rt></ruby>ことはどれですか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業前<rt>さぎょうまえ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>うことはどれですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "・・<ruby>・<rt>き</rt></ruby><ruby>を<rt>ぐ</rt></ruby>し、・する。"
+            "html": "<ruby>作業内容<rt>さぎょうないよう</rt></ruby>・<ruby>機械<rt>きかい</rt></ruby>・<ruby>装置<rt>そうち</rt></ruby>・<ruby>器具<rt>きぐ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>洗浄<rt>せんじょう</rt></ruby>・<ruby>殺菌<rt>さっきん</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "を、・<ruby>・<rt>き</rt></ruby><ruby>を<rt>ぐ</rt></ruby>・する。"
+            "html": "<ruby>作業内容<rt>さぎょうないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>、<ruby>機械<rt>きかい</rt></ruby>・<ruby>装置<rt>そうち</rt></ruby>・<ruby>器具<rt>きぐ</rt></ruby>を<ruby>洗浄<rt>せんじょう</rt></ruby>・<ruby>殺菌<rt>さっきん</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "•<ruby>•<rt>き</rt></ruby><ruby>を<rt>ぐ</rt></ruby>•する。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>・<ruby>装置<rt>そうち</rt></ruby>・<ruby>器具<rt>きぐ</rt></ruby>を<ruby>洗浄<rt>せんじょう</rt></ruby>・<ruby>殺菌<rt>さっきん</rt></ruby>する"
           }
         ],
         "answer": "A",
@@ -5878,19 +5878,19 @@
       },
       {
         "num": 8,
-        "prompt": "について、 <ruby>も<rt>もっと</rt></ruby>いものを<ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業中<rt>さぎょうちゅう</rt></ruby>について、<ruby>最<rt>もっと</rt></ruby>も<ruby>良<rt>よ</rt></ruby>いものを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "したものやしたものを<ruby>く<rt>なが</rt></ruby>でしてもです。"
+            "html": "<ruby>加熱<rt>かねつ</rt></ruby>したものや<ruby>冷却<rt>れいきゃく</rt></ruby>したものを<ruby>長<rt>なが</rt></ruby>く<ruby>室温<rt>しつおん</rt></ruby>で<ruby>放置<rt>ほうち</rt></ruby>しても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。"
           },
           {
             "label": "B",
-            "html": "トイレ<ruby>に<rt>い</rt></ruby>った<ruby>、<rt>あと</rt></ruby>でいします。しなくてもです。"
+            "html": "トイレに<ruby>行<rt>い</rt></ruby>った<ruby>後<rt>あと</rt></ruby>、<ruby>洗剤<rt>せんざい</rt></ruby>で<ruby>手洗<rt>てあら</rt></ruby>いします。<ruby>消毒液<rt>しょうどくえき</rt></ruby>しなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。"
           },
           {
             "label": "C",
-            "html": "ム<ruby>ダ<rt>はなし</rt></ruby>をしません。やの<ruby>が<rt>み</rt></ruby>つかったとき、・ライン<ruby>を<rt>と</rt></ruby>めて、すぐににします。"
+            "html": "ムダ<ruby>話<rt>ばなし</rt></ruby>をしません。<ruby>機械<rt>きかい</rt></ruby>や<ruby>製品<rt>せいひん</rt></ruby>の<ruby>異常<rt>いじょう</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかったとき、<ruby>機械<rt>きかい</rt></ruby>・ラインを<ruby>止<rt>と</rt></ruby>めて、すぐに<ruby>責任者<rt>せきにんしゃ</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>します。"
           }
         ],
         "answer": "C",
@@ -5898,19 +5898,19 @@
       },
       {
         "num": 9,
-        "prompt": "に<ruby>う<rt>おこな</rt></ruby>けで、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業後<rt>さぎょうご</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>う<ruby>後片付<rt>あとかたづ</rt></ruby>けで、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "の<ruby>も<rt>き</rt></ruby>められたとおり<ruby>に<rt>おこな</rt></ruby>い、いつもにします。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby>も<ruby>決<rt>き</rt></ruby>められたとおりに<ruby>行<rt>おこな</rt></ruby>い、いつも<ruby>清潔<rt>せいけつ</rt></ruby>にします。"
           },
           {
             "label": "B",
-            "html": "<ruby>れ<rt>よご</rt></ruby>た<ruby>、<rt>き</rt></ruby><ruby>は<rt>ぐ</rt></ruby><ruby>ず<rt>かなら</rt></ruby>してから、けます。"
+            "html": "<ruby>汚<rt>よご</rt></ruby>れた<ruby>機械<rt>きかい</rt></ruby>、<ruby>器具<rt>きぐ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>洗浄<rt>せんじょう</rt></ruby>してから、<ruby>片付<rt>かたづ</rt></ruby>けます。"
           },
           {
             "label": "C",
-            "html": "<ruby>れ<rt>よご</rt></ruby>たを洗浄してから、そのままけます。"
+            "html": "<ruby>汚<rt>よご</rt></ruby>れた<ruby>作業靴<rt>さぎょうくつ</rt></ruby>を<ruby>洗浄<rt>せんじょう</rt></ruby>してから、そのまま<ruby>片付<rt>かたづ</rt></ruby>けます。"
           }
         ],
         "answer": "C",
@@ -5938,11 +5938,11 @@
       },
       {
         "num": 11,
-        "prompt": "の、ガラスなど<ruby>を<rt>み</rt></ruby>つけること<ruby>が<rt>で</rt></ruby><ruby>る<rt>き</rt></ruby>として、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>金属以外<rt>きんぞくいがい</rt></ruby>の<ruby>異物<rt>いぶつ</rt></ruby>（<ruby>石<rt>いし</rt></ruby>、ガラスなど）を<ruby>見<rt>み</rt></ruby>つけることが<ruby>出来<rt>でき</rt></ruby>る<ruby>機械<rt>きかい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>金属検知機<rt>きんぞくけんき</rt></ruby>"
+            "html": "<ruby>金属検出機<rt>きんぞくけんしゅつき</rt></ruby>"
           },
           {
             "label": "B",
@@ -5958,19 +5958,19 @@
       },
       {
         "num": 12,
-        "prompt": "をについて<ruby>、<rt>もっと</rt></ruby><ruby>も<rt>よ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>製品<rt>せいひん</rt></ruby>の<ruby>保管管理<rt>ほかんかんり</rt></ruby>について、<ruby>最<rt>もっと</rt></ruby>も<ruby>良<rt>よ</rt></ruby>いものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "には－15<ruby>℃<rt>ど</rt></ruby><ruby>、<rt>か</rt></ruby>は10<ruby>℃<rt>ど</rt></ruby><ruby>が<rt>か</rt></ruby>となる。"
+            "html": "<ruby>一般的<rt>いっぱんてき</rt></ruby>に<ruby>冷凍庫<rt>れいとうこ</rt></ruby>は－15℃<ruby>以下<rt>いか</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>は10℃<ruby>以下<rt>いか</rt></ruby>が<ruby>基準<rt>きじゅん</rt></ruby>となる。"
           },
           {
             "label": "B",
-            "html": "<ruby>サ<rt>さ</rt></ruby><ruby>ン<rt>ん</rt></ruby><ruby>プ<rt>ぷ</rt></ruby><ruby>ル<rt>る</rt></ruby>をで してする。"
+            "html": "<ruby>保管用<rt>ほかんよう</rt></ruby>サンプルを<ruby>適当<rt>てきとう</rt></ruby>で<ruby>抽出<rt>ちゅうしゅつ</rt></ruby>して<ruby>保管<rt>ほかん</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "のはそれぞれの<ruby>を<rt>き</rt></ruby>まる。"
+            "html": "<ruby>製品<rt>せいひん</rt></ruby>の<ruby>微生物検査項目<rt>びせいぶつけんさこうもく</rt></ruby>はそれぞれの<ruby>工場<rt>こうじょう</rt></ruby>が<ruby>決<rt>き</rt></ruby>める。"
           }
         ],
         "answer": "A",
@@ -5998,7 +5998,7 @@
       },
       {
         "num": 14,
-        "prompt": "HACCP でとするとして、<ruby>し<rt>ただ</rt></ruby>くないものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "HACCPで<ruby>対象<rt>たいしょう</rt></ruby>とする<ruby>健康危害<rt>けんこうきがい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しくないものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -6018,19 +6018,19 @@
       },
       {
         "num": 15,
-        "prompt": "HACCP <ruby>に<rt>そ</rt></ruby>った(CCP)<ruby>を<rt>おこな</rt></ruby>ううえで、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "HACCPに<ruby>沿<rt>そ</rt></ruby>った<ruby>重要管理点<rt>じゅうようかんりてん</rt></ruby>(CCP)を<ruby>行<rt>おこな</rt></ruby>ううえで、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "モニター<ruby>を<rt>し</rt></ruby>る。"
+            "html": "モニター<ruby>結果<rt>けっか</rt></ruby>を<ruby>記<rt>しる</rt></ruby>す"
           },
           {
             "label": "B",
-            "html": "の<ruby>を<rt>し</rt></ruby>る。"
+            "html": "<ruby>管理基準<rt>かんりきじゅん</rt></ruby>の<ruby>設定値<rt>せっていち</rt></ruby>を<ruby>記<rt>しる</rt></ruby>す"
           },
           {
             "label": "C",
-            "html": "をする。"
+            "html": "<ruby>重要管理点<rt>じゅうようかんりてん</rt></ruby>を<ruby>監視<rt>かんし</rt></ruby>する"
           }
         ],
         "answer": "A",
@@ -6038,19 +6038,19 @@
       },
       {
         "num": 16,
-        "prompt": "を <ruby>う<rt>おこな</rt></ruby><ruby>で<rt>うえ</rt></ruby><ruby>、<rt>もっと</rt></ruby> <ruby>も<rt>よ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>労働安全衛生<rt>ろうどうあんぜんえいせい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>上<rt>うえ</rt></ruby>で、<ruby>最<rt>もっと</rt></ruby>も<ruby>良<rt>よ</rt></ruby>いものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "を繰り<ruby>し<rt>かえ</rt></ruby>し<ruby>、<rt>な</rt></ruby>れによ<ruby>る<rt>け</rt></ruby><ruby>に<rt>が</rt></ruby>し、<ruby>は<rt>かる</rt></ruby>ずみなやなをしない。"
+            "html": "<ruby>作業手順<rt>さぎょうてじゅん</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>し<ruby>練習<rt>れんしゅう</rt></ruby>し、<ruby>慣<rt>な</rt></ruby>れによる<ruby>怪我<rt>けが</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>し、はずみな<ruby>動作<rt>どうさ</rt></ruby>や<ruby>強引<rt>ごういん</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>をしない。"
           },
           {
             "label": "B",
-            "html": "タオル<ruby>や<rt>て</rt></ruby>ぬぐいを<ruby>に<rt>くび</rt></ruby>いて、する。"
+            "html": "タオルや<ruby>手<rt>て</rt></ruby>ぬぐいを<ruby>首<rt>くび</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>いて、<ruby>仕事<rt>しごと</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "かもしれないはなので、しなくて<ruby>も<rt>よ</rt></ruby>い。"
+            "html": "かもしれない<ruby>想定<rt>そうてい</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>なので、<ruby>意識<rt>いしき</rt></ruby>しなくても<ruby>良<rt>よ</rt></ruby>い。"
           }
         ],
         "answer": "A",
@@ -6078,15 +6078,15 @@
       },
       {
         "num": 18,
-        "prompt": "<ruby>の<rt>き</rt></ruby><ruby>を<rt>ひ</rt></ruby><ruby>き<rt>お</rt></ruby>こす<ruby>な<rt>おも</rt></ruby>とウイルスはどれか、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。 、、、サルモ、ネラ<ruby>、<rt>ぞく</rt></ruby>ビブリオ。",
+        "prompt": "<ruby>下記<rt>かき</rt></ruby>の<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こす<ruby>主<rt>おも</rt></ruby>な<ruby>細菌<rt>さいきん</rt></ruby>とウイルスはどれか、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。<ruby>腸管出血性大腸菌<rt>ちょうかんしゅっけつせいだいちょうきん</rt></ruby>、サルモネラ<ruby>属菌<rt>ぞくきん</rt></ruby>、<ruby>腸炎<rt>ちょうえん</rt></ruby>ビブリオ。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>毒素型<rt>どくそがた</rt></ruby><ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の"
+            "html": "<ruby>毒素型<rt>どくそがた</rt></ruby>の<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "<ruby>感染型<rt>かんせんがた</rt></ruby><ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の"
+            "html": "<ruby>感染型<rt>かんせんがた</rt></ruby>の<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>"
           },
           {
             "label": "C",
@@ -6098,19 +6098,19 @@
       },
       {
         "num": 19,
-        "prompt": "のさせないため、どれか、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>微生物<rt>びせいぶつ</rt></ruby>の<ruby>増殖<rt>ぞうしょく</rt></ruby>させないため、どれか、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>、<rt>き</rt></ruby><ruby>な<rt>ぐ</rt></ruby>どをする。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>、<ruby>器具<rt>きぐ</rt></ruby>などを<ruby>洗浄<rt>せんじょう</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "したものをで<ruby>く<rt>なが</rt></ruby>し、をゆっく<ruby>り<rt>さ</rt></ruby>げる。"
+            "html": "<ruby>加熱<rt>かねつ</rt></ruby>したものを<ruby>室温<rt>しつおん</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>放置<rt>ほうち</rt></ruby>し、<ruby>温度<rt>おんど</rt></ruby>をゆっくり<ruby>下<rt>さ</rt></ruby>げる。"
           },
           {
             "label": "C",
-            "html": "があるので、をコントロールするのがである。"
+            "html": "<ruby>世代交代時間<rt>せだいこうたいじかん</rt></ruby>があるので、<ruby>時間<rt>じかん</rt></ruby>をコントロールするのが<ruby>必要<rt>ひつよう</rt></ruby>である。"
           }
         ],
         "answer": "A",
@@ -6118,7 +6118,7 @@
       },
       {
         "num": 20,
-        "prompt": "なはどれか、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>作業<rt>さぎょう</rt></ruby>はどれか、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -6138,19 +6138,19 @@
       },
       {
         "num": 21,
-        "prompt": "について、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業着<rt>さぎょうぎ</rt></ruby>について、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "はいつもなものを<ruby>き<rt>つ</rt></ruby>なければならない。"
+            "html": "<ruby>作業着<rt>さぎょうぎ</rt></ruby>はいつも<ruby>清潔<rt>せいけつ</rt></ruby>なものを<ruby>着<rt>き</rt></ruby>なければならない。"
           },
           {
             "label": "B",
-            "html": "<ruby>な<rt>ふく</rt></ruby>なら<ruby>、<rt>なに</rt></ruby>を<ruby>て<rt>き</rt></ruby>もいい。"
+            "html": "<ruby>清潔<rt>せいけつ</rt></ruby>な<ruby>服<rt>ふく</rt></ruby>なら、<ruby>何<rt>なに</rt></ruby>を<ruby>着<rt>き</rt></ruby>てもいい。"
           },
           {
             "label": "C",
-            "html": "は<ruby>め<rt>き</rt></ruby>られ<ruby>た<rt>き</rt></ruby><ruby>を<rt>た</rt></ruby>しなければならない。"
+            "html": "<ruby>作業着<rt>さぎょうぎ</rt></ruby>は<ruby>決<rt>き</rt></ruby>められた<ruby>着方<rt>きかた</rt></ruby>をしなければならない。"
           }
         ],
         "answer": "B",
@@ -6158,19 +6158,19 @@
       },
       {
         "num": 22,
-        "prompt": "マスクをつけるとして、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "マスクをつける<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>くち</rt></ruby><ruby>の<rt>なか</rt></ruby>が、に<ruby>ら<rt>はい</rt></ruby>ないようにするため。"
+            "html": "<ruby>口<rt>くち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>微生物<rt>びせいぶつ</rt></ruby>が、<ruby>食品<rt>しょくひん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないようにするため。"
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>はな</rt></ruby><ruby>の<rt>なか</rt></ruby>が、に<ruby>ら<rt>はい</rt></ruby>ないようにするため。"
+            "html": "<ruby>鼻<rt>はな</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>微生物<rt>びせいぶつ</rt></ruby>が、<ruby>食品<rt>しょくひん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないようにするため。"
           },
           {
             "label": "C",
-            "html": "<ruby>に<rt>かお</rt></ruby><ruby>れ<rt>よご</rt></ruby>がつかないようにするため。"
+            "html": "<ruby>顔<rt>かお</rt></ruby>に<ruby>汚<rt>よご</rt></ruby>れがつかないようにするため。"
           }
         ],
         "answer": "C",
@@ -6178,19 +6178,19 @@
       },
       {
         "num": 23,
-        "prompt": "をつけるとして、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>手袋<rt>てぶくろ</rt></ruby>をつける<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>て</rt></ruby>にいるが、につかないようにするため。"
+            "html": "<ruby>手<rt>て</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>にいる<ruby>微生物<rt>びせいぶつ</rt></ruby>が、<ruby>食品<rt>しょくひん</rt></ruby>につかないようにするため。"
           },
           {
             "label": "B",
-            "html": "<ruby>が<rt>て</rt></ruby><ruby>れ<rt>よご</rt></ruby>ないようにするため。"
+            "html": "<ruby>手<rt>て</rt></ruby>が<ruby>汚<rt>よご</rt></ruby>れないようにするため。"
           },
           {
             "label": "C",
-            "html": "<ruby>が<rt>て</rt></ruby><ruby>た<rt>つめ</rt></ruby>くならないようにするため。"
+            "html": "<ruby>手<rt>て</rt></ruby>の<ruby>爪<rt>つめ</rt></ruby>が<ruby>硬<rt>かた</rt></ruby>くならないようにするため。"
           }
         ],
         "answer": "A",
@@ -6198,7 +6198,7 @@
       },
       {
         "num": 24,
-        "prompt": "<ruby>に<rt>も</rt></ruby>って<ruby>っ<rt>はい</rt></ruby>てもいいものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>持<rt>も</rt></ruby>って<ruby>入<rt>はい</rt></ruby>ってもいいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -6238,19 +6238,19 @@
       },
       {
         "num": 26,
-        "prompt": "を<ruby>っ<rt>つか</rt></ruby>てをするとして、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>殺菌剤<rt>さっきんざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>調理器具<rt>ちょうりきぐ</rt></ruby>を<ruby>消毒<rt>しょうどく</rt></ruby>する<ruby>方法<rt>ほうほう</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "を<ruby>う<rt>あら</rt></ruby><ruby>に<rt>まえ</rt></ruby>する。"
+            "html": "<ruby>調理器具<rt>ちょうりきぐ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に<ruby>消毒<rt>しょうどく</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "する<ruby>に<rt>まえ</rt></ruby>に<ruby>を<rt>みず</rt></ruby>つける。"
+            "html": "<ruby>消毒<rt>しょうどく</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>調理器具<rt>ちょうりきぐ</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をつける。"
           },
           {
             "label": "C",
-            "html": "を<ruby>っ<rt>あら</rt></ruby><ruby>て<rt>ほ</rt></ruby>してからする。"
+            "html": "<ruby>調理器具<rt>ちょうりきぐ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>って<ruby>乾<rt>ほ</rt></ruby>してから<ruby>消毒<rt>しょうどく</rt></ruby>する。"
           }
         ],
         "answer": "C",
@@ -6258,19 +6258,19 @@
       },
       {
         "num": 27,
-        "prompt": "したの<ruby>い<rt>あつか</rt></ruby><ruby>で<rt>かた</rt></ruby>、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>殺菌<rt>さっきん</rt></ruby>した<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>で、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "をつけていな<ruby>い<rt>て</rt></ruby>で<ruby>を<rt>も</rt></ruby>つ。"
+            "html": "<ruby>手袋<rt>てぶくろ</rt></ruby>をつけていない<ruby>手<rt>て</rt></ruby>で<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。"
           },
           {
             "label": "B",
-            "html": "をつけ<ruby>た<rt>て</rt></ruby>で<ruby>を<rt>も</rt></ruby>つ。"
+            "html": "<ruby>手袋<rt>てぶくろ</rt></ruby>をつけた<ruby>手<rt>て</rt></ruby>で<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。"
           },
           {
             "label": "C",
-            "html": "したを<ruby>っ<rt>つか</rt></ruby>て<ruby>を<rt>も</rt></ruby>つ。"
+            "html": "<ruby>消毒<rt>しょうどく</rt></ruby>した<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。"
           }
         ],
         "answer": "A",
@@ -6278,19 +6278,19 @@
       },
       {
         "num": 28,
-        "prompt": "の<ruby>い<rt>あつか</rt></ruby><ruby>に<rt>かた</rt></ruby>ついて、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>食材<rt>しょくざい</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>について、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>が<rt>と</rt></ruby>けていたら、またする。"
+            "html": "<ruby>冷凍品<rt>れいとうひん</rt></ruby>が<ruby>溶<rt>と</rt></ruby>けていたら、また<ruby>冷凍<rt>れいとう</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "や<ruby>は<rt>しお</rt></ruby>、が<ruby>い<rt>ひく</rt></ruby>ところにする。"
+            "html": "<ruby>砂糖<rt>さとう</rt></ruby>や<ruby>塩<rt>しお</rt></ruby>は、<ruby>湿度<rt>しつど</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>いところに<ruby>保管<rt>ほかん</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "<ruby>や<rt>こ</rt></ruby>でんぷんは、<ruby>に<rt>みず</rt></ruby>ぬれないようにする。"
+            "html": "<ruby>小麦粉<rt>こむぎこ</rt></ruby>やでんぷんは、<ruby>水<rt>みず</rt></ruby>にぬれないように<ruby>保管<rt>ほかん</rt></ruby>する。"
           }
         ],
         "answer": "A",
@@ -6298,19 +6298,19 @@
       },
       {
         "num": 29,
-        "prompt": "で<ruby>ば<rt>ころ</rt></ruby>ないために、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>ばないために、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>に<rt>ゆか</rt></ruby>こぼれた<ruby>や<rt>みず</rt></ruby><ruby>は<rt>あぶら</rt></ruby>、すぐにふきとる。"
+            "html": "<ruby>床<rt>ゆか</rt></ruby>にこぼれた<ruby>水<rt>みず</rt></ruby>や<ruby>油<rt>あぶら</rt></ruby>は、すぐにふきとる。"
           },
           {
             "label": "B",
-            "html": "<ruby>は<rt>くつ</rt></ruby>、<ruby>の<rt>うら</rt></ruby>みぞが<ruby>さ<rt>ちい</rt></ruby>くなくなったもの<ruby>を<rt>は</rt></ruby>く。"
+            "html": "<ruby>靴<rt>くつ</rt></ruby>は、<ruby>裏<rt>うら</rt></ruby>のみぞが<ruby>小<rt>ちい</rt></ruby>さくなったものを<ruby>履<rt>は</rt></ruby>く。"
           },
           {
             "label": "C",
-            "html": "を<ruby>る<rt>のぼ</rt></ruby>ときは<ruby>、<rt>て</rt></ruby>すりをつかむ。"
+            "html": "<ruby>階段<rt>かいだん</rt></ruby>を<ruby>上<rt>のぼ</rt></ruby>るときは、<ruby>手<rt>て</rt></ruby>すりをつかむ。"
           }
         ],
         "answer": "B",
@@ -6318,19 +6318,19 @@
       },
       {
         "num": 30,
-        "prompt": "やこの<ruby>で<rt>くつ</rt></ruby><ruby>へ<rt>そと</rt></ruby>てはいけないのうち、っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業着<rt>さぎょうぎ</rt></ruby>や<ruby>工場内<rt>こうじょうない</rt></ruby>の<ruby>靴<rt>くつ</rt></ruby>で<ruby>外<rt>そと</rt></ruby>へ<ruby>出<rt>で</rt></ruby>てはいけない<ruby>理由<rt>りゆう</rt></ruby>のうち、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>そと</rt></ruby><ruby>や<rt>ほこり</rt></ruby><ruby>れ<rt>よご</rt></ruby>をや<ruby>に<rt>くつ</rt></ruby>つけないため。"
+            "html": "<ruby>外<rt>そと</rt></ruby>のほこりや<ruby>汚<rt>よご</rt></ruby>れを<ruby>作業着<rt>さぎょうぎ</rt></ruby>や<ruby>靴<rt>くつ</rt></ruby>につけないため。"
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>そと</rt></ruby>を<ruby>に<rt>も</rt></ruby><ruby>ち<rt>こ</rt></ruby>ませないため。"
+            "html": "<ruby>外<rt>そと</rt></ruby>の<ruby>微生物<rt>びせいぶつ</rt></ruby>を<ruby>工場内<rt>こうじょうない</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>ませないため。"
           },
           {
             "label": "C",
-            "html": "の<ruby>れ<rt>よご</rt></ruby>やを<ruby>に<rt>そと</rt></ruby>持ち出すため。"
+            "html": "<ruby>工場内<rt>こうじょうない</rt></ruby>の<ruby>汚<rt>よご</rt></ruby>れや<ruby>微生物<rt>びせいぶつ</rt></ruby>を<ruby>外<rt>そと</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>すため。"
           }
         ],
         "answer": "C",
@@ -6338,7 +6338,7 @@
       },
       {
         "num": 31,
-        "prompt": "<ruby>は<rt>き</rt></ruby> 300g のパンのです。このに<ruby>う<rt>したが</rt></ruby><ruby>と<rt>こ</rt></ruby><ruby>5<rt>こ</rt></ruby>kg からどれだけのパン<ruby>を<rt>つく</rt></ruby>ること<ruby>が<rt>で</rt></ruby><ruby>ま<rt>き</rt></ruby>すか<ruby>。<rt>こ</rt></ruby> <ruby>:<rt>こ</rt></ruby> 200<ruby>:<rt>しょくえん</rt></ruby> 20<ruby>:<rt>みず</rt></ruby> 80",
+        "prompt": "<ruby>下記<rt>かき</rt></ruby>は300gのパンの<ruby>配合例<rt>はいごうれい</rt></ruby>です。この<ruby>配合<rt>はいごう</rt></ruby>に<ruby>従<rt>したが</rt></ruby>うと<ruby>小麦粉<rt>こむぎこ</rt></ruby>5kgからどれだけのパンを<ruby>作<rt>つく</rt></ruby>ることが<ruby>出来<rt>でき</rt></ruby>ますか。<ruby>小麦粉<rt>こむぎこ</rt></ruby>:200g <ruby>食塩<rt>しょくえん</rt></ruby>:20g <ruby>水<rt>みず</rt></ruby>:80g",
         "options": [
           {
             "label": "A",
@@ -6358,19 +6358,19 @@
       },
       {
         "num": 32,
-        "prompt": "<ruby>は<rt>き</rt></ruby> <ruby>5<rt>こ</rt></ruby>ののです。このに<ruby>う<rt>したが</rt></ruby>と<ruby>ひ<rt>ぶた</rt></ruby>き<ruby>1<rt>にく</rt></ruby>.2 ㎏からどれだけのを<ruby>る<rt>つく</rt></ruby>こと<ruby>が<rt>で</rt></ruby><ruby>ま<rt>き</rt></ruby>すか。 <ruby>ひ<rt>ぶた</rt></ruby>き<ruby>:<rt>にく</rt></ruby>200gキャベツ: 200gみりん: 6g",
+        "prompt": "<ruby>下記<rt>かき</rt></ruby>は5<ruby>個<rt>こ</rt></ruby>の<ruby>餃子<rt>ぎょうざ</rt></ruby>の<ruby>配合例<rt>はいごうれい</rt></ruby>です。この<ruby>配合<rt>はいごう</rt></ruby>に<ruby>従<rt>したが</rt></ruby>うと<ruby>豚<rt>ぶた</rt></ruby>ひき<ruby>肉<rt>にく</rt></ruby>1.2㎏からどれだけの<ruby>餃子<rt>ぎょうざ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることが<ruby>出来<rt>でき</rt></ruby>ますか。<ruby>豚<rt>ぶた</rt></ruby>ひき<ruby>肉<rt>にく</rt></ruby>:200g キャベツ:200g みりん:6g",
         "options": [
           {
             "label": "A",
-            "html": "2<ruby>5<rt>こ</rt></ruby>"
+            "html": "25<ruby>個<rt>こ</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "2<ruby>7<rt>こ</rt></ruby>"
+            "html": "27<ruby>個<rt>こ</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "3<ruby>0<rt>こ</rt></ruby>"
+            "html": "30<ruby>個<rt>こ</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -6378,19 +6378,19 @@
       },
       {
         "num": 33,
-        "prompt": "にが<ruby>く<rt>わる</rt></ruby>なったときのとして、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>仕事中<rt>しごとちゅう</rt></ruby>に<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くなったときの<ruby>行動<rt>こうどう</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "できなかったので、<ruby>に<rt>だれ</rt></ruby>もせずに<ruby>っ<rt>かえ</rt></ruby>た。"
+            "html": "<ruby>我慢<rt>がまん</rt></ruby>できなかったので、<ruby>誰<rt>だれ</rt></ruby>にも<ruby>報告<rt>ほうこく</rt></ruby>せずに<ruby>帰<rt>かえ</rt></ruby>った。"
           },
           {
             "label": "B",
-            "html": "すぐににした。"
+            "html": "すぐに<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>した"
           },
           {
             "label": "C",
-            "html": "にせずトイレ<ruby>に<rt>い</rt></ruby>った。"
+            "html": "<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>せずトイレに<ruby>行<rt>い</rt></ruby>った。"
           }
         ],
         "answer": "B",
@@ -6398,19 +6398,19 @@
       },
       {
         "num": 34,
-        "prompt": "をしているです。<ruby>に<rt>きゅう</rt></ruby>しました<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>食品機械<rt>しょくひんきかい</rt></ruby>を<ruby>操作<rt>そうさ</rt></ruby>している<ruby>様子<rt>ようす</rt></ruby>です。<ruby>急<rt>きゅう</rt></ruby>に<ruby>停電発生<rt>ていでんはっせい</rt></ruby>しました。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "をとまるので、そのままにする。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>をとまるので、そのままにする。"
           },
           {
             "label": "B",
-            "html": "スイッチ<ruby>を<rt>き</rt></ruby>る。"
+            "html": "スイッチを<ruby>切<rt>き</rt></ruby>る"
           },
           {
             "label": "C",
-            "html": "をまだ<ruby>く<rt>うご</rt></ruby>かどうかをするため<ruby>、<rt>て</rt></ruby>で<ruby>っ<rt>さわ</rt></ruby>てみる。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>をまだ<ruby>動<rt>うご</rt></ruby>くかどうかを<ruby>確認<rt>かくにん</rt></ruby>するため、<ruby>手<rt>て</rt></ruby>で<ruby>触<rt>さわ</rt></ruby>ってみる。"
           }
         ],
         "answer": "B",
@@ -6418,19 +6418,19 @@
       },
       {
         "num": 35,
-        "prompt": "でめまい<ruby>、<rt>た</rt></ruby>ち<ruby>み<rt>ぐら</rt></ruby><ruby>が<rt>ひと</rt></ruby>いて、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>高温多湿工場内<rt>こうおんたしつこうじょうない</rt></ruby>でめまい、<ruby>立<rt>た</rt></ruby>ち<ruby>眩<rt>くら</rt></ruby>みの<ruby>人<rt>ひと</rt></ruby>がいて、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "を<ruby>め<rt>ゆる</rt></ruby>て、<ruby>を<rt>みず</rt></ruby>ませ、を<ruby>け<rt>つづ</rt></ruby>る。"
+            "html": "<ruby>衣服<rt>いふく</rt></ruby>を<ruby>緩<rt>ゆる</rt></ruby>めて、<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>ませ、<ruby>仕事<rt>しごと</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>ける。"
           },
           {
             "label": "B",
-            "html": "すぐ<ruby>を<rt>よ</rt></ruby>ぶ。"
+            "html": "すぐ<ruby>救急車<rt>きゅうきゅうしゃ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ぶ"
           },
           {
             "label": "C",
-            "html": "<ruby>し<rt>すず</rt></ruby>いへさせ、に報告する。"
+            "html": "<ruby>涼<rt>すず</rt></ruby>しい<ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>避難<rt>ひなん</rt></ruby>させ、<ruby>係員<rt>かかりいん</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>する。"
           }
         ],
         "answer": "C",
@@ -6438,19 +6438,19 @@
       },
       {
         "num": 36,
-        "prompt": "（コンベア）をするとき、<ruby>し<rt>ただ</rt></ruby>くないものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>機械<rt>きかい</rt></ruby>（コンベア）を<ruby>掃除<rt>そうじ</rt></ruby>するとき、<ruby>正<rt>ただ</rt></ruby>しくないものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>を<rt>と</rt></ruby>めてから、する。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めてから、<ruby>掃除<rt>そうじ</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "コンベアのスピードが<ruby>い<rt>おそ</rt></ruby>ので、をさせなくぞうきん<ruby>で<rt>ふ</rt></ruby>く。"
+            "html": "コンベアのスピードが<ruby>遅<rt>おそ</rt></ruby>いので、<ruby>機械<rt>きかい</rt></ruby>を<ruby>停止<rt>ていし</rt></ruby>させなくぞうきんで<ruby>拭<rt>ふ</rt></ruby>く"
           },
           {
             "label": "C",
-            "html": "「」を、うっかりすることをする。"
+            "html": "「<ruby>掃除中<rt>そうじちゅう</rt></ruby>」を<ruby>表示<rt>ひょうじ</rt></ruby>し、うっかり<ruby>起動防止<rt>きどうぼうし</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -6458,19 +6458,19 @@
       },
       {
         "num": 37,
-        "prompt": "<ruby>み<rt>ふ</rt></ruby><ruby>に<rt>だい</rt></ruby>ってを、ホースにかかる<ruby>の<rt>みず</rt></ruby>でホースが<ruby>き<rt>うご</rt></ruby>、バランスを<ruby>し<rt>くず</rt></ruby><ruby>て<rt>ふ</rt></ruby>み<ruby>か<rt>だい</rt></ruby><ruby>ら<rt>お</rt></ruby>ちそうになった。<ruby>し<rt>ただ</rt></ruby>いを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>踏<rt>ふ</rt></ruby>み<ruby>台<rt>だい</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>作業台<rt>さぎょうだい</rt></ruby>を<ruby>清掃中<rt>せいそうちゅう</rt></ruby>、ホースにかかる<ruby>水<rt>みず</rt></ruby>の<ruby>圧力<rt>あつりょく</rt></ruby>でホースが<ruby>動<rt>うご</rt></ruby>き、バランスを<ruby>崩<rt>くず</rt></ruby>して<ruby>踏<rt>ふ</rt></ruby>み<ruby>台<rt>だい</rt></ruby>から<ruby>落<rt>お</rt></ruby>ちそうになった。<ruby>正<rt>ただ</rt></ruby>しい<ruby>対策<rt>たいさく</rt></ruby>を<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "ホースにかかる<ruby>の<rt>みず</rt></ruby>でホー<ruby>ス<rt>うご</rt></ruby>き、バランスを<ruby>す<rt>くず</rt></ruby>があるので、ゆっくりを<ruby>く<rt>ひら</rt></ruby>。"
+            "html": "ホースにかかる<ruby>水<rt>みず</rt></ruby>の<ruby>圧力<rt>あつりょく</rt></ruby>でホースが<ruby>動<rt>うご</rt></ruby>き、バランスを<ruby>崩<rt>くず</rt></ruby>す<ruby>可能性<rt>かのうせい</rt></ruby>があるので、ゆっくり<ruby>蛇口<rt>じゃぐち</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く"
           },
           {
             "label": "B",
-            "html": "<ruby>め<rt>はや</rt></ruby><ruby>に<rt>お</rt></ruby>わらせたいので、のをに<ruby>く<rt>ひら</rt></ruby>。"
+            "html": "<ruby>早<rt>はや</rt></ruby>めに<ruby>終<rt>お</rt></ruby>わらせたいので、<ruby>水道<rt>すいどう</rt></ruby>の<ruby>蛇口<rt>じゃぐち</rt></ruby>を<ruby>最大<rt>さいだい</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く"
           },
           {
             "label": "C",
-            "html": "でホース<ruby>を<rt>も</rt></ruby>つ。"
+            "html": "<ruby>片手<rt>かたて</rt></ruby>でホースを<ruby>持<rt>も</rt></ruby>つ"
           }
         ],
         "answer": "A",
@@ -6480,19 +6480,19 @@
       },
       {
         "num": 38,
-        "prompt": "フォークリフトのフォーク<ruby>を<rt>て</rt></ruby>で<ruby>げ<rt>ひろ</rt></ruby>ようとしたとき、フォーク<ruby>が<rt>きゅう</rt></ruby>にしたため、と<ruby>の<rt>あいだ</rt></ruby><ruby>で<rt>て</rt></ruby>を<ruby>み<rt>はさ</rt></ruby>そうになった。こ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために、どうしたらいいですか。<ruby>も<rt>もっと</rt></ruby><ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "フォークリフトのフォークを<ruby>手<rt>て</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>げようとしたとき、フォークが<ruby>急<rt>きゅう</rt></ruby>に<ruby>落下<rt>らっか</rt></ruby>したため、<ruby>地面<rt>じめん</rt></ruby>との<ruby>間<rt>あいだ</rt></ruby>で<ruby>手<rt>て</rt></ruby>を<ruby>挟<rt>はさ</rt></ruby>みそうになった。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>最<rt>もっと</rt></ruby>も<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>を<rt>て</rt></ruby><ruby>ま<rt>はさ</rt></ruby>ないために、を<ruby>っ<rt>つか</rt></ruby>てすること。"
+            "html": "<ruby>手<rt>て</rt></ruby>を<ruby>挟<rt>はさ</rt></ruby>まないために、<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>作業<rt>さぎょう</rt></ruby>すること。"
           },
           {
             "label": "B",
-            "html": "フォークリフトのフォーク<ruby>の<rt>はば</rt></ruby>をしない<ruby>が<rt>ほう</rt></ruby>いいですこと。"
+            "html": "フォークリフトのフォークの<ruby>幅<rt>はば</rt></ruby>を<ruby>調整<rt>ちょうせい</rt></ruby>しない<ruby>方<rt>ほう</rt></ruby>がいいですこと。"
           },
           {
             "label": "C",
-            "html": "フォークがにされていることをすること。"
+            "html": "フォークが<ruby>確実<rt>かくじつ</rt></ruby>に<ruby>固定<rt>こてい</rt></ruby>されていることを<ruby>確認<rt>かくにん</rt></ruby>すること。"
           }
         ],
         "answer": "C",
@@ -6502,19 +6502,19 @@
       },
       {
         "num": 39,
-        "prompt": "のについて、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "で<ruby>を<rt>みず</rt></ruby>よがかからないようにモップをよく<ruby>っ<rt>しぼ</rt></ruby>ていく。"
+            "html": "<ruby>電気具周辺<rt>でんきぐしゅうへん</rt></ruby>で<ruby>水<rt>みず</rt></ruby>がかからないようにモップをよく<ruby>絞<rt>しぼ</rt></ruby>っていく。"
           },
           {
             "label": "B",
-            "html": "にしない。"
+            "html": "<ruby>電気具周辺<rt>でんきぐしゅうへん</rt></ruby>に<ruby>掃除<rt>そうじ</rt></ruby>しない"
           },
           {
             "label": "C",
-            "html": "にローラーでする。"
+            "html": "<ruby>電気具周辺<rt>でんきぐしゅうへん</rt></ruby>に<ruby>粘着<rt>ねんちゃく</rt></ruby>ローラーで<ruby>掃除<rt>そうじ</rt></ruby>する。"
           }
         ],
         "answer": "A",
@@ -6524,19 +6524,19 @@
       },
       {
         "num": 40,
-        "prompt": "のがいつもとっていたら、<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>機械<rt>きかい</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>がいつもと<ruby>違<rt>ちが</rt></ruby>っていたら、<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "や<ruby>り<rt>まわ</rt></ruby>の<ruby>に<rt>ひと</rt></ruby>すぐ<ruby>に<rt>し</rt></ruby>らせます。"
+            "html": "<ruby>責任者<rt>せきにんしゃ</rt></ruby>や<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>にすぐに<ruby>知<rt>し</rt></ruby>らせます。"
           },
           {
             "label": "B",
-            "html": "マニュアルをし、でする。"
+            "html": "マニュアルを<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>修理<rt>しゅうり</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "<ruby>り<rt>まわ</rt></ruby>の<ruby>と<rt>ひと</rt></ruby>し、する。"
+            "html": "<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>し、<ruby>修理<rt>しゅうり</rt></ruby>する。"
           }
         ],
         "answer": "A",
@@ -6873,19 +6873,19 @@
       },
       {
         "num": 17,
-        "prompt": "をする<ruby>に<rt>とき</rt></ruby>マフラー<ruby>を<rt>ま</rt></ruby>いていてもいいでしょうか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業<rt>さぎょう</rt></ruby>をする<ruby>時<rt>とき</rt></ruby>にマフラーを<ruby>巻<rt>ま</rt></ruby>いていてもいいでしょうか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "のなのでかまわない。"
+            "html": "<ruby>個人<rt>こじん</rt></ruby>の<ruby>自由<rt>じゆう</rt></ruby>なのでかまわない。"
           },
           {
             "label": "B",
-            "html": "<ruby>を<rt>つ</rt></ruby>ければ<ruby>、<rt>ま</rt></ruby>いていてもよい。"
+            "html": "<ruby>十分<rt>じゅうぶん</rt></ruby>きつければ、<ruby>巻<rt>ま</rt></ruby>いていてもよい。"
           },
           {
             "label": "C",
-            "html": "<ruby>き<rt>ま</rt></ruby>まれるおそれのあるものは、しない。"
+            "html": "<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれるおそれのあるものは、<ruby>着用<rt>ちゃくよう</rt></ruby>しない。"
           }
         ],
         "answer": "C",
@@ -7013,19 +7013,19 @@
       },
       {
         "num": 24,
-        "prompt": "の<ruby>し<rt>ただ</rt></ruby><ruby>い<rt>い</rt></ruby><ruby>は<rt>み</rt></ruby>どれですか。<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>整頓<rt>せいとん</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>意味<rt>いみ</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "なものがす<ruby>ぐ<rt>と</rt></ruby><ruby>り<rt>だ</rt></ruby>せるように<ruby>、<rt>お</rt></ruby>き<ruby>を<rt>き</rt></ruby>めておく。"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>なものがすぐ<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるように、<ruby>置<rt>お</rt></ruby>き<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>決<rt>き</rt></ruby>めておく。"
           },
           {
             "label": "B",
-            "html": "とそのをいつもきれいにする。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>とその<ruby>周辺<rt>しゅうへん</rt></ruby>をいつもきれいに<ruby>掃除<rt>そうじ</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "なものをし、なもの<ruby>は<rt>す</rt></ruby>てる。"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>なものを<ruby>保管<rt>ほかん</rt></ruby>し、<ruby>不要<rt>ふよう</rt></ruby>なものは<ruby>捨<rt>す</rt></ruby>てる。"
           }
         ],
         "answer": "A",
@@ -7033,19 +7033,19 @@
       },
       {
         "num": 25,
-        "prompt": "すると、どんないいことがありますか。っているものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>整頓<rt>せいとん</rt></ruby>すると、どんないいことがありますか。<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "ムダな<ruby>が<rt>へ</rt></ruby>る。"
+            "html": "ムダな<ruby>時間<rt>じかん</rt></ruby>が<ruby>減<rt>へ</rt></ruby>る"
           },
           {
             "label": "B",
-            "html": "のがする。"
+            "html": "<ruby>製品<rt>せいひん</rt></ruby>の<ruby>品質<rt>ひんしつ</rt></ruby>が<ruby>向上<rt>こうじょう</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "のができる。"
+            "html": "<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の<ruby>予防<rt>よぼう</rt></ruby>ができる"
           }
         ],
         "answer": "C",
@@ -7113,7 +7113,7 @@
       },
       {
         "num": 29,
-        "prompt": "HACCP(ハサップ)の７に<ruby>ま<rt>ふく</rt></ruby>れないものはどれですか。<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "HACCP(ハサップ)の７<ruby>原則<rt>げんそく</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれないものはどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -7133,19 +7133,19 @@
       },
       {
         "num": 30,
-        "prompt": "アレルギーのとしてがある８で<ruby>し<rt>ただ</rt></ruby>いものはどれでしょうか。<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "アレルギー<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>特定原材料<rt>とくていげんざいりょう</rt></ruby>として<ruby>表示義務<rt>ひょうじぎむ</rt></ruby>がある８<ruby>食品<rt>しょくひん</rt></ruby>で<ruby>正<rt>ただ</rt></ruby>しいものはどれでしょうか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "くるみえびかに、そば、たまご<ruby>、<rt>にゅう</rt></ruby>、"
+            "html": "くるみ、えび、かに、<ruby>小麦<rt>こむぎ</rt></ruby>、そば、たまご、<ruby>乳<rt>にゅう</rt></ruby>、<ruby>落花生<rt>らっかせい</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "えびいかたこ、バナナ、りんご、うどん、くるみ"
+            "html": "えび、いか、たこ、<ruby>豚肉<rt>ぶたにく</rt></ruby>、バナナ、りんご、うどん、くるみ"
           },
           {
             "label": "C",
-            "html": "さばさけいわしオレンジくるみ、ねぎ、くるみ"
+            "html": "さば、さけ、いわし、オレンジ、くるみ、<ruby>大豆<rt>だいず</rt></ruby>、ねぎ、くるみ"
           }
         ],
         "answer": "A",
@@ -7153,19 +7153,19 @@
       },
       {
         "num": 31,
-        "prompt": "がしたら、っているはどれでしょうか。<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>したら、<ruby>間違<rt>まちが</rt></ruby>っている<ruby>対応<rt>たいおう</rt></ruby>はどれでしょうか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "のだけで、できるだけのことをやり<ruby>め<rt>はじ</rt></ruby>る。"
+            "html": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>だけで、できるだけのことをやり<ruby>始<rt>はじ</rt></ruby>める。"
           },
           {
             "label": "B",
-            "html": "な<ruby>は<rt>とき</rt></ruby><ruby>ボ<rt>ぼ</rt></ruby><ruby>タ<rt>た</rt></ruby><ruby>ン<rt>ん</rt></ruby>で<ruby>を<rt>と</rt></ruby>める。"
+            "html": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時<rt>とき</rt></ruby>は<ruby>非常停止<rt>ひじょうていし</rt></ruby>ボタンで<ruby>機械<rt>きかい</rt></ruby>を<ruby>止<rt>と</rt></ruby>める"
           },
           {
             "label": "C",
-            "html": "<ruby>の<rt>し</rt></ruby><ruby>に<rt>じ</rt></ruby><ruby>い<rt>したが</rt></ruby>、と協力してなをとる。"
+            "html": "<ruby>責任者<rt>せきにんしゃ</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>に<ruby>従<rt>したが</rt></ruby>い、<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>協力<rt>きょうりょく</rt></ruby>して<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>処置<rt>しょち</rt></ruby>をとる。"
           }
         ],
         "answer": "A",
@@ -7193,19 +7193,19 @@
       },
       {
         "num": 33,
-        "prompt": "プラットフォームからとにしそうになった。は<ruby>で<rt>なん</rt></ruby>すか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "プラットフォームから<ruby>台車<rt>だいしゃ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>転落<rt>てんらく</rt></ruby>しそうになった。<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "に、<ruby>が<rt>まえ</rt></ruby>えなくなるほどのをつんだ"
+            "html": "<ruby>台車<rt>だいしゃ</rt></ruby>に、<ruby>前<rt>まえ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えなくなるほどの<ruby>商品<rt>しょうひん</rt></ruby>をつんだ"
           },
           {
             "label": "B",
-            "html": "<ruby>が<rt>まえ</rt></ruby>えないほどの<ruby>を<rt>つ</rt></ruby>まない。"
+            "html": "<ruby>前<rt>まえ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えないほどの<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>積<rt>つ</rt></ruby>まない"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>う</rt></ruby><ruby>し<rt>ただ</rt></ruby>くしない。"
+            "html": "<ruby>保護帽<rt>ほごぼう</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>着用<rt>ちゃくよう</rt></ruby>しない"
           }
         ],
         "answer": "A",
@@ -7215,7 +7215,7 @@
       },
       {
         "num": 34,
-        "prompt": "でプラスチックや<ruby>、<rt>いし</rt></ruby>グラスなどのはどんなでできますか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>包装工程<rt>ほうそうこうてい</rt></ruby>でプラスチックや<ruby>石<rt>いし</rt></ruby>、グラスなどの<ruby>異物<rt>いぶつ</rt></ruby>はどんな<ruby>機械<rt>きかい</rt></ruby>で<ruby>検出<rt>けんしゅつ</rt></ruby>できますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -7235,7 +7235,7 @@
       },
       {
         "num": 35,
-        "prompt": "について、ったものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>作業服<rt>さぎょうふく</rt></ruby>について、<ruby>間違<rt>まちが</rt></ruby>ったものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -7243,11 +7243,11 @@
           },
           {
             "label": "B",
-            "html": "の<ruby>に<rt>した</rt></ruby>はシャツなどボタンのないものをする。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>の<ruby>下<rt>した</rt></ruby>にはシャツなどボタンのないものを<ruby>着用<rt>ちゃくよう</rt></ruby>する。"
           },
           {
             "label": "C",
-            "html": "の<ruby>は<rt>そで</rt></ruby>ゴムなどで<ruby>り<rt>しぼ</rt></ruby>のあるものをする。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>の<ruby>袖<rt>そで</rt></ruby>はゴムなどで<ruby>絞<rt>しぼ</rt></ruby>りのあるものを<ruby>使用<rt>しよう</rt></ruby>する。"
           }
         ],
         "answer": "A",
@@ -7255,19 +7255,19 @@
       },
       {
         "num": 36,
-        "prompt": "<ruby>食品工場<rt>しょくひんこうじょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>による<ruby>意<rt>い</rt></ruby><ruby>図<rt>と</rt></ruby><ruby>的<rt>き</rt></ruby>な<ruby>食品汚染<rt>しょくひんおせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐためには、<ruby>間違<rt>まちが</rt></ruby>っていた<ruby>方法<rt>ほうほう</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
+        "prompt": "<ruby>食品工場<rt>しょくひんこうじょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>による<ruby>意図的<rt>いとてき</rt></ruby>な<ruby>食品汚染<rt>しょくひんおせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐためには、<ruby>間違<rt>まちが</rt></ruby>っていた<ruby>方法<rt>ほうほう</rt></ruby>はどれですか。<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>く<rt>はたら</rt></ruby><ruby>と<rt>ひと</rt></ruby>がよいを<ruby>る<rt>つく</rt></ruby>。"
+            "html": "<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>と<ruby>責任者<rt>せきにんしゃ</rt></ruby>がよい<ruby>関係<rt>かんけい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る"
           },
           {
             "label": "B",
-            "html": "などにカメラをして、をしておく。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>などにカメラを<ruby>設置<rt>せっち</rt></ruby>して、<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しておく。"
           },
           {
             "label": "C",
-            "html": "に<ruby>で<rt>だれ</rt></ruby>もいつでも<ruby>に<rt>で</rt></ruby><ruby>り<rt>い</rt></ruby>できるようにする。"
+            "html": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>に<ruby>誰<rt>だれ</rt></ruby>でもいつでも<ruby>自由<rt>じゆう</rt></ruby>に<ruby>出入<rt>でい</rt></ruby>りできるようにする。"
           }
         ],
         "answer": "C",
@@ -7275,19 +7275,19 @@
       },
       {
         "num": 37,
-        "prompt": "しそうになっ<ruby>た<rt>じ</rt></ruby><ruby>の<rt>こ</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>転倒<rt>てんとう</rt></ruby>しそうになった<ruby>事故<rt>じこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>が<rt>ゆか</rt></ruby>れていて、がふさがらない。"
+            "html": "<ruby>床<rt>ゆか</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れていて、<ruby>両手<rt>りょうて</rt></ruby>がふさがらない。"
           },
           {
             "label": "B",
-            "html": "<ruby>に<rt>ゆか</rt></ruby><ruby>が<rt>しも</rt></ruby>ついて、<ruby>り<rt>すべ</rt></ruby>やすくなったこと。"
+            "html": "<ruby>床<rt>ゆか</rt></ruby>に<ruby>霜<rt>しも</rt></ruby>がついて、<ruby>滑<rt>すべ</rt></ruby>りやすくなったこと。"
           },
           {
             "label": "C",
-            "html": "<ruby>が<rt>ゆか</rt></ruby>れていて、がふさがったでした。"
+            "html": "<ruby>床<rt>ゆか</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れていて、<ruby>両手<rt>りょうて</rt></ruby>がふさがった<ruby>状態<rt>じょうたい</rt></ruby>で<ruby>移動<rt>いどう</rt></ruby>した。"
           }
         ],
         "answer": "C",
@@ -7297,19 +7297,19 @@
       },
       {
         "num": 38,
-        "prompt": "<ruby>に<rt>こ</rt></ruby>なる<ruby>は<rt>なん</rt></ruby>ですか<ruby>。<rt>ただ</rt></ruby>しいものを<ruby>つ<rt>ひと</rt></ruby>びなさい。この事故原因何正一選",
+        "prompt": "この<ruby>事故<rt>じこ</rt></ruby>になる<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "トラックに きをつけなかったこと。"
+            "html": "トラックにきをつけなかったこと。"
           },
           {
             "label": "B",
-            "html": "のをつけなかったこと。駐車場照明"
+            "html": "<ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>の<ruby>照明<rt>しょうめい</rt></ruby>をつけなかったこと。"
           },
           {
             "label": "C",
-            "html": "<ruby>き<rt>ある</rt></ruby>なが<ruby>ら<rt>おも</rt></ruby>いもの<ruby>を<rt>も</rt></ruby>ってしたこと。歩重持移動"
+            "html": "<ruby>歩<rt>ある</rt></ruby>きながら<ruby>重<rt>おも</rt></ruby>いものを<ruby>持<rt>も</rt></ruby>って<ruby>移動<rt>いどう</rt></ruby>したこと。"
           }
         ],
         "answer": "B",
@@ -7319,19 +7319,19 @@
       },
       {
         "num": 39,
-        "prompt": "をおりていた<ruby>、<rt>とき</rt></ruby>スマートフォン<ruby>を<rt>み</rt></ruby>なが<ruby>ら<rt>お</rt></ruby>りていたため、<ruby>を<rt>ふ</rt></ruby>み<ruby>し<rt>はず</rt></ruby>、しそうになった。こ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために、どうしたらいいですか。<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい。",
+        "prompt": "<ruby>階段<rt>かいだん</rt></ruby>をおりていた<ruby>時<rt>とき</rt></ruby>、スマートフォンを<ruby>見<rt>み</rt></ruby>ながら<ruby>降<rt>お</rt></ruby>りていたため、<ruby>階段<rt>かいだん</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み<ruby>外<rt>はず</rt></ruby>し、<ruby>転落<rt>てんらく</rt></ruby>しそうになった。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、どうしたらいいですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "スマートフォン<ruby>は<rt>た</rt></ruby><ruby>ち<rt>ど</rt></ruby>まってしない。"
+            "html": "スマートフォンは<ruby>立<rt>た</rt></ruby>ち<ruby>止<rt>ど</rt></ruby>まって<ruby>使用<rt>しよう</rt></ruby>しない。"
           },
           {
             "label": "B",
-            "html": "<ruby>き<rt>ある</rt></ruby>ながらスマートフォン<ruby>を<rt>み</rt></ruby>る。りたら、しない。"
+            "html": "<ruby>歩<rt>ある</rt></ruby>きながらスマートフォンを<ruby>見<rt>み</rt></ruby>る。<ruby>階段<rt>かいだん</rt></ruby>を<ruby>降<rt>お</rt></ruby>りたら、<ruby>使用<rt>しよう</rt></ruby>しない。"
           },
           {
             "label": "C",
-            "html": "<ruby>い<rt>ある</rt></ruby>ているときや、を<ruby>い<rt>ある</rt></ruby>ているときは、スマートフォンをしない。"
+            "html": "<ruby>歩<rt>ある</rt></ruby>いているときや、<ruby>階段<rt>かいだん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いているときは、スマートフォンを<ruby>使用<rt>しよう</rt></ruby>しない。"
           }
         ],
         "answer": "C",
@@ -7341,19 +7341,19 @@
       },
       {
         "num": 40,
-        "prompt": "450 グラムのうど<ruby>ん<rt>めん</rt></ruby>を<ruby>る<rt>つく</rt></ruby>ためには<ruby>、<rt>こ</rt></ruby><ruby>3<rt>こ</rt></ruby>00 グラムがです。では<ruby>、<rt>こ</rt></ruby><ruby>６<rt>こ</rt></ruby>キログラムからどれだけのうど<ruby>ん<rt>めん</rt></ruby>を<ruby>る<rt>つく</rt></ruby>ことができるでしょうか。",
+        "prompt": "450グラムのうどん<ruby>麺<rt>めん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るためには、<ruby>小麦粉<rt>こむぎこ</rt></ruby>300グラムが<ruby>必要<rt>ひつよう</rt></ruby>です。では、<ruby>小麦粉<rt>こむぎこ</rt></ruby>6キログラムからどれだけのうどん<ruby>麺<rt>めん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができるでしょうか。",
         "options": [
           {
             "label": "A",
-            "html": "9 キログラムのうど<ruby>ん<rt>めん</rt></ruby>"
+            "html": "9キログラムのうどん<ruby>麺<rt>めん</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "300 キログラムのうど<ruby>ん<rt>めん</rt></ruby>"
+            "html": "300キログラムのうどん<ruby>麺<rt>めん</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "450 グラムのうど<ruby>ん<rt>めん</rt></ruby>"
+            "html": "450グラムのうどん<ruby>麺<rt>めん</rt></ruby>"
           }
         ],
         "answer": "A",
@@ -7652,15 +7652,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>は<rt>きゃたつ</rt></ruby><ruby>、<rt>ひつ</rt></ruby><ruby>ず<rt>ひら</rt></ruby><ruby>き<rt>ど</rt></ruby>め<ruby>を<rt>せ</rt></ruby><ruby>し<rt>と</rt></ruby><ruby>て<rt>しよう</rt></ruby>する。脚立必開止セット使用"
+            "html": "<ruby>脚立<rt>きゃたつ</rt></ruby>は、<ruby>必<rt>かなら</rt></ruby>ず<ruby>開<rt>ひら</rt></ruby>き<ruby>止<rt>ど</rt></ruby>めをセットして<ruby>使用<rt>しよう</rt></ruby>する。"
           },
           {
             "label": "B",
-            "html": "<ruby>り<rt>お</rt></ruby><ruby>る<rt>とき</rt></ruby><ruby>に<rt>りょうて</rt></ruby><ruby>で<rt>きゃたつ</rt></ruby>をつかむため<ruby>、<rt>しょうひん</rt></ruby><ruby>を<rt>ゆか</rt></ruby><ruby>に<rt>な</rt></ruby>げる。下時両手脚立商品床投"
+            "html": "<ruby>下<rt>お</rt></ruby>りる<ruby>時<rt>とき</rt></ruby>に<ruby>両手<rt>りょうて</rt></ruby>で<ruby>脚立<rt>きゃたつ</rt></ruby>をつかむため、<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>床<rt>ゆか</rt></ruby>に<ruby>投<rt>な</rt></ruby>げる。"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>しょうひん</rt></ruby><ruby>り<rt>だ</rt></ruby><ruby>す<rt>さい</rt></ruby>に<ruby>は<rt>きゃたつ</rt></ruby><ruby>の<rt>て</rt></ruby>すり<ruby>に<rt>たいじゅう</rt></ruby>をかける。商品取出際脚立手体重"
+            "html": "<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す<ruby>際<rt>さい</rt></ruby>には<ruby>脚立<rt>きゃたつ</rt></ruby>の<ruby>手<rt>て</rt></ruby>すりに<ruby>体重<rt>たいじゅう</rt></ruby>をかける。"
           }
         ],
         "answer": "A",
@@ -8116,19 +8116,19 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "<ruby>.<rt>やくざい</rt></ruby>で<ruby>す<rt>さっきん</rt></ruby>る<ruby>で<rt>ちょうり</rt></ruby>なことは<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>薬剤<rt>やくざい</rt></ruby>で<ruby>殺菌<rt>さっきん</rt></ruby>する<ruby>調理<rt>ちょうり</rt></ruby>で<ruby>重要<rt>じゅうよう</rt></ruby>なことは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": ".<ruby>決<rt>き</rt></ruby>められた<ruby>濃度<rt>のうど</rt></ruby>だけで<ruby>殺菌<rt>さっきん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う。"
+            "html": "<ruby>決<rt>き</rt></ruby>められた<ruby>濃度<rt>のうど</rt></ruby>だけで<ruby>殺菌<rt>さっきん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う"
           },
           {
             "label": "B",
-            "html": "<ruby>め<rt>き</rt></ruby>られ<ruby>た<rt>のうど</rt></ruby>の<ruby>で<rt>やくざい</rt></ruby>められ<ruby>た<rt>じかん</rt></ruby>をするこ"
+            "html": "<ruby>決<rt>き</rt></ruby>められた<ruby>濃度<rt>のうど</rt></ruby>の<ruby>薬剤<rt>やくざい</rt></ruby>で<ruby>決<rt>き</rt></ruby>められた<ruby>時間<rt>じかん</rt></ruby>を<ruby>食品全体<rt>しょくひんぜんたい</rt></ruby>にすること"
           },
           {
             "label": "C",
-            "html": "担当者しか薬剤を使用できないので担当者は薬剤を行う。"
+            "html": "<ruby>担当者<rt>たんとうしゃ</rt></ruby>しか<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>できないので<ruby>担当者<rt>たんとうしゃ</rt></ruby>は<ruby>薬剤<rt>やくざい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う"
           }
         ],
         "answer": "B",
@@ -8156,7 +8156,7 @@
       },
       {
         "num": 3,
-        "prompt": "<ruby>の<rt>とくちょう</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>腸管出血性大腸菌<rt>ちょうかんしゅっけつせいだいちょうきん</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
@@ -8164,7 +8164,7 @@
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>ひと</rt></ruby><ruby>や<rt>ふ</rt></ruby><ruby>に<rt>きずぐち</rt></ruby>いる<ruby>の<rt>しょくひん</rt></ruby><ruby>で<rt>なか</rt></ruby><ruby>が<rt>きん</rt></ruby>えて<ruby>に<rt>ねつ</rt></ruby><ruby>い<rt>つよ</rt></ruby>を<ruby>る<rt>つく</rt></ruby>。"
+            "html": "<ruby>人<rt>ひと</rt></ruby>の<ruby>皮膚<rt>ひふ</rt></ruby>や<ruby>傷口<rt>きずぐち</rt></ruby>にいる。<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>菌<rt>きん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えて<ruby>熱<rt>ねつ</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>毒素<rt>どくそ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。"
           },
           {
             "label": "C",
@@ -8180,11 +8180,11 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>は<rt>えり</rt></ruby><ruby>の<rt>かみ</rt></ruby>やほこりが<ruby>し<rt>ふちゃく</rt></ruby>にくい<ruby>に<rt>たてえり</rt></ruby>する。"
+            "html": "<ruby>襟<rt>えり</rt></ruby>は<ruby>髪<rt>かみ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>やほこりが<ruby>付着<rt>ふちゃく</rt></ruby>しにくい<ruby>立<rt>た</rt></ruby>て<ruby>襟<rt>えり</rt></ruby>にする"
           },
           {
             "label": "B",
-            "html": "<ruby>上着<rt>うわぎ</rt></ruby>の<ruby>下<rt>した</rt></ruby>にはTシャツなどボタンのあるものを<ruby>着用<rt>ちゃくよう</rt></ruby> 。"
+            "html": "<ruby>上着<rt>うわぎ</rt></ruby>の<ruby>下<rt>した</rt></ruby>にはTシャツなどボタンのあるものを<ruby>着用<rt>ちゃくよう</rt></ruby>。"
           },
           {
             "label": "C",
@@ -8196,19 +8196,19 @@
       },
       {
         "num": 5,
-        "prompt": "でどんな<ruby>を<rt>さぎょう</rt></ruby>しますか",
+        "prompt": "<ruby>準清潔作業区域<rt>じゅんせいけつさぎょうくいき</rt></ruby>でどんな<ruby>作業<rt>さぎょう</rt></ruby>をしますか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>の<rt>うけい</rt></ruby>れなどの<ruby>か<rt>そと</rt></ruby><ruby>ら<rt>も</rt></ruby><ruby>ち<rt>こ</rt></ruby>まれたなどを<ruby>う<rt>あつか</rt></ruby>。"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れなど、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まれた<ruby>原材料<rt>げんざいりょう</rt></ruby>などを<ruby>扱<rt>あつか</rt></ruby>う"
           },
           {
             "label": "B",
-            "html": "<ruby>や<rt>かねつ</rt></ruby><ruby>に<rt>やくざい</rt></ruby>よる<ruby>が<rt>さっきん</rt></ruby>わっ<ruby>た<rt>しょくひん</rt></ruby><ruby>を<rt>と</rt></ruby>り<ruby>う<rt>あつか</rt></ruby>。"
+            "html": "<ruby>加熱<rt>かねつ</rt></ruby>や<ruby>薬剤<rt>やくざい</rt></ruby>による<ruby>殺菌<rt>さっきん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う"
           },
           {
             "label": "C",
-            "html": "<ruby>す<rt>さっきん</rt></ruby>る<ruby>の<rt>まえ</rt></ruby><ruby>を<rt>と</rt></ruby>り<ruby>う<rt>あつか</rt></ruby>。"
+            "html": "<ruby>殺菌<rt>さっきん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>の<ruby>原材料<rt>げんざいりょう</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う"
           }
         ],
         "answer": "C",
@@ -8256,7 +8256,7 @@
       },
       {
         "num": 8,
-        "prompt": "は<ruby>の<rt>ちゃくよう</rt></ruby>について<ruby>し<rt>ただ</rt></ruby><ruby>い<rt>じゅんばん</rt></ruby>を<ruby>び<rt>えら</rt></ruby>なさいアヘアーネットイブラッシングウエオ",
+        "prompt": "<ruby>作業服<rt>さぎょうふく</rt></ruby>の<ruby>一般的<rt>いっぱんてき</rt></ruby>な<ruby>着用<rt>ちゃくよう</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しい<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。ア ヘアーネット / イ ブラッシング / ウ <ruby>帽子<rt>ぼうし</rt></ruby> / エ <ruby>確認<rt>かくにん</rt></ruby> / オ <ruby>作業服<rt>さぎょうふく</rt></ruby>",
         "options": [
           {
             "label": "A",
@@ -8264,7 +8264,7 @@
           },
           {
             "label": "B",
-            "html": "エオウアイ"
+            "html": "エ、オ、ウ、ア、イ"
           },
           {
             "label": "C",
@@ -8276,19 +8276,19 @@
       },
       {
         "num": 9,
-        "prompt": "はどれですか",
+        "prompt": "<ruby>特定原材料<rt>とくていげんざいりょう</rt></ruby>はどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "えびかにくるみこむぎそばたまごにゅうピーナッツ"
+            "html": "えび かに くるみ こむぎ そば たまご にゅう ピーナッツ"
           },
           {
             "label": "B",
-            "html": "えびかにくるみいかそばたまごにゅうピーナッツ"
+            "html": "えび かに くるみ いか そば たまご にゅう ピーナッツ"
           },
           {
             "label": "C",
-            "html": "えびかにアーモンドこむぎそばたまごにゅうピーナッツ"
+            "html": "えび かに アーモンド こむぎ そば たまご にゅう ピーナッツ"
           }
         ],
         "answer": "A",
@@ -8316,7 +8316,7 @@
       },
       {
         "num": 11,
-        "prompt": "の<ruby>に<rt>しゅるい</rt></ruby>ついて<ruby>し<rt>ただ</rt></ruby>いことを<ruby>び<rt>えら</rt></ruby>なさい<ruby>安全食品<rt>あんぜんしょくひん</rt></ruby>、<ruby>化学的危害要因<rt>かがくてききがいよういん</rt></ruby>、<ruby>生物的危害要因<rt>せいぶつてききがいよういん</rt></ruby>",
+        "prompt": "<ruby>危害要因<rt>きがいよういん</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいことを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -8356,7 +8356,7 @@
       },
       {
         "num": 13,
-        "prompt": "とは<ruby>で<rt>なん</rt></ruby>すか<ruby>食<rt>た</rt></ruby>べた<ruby>人<rt>ひと</rt></ruby>が<ruby>病気<rt>びょうき</rt></ruby>になったり<ruby>ケ<rt>け</rt></ruby><ruby>ガ<rt>が</rt></ruby>をしない<ruby>食品<rt>しょくひん</rt></ruby>",
+        "prompt": "<ruby>危害要因<rt>きがいよういん</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
@@ -8376,19 +8376,19 @@
       },
       {
         "num": 14,
-        "prompt": "で<ruby>う<rt>おこな</rt></ruby>べき<ruby>は<rt>さぎょう</rt></ruby>どれですか",
+        "prompt": "<ruby>清潔作業区域<rt>せいけつさぎょうくいき</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>うべき<ruby>作業<rt>さぎょう</rt></ruby>はどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>殺菌<rt>さっきん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>の<ruby>原材料<rt>げんざいりょう</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う。"
+            "html": "<ruby>殺菌<rt>さっきん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>の<ruby>原材料<rt>げんざいりょう</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う"
           },
           {
             "label": "B",
-            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れなど、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まれた<ruby>原材料<rt>げんざいりょう</rt></ruby>などを<ruby>扱<rt>あつか</rt></ruby>う。"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れなど、<ruby>作業場<rt>さぎょうじょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>まれた<ruby>原材料<rt>げんざいりょう</rt></ruby>などを<ruby>扱<rt>あつか</rt></ruby>う"
           },
           {
             "label": "C",
-            "html": "<ruby>加熱<rt>かねつ</rt></ruby>や<ruby>薬剤<rt>やくざい</rt></ruby>による<ruby>殺菌<rt>さっきん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う。"
+            "html": "<ruby>加熱<rt>かねつ</rt></ruby>や<ruby>薬剤<rt>やくざい</rt></ruby>による<ruby>殺菌<rt>さっきん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う"
           }
         ],
         "answer": "C",
@@ -8400,15 +8400,15 @@
         "options": [
           {
             "label": "A",
-            "html": "<ruby>中心温度<rt>ちゅうしんおんど</rt></ruby>を「75°Cで1<ruby>分間<rt>ふんかん</rt></ruby>」<ruby>加熱<rt>かねつ</rt></ruby>する。"
+            "html": "<ruby>中心温度<rt>ちゅうしんおんど</rt></ruby>を「75℃で1<ruby>分間<rt>ふんかん</rt></ruby>」<ruby>加熱<rt>かねつ</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "を<ruby>な<rt>おこ</rt></ruby>って<ruby>の<rt>しょくひん</rt></ruby><ruby>に<rt>なか</rt></ruby>が<ruby>ら<rt>のこ</rt></ruby>ないようにすること"
+            "html": "<ruby>改善措置<rt>かいぜんそち</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>って<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>危害要因<rt>きがいよういん</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>らないようにすること"
           },
           {
             "label": "C",
-            "html": "100ppm のに<ruby>5<rt>ふんかん</rt></ruby>しかつける。"
+            "html": "100ppmの<ruby>殺菌液<rt>さっきんえき</rt></ruby>に5<ruby>分間<rt>ふんかん</rt></ruby>しかつける"
           }
         ],
         "answer": "B",
@@ -8416,19 +8416,19 @@
       },
       {
         "num": 16,
-        "prompt": "ロウイルス<ruby>の<rt>おせん</rt></ruby>を<ruby>ぐ<rt>ふせ</rt></ruby>ことで<ruby>し<rt>ただ</rt></ruby>いことを<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "ノロウイルスの<ruby>汚染<rt>おせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐことで<ruby>正<rt>ただ</rt></ruby>しいことを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>水分<rt>すいぶん</rt></ruby>をしっかり<ruby>拭<rt>ふ</rt></ruby>き<ruby>取<rt>と</rt></ruby>る。"
+            "html": "<ruby>水分<rt>すいぶん</rt></ruby>をしっかり<ruby>拭<rt>ふ</rt></ruby>き<ruby>取<rt>と</rt></ruby>る"
           },
           {
             "label": "B",
-            "html": "<ruby>い<rt>てあら</rt></ruby>を<ruby>す<rt>てってい</rt></ruby>る。"
+            "html": "<ruby>手洗<rt>てあら</rt></ruby>いを<ruby>徹底<rt>てってい</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "<ruby>や<rt>ようき</rt></ruby><ruby>は<rt>ぐ</rt></ruby>けし<ruby>て<rt>しよう</rt></ruby>する。"
+            "html": "<ruby>容器<rt>ようき</rt></ruby>や<ruby>器具<rt>きぐ</rt></ruby>は<ruby>色分<rt>いろわ</rt></ruby>けして<ruby>使用<rt>しよう</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -8436,19 +8436,19 @@
       },
       {
         "num": 17,
-        "prompt": "ノロウイルスについて<ruby>し<rt>ただ</rt></ruby>いことを<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "ノロウイルスについて<ruby>正<rt>ただ</rt></ruby>しいことを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>感染<rt>かんせん</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>増<rt>ふ</rt></ruby>える。"
+            "html": "<ruby>感染<rt>かんせん</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>増<rt>ふ</rt></ruby>える"
           },
           {
             "label": "B",
-            "html": "ロウイルスは、<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>増<rt>ふ</rt></ruby>える。"
+            "html": "ノロウイルスは、<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>増<rt>ふ</rt></ruby>える"
           },
           {
             "label": "C",
-            "html": "<ruby>鶏肉<rt>とりにく</rt></ruby>に<ruby>存在<rt>そんざい</rt></ruby>する。"
+            "html": "<ruby>鶏肉<rt>とりにく</rt></ruby>に<ruby>存在<rt>そんざい</rt></ruby>する"
           }
         ],
         "answer": "A",
@@ -8456,19 +8456,19 @@
       },
       {
         "num": 18,
-        "prompt": "<ruby>多<rt>おお</rt></ruby>くの<ruby>食中毒菌<rt>しょくちゅうどくきん</rt></ruby>を<ruby>防止方法<rt>ぼうしほうほう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。",
+        "prompt": "<ruby>多<rt>おお</rt></ruby>くの<ruby>食中毒菌<rt>しょくちゅうどくきん</rt></ruby>の<ruby>防止方法<rt>ぼうしほうほう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "はよ<ruby>く<rt>せんじょう</rt></ruby>する。"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>はよく<ruby>洗浄<rt>せんじょう</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "2での100<ruby>℃<rt>ど</rt></ruby><ruby>で<rt>いじょう</rt></ruby>する。"
+            "html": "2<ruby>分以上<rt>ふんいじょう</rt></ruby>で<ruby>中心温度<rt>ちゅうしんおんど</rt></ruby>の100℃<ruby>以上<rt>いじょう</rt></ruby>で<ruby>加熱<rt>かねつ</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "75°Cで1<ruby>分間以上加熱<rt>ふんかんいじょうかねつ</rt></ruby>すること"
+            "html": "75℃で1<ruby>分間以上加熱<rt>ふんかんいじょうかねつ</rt></ruby>すること"
           }
         ],
         "answer": "C",
@@ -8476,11 +8476,11 @@
       },
       {
         "num": 19,
-        "prompt": "5 S<ruby>の<rt>せいり</rt></ruby>について<ruby>し<rt>ただ</rt></ruby>いものを<ruby>び<rt>えら</rt></ruby>なさい<ruby>器<rt>き</rt></ruby><ruby>具<rt>ぐ</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>を、<ruby>必要<rt>ひつよう</rt></ruby>なときにすぐに<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるようにすること",
+        "prompt": "5Sの<ruby>整理<rt>せいり</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>器具<rt>きぐ</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>を、<ruby>必要<rt>ひつよう</rt></ruby>なときにすぐ<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるようにすること"
+            "html": "<ruby>器具<rt>きぐ</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>を、<ruby>必要<rt>ひつよう</rt></ruby>なときにすぐに<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>せるようにすること"
           },
           {
             "label": "B",
@@ -8496,19 +8496,19 @@
       },
       {
         "num": 20,
-        "prompt": "とは<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>区分衛生管理<rt>くぶんえいせいかんり</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>な<rt>ぐ</rt></ruby>ど<ruby>を<rt>くべつ</rt></ruby>せずそのまま<ruby>う<rt>つか</rt></ruby>。"
+            "html": "<ruby>施設<rt>しせつ</rt></ruby>・<ruby>設備<rt>せつび</rt></ruby>・<ruby>器具<rt>きぐ</rt></ruby>などを<ruby>区別<rt>くべつ</rt></ruby>せずそのまま<ruby>使<rt>つか</rt></ruby>う"
           },
           {
             "label": "B",
-            "html": "<ruby>や<rt>きかい</rt></ruby>など<ruby>の<rt>じょうたい</rt></ruby>を<ruby>す<rt>かくにん</rt></ruby>る。"
+            "html": "<ruby>機械<rt>きかい</rt></ruby>や<ruby>設備<rt>せつび</rt></ruby>などの<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>をする"
           },
           {
             "label": "C",
-            "html": "などにする。"
+            "html": "<ruby>清潔作業区域<rt>せいけつさぎょうくいき</rt></ruby>、<ruby>準清潔作業区域<rt>じゅんせいけつさぎょうくいき</rt></ruby>、<ruby>汚染作業区域<rt>おせんさぎょうくいき</rt></ruby>などに<ruby>区分<rt>くぶん</rt></ruby>する"
           }
         ],
         "answer": "C",
@@ -8516,19 +8516,19 @@
       },
       {
         "num": 21,
-        "prompt": "はにする<ruby>を<rt>えら</rt></ruby>びなさい。細菌急速増殖温度帯選",
+        "prompt": "<ruby>細菌<rt>さいきん</rt></ruby>が<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>増殖<rt>ぞうしょく</rt></ruby>する<ruby>温度帯<rt>おんどたい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "３０℃から４０℃"
+            "html": "30℃から40℃"
           },
           {
             "label": "B",
-            "html": "２０℃から５０℃"
+            "html": "20℃から50℃"
           },
           {
             "label": "C",
-            "html": "10<ruby>℃<rt>い</rt></ruby>"
+            "html": "10℃<ruby>以下<rt>いか</rt></ruby>"
           }
         ],
         "answer": "A",
@@ -8536,11 +8536,11 @@
       },
       {
         "num": 22,
-        "prompt": "やっつける<ruby>の<rt>た</rt></ruby><ruby>の<rt>い</rt></ruby>い<ruby>は<rt>かた</rt></ruby>どれですか",
+        "prompt": "やっつけるの<ruby>他<rt>た</rt></ruby>の<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>はどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>殺<rt>ころ</rt></ruby>す。"
+            "html": "<ruby>殺<rt>ころ</rt></ruby>す"
           },
           {
             "label": "B",
@@ -8548,7 +8548,7 @@
           },
           {
             "label": "C",
-            "html": "ふやす。"
+            "html": "ふやす"
           }
         ],
         "answer": "A",
@@ -8556,11 +8556,11 @@
       },
       {
         "num": 23,
-        "prompt": "<ruby>⻩色<rt>おうしょく</rt></ruby>ブドウ<ruby>球菌<rt>きゅうきん</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>しやすい<ruby>食品<rt>しょくひん</rt></ruby>はどれですか。",
+        "prompt": "<ruby>黄色<rt>おうしょく</rt></ruby>ブドウ<ruby>球菌<rt>きゅうきん</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>しやすい<ruby>食品<rt>しょくひん</rt></ruby>はどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>め<rt>びんづ</rt></ruby>レトル<ruby>ト<rt>しょくひん</rt></ruby>など"
+            "html": "<ruby>瓶詰<rt>びんづ</rt></ruby>め<ruby>食品<rt>しょくひん</rt></ruby>、レトルト<ruby>食品<rt>しょくひん</rt></ruby>など"
           },
           {
             "label": "B",
@@ -8576,7 +8576,7 @@
       },
       {
         "num": 24,
-        "prompt": "による<ruby>し<rt>ただ</rt></ruby>いを<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>食品衛生法<rt>しょくひんえいせいほう</rt></ruby>による<ruby>正<rt>ただ</rt></ruby>しい<ruby>保管温度<rt>ほかんおんど</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
@@ -8596,19 +8596,19 @@
       },
       {
         "num": 25,
-        "prompt": "<ruby>に<rt>せいそう</rt></ruby>ついて<ruby>し<rt>ただ</rt></ruby>いことを<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "<ruby>清掃<rt>せいそう</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいことを<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>れ<rt>よご</rt></ruby><ruby>を<rt>と</rt></ruby>り<ruby>く<rt>のぞ</rt></ruby>こと"
+            "html": "<ruby>汚<rt>よご</rt></ruby>れを<ruby>取<rt>と</rt></ruby>り<ruby>除<rt>のぞ</rt></ruby>くこと"
           },
           {
             "label": "B",
-            "html": "いつも<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ。"
+            "html": "いつも<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ"
           },
           {
             "label": "C",
-            "html": "もの<ruby>は<rt>き</rt></ruby>められ<ruby>た<rt>ばしょ</rt></ruby>において<ruby>な<rt>ひつよう</rt></ruby><ruby>に<rt>とき</rt></ruby>す<ruby>ぐ<rt>だ</rt></ruby>せようにする。"
+            "html": "<ruby>物<rt>もの</rt></ruby>は<ruby>決<rt>き</rt></ruby>められた<ruby>場所<rt>ばしょ</rt></ruby>において<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時<rt>とき</rt></ruby>にすぐ<ruby>出<rt>だ</rt></ruby>せるようにする"
           }
         ],
         "answer": "A",
@@ -8616,11 +8616,11 @@
       },
       {
         "num": 26,
-        "prompt": "ではどんなこと<ruby>を<rt>じゅうよう</rt></ruby>ですか",
+        "prompt": "<ruby>一般衛生管理<rt>いっぱんえいせいかんり</rt></ruby>ではどんなことが<ruby>重要<rt>じゅうよう</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れ<ruby>先<rt>さき</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>"
+            "html": "<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>受入<rt>うけい</rt></ruby>れ<ruby>先<rt>さき</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>"
           },
           {
             "label": "B",
@@ -8636,15 +8636,15 @@
       },
       {
         "num": 27,
-        "prompt": "<ruby>カ<rt>あんぜん</rt></ruby>バーとは<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>安全<rt>あんぜん</rt></ruby>カバーとは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>が<rt>でんげん</rt></ruby>っているとい<ruby>う<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>電源<rt>でんげん</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っているという<ruby>標識<rt>ひょうしき</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "コンベアのチェーンとギアの<ruby>に<rt>まちが</rt></ruby>って<ruby>ら<rt>さわ</rt></ruby>ないようにするカバー"
+            "html": "コンベアのチェーンとギアの<ruby>回転部分<rt>かいてんぶぶん</rt></ruby>に<ruby>間違<rt>まちが</rt></ruby>って<ruby>触<rt>さわ</rt></ruby>らないようにするカバー"
           },
           {
             "label": "C",
@@ -8656,7 +8656,7 @@
       },
       {
         "num": 28,
-        "prompt": "•ガラス<ruby>は<rt>へん</rt></ruby>どんなですか",
+        "prompt": "<ruby>金属片<rt>きんぞくへん</rt></ruby>・ガラス<ruby>片<rt>へん</rt></ruby>はどんな<ruby>危害要因<rt>きがいよういん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
@@ -8676,19 +8676,19 @@
       },
       {
         "num": 29,
-        "prompt": "とは<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>食中毒菌<rt>しょくちゅうどくきん</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "の<ruby>に<rt>げんいん</rt></ruby>な<ruby>る<rt>さいきん</rt></ruby>。"
+            "html": "<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>になる<ruby>細菌<rt>さいきん</rt></ruby>。"
           },
           {
             "label": "B",
-            "html": "の<ruby>に<rt>げんいん</rt></ruby>な<ruby>る<rt>ぶっしつ</rt></ruby>。"
+            "html": "<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>になる<ruby>物質<rt>ぶっしつ</rt></ruby>。"
           },
           {
             "label": "C",
-            "html": "の<ruby>に<rt>げんいん</rt></ruby>な<ruby>る<rt>びょうげん</rt></ruby>。"
+            "html": "<ruby>食中毒<rt>しょくちゅうどく</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>になる<ruby>病原<rt>びょうげん</rt></ruby>。"
           }
         ],
         "answer": "A",
@@ -8696,19 +8696,19 @@
       },
       {
         "num": 30,
-        "prompt": "の<ruby>3<rt>げんそく</rt></ruby>のつけないとは<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "<ruby>食中毒予防<rt>しょくちゅうどくよぼう</rt></ruby>の3<ruby>原則<rt>げんそく</rt></ruby>の「つけない」とは<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>な<rt>しょくひん</rt></ruby><ruby>を<rt>う</rt></ruby><ruby>け<rt>い</rt></ruby>れること"
+            "html": "<ruby>衛生的<rt>えいせいてき</rt></ruby>な<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れること"
           },
           {
             "label": "B",
-            "html": "<ruby>い<rt>てあら</rt></ruby>を<ruby>し<rt>てってい</rt></ruby><ruby>や<rt>きかい</rt></ruby>をよ<ruby>く<rt>せんじょう</rt></ruby><ruby>す<rt>さっきん</rt></ruby>ること"
+            "html": "<ruby>手洗<rt>てあら</rt></ruby>いを<ruby>徹底<rt>てってい</rt></ruby>し<ruby>機械<rt>きかい</rt></ruby>・<ruby>調理器具<rt>ちょうりきぐ</rt></ruby>の<ruby>洗浄<rt>せんじょう</rt></ruby>・<ruby>殺菌<rt>さっきん</rt></ruby>をよくすること"
           },
           {
             "label": "C",
-            "html": "する<ruby>に<rt>まえ</rt></ruby>をおこなう。"
+            "html": "<ruby>作業開始前<rt>さぎょうかいしまえ</rt></ruby>に<ruby>安全確認<rt>あんぜんかくにん</rt></ruby>をおこなう"
           }
         ],
         "answer": "B",
@@ -8716,19 +8716,19 @@
       },
       {
         "num": 31,
-        "prompt": "<ruby>.<rt>のうど</rt></ruby>5%NaCl<ruby>O<rt>ようえき</rt></ruby>があります1000ppmのNaCl<ruby>O<rt>ようえき</rt></ruby>を<ruby>る<rt>つく</rt></ruby><ruby>に<rt>とき</rt></ruby>こ<ruby>の<rt>ばあい</rt></ruby>に<ruby>に<rt>なんばい</rt></ruby>なりますか<ruby>し<rt>ただ</rt></ruby>いものを<ruby>つ<rt>ひと</rt></ruby><ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "5%<ruby>濃度<rt>のうど</rt></ruby>のNaClO<ruby>溶液<rt>ようえき</rt></ruby>があります。1000ppmのNaClO<ruby>溶液<rt>ようえき</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>時<rt>とき</rt></ruby>、この<ruby>場合<rt>ばあい</rt></ruby><ruby>何倍<rt>なんばい</rt></ruby>になりますか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>5<rt>ばい</rt></ruby>"
+            "html": "5<ruby>倍<rt>ばい</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "5<ruby>0<rt>ばい</rt></ruby>"
+            "html": "50<ruby>倍<rt>ばい</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "50<ruby>0<rt>ばい</rt></ruby>"
+            "html": "500<ruby>倍<rt>ばい</rt></ruby>"
           }
         ],
         "answer": "B",
@@ -8737,7 +8737,7 @@
       },
       {
         "num": 32,
-        "prompt": "<ruby>は<rt>した</rt></ruby>8l<ruby>コ<rt>こ</rt></ruby><ruby>カ<rt>か</rt></ruby>•コー<ruby>ラ<rt>ら</rt></ruby>の<ruby>で<rt>はいごう</rt></ruby>この<ruby>に<rt>はいごう</rt></ruby><ruby>う<rt>したが</rt></ruby>とシロップ50mlがあればコカ•コーラは<ruby>l<rt>なん</rt></ruby>れますか<ruby>:<rt>みず</rt></ruby>5L シロップ:2L カラメルソース:1L",
+        "prompt": "<ruby>下<rt>した</rt></ruby>は8Lコカ・コーラの<ruby>配合<rt>はいごう</rt></ruby>です。この<ruby>配合<rt>はいごう</rt></ruby>に<ruby>従<rt>したが</rt></ruby>うとシロップ50mlがあれば、コカ・コーラは<ruby>何<rt>なん</rt></ruby>ml<ruby>作<rt>つく</rt></ruby>れますか。<ruby>水<rt>みず</rt></ruby>:5L シロップ:2L カラメルソース:1L",
         "options": [
           {
             "label": "A",
@@ -8757,19 +8757,19 @@
       },
       {
         "num": 33,
-        "prompt": "<ruby>2<rt>のうど</rt></ruby>0%のNaCl<ruby>O<rt>ようえき</rt></ruby>があります200ppmのNaCl<ruby>O<rt>ようえき</rt></ruby>を2<ruby>L<rt>つく</rt></ruby>る<ruby>に<rt>とき</rt></ruby>この<ruby>と<rt>ようえき</rt></ruby><ruby>は<rt>みず</rt></ruby>それぞれ<ruby>m<rt>なん</rt></ruby><ruby>l<rt>ひつよう</rt></ruby>ですか<ruby>し<rt>ただ</rt></ruby>いものをつ<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "20%の<ruby>濃度<rt>のうど</rt></ruby>のNaClO<ruby>溶液<rt>ようえき</rt></ruby>があります。200ppmのNaClO<ruby>溶液<rt>ようえき</rt></ruby>を2L<ruby>作<rt>つく</rt></ruby>る<ruby>時<rt>とき</rt></ruby>、この<ruby>溶液<rt>ようえき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>はそれぞれ<ruby>何<rt>なん</rt></ruby>ml<ruby>必要<rt>ひつよう</rt></ruby>ですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>4<rt>ようえき</rt></ruby>ml<ruby>1<rt>みず</rt></ruby>996ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 4ml <ruby>水<rt>みず</rt></ruby> 1996ml"
           },
           {
             "label": "B",
-            "html": "<ruby>2<rt>ようえき</rt></ruby>ml<ruby>1<rt>みず</rt></ruby>998ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 2ml <ruby>水<rt>みず</rt></ruby> 1998ml"
           },
           {
             "label": "C",
-            "html": "<ruby>4<rt>ようえき</rt></ruby>ml<ruby>1<rt>みず</rt></ruby>000ml"
+            "html": "<ruby>溶液<rt>ようえき</rt></ruby> 4ml <ruby>水<rt>みず</rt></ruby> 1000ml"
           }
         ],
         "answer": "B",
@@ -8778,19 +8778,19 @@
       },
       {
         "num": 34,
-        "prompt": "トレーを<ruby>で<rt>りょうて</rt></ruby>って<ruby>い<rt>ある</rt></ruby><ruby>て<rt>いどう</rt></ruby>しようとしたところ<ruby>れ<rt>ぬ</rt></ruby>た<ruby>で<rt>ゆか</rt></ruby><ruby>っ<rt>すべ</rt></ruby>て<ruby>し<rt>てんとう</rt></ruby>そうになった を<ruby>び<rt>えら</rt></ruby>なさい",
+        "prompt": "トレーを<ruby>両手<rt>りょうて</rt></ruby>で<ruby>持<rt>も</rt></ruby>って<ruby>歩<rt>ある</rt></ruby>いて<ruby>移動<rt>いどう</rt></ruby>しようとしたところ、<ruby>濡<rt>ぬ</rt></ruby>れた<ruby>床<rt>ゆか</rt></ruby>で<ruby>滑<rt>すべ</rt></ruby>って<ruby>転倒<rt>てんとう</rt></ruby>しそうになった。<ruby>転倒防止方法<rt>てんとうぼうしほうほう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>ト<rt>と</rt></ruby><ruby>レ<rt>れ</rt></ruby>ー<ruby>は<rt>かたて</rt></ruby>でつ。"
+            "html": "トレーは<ruby>片手<rt>かたて</rt></ruby>で<ruby>持<rt>も</rt></ruby>つ"
           },
           {
             "label": "B",
-            "html": "<ruby>の<rt>ゆか</rt></ruby><ruby>を<rt>みず</rt></ruby>きちんとふ<ruby>き<rt>と</rt></ruby>る。"
+            "html": "<ruby>床<rt>ゆか</rt></ruby>の<ruby>水<rt>みず</rt></ruby>をきちんとふき<ruby>取<rt>と</rt></ruby>る"
           },
           {
             "label": "C",
-            "html": "<ruby>ト<rt>と</rt></ruby><ruby>レ<rt>れ</rt></ruby>ー<ruby>を<rt>も</rt></ruby>ちながらゆっく<ruby>り<rt>いどう</rt></ruby>する。"
+            "html": "トレーを<ruby>持<rt>も</rt></ruby>ちながらゆっくり<ruby>移動<rt>いどう</rt></ruby>する"
           }
         ],
         "answer": "B",
@@ -8800,19 +8800,19 @@
       },
       {
         "num": 35,
-        "prompt": "ベルトコンベア<ruby>を<rt>と</rt></ruby>めないで<ruby>を<rt>せいそう</rt></ruby><ruby>っ<rt>おこな</rt></ruby>ていたところ<ruby>が<rt>ぞうきん</rt></ruby>っかかっ<ruby>て<rt>て</rt></ruby><ruby>が<rt>ま</rt></ruby><ruby>き<rt>こ</rt></ruby>まれそうになったこ<ruby>の<rt>じ</rt></ruby><ruby>を<rt>こ</rt></ruby><ruby>ぐ<rt>ふせ</rt></ruby>ために<ruby>を<rt>なに</rt></ruby>したらいいですか",
+        "prompt": "ベルトコンベアを<ruby>止<rt>と</rt></ruby>めないで<ruby>清掃<rt>せいそう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っていたところ、<ruby>雑巾<rt>ぞうきん</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>っかかって<ruby>手<rt>て</rt></ruby>が<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれそうになった。この<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>何<rt>なに</rt></ruby>をしたらいいですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>ボ<rt>ていし</rt></ruby>タン<ruby>を<rt>お</rt></ruby>して<ruby>が<rt>きかい</rt></ruby><ruby>に<rt>かくじつ</rt></ruby>まったことを<ruby>し<rt>かくにん</rt></ruby>てから<ruby>す<rt>さぎょう</rt></ruby>る。"
+            "html": "<ruby>停止<rt>ていし</rt></ruby>ボタンを<ruby>押<rt>お</rt></ruby>して<ruby>機械<rt>きかい</rt></ruby>が<ruby>確実<rt>かくじつ</rt></ruby>に<ruby>止<rt>と</rt></ruby>まったことを<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>作業<rt>さぎょう</rt></ruby>する"
           },
           {
             "label": "B",
-            "html": "<ruby>で<rt>ふたり</rt></ruby><ruby>す<rt>さぎょう</rt></ruby>る。"
+            "html": "<ruby>二人<rt>ふたり</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>する"
           },
           {
             "label": "C",
-            "html": "ベルトコンベアが<ruby>で<rt>かいてん</rt></ruby>きないようにベルトコンベア<ruby>を<rt>こてい</rt></ruby>する。"
+            "html": "ベルトコンベアが<ruby>回転<rt>かいてん</rt></ruby>できないようにベルトコンベアを<ruby>固定<rt>こてい</rt></ruby>する"
           }
         ],
         "answer": "A",
@@ -8822,19 +8822,19 @@
       },
       {
         "num": 36,
-        "prompt": "<ruby>ラ<rt>ほうそう</rt></ruby>イン<ruby>の<rt>きかい</rt></ruby>が<ruby>が<rt>せいひん</rt></ruby>つまっ<ruby>て<rt>と</rt></ruby>まったので<ruby>ボ<rt>ていし</rt></ruby>タン<ruby>を<rt>お</rt></ruby>さないでカバー<ruby>を<rt>あ</rt></ruby>けてつまった<ruby>を<rt>せいひん</rt></ruby>り<ruby>こ<rt>のぞ</rt></ruby>うとしたらが<ruby>き<rt>うご</rt></ruby>して<ruby>が<rt>て</rt></ruby>はさまれそうになったこ<ruby>の<rt>ばあい</rt></ruby>のはどれですか",
+        "prompt": "<ruby>包装<rt>ほうそう</rt></ruby>ラインの<ruby>機械<rt>きかい</rt></ruby>が<ruby>製品<rt>せいひん</rt></ruby>がつまって<ruby>止<rt>と</rt></ruby>まったので、<ruby>停止<rt>ていし</rt></ruby>ボタンを<ruby>押<rt>お</rt></ruby>さないでカバーを<ruby>開<rt>あ</rt></ruby>けてつまった<ruby>製品<rt>せいひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>除<rt>のぞ</rt></ruby>こうとしたら、<ruby>突然機械<rt>とつぜんきかい</rt></ruby>が<ruby>動<rt>うご</rt></ruby>き<ruby>出<rt>だ</rt></ruby>して<ruby>手<rt>て</rt></ruby>がはさまれそうになった。この<ruby>場合<rt>ばあい</rt></ruby>の<ruby>災害防止対策<rt>さいがいぼうしたいさく</rt></ruby>はどれですか。",
         "options": [
           {
             "label": "A",
-            "html": "カバー<ruby>を<rt>し</rt></ruby>める<ruby>と<rt>きかい</rt></ruby>が<ruby>に<rt>と</rt></ruby>まるをつける。"
+            "html": "カバーを<ruby>閉<rt>し</rt></ruby>めると<ruby>機械<rt>きかい</rt></ruby>が<ruby>自動的<rt>じどうてき</rt></ruby>に<ruby>止<rt>と</rt></ruby>まる<ruby>安全装置<rt>あんぜんそうち</rt></ruby>をつける"
           },
           {
             "label": "B",
-            "html": "カバー<ruby>を<rt>あ</rt></ruby>ける<ruby>と<rt>きかい</rt></ruby>が<ruby>に<rt>と</rt></ruby>まるをつける。"
+            "html": "カバーを<ruby>開<rt>あ</rt></ruby>けると<ruby>機械<rt>きかい</rt></ruby>が<ruby>自動的<rt>じどうてき</rt></ruby>に<ruby>止<rt>と</rt></ruby>まる<ruby>安全装置<rt>あんぜんそうち</rt></ruby>をつける"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>さぎょう</rt></ruby>した<ruby>に<rt>あと</rt></ruby>ボタン<ruby>を<rt>お</rt></ruby>して<ruby>ま<rt>と</rt></ruby>るのを<ruby>し<rt>かくにん</rt></ruby>てから<ruby>を<rt>さぎょう</rt></ruby><ruby>め<rt>はじ</rt></ruby>る。"
+            "html": "<ruby>作業<rt>さぎょう</rt></ruby>をした<ruby>後<rt>あと</rt></ruby>に<ruby>停止<rt>ていし</rt></ruby>ボタンを<ruby>押<rt>お</rt></ruby>して<ruby>止<rt>と</rt></ruby>まるのを<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める"
           }
         ],
         "answer": "B",
@@ -8844,19 +8844,19 @@
       },
       {
         "num": 37,
-        "prompt": "でのようなができたときどのように<ruby>し<rt>たいおう</rt></ruby>ますか<ruby>っ<rt>まちが</rt></ruby>たものを<ruby>ん<rt>えら</rt></ruby>でください",
+        "prompt": "<ruby>作業場<rt>さぎょうじょう</rt></ruby>で<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>のような<ruby>症状<rt>しょうじょう</rt></ruby>ができたとき、どのように<ruby>対応<rt>たいおう</rt></ruby>しますか。<ruby>間違<rt>まちが</rt></ruby>ったものを<ruby>選<rt>えら</rt></ruby>んでください。",
         "options": [
           {
             "label": "A",
-            "html": "にらせます。"
+            "html": "<ruby>責任者<rt>せきにんしゃ</rt></ruby>に<ruby>知<rt>し</rt></ruby>らせます"
           },
           {
             "label": "B",
-            "html": "を<ruby>め<rt>ゆる</rt></ruby><ruby>を<rt>からだ</rt></ruby>やします。"
+            "html": "<ruby>作業服<rt>さぎょうふく</rt></ruby>を<ruby>緩<rt>ゆる</rt></ruby>め、<ruby>体<rt>からだ</rt></ruby>を<ruby>冷<rt>ひ</rt></ruby>やします"
           },
           {
             "label": "C",
-            "html": "その<ruby>が<rt>ひと</rt></ruby><ruby>で<rt>た</rt></ruby>てられるま<ruby>で<rt>ま</rt></ruby>ちます。"
+            "html": "その<ruby>人<rt>ひと</rt></ruby>が<ruby>自力<rt>じりき</rt></ruby>で<ruby>立<rt>た</rt></ruby>てられるまで<ruby>待<rt>ま</rt></ruby>ちます"
           }
         ],
         "answer": "C",
@@ -8864,19 +8864,19 @@
       },
       {
         "num": 38,
-        "prompt": "こ<ruby>の<rt>ひょうしき</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "この<ruby>標識<rt>ひょうしき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>す<rt>ひなん</rt></ruby>るための<ruby>の<rt>ばしょ</rt></ruby><ruby>を<rt>し</rt></ruby>らせ<ruby>る<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>避難<rt>ひなん</rt></ruby>するための<ruby>非常口<rt>ひじょうぐち</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "<ruby>る<rt>はし</rt></ruby>こと<ruby>を<rt>きんし</rt></ruby>す<ruby>る<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>走<rt>はし</rt></ruby>ることを<ruby>禁止<rt>きんし</rt></ruby>する<ruby>標識<rt>ひょうしき</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "<ruby>を<rt>あたま</rt></ruby>ぶつけ<ruby>る<rt>きけん</rt></ruby><ruby>を<rt>し</rt></ruby>らせ<ruby>る<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>頭<rt>あたま</rt></ruby>をぶつける<ruby>危険<rt>きけん</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>"
           }
         ],
         "answer": "C",
@@ -8886,19 +8886,19 @@
       },
       {
         "num": 39,
-        "prompt": "こ<ruby>の<rt>ひょうしき</rt></ruby>は<ruby>で<rt>なん</rt></ruby>すか",
+        "prompt": "この<ruby>標識<rt>ひょうしき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
         "options": [
           {
             "label": "A",
-            "html": "<ruby>す<rt>ひなん</rt></ruby>るための<ruby>の<rt>ばしょ</rt></ruby><ruby>を<rt>し</rt></ruby>らせ<ruby>る<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>避難<rt>ひなん</rt></ruby>するための<ruby>非常口<rt>ひじょうぐち</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>"
           },
           {
             "label": "B",
-            "html": "<ruby>を<rt>め</rt></ruby><ruby>す<rt>ご</rt></ruby>るがあること<ruby>を<rt>し</rt></ruby>らせる目保護必要知標識"
+            "html": "<ruby>目<rt>め</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があることを<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>"
           },
           {
             "label": "C",
-            "html": "<ruby>ぶ<rt>ころ</rt></ruby><ruby>を<rt>し</rt></ruby>らせ<ruby>る<rt>ひょうしき</rt></ruby>。"
+            "html": "<ruby>転<rt>ころ</rt></ruby>ぶ<ruby>危険<rt>きけん</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>"
           }
         ],
         "answer": "A",
@@ -8908,7 +8908,7 @@
       },
       {
         "num": 40,
-        "prompt": "<ruby>を<rt>あたま</rt></ruby>ぶつけ<ruby>る<rt>きけん</rt></ruby><ruby>を<rt>し</rt></ruby>らせ<ruby>る<rt>ひょうしき</rt></ruby>はどちらですか",
+        "prompt": "<ruby>頭<rt>あたま</rt></ruby>をぶつける<ruby>危険<rt>きけん</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせる<ruby>標識<rt>ひょうしき</rt></ruby>はどちらですか。",
         "options": [
           {
             "label": "A",
