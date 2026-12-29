@@ -403,3 +403,206 @@ html[data-theme="dark"] button.rev-filter.bg-slate-900 {
   color: #FFFFFF !important;
   border-color: var(--dns-green) !important;
 }
+
+
+/* ==========================================================================
+   Modern Landing Layer (.mk-dns) — Terinspirasi ritme visual modern,
+   100% warna asli brand LPK DNS Indramayu (Hijau #00873D, Merah #C81E1E)
+   ========================================================================== */
+:root {
+  --font-jp-accent: 'Klee One', 'Noto Sans JP', sans-serif;
+  --sore-shadow-sm: 0 2px 6px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.04);
+  --sore-shadow-md: 0 14px 34px -14px rgba(17, 17, 17, 0.14);
+  --sore-shadow-lg: 0 28px 64px -26px rgba(0, 84, 37, 0.28);
+  --sore-surface: #F7F8F7;
+  --sore-panel: #111613;
+}
+
+html[data-theme="dark"] {
+  --sore-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --sore-shadow-md: 0 16px 38px -16px rgba(0, 0, 0, 0.65);
+  --sore-shadow-lg: 0 28px 70px -28px rgba(0, 0, 0, 0.8);
+  --sore-surface: #0E1113;
+  --sore-panel: #111B16;
+}
+
+.font-jp-accent {
+  font-family: var(--font-jp-accent);
+}
+
+.mk-nav-shell {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+html[data-theme="dark"] .mk-nav-shell {
+  background: rgba(22, 27, 30, 0.86);
+  border-bottom-color: var(--border-ink);
+}
+
+.mk-card-soft {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-ink);
+  border-radius: 22px;
+  box-shadow: var(--sore-shadow-md);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.mk-card-soft:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sore-shadow-lg);
+  border-color: rgba(0, 135, 61, 0.35);
+}
+
+.mk-hero-surface {
+  background: var(--sore-panel);
+  border-radius: 28px;
+  box-shadow: var(--sore-shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.mk-hero-kanji {
+  font-family: var(--font-jp-accent);
+  position: absolute;
+  right: -12px;
+  bottom: -28px;
+  font-size: clamp(7rem, 16vw, 13rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+
+.mk-cta-panel {
+  background: var(--sore-panel);
+  border-radius: 28px;
+  box-shadow: var(--sore-shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Marquee strip berjalan */
+.dns-marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border-ink);
+  border-bottom: 1px solid var(--border-ink);
+  background: var(--bg-surface);
+  padding: 13px 0;
+}
+
+.dns-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: dnsMarqueeScroll 34s linear infinite;
+}
+
+.dns-marquee-wrap:hover .dns-marquee-track {
+  animation-play-state: paused;
+}
+
+.dns-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.dns-marquee-sep {
+  color: var(--dns-green);
+  font-size: 12px;
+}
+
+@keyframes dnsMarqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* FAQ Accordion (<details>) */
+.dns-faq details {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-ink);
+  border-radius: 18px;
+  box-shadow: var(--sore-shadow-sm);
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dns-faq details[open] {
+  border-color: rgba(0, 135, 61, 0.45);
+  box-shadow: var(--sore-shadow-md);
+}
+
+.dns-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.dns-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.dns-faq summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--dns-green-soft);
+  color: var(--dns-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.dns-faq details[open] summary::after {
+  content: "−";
+  background: var(--dns-green);
+  color: #FFFFFF;
+}
+
+.dns-faq .faq-body {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* Pill label section */
+.mk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dns-green);
+  background: var(--dns-green-soft);
+  padding: 5px 12px;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dns-marquee-track {
+    animation: none;
+  }
+}

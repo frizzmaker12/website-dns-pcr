@@ -610,7 +610,7 @@
         });
     };
 
-    fetch('./data/konstruksi_questions.json')
+    fetch('./data/konstruksi_questions.json?v=kenchiku-tf-v4')
       .then(r => r.json())
       .then(d => {
         DB = d;

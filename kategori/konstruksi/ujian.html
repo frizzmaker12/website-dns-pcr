@@ -426,7 +426,7 @@
     };
 
     Promise.all([
-      fetch('./data/konstruksi_questions.json').then(r => r.json()),
+      fetch('./data/konstruksi_questions.json?v=kenchiku-tf-v4').then(r => r.json()),
       (LpkAuth.getExamLockStatus ? LpkAuth.getExamLockStatus('konstruksi') : Promise.resolve({ locked: false }))
     ])
       .then(([d, lockSt]) => {
