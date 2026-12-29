@@ -2,3046 +2,4264 @@
   {
     "id": 1,
     "kanji": "魚",
+    "yomi": "さかな",
+    "romaji": "sakana",
     "arti": "Ikan"
   },
   {
     "id": 2,
     "kanji": "肉",
+    "yomi": "にく",
+    "romaji": "niku",
     "arti": "Daging"
   },
   {
     "id": 3,
     "kanji": "卵",
+    "yomi": "たまご",
+    "romaji": "tamago",
     "arti": "Telur"
   },
   {
     "id": 4,
     "kanji": "水",
+    "yomi": "みず",
+    "romaji": "mizu",
     "arti": "Air"
   },
   {
     "id": 5,
     "kanji": "食べます",
+    "yomi": "たべます",
+    "romaji": "tabemasu",
     "arti": "Makan"
   },
   {
     "id": 6,
     "kanji": "飲みます",
+    "yomi": "のみます",
+    "romaji": "nomimasu",
     "arti": "Minum"
   },
   {
     "id": 7,
     "kanji": "大きい",
+    "yomi": "おおきい",
+    "romaji": "ookii",
     "arti": "Besar"
   },
   {
     "id": 8,
     "kanji": "小さい",
+    "yomi": "ちいさい",
+    "romaji": "chiisai",
     "arti": "Kecil"
   },
   {
     "id": 9,
     "kanji": "新しい",
+    "yomi": "あたらしい",
+    "romaji": "atarashii",
     "arti": "Baru"
   },
   {
     "id": 10,
     "kanji": "古い",
+    "yomi": "ふるい",
+    "romaji": "furui",
     "arti": "Lama, usang"
   },
   {
     "id": 11,
     "kanji": "～時",
+    "yomi": "～じ",
+    "romaji": "~ji",
     "arti": "~ jam"
   },
   {
     "id": 12,
     "kanji": "～分",
+    "yomi": "～ふん",
+    "romaji": "~fun",
     "arti": "~ menit"
   },
   {
     "id": 13,
     "kanji": "～半",
+    "yomi": "～はん",
+    "romaji": "~han",
     "arti": "~ setengah"
   },
   {
     "id": 14,
     "kanji": "月曜日",
+    "yomi": "げつようび",
+    "romaji": "getsuyoubi",
     "arti": "Senin"
   },
   {
     "id": 15,
     "kanji": "火曜日",
+    "yomi": "かようび",
+    "romaji": "kayoubi",
     "arti": "Selasa"
   },
   {
     "id": 16,
     "kanji": "水曜日",
+    "yomi": "すいようび",
+    "romaji": "suiyoubi",
     "arti": "Rabu"
   },
   {
     "id": 17,
     "kanji": "木曜日",
+    "yomi": "もくようび",
+    "romaji": "mokuyoubi",
     "arti": "Kamis"
   },
   {
     "id": 18,
     "kanji": "金曜日",
+    "yomi": "きんようび",
+    "romaji": "kinyoubi",
     "arti": "Jumat"
   },
   {
     "id": 19,
     "kanji": "土曜日",
+    "yomi": "どようび",
+    "romaji": "doyoubi",
     "arti": "Sabtu"
   },
   {
     "id": 20,
     "kanji": "日曜日",
+    "yomi": "にちようび",
+    "romaji": "nichiyoubi",
     "arti": "Minggu"
   },
   {
     "id": 21,
     "kanji": "言います",
+    "yomi": "いいます",
+    "romaji": "iimasu",
     "arti": "Berkata"
   },
   {
     "id": 22,
     "kanji": "話します",
+    "yomi": "はなします",
+    "romaji": "hanashimasu",
     "arti": "Berbicara"
   },
   {
     "id": 23,
     "kanji": "読みます",
+    "yomi": "よみます",
+    "romaji": "yomimasu",
     "arti": "Membaca"
   },
   {
     "id": 24,
     "kanji": "見ます",
+    "yomi": "みます",
+    "romaji": "mimasu",
     "arti": "Melihat"
   },
   {
     "id": 25,
     "kanji": "聞きます",
+    "yomi": "ききます",
+    "romaji": "kikimasu",
     "arti": "Mendengarkan"
   },
   {
     "id": 26,
     "kanji": "書きます",
+    "yomi": "かきます",
+    "romaji": "kakimasu",
     "arti": "Menulis"
   },
   {
     "id": 27,
     "kanji": "一",
+    "yomi": "いち",
+    "romaji": "ichi",
     "arti": "Satu"
   },
   {
     "id": 28,
     "kanji": "二",
+    "yomi": "に",
+    "romaji": "ni",
     "arti": "Dua"
   },
   {
     "id": 29,
     "kanji": "三",
+    "yomi": "さん",
+    "romaji": "san",
     "arti": "Tiga"
   },
   {
     "id": 30,
     "kanji": "四",
+    "yomi": "し",
+    "romaji": "shi",
     "arti": "Empat"
   },
   {
     "id": 31,
     "kanji": "五",
+    "yomi": "ご",
+    "romaji": "go",
     "arti": "Lima"
   },
   {
     "id": 32,
     "kanji": "六",
+    "yomi": "ろく",
+    "romaji": "roku",
     "arti": "Enam"
   },
   {
     "id": 33,
     "kanji": "七",
+    "yomi": "しち",
+    "romaji": "shichi",
     "arti": "Tujuh"
   },
   {
     "id": 34,
     "kanji": "八",
+    "yomi": "はち",
+    "romaji": "hachi",
     "arti": "Delapan"
   },
   {
     "id": 35,
     "kanji": "九",
+    "yomi": "きゅう",
+    "romaji": "kyuu",
     "arti": "Sembilan"
   },
   {
     "id": 36,
     "kanji": "十",
+    "yomi": "じゅう",
+    "romaji": "juu",
     "arti": "Sepuluh"
   },
   {
     "id": 37,
     "kanji": "～年",
+    "yomi": "～ねん",
+    "romaji": "~nen",
     "arti": "~ tahun"
   },
   {
     "id": 38,
     "kanji": "～月",
+    "yomi": "～がつ",
+    "romaji": "~gatsu",
     "arti": "~ bulan"
   },
   {
     "id": 39,
     "kanji": "～日",
+    "yomi": "～にち",
+    "romaji": "~nichi",
     "arti": "~ tanggal"
   },
   {
     "id": 40,
     "kanji": "東",
+    "yomi": "ひがし",
+    "romaji": "higashi",
     "arti": "Timur"
   },
   {
     "id": 41,
     "kanji": "西",
+    "yomi": "にし",
+    "romaji": "nishi",
     "arti": "Barat"
   },
   {
     "id": 42,
     "kanji": "南",
+    "yomi": "みなみ",
+    "romaji": "minami",
     "arti": "Selatan"
   },
   {
     "id": 43,
     "kanji": "北",
+    "yomi": "きた",
+    "romaji": "kita",
     "arti": "Utara"
   },
   {
     "id": 44,
     "kanji": "～口",
+    "yomi": "～くち",
+    "romaji": "~kuchi",
     "arti": "~ pintu"
   },
   {
     "id": 45,
     "kanji": "東口",
+    "yomi": "ひがしぐち",
+    "romaji": "higashiguchi",
     "arti": "Pintu timur"
   },
   {
     "id": 46,
     "kanji": "西口",
+    "yomi": "にしぐち",
+    "romaji": "nishiguchi",
     "arti": "Pintu barat"
   },
   {
     "id": 47,
     "kanji": "南口",
+    "yomi": "みなみぐち",
+    "romaji": "minamiguchi",
     "arti": "Pintu selatan"
   },
   {
     "id": 48,
     "kanji": "北口",
+    "yomi": "きたぐち",
+    "romaji": "kitaguchi",
     "arti": "Pintu utara"
   },
   {
     "id": 49,
     "kanji": "買います",
+    "yomi": "かいます",
+    "romaji": "kaimasu",
     "arti": "Membeli"
   },
   {
     "id": 50,
     "kanji": "買い物",
+    "yomi": "かいもの",
+    "romaji": "kaimono",
     "arti": "Belanja"
   },
   {
     "id": 51,
     "kanji": "お金",
+    "yomi": "おきん",
+    "romaji": "okin",
     "arti": "Uang"
   },
   {
     "id": 52,
     "kanji": "～円",
+    "yomi": "～えん",
+    "romaji": "~en",
     "arti": "~ yen"
   },
   {
     "id": 53,
     "kanji": "百",
+    "yomi": "ひゃく",
+    "romaji": "hyaku",
     "arti": "100"
   },
   {
     "id": 54,
     "kanji": "千",
+    "yomi": "せん",
+    "romaji": "sen",
     "arti": "1000"
   },
   {
     "id": 55,
     "kanji": "万",
+    "yomi": "まん",
+    "romaji": "man",
     "arti": "10000"
   },
   {
     "id": 56,
     "kanji": "百円",
+    "yomi": "ひゃくえん",
+    "romaji": "hyakuen",
     "arti": "100 yen"
   },
   {
     "id": 57,
     "kanji": "千円",
+    "yomi": "せんえん",
+    "romaji": "sen'en",
     "arti": "1000 yen"
   },
   {
     "id": 58,
     "kanji": "一万円",
+    "yomi": "いちまんえん",
+    "romaji": "ichiman'en",
     "arti": "10000 yen"
   },
   {
     "id": 59,
     "kanji": "行きます",
+    "yomi": "いきます",
+    "romaji": "ikimasu",
     "arti": "Pergi"
   },
   {
     "id": 60,
     "kanji": "来ます",
+    "yomi": "きます",
+    "romaji": "kimasu",
     "arti": "Datang"
   },
   {
     "id": 61,
     "kanji": "会います",
+    "yomi": "あいます",
+    "romaji": "aimasu",
     "arti": "Bertemu"
   },
   {
     "id": 62,
     "kanji": "休みます",
+    "yomi": "やすみます",
+    "romaji": "yasumimasu",
     "arti": "Libur,istirahat"
   },
   {
     "id": 63,
     "kanji": "日本",
+    "yomi": "にっぽん",
+    "romaji": "nippon",
     "arti": "Jepang"
   },
   {
     "id": 64,
     "kanji": "東京",
+    "yomi": "とうきょう",
+    "romaji": "toukyou",
     "arti": "Tokyo"
   },
   {
     "id": 65,
     "kanji": "私",
+    "yomi": "わたし",
+    "romaji": "watashi",
     "arti": "Saya"
   },
   {
     "id": 66,
     "kanji": "父",
+    "yomi": "ちち",
+    "romaji": "chichi",
     "arti": "Ayah"
   },
   {
     "id": 67,
     "kanji": "母",
+    "yomi": "はは",
+    "romaji": "haha",
     "arti": "Ibu"
   },
   {
     "id": 68,
     "kanji": "子供",
+    "yomi": "こども",
+    "romaji": "kodomo",
     "arti": "Anak"
   },
   {
     "id": 69,
     "kanji": "男",
+    "yomi": "おとこ",
+    "romaji": "otoko",
     "arti": "Laki-laki"
   },
   {
     "id": 70,
     "kanji": "女",
+    "yomi": "おんな",
+    "romaji": "onna",
     "arti": "Perempuan"
   },
   {
     "id": 71,
     "kanji": "人",
+    "yomi": "にん",
+    "romaji": "nin",
     "arti": "Orang"
   },
   {
     "id": 72,
     "kanji": "お父さん",
+    "yomi": "おとうさん",
+    "romaji": "otousan",
     "arti": "Ayah (orang lain)"
   },
   {
     "id": 73,
     "kanji": "お母さん",
+    "yomi": "おかあさん",
+    "romaji": "okaasan",
     "arti": "Ibu (orang lain)"
   },
   {
     "id": 74,
     "kanji": "何人",
+    "yomi": "なんにん",
+    "romaji": "nannin",
     "arti": "Berapa orang?"
   },
   {
     "id": 75,
     "kanji": "国",
+    "yomi": "くに",
+    "romaji": "kuni",
     "arti": "Negara"
   },
   {
     "id": 76,
     "kanji": "外国",
+    "yomi": "がいこく",
+    "romaji": "gaikoku",
     "arti": "Luar negri"
   },
   {
     "id": 77,
     "kanji": "～語",
+    "yomi": "～ご",
+    "romaji": "~go",
     "arti": "~ Bahasa"
   },
   {
     "id": 78,
     "kanji": "日本語",
+    "yomi": "にほんご",
+    "romaji": "nihongo",
     "arti": "Bahasa jepang"
   },
   {
     "id": 79,
     "kanji": "英語",
+    "yomi": "えいご",
+    "romaji": "eigo",
     "arti": "Bahasa inggris"
   },
   {
     "id": 80,
     "kanji": "中国語",
+    "yomi": "ちゅうごくご",
+    "romaji": "chuugokugo",
     "arti": "Bahasa china"
   },
   {
     "id": 81,
     "kanji": "～人",
+    "yomi": "～にん",
+    "romaji": "~nin",
     "arti": "~ orang"
   },
   {
     "id": 82,
     "kanji": "日本人",
+    "yomi": "にほんじん",
+    "romaji": "nihonjin",
     "arti": "Orang jepang"
   },
   {
     "id": 83,
     "kanji": "好き",
+    "yomi": "すき",
+    "romaji": "suki",
     "arti": "Suka"
   },
   {
     "id": 84,
     "kanji": "本",
+    "yomi": "ほん",
+    "romaji": "hon",
     "arti": "Buku"
   },
   {
     "id": 85,
     "kanji": "読書",
+    "yomi": "どくしょ",
+    "romaji": "dokusho",
     "arti": "Bacaan"
   },
   {
     "id": 86,
     "kanji": "何",
+    "yomi": "なに",
+    "romaji": "nani",
     "arti": "Apa?"
   },
   {
     "id": 87,
     "kanji": "春",
+    "yomi": "はる",
+    "romaji": "haru",
     "arti": "Musim semi"
   },
   {
     "id": 88,
     "kanji": "夏",
+    "yomi": "なつ",
+    "romaji": "natsu",
     "arti": "Musim panas"
   },
   {
     "id": 89,
     "kanji": "秋",
+    "yomi": "あき",
+    "romaji": "aki",
     "arti": "Musim gugur"
   },
   {
     "id": 90,
     "kanji": "冬",
+    "yomi": "ふゆ",
+    "romaji": "fuyu",
     "arti": "Musim dingin"
   },
   {
     "id": 91,
     "kanji": "今",
+    "yomi": "いま",
+    "romaji": "ima",
     "arti": "Sekarang"
   },
   {
     "id": 92,
     "kanji": "花",
+    "yomi": "はな",
+    "romaji": "hana",
     "arti": "Bunga"
   },
   {
     "id": 93,
     "kanji": "海",
+    "yomi": "うみ",
+    "romaji": "umi",
     "arti": "Laut"
   },
   {
     "id": 94,
     "kanji": "山",
+    "yomi": "やま",
+    "romaji": "yama",
     "arti": "Gunung"
   },
   {
     "id": 95,
     "kanji": "川",
+    "yomi": "かわ",
+    "romaji": "kawa",
     "arti": "Sungai"
   },
   {
     "id": 96,
     "kanji": "今日",
+    "yomi": "きょう",
+    "romaji": "kyou",
     "arti": "Hari ini"
   },
   {
     "id": 97,
     "kanji": "天気",
+    "yomi": "てんき",
+    "romaji": "tenki",
     "arti": "Cuaca"
   },
   {
     "id": 98,
     "kanji": "晴れ",
+    "yomi": "はれ",
+    "romaji": "hare",
     "arti": "Cerah"
   },
   {
     "id": 99,
     "kanji": "雨",
+    "yomi": "あめ",
+    "romaji": "ame",
     "arti": "Hujan"
   },
   {
     "id": 100,
     "kanji": "雪",
+    "yomi": "ゆき",
+    "romaji": "yuki",
     "arti": "Salju"
   },
   {
     "id": 101,
     "kanji": "雲",
+    "yomi": "くも",
+    "romaji": "kumo",
     "arti": "Mendung"
   },
   {
     "id": 102,
     "kanji": "風",
+    "yomi": "かぜ",
+    "romaji": "kaze",
     "arti": "Angin"
   },
   {
     "id": 103,
     "kanji": "空",
+    "yomi": "そら",
+    "romaji": "sora",
     "arti": "Langit"
   },
   {
     "id": 104,
     "kanji": "町",
+    "yomi": "まち",
+    "romaji": "machi",
     "arti": "Kota"
   },
   {
     "id": 105,
     "kanji": "店",
+    "yomi": "みせ",
+    "romaji": "mise",
     "arti": "Toko"
   },
   {
     "id": 106,
     "kanji": "人気",
+    "yomi": "にんき",
+    "romaji": "ninki",
     "arti": "Popularitas, ketenaran"
   },
   {
     "id": 107,
     "kanji": "多い",
+    "yomi": "おおい",
+    "romaji": "ooi",
     "arti": "Banyak"
   },
   {
     "id": 108,
     "kanji": "少ない",
+    "yomi": "すくない",
+    "romaji": "sukunai",
     "arti": "Sedikit"
   },
   {
     "id": 109,
     "kanji": "高い",
+    "yomi": "たかい",
+    "romaji": "takai",
     "arti": "Mahal"
   },
   {
     "id": 110,
     "kanji": "安い",
+    "yomi": "やすい",
+    "romaji": "yasui",
     "arti": "Murah"
   },
   {
     "id": 111,
     "kanji": "広い",
+    "yomi": "ひろい",
+    "romaji": "hiroi",
     "arti": "Luas"
   },
   {
     "id": 112,
     "kanji": "道",
+    "yomi": "みち",
+    "romaji": "michi",
     "arti": "Jalan"
   },
   {
     "id": 113,
     "kanji": "通り",
+    "yomi": "とうり",
+    "romaji": "touri",
     "arti": "Jalan"
   },
   {
     "id": 114,
     "kanji": "右",
+    "yomi": "みぎ",
+    "romaji": "migi",
     "arti": "Kanan"
   },
   {
     "id": 115,
     "kanji": "左",
+    "yomi": "ひだり",
+    "romaji": "hidari",
     "arti": "Kiri"
   },
   {
     "id": 116,
     "kanji": "一つ",
+    "yomi": "ひとつ",
+    "romaji": "hitotsu",
     "arti": "Satu buah"
   },
   {
     "id": 117,
     "kanji": "二つ",
+    "yomi": "ふたつ",
+    "romaji": "futatsu",
     "arti": "Dua buah"
   },
   {
     "id": 118,
     "kanji": "赤い",
+    "yomi": "あかい",
+    "romaji": "akai",
     "arti": "Merah"
   },
   {
     "id": 119,
     "kanji": "青い",
+    "yomi": "あおい",
+    "romaji": "aoi",
     "arti": "Biru"
   },
   {
     "id": 120,
     "kanji": "黒い",
+    "yomi": "くろい",
+    "romaji": "kuroi",
     "arti": "Hitam"
   },
   {
     "id": 121,
     "kanji": "白い",
+    "yomi": "しろい",
+    "romaji": "shiroi",
     "arti": "Putih"
   },
   {
     "id": 122,
     "kanji": "時間",
+    "yomi": "じかん",
+    "romaji": "jikan",
     "arti": "Waktu"
   },
   {
     "id": 123,
     "kanji": "場所",
+    "yomi": "ばしょ",
+    "romaji": "basho",
     "arti": "Tempat"
   },
   {
     "id": 124,
     "kanji": "駅",
+    "yomi": "えき",
+    "romaji": "eki",
     "arti": "Stasiun"
   },
   {
     "id": 125,
     "kanji": "日",
+    "yomi": "にち",
+    "romaji": "nichi",
     "arti": "Matahari"
   },
   {
     "id": 126,
     "kanji": "出かけます",
+    "yomi": "でかけます",
+    "romaji": "dekakemasu",
     "arti": "Meninggalkan rumah"
   },
   {
     "id": 127,
     "kanji": "待ちます",
+    "yomi": "まちます",
+    "romaji": "machimasu",
     "arti": "Menunggu"
   },
   {
     "id": 128,
     "kanji": "止まります",
+    "yomi": "どまります",
+    "romaji": "domarimasu",
     "arti": "Berhenti"
   },
   {
     "id": 129,
     "kanji": "食事",
+    "yomi": "しょくじ",
+    "romaji": "shokuji",
     "arti": "Makan bersama"
   },
   {
     "id": 130,
     "kanji": "仕事",
+    "yomi": "しごと",
+    "romaji": "shigoto",
     "arti": "Pekerjaan"
   },
   {
     "id": 131,
     "kanji": "前",
+    "yomi": "まえ",
+    "romaji": "mae",
     "arti": "Sebelum"
   },
   {
     "id": 132,
     "kanji": "後",
+    "yomi": "のち",
+    "romaji": "nochi",
     "arti": "Setelah"
   },
   {
     "id": 133,
     "kanji": "朝",
+    "yomi": "あさ",
+    "romaji": "asa",
     "arti": "Pagi"
   },
   {
     "id": 134,
     "kanji": "昼",
+    "yomi": "ひる",
+    "romaji": "hiru",
     "arti": "Siang"
   },
   {
     "id": 135,
     "kanji": "夜",
+    "yomi": "よる",
+    "romaji": "yoru",
     "arti": "Malam"
   },
   {
     "id": 136,
     "kanji": "乗ります",
+    "yomi": "のります",
+    "romaji": "norimasu",
     "arti": "Naik"
   },
   {
     "id": 137,
     "kanji": "学校",
+    "yomi": "がっこう",
+    "romaji": "gakkou",
     "arti": "Sekolahan"
   },
   {
     "id": 138,
     "kanji": "小学校",
+    "yomi": "しょうがっこう",
+    "romaji": "shougakkou",
     "arti": "SD"
   },
   {
     "id": 139,
     "kanji": "中学校",
+    "yomi": "ちゅうがっこう",
+    "romaji": "chuugakkou",
     "arti": "SMP"
   },
   {
     "id": 140,
     "kanji": "高校",
+    "yomi": "こうこう",
+    "romaji": "koukou",
     "arti": "SMA"
   },
   {
     "id": 141,
     "kanji": "大学",
+    "yomi": "だいがく",
+    "romaji": "daigaku",
     "arti": "Universitas"
   },
   {
     "id": 142,
     "kanji": "先生",
+    "yomi": "せんせい",
+    "romaji": "sensei",
     "arti": "Guru"
   },
   {
     "id": 143,
     "kanji": "学生",
+    "yomi": "がくせい",
+    "romaji": "gakusei",
     "arti": "Murid, siswa"
   },
   {
     "id": 144,
     "kanji": "～年生",
+    "yomi": "～ねんせい",
+    "romaji": "~nensei",
     "arti": "Kelas ~"
   },
   {
     "id": 145,
     "kanji": "勉強",
+    "yomi": "べんきょう",
+    "romaji": "benkyou",
     "arti": "Pelajaran"
   },
   {
     "id": 146,
     "kanji": "文化",
+    "yomi": "ぶんか",
+    "romaji": "bunka",
     "arti": "Kebudayaan"
   },
   {
     "id": 147,
     "kanji": "音楽",
+    "yomi": "おんがく",
+    "romaji": "ongaku",
     "arti": "Musik"
   },
   {
     "id": 148,
     "kanji": "旅行",
+    "yomi": "りょこう",
+    "romaji": "ryokou",
     "arti": "Wisata"
   },
   {
     "id": 149,
     "kanji": "留学",
+    "yomi": "りゅうがく",
+    "romaji": "ryuugaku",
     "arti": "Belajar di luar negri"
   },
   {
     "id": 150,
     "kanji": "友達",
+    "yomi": "ともだち",
+    "romaji": "tomodachi",
     "arti": "Teman"
   },
   {
     "id": 151,
     "kanji": "楽しい",
+    "yomi": "たのしい",
+    "romaji": "tanoshii",
     "arti": "Gembira"
   },
   {
     "id": 152,
     "kanji": "週",
+    "yomi": "しゅう",
+    "romaji": "shuu",
     "arti": "Minggu"
   },
   {
     "id": 153,
     "kanji": "～回",
+    "yomi": "～かい",
+    "romaji": "~kai",
     "arti": "~kali"
   },
   {
     "id": 154,
     "kanji": "食べ物",
+    "yomi": "たべもの",
+    "romaji": "tabemono",
     "arti": "Makanan"
   },
   {
     "id": 155,
     "kanji": "飲物",
+    "yomi": "のみもの",
+    "romaji": "nomimono",
     "arti": "Minuman"
   },
   {
     "id": 156,
     "kanji": "お茶",
+    "yomi": "おちゃ",
+    "romaji": "ocha",
     "arti": "Teh hijau"
   },
   {
     "id": 157,
     "kanji": "お酒",
+    "yomi": "おさけ",
+    "romaji": "osake",
     "arti": "Sake"
   },
   {
     "id": 158,
     "kanji": "作ります",
+    "yomi": "つくります",
+    "romaji": "tsukurimasu",
     "arti": "Membuat"
   },
   {
     "id": 159,
     "kanji": "持っていきます",
+    "yomi": "もっていきます",
+    "romaji": "motsuteikimasu",
     "arti": "Membawa pergi"
   },
   {
     "id": 160,
     "kanji": "お願いします",
+    "yomi": "おねがいします",
+    "romaji": "onegaishimasu",
     "arti": "Tolong"
   },
   {
     "id": 161,
     "kanji": "料理",
+    "yomi": "りょうり",
+    "romaji": "ryouri",
     "arti": "Masakan"
   },
   {
     "id": 162,
     "kanji": "味",
+    "yomi": "あじ",
+    "romaji": "aji",
     "arti": "Rasa"
   },
   {
     "id": 163,
     "kanji": "色",
+    "yomi": "いろ",
+    "romaji": "iro",
     "arti": "Warna"
   },
   {
     "id": 164,
     "kanji": "野菜",
+    "yomi": "やさい",
+    "romaji": "yasai",
     "arti": "Sayuran"
   },
   {
     "id": 165,
     "kanji": "少し",
+    "yomi": "すこし",
+    "romaji": "sukoshi",
     "arti": "Sedikit"
   },
   {
     "id": 166,
     "kanji": "中",
+    "yomi": "なか",
+    "romaji": "naka",
     "arti": "Dalam"
   },
   {
     "id": 167,
     "kanji": "入っています",
+    "yomi": "いっっています",
+    "romaji": "itsutsuteimasu",
     "arti": "Masuk"
   },
   {
     "id": 168,
     "kanji": "会社",
+    "yomi": "かいしゃ",
+    "romaji": "kaisha",
     "arti": "Perusahaan"
   },
   {
     "id": 169,
     "kanji": "本社",
+    "yomi": "ほんしゃ",
+    "romaji": "honsha",
     "arti": "Kantor pusat"
   },
   {
     "id": 170,
     "kanji": "支社",
+    "yomi": "ししゃ",
+    "romaji": "shisha",
     "arti": "Kantor cabang"
   },
   {
     "id": 171,
     "kanji": "出張",
+    "yomi": "しゅっちょう",
+    "romaji": "shutchou",
     "arti": "Dinas luar kota"
   },
   {
     "id": 172,
     "kanji": "空港",
+    "yomi": "くうこう",
+    "romaji": "kuukou",
     "arti": "Bandara"
   },
   {
     "id": 173,
     "kanji": "出発",
+    "yomi": "しゅっぱつ",
+    "romaji": "shuppatsu",
     "arti": "Keberangkatan"
   },
   {
     "id": 174,
     "kanji": "到着",
+    "yomi": "とうちゃく",
+    "romaji": "touchaku",
     "arti": "Kedatangan"
   },
   {
     "id": 175,
     "kanji": "午前",
+    "yomi": "ごぜん",
+    "romaji": "gozen",
     "arti": "AM"
   },
   {
     "id": 176,
     "kanji": "午後",
+    "yomi": "ごご",
+    "romaji": "gogo",
     "arti": "PM"
   },
   {
     "id": 177,
     "kanji": "自分",
+    "yomi": "じぶん",
+    "romaji": "jibun",
     "arti": "Sendiri"
   },
   {
     "id": 178,
     "kanji": "電話",
+    "yomi": "でんわ",
+    "romaji": "denwa",
     "arti": "Telepon"
   },
   {
     "id": 179,
     "kanji": "電気",
+    "yomi": "でんき",
+    "romaji": "denki",
     "arti": "Listrik"
   },
   {
     "id": 180,
     "kanji": "電車",
+    "yomi": "でんしゃ",
+    "romaji": "densha",
     "arti": "Kereta"
   },
   {
     "id": 181,
     "kanji": "車",
+    "yomi": "くるま",
+    "romaji": "kuruma",
     "arti": "Mobil"
   },
   {
     "id": 182,
     "kanji": "送ります",
+    "yomi": "おくります",
+    "romaji": "okurimasu",
     "arti": "Mengirim"
   },
   {
     "id": 183,
     "kanji": "使います",
+    "yomi": "つかいます",
+    "romaji": "tsukaimasu",
     "arti": "Menggunakan"
   },
   {
     "id": 184,
     "kanji": "借ります",
+    "yomi": "かります",
+    "romaji": "karimasu",
     "arti": "Meminjam"
   },
   {
     "id": 185,
     "kanji": "体",
+    "yomi": "からだ",
+    "romaji": "karada",
     "arti": "Badan"
   },
   {
     "id": 186,
     "kanji": "頭",
+    "yomi": "あたま",
+    "romaji": "atama",
     "arti": "Kepala"
   },
   {
     "id": 187,
     "kanji": "目",
+    "yomi": "め",
+    "romaji": "me",
     "arti": "Mata"
   },
   {
     "id": 188,
     "kanji": "口",
+    "yomi": "くち",
+    "romaji": "kuchi",
     "arti": "Mulut"
   },
   {
     "id": 189,
     "kanji": "耳",
+    "yomi": "みみ",
+    "romaji": "mimi",
     "arti": "Telinga"
   },
   {
     "id": 190,
     "kanji": "手",
+    "yomi": "て",
+    "romaji": "te",
     "arti": "Tangan"
   },
   {
     "id": 191,
     "kanji": "足",
+    "yomi": "あし",
+    "romaji": "ashi",
     "arti": "Kaki"
   },
   {
     "id": 192,
     "kanji": "上",
+    "yomi": "うえ",
+    "romaji": "ue",
     "arti": "Atas"
   },
   {
     "id": 193,
     "kanji": "下",
+    "yomi": "した",
+    "romaji": "shita",
     "arti": "Bawah"
   },
   {
     "id": 194,
     "kanji": "毎～",
+    "yomi": "まい～",
+    "romaji": "mai~",
     "arti": "~ setiap"
   },
   {
     "id": 195,
     "kanji": "毎朝",
+    "yomi": "まいあさ",
+    "romaji": "maiasa",
     "arti": "setiap pagi"
   },
   {
     "id": 196,
     "kanji": "毎日",
+    "yomi": "まいにち",
+    "romaji": "mainichi",
     "arti": "Setiap hari"
   },
   {
     "id": 197,
     "kanji": "週末",
+    "yomi": "しゅうまつ",
+    "romaji": "shuumatsu",
     "arti": "Akhir pekan"
   },
   {
     "id": 198,
     "kanji": "元気",
+    "yomi": "げんき",
+    "romaji": "genki",
     "arti": "Sehat"
   },
   {
     "id": 199,
     "kanji": "外",
+    "yomi": "そと",
+    "romaji": "soto",
     "arti": "Luar"
   },
   {
     "id": 200,
     "kanji": "起きます",
+    "yomi": "おきます",
+    "romaji": "okimasu",
     "arti": "Bangun tidur"
   },
   {
     "id": 201,
     "kanji": "歩きます",
+    "yomi": "あるきます",
+    "romaji": "arukimasu",
     "arti": "Berjalan"
   },
   {
     "id": 202,
     "kanji": "走ります",
+    "yomi": "はしります",
+    "romaji": "hashirimasu",
     "arti": "Berlari"
   },
   {
     "id": 203,
     "kanji": "泳ぎます",
+    "yomi": "およぎます",
+    "romaji": "oyogimasu",
     "arti": "Berenang"
   },
   {
     "id": 204,
     "kanji": "お祝い",
+    "yomi": "おいわい",
+    "romaji": "oiwai",
     "arti": "Perayaan"
   },
   {
     "id": 205,
     "kanji": "誕生日",
+    "yomi": "たんじょうび",
+    "romaji": "tanjoubi",
     "arti": "Ulang tahun"
   },
   {
     "id": 206,
     "kanji": "結婚",
+    "yomi": "けっこん",
+    "romaji": "kekkon",
     "arti": "Pernikahan"
   },
   {
     "id": 207,
     "kanji": "絵",
+    "yomi": "え",
+    "romaji": "e",
     "arti": "Gambar, lukisan"
   },
   {
     "id": 208,
     "kanji": "写真",
+    "yomi": "しゃしん",
+    "romaji": "shashin",
     "arti": "Foto"
   },
   {
     "id": 209,
     "kanji": "時計",
+    "yomi": "とけい",
+    "romaji": "tokei",
     "arti": "Jam"
   },
   {
     "id": 210,
     "kanji": "着ます",
+    "yomi": "ちゃくます",
+    "romaji": "chakumasu",
     "arti": "Memakai pakaian"
   },
   {
     "id": 211,
     "kanji": "先～",
+    "yomi": "さき～",
+    "romaji": "saki~",
     "arti": "~lalu"
   },
   {
     "id": 212,
     "kanji": "先週",
+    "yomi": "せんしゅう",
+    "romaji": "senshuu",
     "arti": "Minggu lalu"
   },
   {
     "id": 213,
     "kanji": "今月",
+    "yomi": "こんげつ",
+    "romaji": "kongetsu",
     "arti": "Bulan ini"
   },
   {
     "id": 214,
     "kanji": "来年",
+    "yomi": "らいねん",
+    "romaji": "rainen",
     "arti": "Tahun depan"
   },
   {
     "id": 215,
     "kanji": "今年",
+    "yomi": "こんねん",
+    "romaji": "konnen",
     "arti": "Tahun ini"
   },
   {
     "id": 216,
     "kanji": "去年",
+    "yomi": "きょねん",
+    "romaji": "kyonen",
     "arti": "Tahun lalu"
   },
   {
     "id": 217,
     "kanji": "家",
+    "yomi": "いえ",
+    "romaji": "ie",
     "arti": "Rumah"
   },
   {
     "id": 218,
     "kanji": "思います",
+    "yomi": "おもいます",
+    "romaji": "omoimasu",
     "arti": "Mengira"
   },
   {
     "id": 219,
     "kanji": "自己紹介",
+    "yomi": "じこしょうかい",
+    "romaji": "jikoshoukai",
     "arti": "Perkenalan"
   },
   {
     "id": 220,
     "kanji": "名前",
+    "yomi": "なまえ",
+    "romaji": "namae",
     "arti": "Nama"
   },
   {
     "id": 221,
     "kanji": "意味",
+    "yomi": "いみ",
+    "romaji": "imi",
     "arti": "Arti"
   },
   {
     "id": 222,
     "kanji": "本屋",
+    "yomi": "ほんや",
+    "romaji": "honya",
     "arti": "Toko buku"
   },
   {
     "id": 223,
     "kanji": "近く",
+    "yomi": "ちかく",
+    "romaji": "chikaku",
     "arti": "Dekat"
   },
   {
     "id": 224,
     "kanji": "住みます",
+    "yomi": "すみます",
+    "romaji": "sumimasu",
     "arti": "Tinggal"
   },
   {
     "id": 225,
     "kanji": "働きます",
+    "yomi": "はたらきます",
+    "romaji": "hatarakimasu",
     "arti": "Bekerja"
   },
   {
     "id": 226,
     "kanji": "～番目",
+    "yomi": "～ばんめ",
+    "romaji": "~banme",
     "arti": "Urutan yang ~"
   },
   {
     "id": 227,
     "kanji": "兄",
+    "yomi": "あに",
+    "romaji": "ani",
     "arti": "Kakak laki2 (sendiri)"
   },
   {
     "id": 228,
     "kanji": "兄いさん",
+    "yomi": "あにいさん",
+    "romaji": "aniisan",
     "arti": "Kakak laki2 (orang lain)"
   },
   {
     "id": 229,
     "kanji": "姉",
+    "yomi": "あね",
+    "romaji": "ane",
     "arti": "Kakak perempuan (sendiri)"
   },
   {
     "id": 230,
     "kanji": "お姉さん",
+    "yomi": "おねえさん",
+    "romaji": "oneesan",
     "arti": "Kakak perempuan (orang lain)"
   },
   {
     "id": 231,
     "kanji": "弟",
+    "yomi": "おとうと",
+    "romaji": "otouto",
     "arti": "Adik laki2 (sendiri)"
   },
   {
     "id": 232,
     "kanji": "妹",
+    "yomi": "いもうと",
+    "romaji": "imouto",
     "arti": "Adik perempuan (sendiri)"
   },
   {
     "id": 233,
     "kanji": "家族",
+    "yomi": "かぞく",
+    "romaji": "kazoku",
     "arti": "Keluarga"
   },
   {
     "id": 234,
     "kanji": "長い",
+    "yomi": "ながい",
+    "romaji": "nagai",
     "arti": "Panjang"
   },
   {
     "id": 235,
     "kanji": "短い",
+    "yomi": "みじかい",
+    "romaji": "mijikai",
     "arti": "Pendek"
   },
   {
     "id": 236,
     "kanji": "低い",
+    "yomi": "ひくい",
+    "romaji": "hikui",
     "arti": "Rendah"
   },
   {
     "id": 237,
     "kanji": "上手",
+    "yomi": "じょうず",
+    "romaji": "jouzu",
     "arti": "Pandai"
   },
   {
     "id": 238,
     "kanji": "歌",
+    "yomi": "うた",
+    "romaji": "uta",
     "arti": "Lagu"
   },
   {
     "id": 239,
     "kanji": "歌います",
+    "yomi": "うたいます",
+    "romaji": "utaimasu",
     "arti": "Menyanyi"
   },
   {
     "id": 240,
     "kanji": "客",
+    "yomi": "きゃく",
+    "romaji": "kyaku",
     "arti": "Tamu"
   },
   {
     "id": 241,
     "kanji": "注文",
+    "yomi": "ちゅうもん",
+    "romaji": "chuumon",
     "arti": "Pesanan"
   },
   {
     "id": 242,
     "kanji": "洋食",
+    "yomi": "ようしょく",
+    "romaji": "youshoku",
     "arti": "Makanan barat"
   },
   {
     "id": 243,
     "kanji": "和食",
+    "yomi": "わしょく",
+    "romaji": "washoku",
     "arti": "Makanan jepang"
   },
   {
     "id": 244,
     "kanji": "牛肉",
+    "yomi": "ぎゅうにく",
+    "romaji": "gyuuniku",
     "arti": "Daging sapi"
   },
   {
     "id": 245,
     "kanji": "地方",
+    "yomi": "ちほう",
+    "romaji": "chihou",
     "arti": "Daerah,wilayah"
   },
   {
     "id": 246,
     "kanji": "有名",
+    "yomi": "ゆうめい",
+    "romaji": "yuumei",
     "arti": "Terkenal"
   },
   {
     "id": 247,
     "kanji": "生",
+    "yomi": "なま",
+    "romaji": "nama",
     "arti": "Mentah"
   },
   {
     "id": 248,
     "kanji": "冷たい",
+    "yomi": "つめたい",
+    "romaji": "tsumetai",
     "arti": "Dingin (benda)"
   },
   {
     "id": 249,
     "kanji": "ご飯",
+    "yomi": "ごめし",
+    "romaji": "gomeshi",
     "arti": "Nasi"
   },
   {
     "id": 250,
     "kanji": "塩",
+    "yomi": "しお",
+    "romaji": "shio",
     "arti": "Garam"
   },
   {
     "id": 251,
     "kanji": "全部",
+    "yomi": "ぜんぶ",
+    "romaji": "zenbu",
     "arti": "Semua"
   },
   {
     "id": 252,
     "kanji": "～方",
+    "yomi": "～かた",
+    "romaji": "~kata",
     "arti": "Cara~"
   },
   {
     "id": 253,
     "kanji": "食べ方",
+    "yomi": "たべかた",
+    "romaji": "tabekata",
     "arti": "Cara makan"
   },
   {
     "id": 254,
     "kanji": "熱い",
+    "yomi": "あつい",
+    "romaji": "atsui",
     "arti": "Panas"
   },
   {
     "id": 255,
     "kanji": "苦手",
+    "yomi": "にがて",
+    "romaji": "nigate",
     "arti": "Susah, berat,tidak begitu suka"
   },
   {
     "id": 256,
     "kanji": "入れます",
+    "yomi": "いれます",
+    "romaji": "iremasu",
     "arti": "Memasukkan"
   },
   {
     "id": 257,
     "kanji": "木",
+    "yomi": "き",
+    "romaji": "ki",
     "arti": "Pohon"
   },
   {
     "id": 258,
     "kanji": "森",
+    "yomi": "もり",
+    "romaji": "mori",
     "arti": "Hutan"
   },
   {
     "id": 259,
     "kanji": "島",
+    "yomi": "しま",
+    "romaji": "shima",
     "arti": "Pulau"
   },
   {
     "id": 260,
     "kanji": "自然",
+    "yomi": "しぜん",
+    "romaji": "shizen",
     "arti": "Alam"
   },
   {
     "id": 261,
     "kanji": "船",
+    "yomi": "ふね",
+    "romaji": "fune",
     "arti": "Kapal"
   },
   {
     "id": 262,
     "kanji": "暑い",
+    "yomi": "あつい",
+    "romaji": "atsui",
     "arti": "Panas"
   },
   {
     "id": 263,
     "kanji": "帰ります",
+    "yomi": "かえります",
+    "romaji": "kaerimasu",
     "arti": "Pulang"
   },
   {
     "id": 264,
     "kanji": "予約します",
+    "yomi": "よやくします",
+    "romaji": "yoyakushimasu",
     "arti": "Memesan"
   },
   {
     "id": 265,
     "kanji": "運転します",
+    "yomi": "うんてんします",
+    "romaji": "untenshimasu",
     "arti": "Menyetir"
   },
   {
     "id": 266,
     "kanji": "～中",
+    "yomi": "～ちゅう",
+    "romaji": "~chuu",
     "arti": "Sedang/dalam ~"
   },
   {
     "id": 267,
     "kanji": "旅行中",
+    "yomi": "りょこうちゅう",
+    "romaji": "ryokouchuu",
     "arti": "Sedang wisata"
   },
   {
     "id": 268,
     "kanji": "観光地",
+    "yomi": "かんこうち",
+    "romaji": "kankouchi",
     "arti": "Tempat wisata"
   },
   {
     "id": 269,
     "kanji": "女性",
+    "yomi": "じょせい",
+    "romaji": "josei",
     "arti": "Wanita"
   },
   {
     "id": 270,
     "kanji": "男性",
+    "yomi": "だんせい",
+    "romaji": "dansei",
     "arti": "Pria"
   },
   {
     "id": 271,
     "kanji": "動物",
+    "yomi": "どうぶつ",
+    "romaji": "doubutsu",
     "arti": "Hewan"
   },
   {
     "id": 272,
     "kanji": "空気",
+    "yomi": "くうき",
+    "romaji": "kuuki",
     "arti": "Udara"
   },
   {
     "id": 273,
     "kanji": "料金",
+    "yomi": "りょうきん",
+    "romaji": "ryoukin",
     "arti": "Biaya / tarif"
   },
   {
     "id": 274,
     "kanji": "無料",
+    "yomi": "むりょう",
+    "romaji": "muryou",
     "arti": "Gratis"
   },
   {
     "id": 275,
     "kanji": "明るい",
+    "yomi": "あかるい",
+    "romaji": "akarui",
     "arti": "Terang"
   },
   {
     "id": 276,
     "kanji": "便利",
+    "yomi": "べんり",
+    "romaji": "benri",
     "arti": "Praktis"
   },
   {
     "id": 277,
     "kanji": "一年中",
+    "yomi": "いちねんじゅう",
+    "romaji": "ichinenjuu",
     "arti": "Dalam satu tahun"
   },
   {
     "id": 278,
     "kanji": "受付",
+    "yomi": "うけつけ",
+    "romaji": "uketsuke",
     "arti": "Penerima tamu / Resepsionis"
   },
   {
     "id": 279,
     "kanji": "広場",
+    "yomi": "ひろば",
+    "romaji": "hiroba",
     "arti": "Lapangan"
   },
   {
     "id": 280,
     "kanji": "問題",
+    "yomi": "もんだい",
+    "romaji": "mondai",
     "arti": "Soal, masalah"
   },
   {
     "id": 281,
     "kanji": "同じ",
+    "yomi": "おなじ",
+    "romaji": "onaji",
     "arti": "Sama"
   },
   {
     "id": 282,
     "kanji": "集まります",
+    "yomi": "あつまります",
+    "romaji": "atsumarimasu",
     "arti": "Berkumpul"
   },
   {
     "id": 283,
     "kanji": "始まります",
+    "yomi": "はじまります",
+    "romaji": "hajimarimasu",
     "arti": "Mulai"
   },
   {
     "id": 284,
     "kanji": "終わります",
+    "yomi": "おわります",
+    "romaji": "owarimasu",
     "arti": "Selesai"
   },
   {
     "id": 285,
     "kanji": "中止します",
+    "yomi": "ちゅうしします",
+    "romaji": "chuushishimasu",
     "arti": "Mengurungkan,membatalkan"
   },
   {
     "id": 286,
     "kanji": "教えます",
+    "yomi": "おしえます",
+    "romaji": "oshiemasu",
     "arti": "Memberitahu"
   },
   {
     "id": 287,
     "kanji": "祭り",
+    "yomi": "まつり",
+    "romaji": "matsuri",
     "arti": "Perayaan"
   },
   {
     "id": 288,
     "kanji": "日本祭り",
+    "yomi": "にっぽんまつり",
+    "romaji": "nipponmatsuri",
     "arti": "Perayaan jepang"
   },
   {
     "id": 289,
     "kanji": "会場",
+    "yomi": "かいじょう",
+    "romaji": "kaijou",
     "arti": "Ruang pertemuan"
   },
   {
     "id": 290,
     "kanji": "入場料",
+    "yomi": "にゅうじょうりょう",
+    "romaji": "nyuujouryou",
     "arti": "Tarif masuk"
   },
   {
     "id": 291,
     "kanji": "参加者",
+    "yomi": "さんかしゃ",
+    "romaji": "sankasha",
     "arti": "Peserta"
   },
   {
     "id": 292,
     "kanji": "急ぎます",
+    "yomi": "いそぎます",
+    "romaji": "isogimasu",
     "arti": "Buru-buru"
   },
   {
     "id": 293,
     "kanji": "決めます",
+    "yomi": "きめます",
+    "romaji": "kimemasu",
     "arti": "Menentukan"
   },
   {
     "id": 294,
     "kanji": "知ります",
+    "yomi": "しります",
+    "romaji": "shirimasu",
     "arti": "Kenal, tahu"
   },
   {
     "id": 295,
     "kanji": "正月",
+    "yomi": "しょうがつ",
+    "romaji": "shougatsu",
     "arti": "Tahun baru"
   },
   {
     "id": 296,
     "kanji": "年末",
+    "yomi": "ねんまつ",
+    "romaji": "nenmatsu",
     "arti": "Akhir tahun"
   },
   {
     "id": 297,
     "kanji": "年始",
+    "yomi": "ねんし",
+    "romaji": "nenshi",
     "arti": "Awal tahun"
   },
   {
     "id": 298,
     "kanji": "親",
+    "yomi": "おや",
+    "romaji": "oya",
     "arti": "Orang tua"
   },
   {
     "id": 299,
     "kanji": "忙しい",
+    "yomi": "いそがしい",
+    "romaji": "isogashii",
     "arti": "Sibuk"
   },
   {
     "id": 300,
     "kanji": "特別",
+    "yomi": "とくべつ",
+    "romaji": "tokubetsu",
     "arti": "Istimewa, special"
   },
   {
     "id": 301,
     "kanji": "帰国",
+    "yomi": "きこく",
+    "romaji": "kikoku",
     "arti": "Pulang ke negara"
   },
   {
     "id": 302,
     "kanji": "喜びます",
+    "yomi": "よろこびます",
+    "romaji": "yorokobimasu",
     "arti": "Merasa senang/gembira"
   },
   {
     "id": 303,
     "kanji": "幸せ",
+    "yomi": "しあわせ",
+    "romaji": "shiawase",
     "arti": "Bahagia"
   },
   {
     "id": 304,
     "kanji": "成長",
+    "yomi": "せいちょう",
+    "romaji": "seichou",
     "arti": "Pertumbuhan, perkembangan"
   },
   {
     "id": 305,
     "kanji": "長生き",
+    "yomi": "ながいき",
+    "romaji": "nagaiki",
     "arti": "Umur panjang, hidup lama"
   },
   {
     "id": 306,
     "kanji": "願い事",
+    "yomi": "ねがいごと",
+    "romaji": "negaigoto",
     "arti": "Keinginan, kemauan, harapan"
   },
   {
     "id": 307,
     "kanji": "合格",
+    "yomi": "ごうかく",
+    "romaji": "goukaku",
     "arti": "Lulus"
   },
   {
     "id": 308,
     "kanji": "試験",
+    "yomi": "しけん",
+    "romaji": "shiken",
     "arti": "Ujian"
   },
   {
     "id": 309,
     "kanji": "大人",
+    "yomi": "おとな",
+    "romaji": "otona",
     "arti": "Orang Dewasa"
   },
   {
     "id": 310,
     "kanji": "～式（成人式）",
+    "yomi": "～しき（せいじんしき）",
+    "romaji": "~shiki(seijinshiki)",
     "arti": "Upacara ~(upacara kedewasaan)"
   },
   {
     "id": 311,
     "kanji": "～市（さいたま市）",
+    "yomi": "～し（さいたまし）",
+    "romaji": "~shi(saitamashi)",
     "arti": "Kota~(kota saitama)"
   },
   {
     "id": 312,
     "kanji": "商品",
+    "yomi": "しょうひん",
+    "romaji": "shouhin",
     "arti": "Barang dagangan"
   },
   {
     "id": 313,
     "kanji": "電気製品",
+    "yomi": "でんきせいひん",
+    "romaji": "denkiseihin",
     "arti": "Peralatan listrik"
   },
   {
     "id": 314,
     "kanji": "電子レンジ",
+    "yomi": "でんしれんじ",
+    "romaji": "denshirenji",
     "arti": "Oven"
   },
   {
     "id": 315,
     "kanji": "～機（そうじ機）",
+    "yomi": "～き（そうじき）",
+    "romaji": "~ki(soujiki)",
     "arti": "Mesin~(mesin penghisap debu)"
   },
   {
     "id": 316,
     "kanji": "店員",
+    "yomi": "てんいん",
+    "romaji": "ten'in",
     "arti": "Penjaga toko"
   },
   {
     "id": 317,
     "kanji": "調子",
+    "yomi": "ちょうし",
+    "romaji": "choushi",
     "arti": "Keadaan, kondisi"
   },
   {
     "id": 318,
     "kanji": "悪い",
+    "yomi": "わるい",
+    "romaji": "warui",
     "arti": "Jelek"
   },
   {
     "id": 319,
     "kanji": "動きます",
+    "yomi": "うごきます",
+    "romaji": "ugokimasu",
     "arti": "Bergerak"
   },
   {
     "id": 320,
     "kanji": "考えます",
+    "yomi": "かんがえます",
+    "romaji": "kangaemasu",
     "arti": "Berfikir"
   },
   {
     "id": 321,
     "kanji": "音",
+    "yomi": "おと",
+    "romaji": "oto",
     "arti": "Suara"
   },
   {
     "id": 322,
     "kanji": "出ます",
+    "yomi": "でます",
+    "romaji": "demasu",
     "arti": "Keluar"
   },
   {
     "id": 323,
     "kanji": "機能",
+    "yomi": "きのう",
+    "romaji": "kinou",
     "arti": "Fungsi"
   },
   {
     "id": 324,
     "kanji": "省エネ",
+    "yomi": "しょうえね",
+    "romaji": "shouene",
     "arti": "Penghematan energy"
   },
   {
     "id": 325,
     "kanji": "日本製",
+    "yomi": "にほんせい",
+    "romaji": "nihonsei",
     "arti": "Produk/buatan jepang"
   },
   {
     "id": 326,
     "kanji": "重い",
+    "yomi": "おもい",
+    "romaji": "omoi",
     "arti": "Berat"
   },
   {
     "id": 327,
     "kanji": "軽い",
+    "yomi": "かるい",
+    "romaji": "karui",
     "arti": "Ringan"
   },
   {
     "id": 328,
     "kanji": "静か",
+    "yomi": "しずか",
+    "romaji": "shizuka",
     "arti": "Tenang"
   },
   {
     "id": 329,
     "kanji": "早く",
+    "yomi": "はやく",
+    "romaji": "hayaku",
     "arti": "Cepat"
   },
   {
     "id": 330,
     "kanji": "方（こっちの方）",
+    "yomi": "ほう（こっちのほう）",
+    "romaji": "hou(kotchinohou)",
     "arti": "Arah(arah disini)"
   },
   {
     "id": 331,
     "kanji": "洗います",
+    "yomi": "あらいます",
+    "romaji": "araimasu",
     "arti": "Mencuci"
   },
   {
     "id": 332,
     "kanji": "満足します",
+    "yomi": "まんぞくします",
+    "romaji": "manzokushimasu",
     "arti": "Puas, merasa puas"
   },
   {
     "id": 333,
     "kanji": "京都",
+    "yomi": "きょうと",
+    "romaji": "kyouto",
     "arti": "Kyoto"
   },
   {
     "id": 334,
     "kanji": "神社",
+    "yomi": "じんじゃ",
+    "romaji": "jinja",
     "arti": "Kuil sinto"
   },
   {
     "id": 335,
     "kanji": "お寺",
+    "yomi": "おてら",
+    "romaji": "otera",
     "arti": "Kuil"
   },
   {
     "id": 336,
     "kanji": "仏教",
+    "yomi": "ぶっきょう",
+    "romaji": "bukkyou",
     "arti": "Agama budha"
   },
   {
     "id": 337,
     "kanji": "歴史",
+    "yomi": "れきし",
+    "romaji": "rekishi",
     "arti": "Sejarah"
   },
   {
     "id": 338,
     "kanji": "世界",
+    "yomi": "せかい",
+    "romaji": "sekai",
     "arti": "Dunia"
   },
   {
     "id": 339,
     "kanji": "中心",
+    "yomi": "ちゅうしん",
+    "romaji": "chuushin",
     "arti": "Pusat"
   },
   {
     "id": 340,
     "kanji": "～世紀（８世紀）",
+    "yomi": "～せいき（８せいき）",
+    "romaji": "~seiki(8seiki)",
     "arti": "Abad~"
   },
   {
     "id": 341,
     "kanji": "～的",
+    "yomi": "～てき",
+    "romaji": "~teki",
     "arti": "Berbau~ / ke~ an"
   },
   {
     "id": 342,
     "kanji": "日本的",
+    "yomi": "にほんてき",
+    "romaji": "nihonteki",
     "arti": "Berbau jepang"
   },
   {
     "id": 343,
     "kanji": "歴史的",
+    "yomi": "れきしてき",
+    "romaji": "rekishiteki",
     "arti": "Bersejarah"
   },
   {
     "id": 344,
     "kanji": "飲食",
+    "yomi": "いんしょく",
+    "romaji": "inshoku",
     "arti": "Makan minum"
   },
   {
     "id": 345,
     "kanji": "禁止",
+    "yomi": "きんし",
+    "romaji": "kinshi",
     "arti": "Larangan"
   },
   {
     "id": 346,
     "kanji": "説明",
+    "yomi": "せつめい",
+    "romaji": "setsumei",
     "arti": "Penjelasan"
   },
   {
     "id": 347,
     "kanji": "道具",
+    "yomi": "どうぐ",
+    "romaji": "dougu",
     "arti": "Peralatan"
   },
   {
     "id": 348,
     "kanji": "博物館",
+    "yomi": "はくぶつかん",
+    "romaji": "hakubutsukan",
     "arti": "Museum"
   },
   {
     "id": 349,
     "kanji": "必要",
+    "yomi": "ひつよう",
+    "romaji": "hitsuyou",
     "arti": "Keperluan, kebutuhan"
   },
   {
     "id": 350,
     "kanji": "～階（２階）",
+    "yomi": "～かい（２かい）",
+    "romaji": "~kai(2kai)",
     "arti": "Lantai ~ ( lantai 2 )"
   },
   {
     "id": 351,
     "kanji": "油",
+    "yomi": "あぶら",
+    "romaji": "abura",
     "arti": "Minyak, oli"
   },
   {
     "id": 352,
     "kanji": "紙",
+    "yomi": "かみ",
+    "romaji": "kami",
     "arti": "Kertas"
   },
   {
     "id": 353,
     "kanji": "温度",
+    "yomi": "おんど",
+    "romaji": "ondo",
     "arti": "Suhu, derajat"
   },
   {
     "id": 354,
     "kanji": "活動",
+    "yomi": "かつどう",
+    "romaji": "katsudou",
     "arti": "Kegiatan, aktivitas"
   },
   {
     "id": 355,
     "kanji": "会議室",
+    "yomi": "かいぎしつ",
+    "romaji": "kaigishitsu",
     "arti": "Ruang rapat"
   },
   {
     "id": 356,
     "kanji": "寒い",
+    "yomi": "さむい",
+    "romaji": "samui",
     "arti": "Dingin ( suhu )"
   },
   {
     "id": 357,
     "kanji": "出します",
+    "yomi": "だします",
+    "romaji": "dashimasu",
     "arti": "Mengeluarkan, mengirim (surat )"
   },
   {
     "id": 358,
     "kanji": "～度（２８度）",
+    "yomi": "～ど（２８ど）",
+    "romaji": "~do(28do)",
     "arti": "~derajat ( 28 derajat )"
   },
   {
     "id": 359,
     "kanji": "～点（１００点）",
+    "yomi": "～てん（１００てん）",
+    "romaji": "~ten(100ten)",
     "arti": "Nilai ~ ( nilai 100 )"
   },
   {
     "id": 360,
     "kanji": "服",
+    "yomi": "ふく",
+    "romaji": "fuku",
     "arti": "Baju, pakaian"
   },
   {
     "id": 361,
     "kanji": "自転車",
+    "yomi": "じてんしゃ",
+    "romaji": "jitensha",
     "arti": "Sepeda"
   },
   {
     "id": 362,
     "kanji": "自動車",
+    "yomi": "じどうしゃ",
+    "romaji": "jidousha",
     "arti": "Mobil"
   },
   {
     "id": 363,
     "kanji": "売ります",
+    "yomi": "うります",
+    "romaji": "urimasu",
     "arti": "Menjual"
   },
   {
     "id": 364,
     "kanji": "貸します",
+    "yomi": "かします",
+    "romaji": "kashimasu",
     "arti": "Meminjamkan"
   },
   {
     "id": 365,
     "kanji": "返します",
+    "yomi": "かえします",
+    "romaji": "kaeshimasu",
     "arti": "Mengembalikan"
   },
   {
     "id": 366,
     "kanji": "変わります",
+    "yomi": "かわります",
+    "romaji": "kawarimasu",
     "arti": "Mengganti"
   },
   {
     "id": 367,
     "kanji": "～用",
+    "yomi": "～よう",
+    "romaji": "~you",
     "arti": "Urusan, keperluan ~"
   },
   {
     "id": 368,
     "kanji": "子供用",
+    "yomi": "こどもよう",
+    "romaji": "kodomoyou",
     "arti": "Urusan anak"
   },
   {
     "id": 369,
     "kanji": "人生",
+    "yomi": "じんせい",
+    "romaji": "jinsei",
     "arti": "Kehidupan"
   },
   {
     "id": 370,
     "kanji": "歌手",
+    "yomi": "かしゅ",
+    "romaji": "kashu",
     "arti": "Penyanyi"
   },
   {
     "id": 371,
     "kanji": "選手",
+    "yomi": "せんしゅ",
+    "romaji": "senshu",
     "arti": "Atlit, pemain"
   },
   {
     "id": 372,
     "kanji": "画家",
+    "yomi": "がか",
+    "romaji": "gaka",
     "arti": "Pelukis"
   },
   {
     "id": 373,
     "kanji": "作家",
+    "yomi": "さっか",
+    "romaji": "sakka",
     "arti": "Pengarang"
   },
   {
     "id": 374,
     "kanji": "入学",
+    "yomi": "にゅうがく",
+    "romaji": "nyuugaku",
     "arti": "Masuk sekolah"
   },
   {
     "id": 375,
     "kanji": "卒業",
+    "yomi": "そつぎょう",
+    "romaji": "sotsugyou",
     "arti": "Lulus"
   },
   {
     "id": 376,
     "kanji": "病気",
+    "yomi": "びょうき",
+    "romaji": "byouki",
     "arti": "Sakit"
   },
   {
     "id": 377,
     "kanji": "若い",
+    "yomi": "わかい",
+    "romaji": "wakai",
     "arti": "Muda"
   },
   {
     "id": 378,
     "kanji": "生まれます",
+    "yomi": "うまれます",
+    "romaji": "umaremasu",
     "arti": "Lahir"
   },
   {
     "id": 379,
     "kanji": "思い出",
+    "yomi": "おもいで",
+    "romaji": "omoide",
     "arti": "Kenang-kenangan, kenangan"
   },
   {
     "id": 380,
     "kanji": "生活",
+    "yomi": "せいかつ",
+    "romaji": "seikatsu",
     "arti": "Kehidupan"
   },
   {
     "id": 381,
     "kanji": "映画",
+    "yomi": "えいが",
+    "romaji": "eiga",
     "arti": "Film"
   },
   {
     "id": 382,
     "kanji": "夫",
+    "yomi": "おっと",
+    "romaji": "otto",
     "arti": "Suami ( sendiri )"
   },
   {
     "id": 383,
     "kanji": "妻",
+    "yomi": "つま",
+    "romaji": "tsuma",
     "arti": "Istri ( sendiri )"
   },
   {
     "id": 384,
     "kanji": "両親",
+    "yomi": "りょうしん",
+    "romaji": "ryoushin",
     "arti": "Orang tua"
   },
   {
     "id": 385,
     "kanji": "不便",
+    "yomi": "ふべん",
+    "romaji": "fuben",
     "arti": "Tidak praktis"
   },
   {
     "id": 386,
     "kanji": "選びます",
+    "yomi": "えらびます",
+    "romaji": "erabimasu",
     "arti": "Memilih"
   },
   {
     "id": 387,
     "kanji": "寝ます",
+    "yomi": "ねます",
+    "romaji": "nemasu",
     "arti": "Tidur"
   },
   {
     "id": 388,
     "kanji": "サッカー場",
+    "yomi": "さっかーば",
+    "romaji": "sakkaaba",
     "arti": "Lapangan sepak bola"
   },
   {
     "id": 389,
     "kanji": "試合",
+    "yomi": "しあい",
+    "romaji": "shiai",
     "arti": "Pertandingan"
   },
   {
     "id": 390,
     "kanji": "強い",
+    "yomi": "つよい",
+    "romaji": "tsuyoi",
     "arti": "Kuat"
   },
   {
     "id": 391,
     "kanji": "弱い",
+    "yomi": "よわい",
+    "romaji": "yowai",
     "arti": "Lemah"
   },
   {
     "id": 392,
     "kanji": "勝ちます",
+    "yomi": "かちます",
+    "romaji": "kachimasu",
     "arti": "Menang"
   },
   {
     "id": 393,
     "kanji": "負けます",
+    "yomi": "まけます",
+    "romaji": "makemasu",
     "arti": "Kalah"
   },
   {
     "id": 394,
     "kanji": "～対～（２対１）",
+    "yomi": "～つい～（２つい１）",
+    "romaji": "~tsui~(2tsui1)",
     "arti": "~lawan~ ( 2 lawan 1 )"
   },
   {
     "id": 395,
     "kanji": "庭",
+    "yomi": "にわ",
+    "romaji": "niwa",
     "arti": "Halaman"
   },
   {
     "id": 396,
     "kanji": "公園",
+    "yomi": "こうえん",
+    "romaji": "kouen",
     "arti": "Taman"
   },
   {
     "id": 397,
     "kanji": "病院",
+    "yomi": "びょういん",
+    "romaji": "byouin",
     "arti": "Rumah sakit"
   },
   {
     "id": 398,
     "kanji": "交通",
+    "yomi": "こうつう",
+    "romaji": "koutsuu",
     "arti": "Lalu lintas"
   },
   {
     "id": 399,
     "kanji": "通勤",
+    "yomi": "つうきん",
+    "romaji": "tsuukin",
     "arti": "Perjalanan ke kantor"
   },
   {
     "id": 400,
     "kanji": "安全",
+    "yomi": "あんぜん",
+    "romaji": "anzen",
     "arti": "Keselamatan"
   },
   {
     "id": 401,
     "kanji": "危ない",
+    "yomi": "あぶない",
+    "romaji": "abunai",
     "arti": "Bahaya"
   },
   {
     "id": 402,
     "kanji": "遠い",
+    "yomi": "とおい",
+    "romaji": "tooi",
     "arti": "Jauh"
   },
   {
     "id": 403,
     "kanji": "努めます",
+    "yomi": "つとめます",
+    "romaji": "tsutomemasu",
     "arti": "Bekerja"
   },
   {
     "id": 404,
     "kanji": "～以上（２時間以上）",
+    "yomi": "～いじょう（２じかんいじょう）",
+    "romaji": "~ijou(2jikanijou)",
     "arti": "~ lebih ( 2 jam lebih )"
   },
   {
     "id": 405,
     "kanji": "～以下（６万円以下）",
+    "yomi": "～いか（６まんえんいか）",
+    "romaji": "~ika(6man'enika)",
     "arti": "~kurang ( kurang dari 6 man yen )"
   },
   {
     "id": 406,
     "kanji": "海外",
+    "yomi": "かいがい",
+    "romaji": "kaigai",
     "arti": "Luar negri"
   },
   {
     "id": 407,
     "kanji": "食生活",
+    "yomi": "しょくせいかつ",
+    "romaji": "shokuseikatsu",
     "arti": "Susunan makanan"
   },
   {
     "id": 408,
     "kanji": "健康",
+    "yomi": "けんこう",
+    "romaji": "kenkou",
     "arti": "Kesehatan"
   },
   {
     "id": 409,
     "kanji": "家庭料理",
+    "yomi": "かていりょうり",
+    "romaji": "kateiryouri",
     "arti": "Masakan rumah tangga"
   },
   {
     "id": 410,
     "kanji": "材料",
+    "yomi": "ざいりょう",
+    "romaji": "zairyou",
     "arti": "Bahan"
   },
   {
     "id": 411,
     "kanji": "量",
+    "yomi": "りょう",
+    "romaji": "ryou",
     "arti": "Jumlah, kuantitas, banyaknya"
   },
   {
     "id": 412,
     "kanji": "米",
+    "yomi": "こめ",
+    "romaji": "kome",
     "arti": "Beras"
   },
   {
     "id": 413,
     "kanji": "～食",
+    "yomi": "～しょく",
+    "romaji": "~shoku",
     "arti": "Makan ~"
   },
   {
     "id": 414,
     "kanji": "朝食",
+    "yomi": "ちょうしょく",
+    "romaji": "choushoku",
     "arti": "Makan pagi"
   },
   {
     "id": 415,
     "kanji": "昼食",
+    "yomi": "ちゅうしょく",
+    "romaji": "chuushoku",
     "arti": "Makan siang"
   },
   {
     "id": 416,
     "kanji": "夕食",
+    "yomi": "ゆうしょく",
+    "romaji": "yuushoku",
     "arti": "Makan malam"
   },
   {
     "id": 417,
     "kanji": "外食",
+    "yomi": "がいしょく",
+    "romaji": "gaishoku",
     "arti": "Makan di luar"
   },
   {
     "id": 418,
     "kanji": "定食",
+    "yomi": "ていしょく",
+    "romaji": "teishoku",
     "arti": "Makanan dengan menu tetap"
   },
   {
     "id": 419,
     "kanji": "住所",
+    "yomi": "じゅうしょ",
+    "romaji": "juusho",
     "arti": "Alamat"
   },
   {
     "id": 420,
     "kanji": "訪問",
+    "yomi": "ほうもん",
+    "romaji": "houmon",
     "arti": "Kunjungan"
   },
   {
     "id": 421,
     "kanji": "経験",
+    "yomi": "けいけん",
+    "romaji": "keiken",
     "arti": "Pengalaman"
   },
   {
     "id": 422,
     "kanji": "親切",
+    "yomi": "しんせつ",
+    "romaji": "shinsetsu",
     "arti": "Ramah"
   },
   {
     "id": 423,
     "kanji": "座ります",
+    "yomi": "すわります",
+    "romaji": "suwarimasu",
     "arti": "Duduk"
   },
   {
     "id": 424,
     "kanji": "立ちます",
+    "yomi": "たちます",
+    "romaji": "tachimasu",
     "arti": "Berdiri"
   },
   {
     "id": 425,
     "kanji": "～観（人生観）",
+    "yomi": "～かん（じんせいかん）",
+    "romaji": "~kan(jinseikan)",
     "arti": "Pandangan ~ ( pandangan hidup )"
   },
   {
     "id": 426,
     "kanji": "約～（約６年間）",
+    "yomi": "やく～（やく６ねんかん）",
+    "romaji": "yaku~(yaku6nenkan)",
     "arti": "Kira2, sekitar ( sekitar 6 tahun )"
   },
   {
     "id": 427,
     "kanji": "計画",
+    "yomi": "けいかく",
+    "romaji": "keikaku",
     "arti": "Rencana, program"
   },
   {
     "id": 428,
     "kanji": "自信",
+    "yomi": "じしん",
+    "romaji": "jishin",
     "arti": "Percaya diri"
   },
   {
     "id": 429,
     "kanji": "方法",
+    "yomi": "ほうほう",
+    "romaji": "houhou",
     "arti": "Cara"
   },
   {
     "id": 430,
     "kanji": "目的",
+    "yomi": "もくてき",
+    "romaji": "mokuteki",
     "arti": "Tujuan"
   },
   {
     "id": 431,
     "kanji": "難しい",
+    "yomi": "むずかしい",
+    "romaji": "muzukashii",
     "arti": "Sulit"
   },
   {
     "id": 432,
     "kanji": "通じます",
+    "yomi": "つうじます",
+    "romaji": "tsuujimasu",
     "arti": "Mengalirkan,menguasai,berhubungan"
   },
   {
     "id": 433,
     "kanji": "習います",
+    "yomi": "ならいます",
+    "romaji": "naraimasu",
     "arti": "Belajar kepada"
   },
   {
     "id": 434,
     "kanji": "学びます",
+    "yomi": "まなびます",
+    "romaji": "manabimasu",
     "arti": "Belajar"
   },
   {
     "id": 435,
     "kanji": "～級",
+    "yomi": "～きゅう",
+    "romaji": "~kyuu",
     "arti": "Kelas,tingkat ~"
   },
   {
     "id": 436,
     "kanji": "初級",
+    "yomi": "しょきゅう",
+    "romaji": "shokyuu",
     "arti": "Kelas dasar"
   },
   {
     "id": 437,
     "kanji": "中級",
+    "yomi": "ちゅうきゅう",
+    "romaji": "chuukyuu",
     "arti": "Kelas menengah"
   },
   {
     "id": 438,
     "kanji": "上級",
+    "yomi": "じょうきゅう",
+    "romaji": "joukyuu",
     "arti": "Kelas atas"
   },
   {
     "id": 439,
     "kanji": "相手",
+    "yomi": "あいて",
+    "romaji": "aite",
     "arti": "Pasangan, lawan"
   },
   {
     "id": 440,
     "kanji": "気持ち",
+    "yomi": "きもち",
+    "romaji": "kimochi",
     "arti": "Perasaan enak"
   },
   {
     "id": 441,
     "kanji": "恋人",
+    "yomi": "こいびと",
+    "romaji": "koibito",
     "arti": "Pacar"
   },
   {
     "id": 442,
     "kanji": "出会い",
+    "yomi": "であい",
+    "romaji": "deai",
     "arti": "Pertemuan"
   },
   {
     "id": 443,
     "kanji": "最近",
+    "yomi": "さいきん",
+    "romaji": "saikin",
     "arti": "Akhir-akhir ini"
   },
   {
     "id": 444,
     "kanji": "最高",
+    "yomi": "さいこう",
+    "romaji": "saikou",
     "arti": "Teratas, tertinggi"
   },
   {
     "id": 445,
     "kanji": "出席",
+    "yomi": "しゅっせき",
+    "romaji": "shusseki",
     "arti": "Kehadiran"
   },
   {
     "id": 446,
     "kanji": "招待",
+    "yomi": "しょうたい",
+    "romaji": "shoutai",
     "arti": "Undangan"
   },
   {
     "id": 447,
     "kanji": "～合う（知り合う）",
+    "yomi": "～あう（しりあう）",
+    "romaji": "~au(shiriau)",
     "arti": "Cocok ~ ( kenal mengenal )"
   },
   {
     "id": 448,
     "kanji": "社会人",
+    "yomi": "しゃかいじん",
+    "romaji": "shakaijin",
     "arti": "Anggota masyarakat"
   },
   {
     "id": 449,
     "kanji": "職場",
+    "yomi": "しょくば",
+    "romaji": "shokuba",
     "arti": "Tempat kerja"
   },
   {
     "id": 450,
     "kanji": "給料",
+    "yomi": "きゅうりょう",
+    "romaji": "kyuuryou",
     "arti": "Gaji"
   },
   {
     "id": 451,
     "kanji": "人間関係",
+    "yomi": "にんげんかんけい",
+    "romaji": "ningenkankei",
     "arti": "Hubungan antar manusia"
   },
   {
     "id": 452,
     "kanji": "親友",
+    "yomi": "しんゆう",
+    "romaji": "shinyuu",
     "arti": "Teman karib"
   },
   {
     "id": 453,
     "kanji": "恋愛",
+    "yomi": "れんあい",
+    "romaji": "ren'ai",
     "arti": "Percintaan, asmara"
   },
   {
     "id": 454,
     "kanji": "相談",
+    "yomi": "そうだん",
+    "romaji": "soudan",
     "arti": "Musyawarah"
   },
   {
     "id": 455,
     "kanji": "心",
+    "yomi": "こころ",
+    "romaji": "kokoro",
     "arti": "Hati"
   },
   {
     "id": 456,
     "kanji": "心配",
+    "yomi": "しんぱい",
+    "romaji": "shinpai",
     "arti": "Khawatir"
   },
   {
     "id": 457,
     "kanji": "不安",
+    "yomi": "ふあん",
+    "romaji": "fuan",
     "arti": "Kegelisahan, kekhawatiran"
   },
   {
     "id": 458,
     "kanji": "お客様",
+    "yomi": "おきゃくさま",
+    "romaji": "okyakusama",
     "arti": "Tamu"
   },
   {
     "id": 459,
     "kanji": "手続き",
+    "yomi": "てつづき",
+    "romaji": "tetsuzuki",
     "arti": "Prosedur"
   },
   {
     "id": 460,
     "kanji": "飛行機",
+    "yomi": "ひこうき",
+    "romaji": "hikouki",
     "arti": "Pesawat terbang"
   },
   {
     "id": 461,
     "kanji": "変更",
+    "yomi": "へんこう",
+    "romaji": "henkou",
     "arti": "Perubahan"
   },
   {
     "id": 462,
     "kanji": "予定",
+    "yomi": "よてい",
+    "romaji": "yotei",
     "arti": "Rencana"
   },
   {
     "id": 463,
     "kanji": "利用",
+    "yomi": "りよう",
+    "romaji": "riyou",
     "arti": "Penggunaan, pemakaian"
   },
   {
     "id": 464,
     "kanji": "忘れ物",
+    "yomi": "わすれもの",
+    "romaji": "wasuremono",
     "arti": "Benda yang tertinggal"
   },
   {
     "id": 465,
     "kanji": "助けます",
+    "yomi": "たすけます",
+    "romaji": "tasukemasu",
     "arti": "Menolong"
   },
   {
     "id": 466,
     "kanji": "～航空（ＪＦ航空）",
+    "yomi": "～こうくう（ＪＦこうくう）",
+    "romaji": "~koukuu(JFkoukuu)",
     "arti": "Penerbangan ~ ( penerbangan JF )"
   },
   {
     "id": 467,
     "kanji": "～便（１１５便）",
+    "yomi": "～びん（１１５びん）",
+    "romaji": "~bin(115bin)",
     "arti": "Penerbangan, pos ( pos 115 )"
   },
   {
     "id": 468,
     "kanji": "体力",
+    "yomi": "たいりょく",
+    "romaji": "tairyoku",
     "arti": "Kekuatan"
   },
   {
     "id": 469,
     "kanji": "協力",
+    "yomi": "きょうりょく",
+    "romaji": "kyouryoku",
     "arti": "Kerjasama"
   },
   {
     "id": 470,
     "kanji": "担当",
+    "yomi": "たんとう",
+    "romaji": "tantou",
     "arti": "Petugas"
   },
   {
     "id": 471,
     "kanji": "報告",
+    "yomi": "ほうこく",
+    "romaji": "houkoku",
     "arti": "Melapor"
   },
   {
     "id": 472,
     "kanji": "連絡",
+    "yomi": "れんらく",
+    "romaji": "renraku",
     "arti": "Menghubungi"
   },
   {
     "id": 473,
     "kanji": "募集",
+    "yomi": "ぼしゅう",
+    "romaji": "boshuu",
     "arti": "Penerimaan, perekrutan"
   },
   {
     "id": 474,
     "kanji": "輸出",
+    "yomi": "ゆしゅつ",
+    "romaji": "yushutsu",
     "arti": "Ekspor"
   },
   {
     "id": 475,
     "kanji": "輸入",
+    "yomi": "ゆにゅう",
+    "romaji": "yunyuu",
     "arti": "Impor"
   },
   {
     "id": 476,
     "kanji": "会話",
+    "yomi": "かいわ",
+    "romaji": "kaiwa",
     "arti": "Percakapan"
   },
   {
     "id": 477,
     "kanji": "形",
+    "yomi": "かたち",
+    "romaji": "katachi",
     "arti": "Bentuk"
   },
   {
     "id": 478,
     "kanji": "漢字",
+    "yomi": "かんじ",
+    "romaji": "kanji",
     "arti": "Kanji"
   },
   {
     "id": 479,
     "kanji": "答え",
+    "yomi": "こたえ",
+    "romaji": "kotae",
     "arti": "Jawaban"
   },
   {
     "id": 480,
     "kanji": "質問",
+    "yomi": "しつもん",
+    "romaji": "shitsumon",
     "arti": "Pertanyaan"
   },
   {
     "id": 481,
     "kanji": "正しい",
+    "yomi": "ただしい",
+    "romaji": "tadashii",
     "arti": "Benar"
   },
   {
     "id": 482,
     "kanji": "読解",
+    "yomi": "どくかい",
+    "romaji": "dokukai",
     "arti": "Bacaan"
   },
   {
     "id": 483,
     "kanji": "表現",
+    "yomi": "ひょうげん",
+    "romaji": "hyougen",
     "arti": "Pengucapan"
   },
   {
     "id": 484,
     "kanji": "文",
+    "yomi": "ぶん",
+    "romaji": "bun",
     "arti": "Kalimat"
   },
   {
     "id": 485,
     "kanji": "文型",
+    "yomi": "ぶんけい",
+    "romaji": "bunkei",
     "arti": "Pola kalimat"
   },
   {
     "id": 486,
     "kanji": "文法",
+    "yomi": "ぶんぽう",
+    "romaji": "bunpou",
     "arti": "Tata Bahasa"
   },
   {
     "id": 487,
     "kanji": "もう一度",
+    "yomi": "もういちど",
+    "romaji": "mouichido",
     "arti": "Sekali lagi"
   },
   {
     "id": 488,
     "kanji": "例",
+    "yomi": "れい",
+    "romaji": "rei",
     "arti": "Contoh"
   },
   {
     "id": 489,
     "kanji": "練習",
+    "yomi": "れんしゅう",
+    "romaji": "renshuu",
     "arti": "latihan"
   },
   {
     "id": 490,
     "kanji": "～枚",
+    "yomi": "～まい",
+    "romaji": "~mai",
     "arti": "～lembar"
   },
   {
     "id": 491,
     "kanji": "今週",
+    "yomi": "こんしゅう",
+    "romaji": "konshuu",
     "arti": "Minggu ini"
   },
   {
     "id": 492,
     "kanji": "今度",
+    "yomi": "こんど",
+    "romaji": "kondo",
     "arti": "Lain kali, yang akan datang"
   },
   {
     "id": 493,
     "kanji": "横",
+    "yomi": "よこ",
+    "romaji": "yoko",
     "arti": "Sebelah"
   },
   {
     "id": 494,
     "kanji": "押します",
+    "yomi": "おします",
+    "romaji": "oshimasu",
     "arti": "Menekan, mendorong"
   },
   {
     "id": 495,
     "kanji": "引きます",
+    "yomi": "ひきます",
+    "romaji": "hikimasu",
     "arti": "Menarik"
   },
   {
     "id": 496,
     "kanji": "温泉",
+    "yomi": "おんせん",
+    "romaji": "onsen",
     "arti": "Pemandian air panas"
   },
   {
     "id": 497,
     "kanji": "来週",
+    "yomi": "らいしゅう",
+    "romaji": "raishuu",
     "arti": "Minggu depan"
   },
   {
     "id": 498,
     "kanji": "犬",
+    "yomi": "いぬ",
+    "romaji": "inu",
     "arti": "Anjing"
   },
   {
     "id": 499,
     "kanji": "夕方",
+    "yomi": "ゆうがた",
+    "romaji": "yuugata",
     "arti": "Sore"
   },
   {
     "id": 500,
     "kanji": "季節",
+    "yomi": "きせつ",
+    "romaji": "kisetsu",
     "arti": "Musim"
   },
   {
     "id": 501,
     "kanji": "昨日",
+    "yomi": "きのう",
+    "romaji": "kinou",
     "arti": "Kemarin"
   },
   {
     "id": 502,
     "kanji": "明日",
+    "yomi": "あした",
+    "romaji": "ashita",
     "arti": "Besok"
   },
   {
     "id": 503,
     "kanji": "食堂",
+    "yomi": "しょくどう",
+    "romaji": "shokudou",
     "arti": "Kantin"
   },
   {
     "id": 504,
     "kanji": "銀行",
+    "yomi": "ぎんこう",
+    "romaji": "ginkou",
     "arti": "Bank"
   },
   {
     "id": 505,
     "kanji": "門",
+    "yomi": "もん",
+    "romaji": "mon",
     "arti": "Pintu gerbang"
   },
   {
     "id": 506,
     "kanji": "登ります",
+    "yomi": "のぼります",
+    "romaji": "noborimasu",
     "arti": "Mendaki"
   },
   {
     "id": 507,
     "kanji": "教科書",
+    "yomi": "きょうかしょ",
+    "romaji": "kyoukasho",
     "arti": "Buku panduan"
   },
   {
     "id": 508,
     "kanji": "教室",
+    "yomi": "きょうしつ",
+    "romaji": "kyoushitsu",
     "arti": "Ruang kelas"
   },
   {
     "id": 509,
     "kanji": "参加します",
+    "yomi": "さんかします",
+    "romaji": "sankashimasu",
     "arti": "Berpartisipasi"
   },
   {
     "id": 510,
     "kanji": "用意します",
+    "yomi": "よういします",
+    "romaji": "youishimasu",
     "arti": "Menyiapkan"
   },
   {
     "id": 511,
     "kanji": "豚肉",
+    "yomi": "ぶたにく",
+    "romaji": "butaniku",
     "arti": "Daging babi"
   },
   {
     "id": 512,
     "kanji": "皿",
+    "yomi": "さら",
+    "romaji": "sara",
     "arti": "Piring"
   },
   {
     "id": 513,
     "kanji": "お湯",
+    "yomi": "おゆ",
+    "romaji": "oyu",
     "arti": "Air panas"
   },
   {
     "id": 514,
     "kanji": "調理方法",
+    "yomi": "ちょうりほうほう",
+    "romaji": "chourihouhou",
     "arti": "Cara memasak"
   },
   {
     "id": 515,
     "kanji": "甘い",
+    "yomi": "あまい",
+    "romaji": "amai",
     "arti": "Manis"
   },
   {
     "id": 516,
     "kanji": "辛い",
+    "yomi": "つらい",
+    "romaji": "tsurai",
     "arti": "Pedas"
   },
   {
     "id": 517,
     "kanji": "数字",
+    "yomi": "すうじ",
+    "romaji": "suuji",
     "arti": "Angka, bilangan"
   },
   {
     "id": 518,
     "kanji": "机",
+    "yomi": "つくえ",
+    "romaji": "tsukue",
     "arti": "Meja"
   },
   {
     "id": 519,
     "kanji": "都合",
+    "yomi": "つごう",
+    "romaji": "tsugou",
     "arti": "Keadaan"
   },
   {
     "id": 520,
     "kanji": "用事",
+    "yomi": "ようじ",
+    "romaji": "youji",
     "arti": "Keperluan"
   },
   {
     "id": 521,
     "kanji": "氏名",
+    "yomi": "しめい",
+    "romaji": "shimei",
     "arti": "Nama lengkap"
   },
   {
     "id": 522,
     "kanji": "理由",
+    "yomi": "りゆう",
+    "romaji": "riyuu",
     "arti": "Alasan"
   },
   {
     "id": 523,
     "kanji": "別に",
+    "yomi": "べつに",
+    "romaji": "betsuni",
     "arti": "Beda-beda"
   },
   {
     "id": 524,
     "kanji": "連絡先",
+    "yomi": "れんらくさき",
+    "romaji": "renrakusaki",
     "arti": "Alamat yang dapat dihubungi"
   },
   {
     "id": 525,
     "kanji": "吸います",
+    "yomi": "すいます",
+    "romaji": "suimasu",
     "arti": "Menghisap"
   },
   {
     "id": 526,
     "kanji": "取ります",
+    "yomi": "とります",
+    "romaji": "torimasu",
     "arti": "Mengambil"
   },
   {
     "id": 527,
     "kanji": "伝えます",
+    "yomi": "つたえます",
+    "romaji": "tsutaemasu",
     "arti": "Menyampaikan"
   },
   {
     "id": 528,
     "kanji": "熱",
+    "yomi": "ねつ",
+    "romaji": "netsu",
     "arti": "Demam"
   },
   {
     "id": 529,
     "kanji": "薬",
+    "yomi": "くすり",
+    "romaji": "kusuri",
     "arti": "Obat"
   },
   {
     "id": 530,
     "kanji": "医者",
+    "yomi": "いしゃ",
+    "romaji": "isha",
     "arti": "Dokter"
   },
   {
     "id": 531,
     "kanji": "～才",
+    "yomi": "～さい",
+    "romaji": "~sai",
     "arti": "Bakat ～ ／ umur ～"
   },
   {
     "id": 532,
     "kanji": "眠い",
+    "yomi": "ねむい",
+    "romaji": "nemui",
     "arti": "Ngantuk"
   },
   {
     "id": 533,
     "kanji": "記入します",
+    "yomi": "きにゅうします",
+    "romaji": "kinyuushimasu",
     "arti": "Mengisi di kertas"
   },
   {
     "id": 534,
     "kanji": "顔",
+    "yomi": "かお",
+    "romaji": "kao",
     "arti": "Wajah"
   },
   {
     "id": 535,
     "kanji": "泣きます",
+    "yomi": "なきます",
+    "romaji": "nakimasu",
     "arti": "Menangis"
   },
   {
     "id": 536,
     "kanji": "会計",
+    "yomi": "かいけい",
+    "romaji": "kaikei",
     "arti": "Pembayaran"
   },
   {
     "id": 537,
     "kanji": "電話番号",
+    "yomi": "でんわばんごう",
+    "romaji": "denwabangou",
     "arti": "Nomor telepon"
   },
   {
     "id": 538,
     "kanji": "牛乳",
+    "yomi": "ぎゅうにゅう",
+    "romaji": "gyuunyuu",
     "arti": "Susu sapi"
   },
   {
     "id": 539,
     "kanji": "禁煙",
+    "yomi": "きんえん",
+    "romaji": "kin'en",
     "arti": "Larangan merokok"
   },
   {
     "id": 540,
     "kanji": "自由",
+    "yomi": "じゆう",
+    "romaji": "jiyuu",
     "arti": "Bebas"
   },
   {
     "id": 541,
     "kanji": "切ります",
+    "yomi": "きります",
+    "romaji": "kirimasu",
     "arti": "Memotong"
   },
   {
     "id": 542,
     "kanji": "焼きます",
+    "yomi": "やきます",
+    "romaji": "yakimasu",
     "arti": "Memanggang"
   },
   {
     "id": 543,
     "kanji": "旅館",
+    "yomi": "りょかん",
+    "romaji": "ryokan",
     "arti": "Penginapan"
   },
   {
     "id": 544,
     "kanji": "遊びます",
+    "yomi": "あそびます",
+    "romaji": "asobimasu",
     "arti": "Bermain"
   },
   {
     "id": 545,
     "kanji": "調べます",
+    "yomi": "しらべます",
+    "romaji": "shirabemasu",
     "arti": "Memeriksa"
   },
   {
     "id": 546,
     "kanji": "事故",
+    "yomi": "じこ",
+    "romaji": "jiko",
     "arti": "Kecelakaan"
   },
   {
     "id": 547,
     "kanji": "故障",
+    "yomi": "こしょう",
+    "romaji": "koshou",
     "arti": "Kerusakan"
   },
   {
     "id": 548,
     "kanji": "指定席",
+    "yomi": "していせき",
+    "romaji": "shiteiseki",
     "arti": "Tempat duduk yang ditetapkan"
   },
   {
     "id": 549,
     "kanji": "光ります",
+    "yomi": "ひかります",
+    "romaji": "hikarimasu",
     "arti": "Bercahaya, bersinar"
   },
   {
     "id": 550,
     "kanji": "お知らせ",
+    "yomi": "おしらせ",
+    "romaji": "oshirase",
     "arti": "Pengumuman"
   },
   {
     "id": 551,
     "kanji": "水道",
+    "yomi": "すいどう",
+    "romaji": "suidou",
     "arti": "Ledeng"
   },
   {
     "id": 552,
     "kanji": "工事",
+    "yomi": "こうじ",
+    "romaji": "kouji",
     "arti": "Konstruksi"
   },
   {
     "id": 553,
     "kanji": "場合",
+    "yomi": "ばあい",
+    "romaji": "baai",
     "arti": "Kesempatan"
   },
   {
     "id": 554,
     "kanji": "条件",
+    "yomi": "じょうけん",
+    "romaji": "jouken",
     "arti": "Syarat-syarat, kondisi"
   },
   {
     "id": 555,
     "kanji": "開きます",
+    "yomi": "ひらきます",
+    "romaji": "hirakimasu",
     "arti": "Membuka / Terbuka"
   },
   {
     "id": 556,
     "kanji": "生産します",
+    "yomi": "せいさんします",
+    "romaji": "seisanshimasu",
     "arti": "Memproduksi"
   },
   {
     "id": 557,
     "kanji": "体験",
+    "yomi": "たいけん",
+    "romaji": "taiken",
     "arti": "Percobaan"
   },
   {
     "id": 558,
     "kanji": "国際交流",
+    "yomi": "こくさいこうりゅう",
+    "romaji": "kokusaikouryuu",
     "arti": "Pertukaran budaya internasional"
   },
   {
     "id": 559,
     "kanji": "申し込みます",
+    "yomi": "もうしこみます",
+    "romaji": "moushikomimasu",
     "arti": "Melamar (pekerjaan)"
   },
   {
     "id": 560,
     "kanji": "昨年",
+    "yomi": "さくねん",
+    "romaji": "sakunen",
     "arti": "Tahun lalu"
   },
   {
     "id": 561,
     "kanji": "毎年",
+    "yomi": "まいとし",
+    "romaji": "maitoshi",
     "arti": "Setiap tahun"
   },
   {
     "id": 562,
     "kanji": "袋",
+    "yomi": "ふくろ",
+    "romaji": "fukuro",
     "arti": "Kantong plastik"
   },
   {
     "id": 563,
     "kanji": "店長",
+    "yomi": "てんちょう",
+    "romaji": "tenchou",
     "arti": "Manajer toko"
   },
   {
     "id": 564,
     "kanji": "全員",
+    "yomi": "ぜんいん",
+    "romaji": "zen'in",
     "arti": "Semuanya"
   },
   {
     "id": 565,
     "kanji": "習慣",
+    "yomi": "しゅうかん",
+    "romaji": "shuukan",
     "arti": "Kebiasaan"
   },
   {
     "id": 566,
     "kanji": "普通",
+    "yomi": "ふつう",
+    "romaji": "futsuu",
     "arti": "Biasa"
   },
   {
     "id": 567,
     "kanji": "暗い",
+    "yomi": "くらい",
+    "romaji": "kurai",
     "arti": "Gelap"
   },
   {
     "id": 568,
     "kanji": "怒ります",
+    "yomi": "いかります",
+    "romaji": "ikarimasu",
     "arti": "Marah"
   },
   {
     "id": 569,
     "kanji": "入院します",
+    "yomi": "にゅういんします",
+    "romaji": "nyuuinshimasu",
     "arti": "Masuk rumah sakit"
   },
   {
     "id": 570,
     "kanji": "退院します",
+    "yomi": "たいいんします",
+    "romaji": "taiinshimasu",
     "arti": "Keluar rumah sakit"
   },
   {
     "id": 571,
     "kanji": "急に",
+    "yomi": "きゅうに",
+    "romaji": "kyuuni",
     "arti": "Tiba-tiba"
   },
   {
     "id": 572,
     "kanji": "営業します",
+    "yomi": "えいぎょうします",
+    "romaji": "eigyoushimasu",
     "arti": "Buka"
   },
   {
     "id": 573,
     "kanji": "案内します",
+    "yomi": "あんないします",
+    "romaji": "annaishimasu",
     "arti": "Memandu"
   },
   {
     "id": 574,
     "kanji": "値段",
+    "yomi": "ねだん",
+    "romaji": "nedan",
     "arti": "Harga"
   },
   {
     "id": 575,
     "kanji": "価格",
+    "yomi": "かかく",
+    "romaji": "kakaku",
     "arti": "Harga"
   },
   {
     "id": 576,
     "kanji": "消費税",
+    "yomi": "しょうひぜい",
+    "romaji": "shouhizei",
     "arti": "Pajak konsumen"
   },
   {
     "id": 577,
     "kanji": "税別",
+    "yomi": "ぜいべつ",
+    "romaji": "zeibetsu",
     "arti": "Harga belum termasuk pajak"
   },
   {
     "id": 578,
     "kanji": "図書館",
+    "yomi": "としょかん",
+    "romaji": "toshokan",
     "arti": "Perpustakaan"
   },
   {
     "id": 579,
     "kanji": "閉まります",
+    "yomi": "しまります",
+    "romaji": "shimarimasu",
     "arti": "Tertutup"
   },
   {
     "id": 580,
     "kanji": "利用します",
+    "yomi": "りようします",
+    "romaji": "riyoushimasu",
     "arti": "Menggunakan"
   },
   {
     "id": 581,
     "kanji": "窓口",
+    "yomi": "まどぐち",
+    "romaji": "madoguchi",
     "arti": "Konter, loket"
   },
   {
     "id": 582,
     "kanji": "郵便局",
+    "yomi": "ゆうびんきょく",
+    "romaji": "yuubinkyoku",
     "arti": "Kantor pos"
   },
   {
     "id": 583,
     "kanji": "近所",
+    "yomi": "きんじょ",
+    "romaji": "kinjo",
     "arti": "Tetangga"
   },
   {
     "id": 584,
     "kanji": "自動",
+    "yomi": "じどう",
+    "romaji": "jidou",
     "arti": "Otomatis"
   },
   {
     "id": 585,
     "kanji": "危険",
+    "yomi": "きけん",
+    "romaji": "kiken",
     "arti": "Bahaya"
   },
   {
     "id": 586,
     "kanji": "～種類",
+    "yomi": "～しゅるい",
+    "romaji": "~shurui",
     "arti": "～macam, jenis"
   },
   {
     "id": 587,
     "kanji": "消します",
+    "yomi": "けします",
+    "romaji": "keshimasu",
     "arti": "Memadamkan"
   },
   {
     "id": 588,
     "kanji": "捨てます",
+    "yomi": "すてます",
+    "romaji": "sutemasu",
     "arti": "Membuang"
   },
   {
     "id": 589,
     "kanji": "分けます",
+    "yomi": "わけます",
+    "romaji": "wakemasu",
     "arti": "Membagi"
   },
   {
     "id": 590,
     "kanji": "燃えます",
+    "yomi": "もえます",
+    "romaji": "moemasu",
     "arti": "Terbakar"
   },
   {
     "id": 591,
     "kanji": "設定します",
+    "yomi": "せっていします",
+    "romaji": "setteishimasu",
     "arti": "Mengeset,menyeting"
   },
   {
     "id": 592,
     "kanji": "地震",
+    "yomi": "じしん",
+    "romaji": "jishin",
     "arti": "Gempa"
   },
   {
     "id": 593,
     "kanji": "台風",
+    "yomi": "たいふう",
+    "romaji": "taifuu",
     "arti": "Angin topan"
   },
   {
     "id": 594,
     "kanji": "声",
+    "yomi": "こえ",
+    "romaji": "koe",
     "arti": "Suara (benda hidup)"
   },
   {
     "id": 595,
     "kanji": "大切な",
+    "yomi": "たいせつな",
+    "romaji": "taisetsuna",
     "arti": "Penting"
   },
   {
     "id": 596,
     "kanji": "進みます",
+    "yomi": "すすみます",
+    "romaji": "susumimasu",
     "arti": "Rekomendasi"
   },
   {
     "id": 597,
     "kanji": "授業",
+    "yomi": "じゅぎょう",
+    "romaji": "jugyou",
     "arti": "Pelajaran"
   },
   {
     "id": 598,
     "kanji": "大変な",
+    "yomi": "たいへんな",
+    "romaji": "taihenna",
     "arti": "Berat (perasaan)"
   },
   {
     "id": 599,
     "kanji": "困ります",
+    "yomi": "こまります",
+    "romaji": "komarimasu",
     "arti": "Susah"
   },
   {
     "id": 600,
     "kanji": "違います",
+    "yomi": "ちがいます",
+    "romaji": "chigaimasu",
     "arti": "Salah, berbeda"
   },
   {
     "id": 601,
     "kanji": "慣れます",
+    "yomi": "なれます",
+    "romaji": "naremasu",
     "arti": "terbiasa"
   },
   {
     "id": 602,
     "kanji": "増えます",
+    "yomi": "ふえます",
+    "romaji": "fuemasu",
     "arti": "Bertambah"
   },
   {
     "id": 603,
     "kanji": "笑います",
+    "yomi": "わらいます",
+    "romaji": "waraimasu",
     "arti": "Tertawa"
   },
   {
     "id": 604,
     "kanji": "苦労します",
+    "yomi": "くろうします",
+    "romaji": "kuroushimasu",
     "arti": "Bersakit-sakit ( dalam usaha)"
   },
   {
     "id": 605,
     "kanji": "希望",
+    "yomi": "きぼう",
+    "romaji": "kibou",
     "arti": "Harapan, keinginan"
   },
   {
     "id": 606,
     "kanji": "特に",
+    "yomi": "とくに",
+    "romaji": "tokuni",
     "arti": "Terutama"
   },
   {
     "id": 607,
     "kanji": "建てます",
+    "yomi": "たてます",
+    "romaji": "tatemasu",
     "arti": "Mendirikan"
   },
   {
     "id": 608,
     "kanji": "続けます",
+    "yomi": "つづけます",
+    "romaji": "tsuzukemasu",
     "arti": "Melanjutkan"
   },
   {
     "id": 609,
     "kanji": "役に立ちます",
+    "yomi": "やくにたちます",
+    "romaji": "yakunitachimasu",
     "arti": "Bermanfaat"
   }
 ]

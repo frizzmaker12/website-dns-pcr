@@ -185,7 +185,7 @@
       <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">Kamus Kanji JFT (609 Item)</h2>
-          <p class="text-xs text-slate-500">Cari berdasarkan nomor, kanji, romaji, atau arti bahasa Indonesia.</p>
+          <p class="text-xs text-slate-500">Kamus lengkap dengan furigana (hiragana) &amp; romaji. Mode Latihan &amp; Ujian tetap tanpa furigana.</p>
         </div>
         <input id="inp-search" type="text" aria-label="Cari nomor, kanji, atau arti" placeholder="Cari no, kanji, romaji, atau arti..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
@@ -429,7 +429,7 @@
       function renderDaftar(q = '', resetPage = false) {
         if (resetPage) daftarPage = 1;
         const kw = q.trim().toLowerCase();
-        const rows = ALL.filter(it => !kw || (window.JpSearch ? window.JpSearch.matches(q, it.id, it.kanji, it.arti) : (String(it.id).includes(kw) || it.kanji.includes(q.trim()) || it.arti.toLowerCase().includes(kw))));
+        const rows = ALL.filter(it => !kw || (window.JpSearch ? window.JpSearch.matches(q, it.id, it.kanji, it.yomi || "", it.romaji || "", it.arti) : (String(it.id).includes(kw) || it.kanji.includes(q.trim()) || it.arti.toLowerCase().includes(kw))));
         const totalPages = Math.max(1, Math.ceil(rows.length / DAFTAR_PER_PAGE));
         if (daftarPage > totalPages) daftarPage = totalPages;
         const start = (daftarPage - 1) * DAFTAR_PER_PAGE;
@@ -437,7 +437,7 @@
         $('tbody-daftar').innerHTML = slice.map(it => `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-2.5 text-xs font-semibold text-slate-400">${it.id}</td>
-            <td class="px-4 py-2.5 text-xl font-bold kanji-big text-slate-900">${it.kanji}</td>
+            <td class="px-4 py-2.5"><div class="text-xl font-bold kanji-big text-slate-900">${it.kanji}</div>${it.yomi ? `<div class="text-xs text-slate-500 font-medium">${it.yomi}${it.romaji ? ` <span class="text-slate-400">(${it.romaji})</span>` : ''}</div>` : ''}</td>
             <td class="px-4 py-2.5 text-slate-700">${it.arti}</td>
             <td class="px-3 py-2.5 text-center"><button type="button" data-speak="${it.kanji.replace(/"/g, '&quot;')}" aria-label="Dengar pelafalan" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs">🔊</button></td>
           </tr>
@@ -516,7 +516,7 @@
         $('fc-meta-back').textContent = `No. ${it.id} • Arti Indonesia`;
         $('fc-front-kanji').textContent = it.kanji;
         $('fc-back-arti').textContent = it.arti;
-        $('fc-back-kanji').textContent = it.kanji;
+        $('fc-back-kanji').innerHTML = `${it.kanji}${it.yomi ? ` <span class="text-base font-medium text-slate-500">（${it.yomi}）</span>` : ''}${it.romaji ? `<div class="text-xs text-slate-400 mt-0.5">${it.romaji}</div>` : ''}`;
         card.classList.toggle('is-flipped', fcFlipped);
         $('fc-counter').textContent = `${fcIdx + 1} / ${fcList.length}`;
         $('fc-prev').disabled = fcIdx <= 0;
@@ -600,7 +600,7 @@
       };
       $('btn-random-40').onclick = () => startQuiz('Acak 40 Kanji', shuffle(ALL).slice(0, 40), false);
 
-      fetch('./data/kanji_jft.json').then(r => r.json()).then(data => {
+      fetch('./data/kanji_jft.json?v=jft-yomi-v1').then(r => r.json()).then(data => {
         ALL = data;
         progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
         PARTS = [];
