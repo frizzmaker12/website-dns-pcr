@@ -424,7 +424,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="vocabSearch" type="text" aria-label="Cari kanji, hiragana, atau arti Indonesia" placeholder="Cari kanji, hiragana, atau arti Indonesia..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <input id="vocabSearch" type="text" aria-label="Cari kanji, hiragana, atau arti Indonesia" placeholder="Cari kanji, romaji (cth: ashiba), hiragana, atau arti..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
         </div>
         <select id="vocabLessonFilter" aria-label="Filter pelajaran kamus" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 sm:w-64">
           <option value="all">Semua Pelajaran (1–24)</option>
@@ -1835,6 +1835,7 @@
         if (filter === "bookmarks" && !isBookmarked(v.uid)) return false;
         if (filter !== "all" && filter !== "bookmarks" && v.lesson !== Number(filter)) return false;
         if (q) {
+          if (window.JpSearch) return window.JpSearch.matches(q, v.jp, v.hira, v.id, v.note);
           return v.jp.toLowerCase().includes(q)
             || v.hira.toLowerCase().includes(q)
             || v.id.toLowerCase().includes(q)
@@ -2113,5 +2114,6 @@
       });
     });
   </script>
+  <script src="../../js/jp-search.js"></script>
 </body>
 </html>
