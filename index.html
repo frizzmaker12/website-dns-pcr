@@ -25,7 +25,7 @@
 
   <header class="sticky top-0 z-30 mk-nav-shell">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-2.5 min-w-0">
+      <a id="hdr-brand-link" href="./index.html?view=home" class="flex items-center gap-2.5 min-w-0">
         <img src="./assets/logo-dns.png" alt="Logo LPK DNS" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full object-contain bg-white border border-slate-200 shadow-sm" />
         <div class="leading-tight min-w-0">
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">LPK Duta Nusantara Sejahtera</div>
@@ -45,6 +45,7 @@
         </button>
         <button type="button" id="btn-open-login" class="px-4 sm:px-5 py-2 rounded-full bg-[#00873D] text-white text-xs sm:text-sm font-bold hover:bg-[#006B30] transition shadow-sm">Masuk</button>
         <div id="user-actions" class="hidden flex items-center gap-2">
+          <a id="btn-header-home" href="./index.html?view=home" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs sm:text-sm font-bold hover:border-[#00873D] hover:text-[#00873D] transition">Beranda</a>
           <a id="btn-header-admin" href="./admin/index.html" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-bold hover:bg-[#00873D] transition">
             <span>Panel Admin</span>
           </a>
@@ -172,7 +173,7 @@
               635 soal kebersihan pangan, HACCP, K3 pabrik, proses produksi, serta 282 kosakata teknis (kotoba).
             </p>
           </div>
-          <button type="button" onclick="document.getElementById('btn-open-login')?.click()" class="text-left text-xs font-extrabold text-[#00873D] hover:underline">Mulai latihan PM →</button>
+          <button type="button" onclick="window.LpkAuth && LpkAuth.isLoggedIn() ? (document.getElementById('btn-hero-login')?.click()) : (document.getElementById('btn-open-login')?.click())" class="text-left text-xs font-extrabold text-[#00873D] hover:underline">Mulai latihan PM →</button>
         </div>
 
         <div class="mk-card-soft p-6 flex flex-col justify-between gap-5">
@@ -189,7 +190,7 @@
               850 soal gabungan: 15 set Teori (pilihan ganda) dan 20 set Praktik (Benar/Salah ○× &amp; ilustrasi teknis).
             </p>
           </div>
-          <button type="button" onclick="document.getElementById('btn-open-login')?.click()" class="text-left text-xs font-extrabold text-[#C81E1E] hover:underline">Mulai latihan Konstruksi →</button>
+          <button type="button" onclick="window.LpkAuth && LpkAuth.isLoggedIn() ? (document.getElementById('btn-hero-login')?.click()) : (document.getElementById('btn-open-login')?.click())" class="text-left text-xs font-extrabold text-[#C81E1E] hover:underline">Mulai latihan Konstruksi →</button>
         </div>
 
         <div class="mk-card-soft p-6 flex flex-col justify-between gap-5">
@@ -206,7 +207,7 @@
               Latihan membaca kanji kerja &amp; kehidupan sehari-hari dengan rotasi paket acak otomatis tanpa pengulangan berlebih.
             </p>
           </div>
-          <button type="button" onclick="document.getElementById('btn-open-login')?.click()" class="text-left text-xs font-extrabold text-slate-800 hover:text-[#00873D] hover:underline">Mulai latihan JFT →</button>
+          <button type="button" onclick="window.LpkAuth && LpkAuth.isLoggedIn() ? (document.getElementById('btn-hero-login')?.click()) : (document.getElementById('btn-open-login')?.click())" class="text-left text-xs font-extrabold text-slate-800 hover:text-[#00873D] hover:underline">Mulai latihan JFT →</button>
         </div>
       </div>
 
@@ -219,7 +220,7 @@
             <p class="text-xs text-slate-600 leading-relaxed">Kunci jawaban &amp; penjelasan bahasa Indonesia tampil setelah selesai, dengan saklar furigana.</p>
           </div>
         </a>
-        <button type="button" onclick="document.getElementById('btn-open-login')?.click()" class="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-4 hover:border-[#C81E1E]/40 transition shadow-sm text-left">
+        <button type="button" onclick="window.LpkAuth && LpkAuth.isLoggedIn() ? (document.getElementById('btn-hero-login')?.click()) : (document.getElementById('btn-open-login')?.click())" class="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-4 hover:border-[#C81E1E]/40 transition shadow-sm text-left">
           <span class="px-2.5 py-1 rounded-xl bg-[#FEECEB] text-[#C81E1E] text-xs font-extrabold shrink-0 tabular-nums">02</span>
           <div class="space-y-1">
             <h3 class="font-bold text-slate-900 text-sm">Simulasi Ujian CBT</h3>
@@ -351,7 +352,7 @@
             Hubungi admin LPK DNS Indramayu untuk pendaftaran siswa baru, permintaan akun portal ujian, atau langsung masuk jika akunmu sudah aktif.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <button type="button" onclick="document.getElementById('btn-open-login')?.click()" class="px-6 py-3 rounded-full bg-[#00873D] text-white text-sm font-bold hover:bg-[#006B30] transition">Masuk portal</button>
+            <button type="button" onclick="window.LpkAuth && LpkAuth.isLoggedIn() ? (document.getElementById('btn-hero-login')?.click()) : (document.getElementById('btn-open-login')?.click())" class="px-6 py-3 rounded-full bg-[#00873D] text-white text-sm font-bold hover:bg-[#006B30] transition">Masuk portal</button>
             <a href="https://wa.me/6289530299706" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white text-[#111111] text-sm font-bold hover:bg-neutral-100 transition">Chat WhatsApp Admin</a>
           </div>
         </div>
@@ -652,16 +653,45 @@
       });
     });
 
+    let _viewMode = (new URLSearchParams(window.location.search).get('view') === 'home' || window.location.hash === '#beranda') ? 'home' : 'dashboard';
+    function setPortalView(mode) {
+      _viewMode = mode === 'home' ? 'home' : 'dashboard';
+      const url = new URL(window.location.href);
+      if (_viewMode === 'home') url.searchParams.set('view', 'home');
+      else url.searchParams.delete('view');
+      history.replaceState(null, '', url.pathname + url.search + (url.hash === '#beranda' ? '' : url.hash));
+      renderAuth();
+      if (window.__dnsLenis) {
+        window.__dnsLenis.scrollTo(0, { immediate: true });
+        setTimeout(() => {
+          if (window.__dnsLenis) window.__dnsLenis.resize();
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    }
+
     function renderAuth() {
       const s = LpkAuth.getSession();
       const logged = Boolean(s && s.loggedIn);
       const isAdmin = Boolean(logged && s.role === 'admin');
-      $('sec-public').classList.toggle('hidden', logged);
-      $('sec-dashboard').classList.toggle('hidden', !logged);
-      $('pub-nav').classList.toggle('md:flex', !logged);
+      const showHome = !logged || _viewMode === 'home';
+      $('sec-public').classList.toggle('hidden', !showHome);
+      $('sec-dashboard').classList.toggle('hidden', showHome);
+      $('pub-nav').classList.toggle('md:flex', showHome);
       $('btn-open-login').classList.toggle('hidden', logged);
       $('user-actions').classList.toggle('hidden', !logged);
       $('btn-header-admin').classList.toggle('hidden', !isAdmin);
+      const btnHome = $('btn-header-home');
+      if (btnHome) {
+        btnHome.textContent = showHome ? 'Kategori Ujian' : 'Beranda';
+        btnHome.href = showHome ? './index.html' : './index.html?view=home';
+      }
+      const btnHero = $('btn-hero-login');
+      if (btnHero) {
+        btnHero.textContent = logged ? 'Buka Kategori Ujian' : 'Masuk siswa';
+      }
       $('admin-dashboard-section').classList.toggle('hidden', !isAdmin);
       $('cat-heading').textContent = isAdmin ? 'Pratinjau Kategori Ujian (Sebagai Admin)' : 'Pilih Kategori Ujian';
       $('hdr-subtitle').innerHTML = isAdmin ? 'DNS Indramayu • Portal Admin' : 'DNS Indramayu • <span class="font-jp-accent">日本語・SSW</span>';
@@ -686,7 +716,20 @@
       if (window.location.hash === '#riwayat') history.replaceState(null, '', window.location.pathname);
     };
     $('btn-open-login').addEventListener('click', openLogin);
-    $('btn-hero-login').addEventListener('click', openLogin);
+    $('btn-hero-login').addEventListener('click', () => {
+      if (LpkAuth.isLoggedIn()) setPortalView('dashboard');
+      else openLogin();
+    });
+    const brandLink = $('hdr-brand-link');
+    if (brandLink) brandLink.addEventListener('click', (e) => {
+      if (LpkAuth.isLoggedIn()) { e.preventDefault(); setPortalView('home'); }
+    });
+    const hdrHome = $('btn-header-home');
+    if (hdrHome) hdrHome.addEventListener('click', (e) => {
+      if (!LpkAuth.isLoggedIn()) return;
+      e.preventDefault();
+      setPortalView(_viewMode === 'home' ? 'dashboard' : 'home');
+    });
     $('btn-close-login').addEventListener('click', closeLogin);
     $('login-modal').addEventListener('click', (e) => { if (e.target === $('login-modal')) closeLogin(); });
     $('modal-riwayat').addEventListener('click', (e) => { if (e.target === $('modal-riwayat')) closeRiwayat(); });
@@ -715,7 +758,7 @@
         const res = await LpkAuth.login($('inp-email').value, $('inp-pass').value);
         if (res.ok) {
           $('login-modal').classList.add('hidden');
-          renderAuth();
+          setPortalView('dashboard');
         } else {
           $('login-err').textContent = res.error;
           $('login-err').classList.remove('hidden');
