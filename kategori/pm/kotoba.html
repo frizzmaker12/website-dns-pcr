@@ -101,7 +101,7 @@
           Flashcard
         </button>
         <button id="btn-view-toggle" type="button" class="flex-1 sm:flex-none text-xs font-medium px-2.5 py-1 sm:py-1.5 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 whitespace-nowrap transition">
-          Tabel Kunci
+          Kamus
         </button>
         <button id="btn-mode-toggle" type="button" class="flex-1 sm:flex-none text-xs font-medium px-2.5 py-1 sm:py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap transition">
           Mode Ujian
@@ -215,13 +215,13 @@
     <!-- Answer Key Table View (Hidden by default) -->
     <section id="key-table-section" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
-        <h4 id="key-table-title" class="text-sm font-bold text-slate-800">Daftar Kotoba &amp; Arti</h4>
+        <h4 id="key-table-title" class="text-sm font-bold text-slate-800">Kamus Kotoba PM (Cari Romaji / Jepang / Arti)</h4>
         <div class="flex flex-wrap items-center gap-2">
           <select id="key-scope" aria-label="Cakupan bagian kotoba" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
             <option value="all">Semua Bagian</option>
             <option value="active">Bagian Aktif</option>
           </select>
-          <input id="key-search" type="text" aria-label="Cari kotoba atau arti Indonesia" placeholder="Cari romaji / Jepang / arti..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white w-48 sm:w-56">
+          <input id="key-search" type="text" aria-label="Cari kotoba atau arti Indonesia" placeholder="Cth: shokuhin, ginou, keamanan..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white w-48 sm:w-56">
         </div>
       </div>
       <div class="overflow-x-auto">
@@ -231,6 +231,7 @@
               <th class="px-4 py-2.5 w-12">No</th>
               <th class="px-4 py-2.5">Kotoba (日本語)</th>
               <th class="px-4 py-2.5">Arti (Bahasa Indonesia)</th>
+              <th class="px-3 py-2.5 w-14 text-center">Audio</th>
             </tr>
           </thead>
           <tbody id="key-table-body" class="divide-y divide-slate-100"></tbody>
@@ -244,7 +245,6 @@
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
           <select id="fc-scope" aria-label="Filter bagian flashcard" class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
-          <input id="fc-search" type="text" aria-label="Cari flashcard kotoba dengan romaji" placeholder="Cari romaji / Jepang / arti..." class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 sm:w-52">
           <div class="flex gap-1.5">
             <select id="fc-status-filter" aria-label="Filter status hafalan" class="px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="all">Semua</option>
@@ -595,7 +595,7 @@
       document.getElementById('key-table-section').classList.toggle('hidden', !isTable);
       document.getElementById('flashcard-section').classList.toggle('hidden', !isFC);
       document.getElementById('result-panel').classList.toggle('hidden', !isQuiz || !getPartState(state.activePartId).submitted);
-      document.getElementById('btn-view-toggle').textContent = isTable ? 'Kembali Kuis' : 'Tabel Kunci';
+      document.getElementById('btn-view-toggle').textContent = isTable ? 'Kembali Kuis' : 'Kamus';
       document.getElementById('btn-flashcard-toggle').textContent = isFC ? 'Kembali Kuis' : 'Flashcard';
 
       if (isTable) {
@@ -632,8 +632,8 @@
       const base = getPmCombinedList(scope);
       const q = (document.getElementById('key-search').value || '').trim().toLowerCase();
       document.getElementById('key-table-title').textContent = scope === 'all'
-        ? `Kunci Kotoba — Semua Bagian (${base.length} kata)`
-        : `Kunci Kotoba — ${pMeta ? pMeta.label : ''} (${base.length} kata)`;
+        ? `Kamus Kotoba PM — Semua Bagian (${base.length} kata)`
+        : `Kamus Kotoba PM — ${pMeta ? pMeta.label : ''} (${base.length} kata)`;
 
       const rows = base.filter(r => !q || (window.JpSearch ? window.JpSearch.matches(q, r.jp, r.idm, r.partLabel) : (r.jp.toLowerCase().includes(q) || r.idm.toLowerCase().includes(q) || (r.partLabel || '').toLowerCase().includes(q))));
 
@@ -641,10 +641,11 @@
         ? rows.map(r => `
             <tr class="hover:bg-slate-50">
               <td class="px-4 py-2.5 text-xs text-slate-500 font-medium">${r.no}</td>
-              <td class="px-4 py-2.5 font-jp font-semibold text-slate-900">${r.jp}${scope === 'all' ? `<div class="text-[10px] font-sans font-normal text-slate-400">${r.partLabel}</div>` : ''}</td>
+              <td class="px-4 py-2.5 font-jp font-semibold text-slate-900">${r.jp}<div class="text-[10px] font-sans font-normal text-slate-400">${window.JpSearch ? window.JpSearch.kanaToRomaji(r.jp) : ''}${scope === 'all' && r.partLabel ? ' • ' + r.partLabel : ''}</div></td>
               <td class="px-4 py-2.5 text-slate-700">${r.idm}</td>
+              <td class="px-3 py-2.5 text-center"><button type="button" data-speak="${r.jp.replace(/"/g, '&quot;')}" aria-label="Dengar pelafalan" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs">🔊</button></td>
             </tr>`).join('')
-        : `<tr><td colspan="3" class="px-4 py-6 text-center text-xs text-slate-500">Tidak ada hasil untuk "${q}".</td></tr>`;
+        : `<tr><td colspan="4" class="px-4 py-6 text-center text-xs text-slate-500">Tidak ada hasil untuk "${q}".</td></tr>`;
     }
 
     // --- Flashcard PM (ala Poro: 3D flip + TTS + tracking hafalan) ---
@@ -937,13 +938,17 @@
 
     document.getElementById('key-search').addEventListener('input', renderKeyTable);
     document.getElementById('key-scope').addEventListener('change', renderKeyTable);
+    document.getElementById('key-table-body').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-speak]');
+      if (btn && window.JpSearch) window.JpSearch.speakJa(btn.getAttribute('data-speak'));
+    });
     document.getElementById('btn-flashcard-toggle').addEventListener('click', () => {
       state.view = state.view === 'flashcard' ? 'quiz' : 'flashcard';
       renderView();
     });
     document.getElementById('fc-scope').addEventListener('change', () => initPmFlashcards(false));
     document.getElementById('fc-status-filter').addEventListener('change', () => initPmFlashcards(false));
-    document.getElementById('fc-search').addEventListener('input', () => initPmFlashcards(false));
+    if (document.getElementById('fc-search')) document.getElementById('fc-search').addEventListener('input', () => initPmFlashcards(false));
     document.getElementById('fc-shuffle').addEventListener('click', () => initPmFlashcards(true));
     document.getElementById('fc-reset-mastery').addEventListener('click', async () => {
       if (typeof dnsConfirm === 'function' && !(await dnsConfirm('Reset semua status hafalan flashcard PM?', { title: 'Reset Hafalan', confirmText: 'Reset' }))) return;
