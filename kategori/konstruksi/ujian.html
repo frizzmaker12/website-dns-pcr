@@ -376,7 +376,7 @@
       }
       const pickG = chosenG.qs.map(q => ({ ...q, _sec: 'gakka', _setId: chosenG.id, key: `gakka-${chosenG.id}-${q.no}` }));
       const pickJ = chosenJ.qs.map(q => ({ ...q, _sec: 'jitsugi', _setId: chosenJ.id, key: `jitsugi-${chosenJ.id}-${q.no}` }));
-      const qs = shuffle([...pickG, ...pickJ]);
+      const qs = [...shuffle(pickG), ...shuffle(pickJ)];
 
       ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, finishing: false, tid: null, partLabel, chosenGId: Number(chosenG.id), chosenJId: Number(chosenJ.id), startedAt: Date.now() };
       $('hdr-title').textContent = '学科＋実技 本番模擬（建築）';

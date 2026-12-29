@@ -7364,7 +7364,7 @@
   {
     "id": 11,
     "title": "Paket 11 — CBTP Gino 1",
-    "total": 40,
+    "total": 37,
     "questions": [
       {
         "num": 1,
@@ -7667,26 +7667,6 @@
         "images": []
       },
       {
-        "num": 16,
-        "prompt": "<ruby>倉庫<rt>そうこ</rt></ruby>でフォークリフトを<ruby>使用<rt>しよう</rt></ruby>して<ruby>高<rt>たか</rt></ruby>い<ruby>棚<rt>たな</rt></ruby>から<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す<ruby>際<rt>さい</rt></ruby>、<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>するためにどのような<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>取<rt>と</rt></ruby>るべきですか。<ruby>正<rt>ただ</rt></ruby>しいものを一つ<ruby>選<rt>えら</rt></ruby>びなさい。",
-        "options": [
-          {
-            "label": "A",
-            "html": "フォークリフトを<ruby>高速<rt>こうそく</rt></ruby>で<ruby>操作<rt>そうさ</rt></ruby>する。"
-          },
-          {
-            "label": "B",
-            "html": "<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>不安定<rt>ふあんてい</rt></ruby>な<ruby>位<rt>い</rt></ruby><ruby>置<rt>ち</rt></ruby>に<ruby>積<rt>つ</rt></ruby>み<ruby>上<rt>あ</rt></ruby>げる。"
-          },
-          {
-            "label": "C",
-            "html": "フォークリフトの<ruby>安全帯<rt>あんぜんたい</rt></ruby>を<ruby>着用<rt>ちゃくよう</rt></ruby>し、<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>速度<rt>そくど</rt></ruby>で<ruby>移動<rt>いどう</rt></ruby>する。"
-          }
-        ],
-        "answer": "A",
-        "images": []
-      },
-      {
         "num": 17,
         "prompt": "<ruby>料理中<rt>りょうりちゅう</rt></ruby>に<ruby>包丁<rt>ほうちょう</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>している<ruby>際<rt>さい</rt></ruby>、<ruby>手<rt>て</rt></ruby>を<ruby>怪<rt>け</rt></ruby><ruby>我<rt>が</rt></ruby>する<ruby>危険性<rt>きけんせい</rt></ruby>を<ruby>最小限<rt>さいしょうげん</rt></ruby>に<ruby>抑<rt>おさ</rt></ruby>えるために、どのような<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>実践<rt>じっせん</rt></ruby>すべきですか。<ruby>正<rt>ただ</rt></ruby>しいものを一つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
@@ -7724,26 +7704,6 @@
           }
         ],
         "answer": "B",
-        "images": []
-      },
-      {
-        "num": 19,
-        "prompt": "<ruby>倉庫<rt>そうこ</rt></ruby>で<ruby>高<rt>たか</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>にある<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す<ruby>際<rt>さい</rt></ruby>、<ruby>脚立<rt>きゃたつ</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>するときに<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>するためにどのような<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>取<rt>と</rt></ruby>るべきですか。<ruby>正<rt>ただ</rt></ruby>しいものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
-        "options": [
-          {
-            "label": "A",
-            "html": "<ruby>は<rt>きゃたつ</rt></ruby><ruby>、<rt>ひつ</rt></ruby><ruby>ず<rt>ひら</rt></ruby><ruby>き<rt>ど</rt></ruby>め<ruby>を<rt>せ</rt></ruby><ruby>し<rt>と</rt></ruby><ruby>て<rt>しよう</rt></ruby>する。脚立必開止セット使用"
-          },
-          {
-            "label": "B",
-            "html": "<ruby>り<rt>お</rt></ruby><ruby>る<rt>とき</rt></ruby><ruby>に<rt>りょうて</rt></ruby><ruby>で<rt>きゃたつ</rt></ruby>をつかむため<ruby>、<rt>しょうひん</rt></ruby><ruby>を<rt>ゆか</rt></ruby><ruby>に<rt>な</rt></ruby>げる。下時両手脚立商品床投"
-          },
-          {
-            "label": "C",
-            "html": "<ruby>を<rt>しょうひん</rt></ruby><ruby>り<rt>だ</rt></ruby><ruby>す<rt>さい</rt></ruby>に<ruby>は<rt>きゃたつ</rt></ruby><ruby>の<rt>て</rt></ruby>すり<ruby>に<rt>たいじゅう</rt></ruby>をかける。商品取出際脚立手体重"
-          }
-        ],
-        "answer": "A",
         "images": []
       },
       {
@@ -8049,26 +8009,6 @@
       },
       {
         "num": 35,
-        "prompt": "マスクを<ruby>正<rt>ただ</rt></ruby>しく<ruby>使用<rt>しよう</rt></ruby>するための<ruby>手順<rt>てじゅん</rt></ruby>として、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
-        "options": [
-          {
-            "label": "A",
-            "html": "マスクを<ruby>装着<rt>そうちゃく</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>う。"
-          },
-          {
-            "label": "B",
-            "html": "マスクが<ruby>汚<rt>よご</rt></ruby>れたらすぐに<ruby>交換<rt>こうかん</rt></ruby>する。"
-          },
-          {
-            "label": "C",
-            "html": "マスクを<ruby>装着<rt>そうちゃく</rt></ruby>したまま<ruby>頻繁<rt>ひんぱん</rt></ruby>に<ruby>触<rt>さわ</rt></ruby>る。"
-          }
-        ],
-        "answer": "C",
-        "images": []
-      },
-      {
-        "num": 36,
         "prompt": "マスクを<ruby>正<rt>ただ</rt></ruby>しく<ruby>使用<rt>しよう</rt></ruby>するための<ruby>手順<rt>てじゅん</rt></ruby>として、<ruby>間違<rt>まちが</rt></ruby>っているものを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。",
         "options": [
           {
@@ -11231,7 +11171,7 @@
   {
     "id": 16,
     "title": "Paket 16 — Simulasi Soal PM",
-    "total": 50,
+    "total": 49,
     "questions": [
       {
         "num": 1,
@@ -12075,26 +12015,6 @@
           }
         ],
         "answer": "C",
-        "images": []
-      },
-      {
-        "num": 43,
-        "prompt": "<ruby>仕事中<rt>しごとちゅう</rt></ruby>に<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>るくなったときの<ruby>行動<rt>こうどう</rt></ruby>として、<ruby>正<rt>た</rt></ruby><ruby>し<rt>だ</rt></ruby><ruby>い<rt>い</rt></ruby>ものを<ruby>一<rt>いち</rt></ruby>ひ とつえらびなさい。",
-        "options": [
-          {
-            "label": "A",
-            "html": "がまんできなかったので、だれにも<ruby>報告<rt>ほうこく</rt></ruby>せずに<ruby>帰<rt>き</rt></ruby>えった。"
-          },
-          {
-            "label": "B",
-            "html": "すぐに<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>した。"
-          },
-          {
-            "label": "C",
-            "html": "<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>せず<ruby>ト<rt>と</rt></ruby><ruby>イ<rt>い</rt></ruby><ruby>レ<rt>れ</rt></ruby>に<ruby>行<rt>い</rt></ruby><ruby>っ<rt>っ</rt></ruby><ruby>た<rt>た</rt></ruby>。"
-          }
-        ],
-        "answer": "B",
         "images": []
       },
       {

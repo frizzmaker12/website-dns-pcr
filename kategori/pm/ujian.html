@@ -268,7 +268,15 @@
       const sf = $('sel-furi').value === 'on';
       const plan = LpkAuth.pickNextRotatedId(SETS.map(x => Number(x.id)), PM_HISTORY_IDS, 2);
       const chosenSet = SETS.find(x => Number(x.id) === Number(plan.nextId)) || SETS[0];
-      const qs = shuffleArr(chosenSet.questions.map(q => ({ ...q, setId: chosenSet.id, key: `${chosenSet.id}-${q.num}` })));
+      const _seenP = new Set();
+      const qs = shuffleArr(chosenSet.questions.map(q => ({ ...q, setId: chosenSet.id, key: `${chosenSet.id}-${q.num}` })))
+        .filter(q => {
+          const pk = String(q.prompt || '').replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+          const key = `${pk}|${(q.images || []).join(',')}`;
+          if (pk && _seenP.has(key)) return false;
+          if (pk) _seenP.add(key);
+          return true;
+        });
       const partLabel = `Simulasi Acak (Paket ${chosenSet.id})`;
       ex = { qs, ans: {}, i: 0, sec: 60*60, viol: 0, active: true, tid: null, partLabel, chosenSetId: Number(chosenSet.id), startedAt: Date.now() };
       document.body.classList.toggle('hide-furigana', !sf);
