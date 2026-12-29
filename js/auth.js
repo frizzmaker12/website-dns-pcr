@@ -1055,3 +1055,54 @@ window.dnsConfirm = function (message, opts = {}) {
     btnOk.focus();
   });
 };
+
+
+// --- LPK DNS Global Light / Dark Mode Toggle ---
+(function () {
+  const KEY = 'dns_theme';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+
+  function getTheme() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (e) {}
+    return 'light';
+  }
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    const btn = document.getElementById('dns-theme-toggle');
+    if (btn) {
+      const isDark = t === 'dark';
+      btn.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.innerHTML = (isDark ? SUN_SVG : MOON_SVG) + '<span>' + (isDark ? 'Terang' : 'Gelap') + '</span>';
+    }
+  }
+
+  window.dnsToggleTheme = function () {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+
+  function mountToggle() {
+    if (document.getElementById('dns-theme-toggle')) return;
+    const btn = document.createElement('button');
+    btn.id = 'dns-theme-toggle';
+    btn.type = 'button';
+    btn.addEventListener('click', window.dnsToggleTheme);
+    document.body.appendChild(btn);
+    applyTheme(getTheme());
+  }
+
+  // Apply immediately before paint when possible
+  document.documentElement.setAttribute('data-theme', getTheme());
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountToggle);
+  } else {
+    mountToggle();
+  }
+})();

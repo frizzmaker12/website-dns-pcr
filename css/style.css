@@ -228,3 +228,178 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+
+/* --- Dark Mode (LPK DNS) --- */
+html[data-theme="dark"] {
+  --bg-canvas: #0E1113;
+  --bg-surface: #161B1E;
+  --bg-tint: #1F262B;
+  --bg-hero-dark: #111619;
+  --border-ink: #2A3339;
+  --border-tactile: #37434B;
+  --ink: #F3F5F7;
+  --ink-muted: #B9C2C9;
+  --ink-soft: #96A1AA;
+  --dns-green: #16A34A;
+  --dns-green-dark: #15803D;
+  --dns-green-soft: rgba(22, 163, 74, 0.16);
+  --dns-red: #EF4444;
+  --dns-red-dark: #DC2626;
+  --dns-red-soft: rgba(239, 68, 68, 0.16);
+  --status-pass-bg: rgba(22, 163, 74, 0.18);
+  --status-pass-text: #4ADE80;
+  --status-warn-bg: rgba(217, 119, 6, 0.18);
+  --status-warn-text: #FBBF24;
+  --status-fail-bg: rgba(239, 68, 68, 0.18);
+  --status-fail-text: #F87171;
+  --shadow-tactile: 0 3px 0 #090C0E;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .bg-\[\#FAFAFA\],
+html[data-theme="dark"] .bg-slate-50 {
+  background-color: var(--bg-canvas) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#F2F2F2\],
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] thead.bg-slate-50,
+html[data-theme="dark"] thead.bg-slate-100 {
+  background-color: var(--bg-tint) !important;
+}
+
+html[data-theme="dark"] .border-\[\#E5E5E5\],
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-100 {
+  border-color: var(--border-ink) !important;
+}
+
+html[data-theme="dark"] .border-\[\#D4D4D4\],
+html[data-theme="dark"] .border-slate-300 {
+  border-color: var(--border-tactile) !important;
+}
+
+html[data-theme="dark"] .text-\[\#111111\],
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800 {
+  color: var(--ink) !important;
+}
+
+html[data-theme="dark"] .text-\[\#4A4A4A\],
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-600 {
+  color: var(--ink-muted) !important;
+}
+
+html[data-theme="dark"] .text-\[\#666666\],
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+  color: var(--ink-soft) !important;
+}
+
+html[data-theme="dark"] rt {
+  color: #9AA5AE;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: var(--bg-tint);
+  color: var(--ink);
+  border-color: var(--border-tactile);
+}
+
+html[data-theme="dark"] .dns-toast {
+  background: var(--bg-surface);
+  color: var(--ink);
+  border-color: var(--border-ink);
+}
+
+/* Floating Light/Dark Theme Toggle */
+#dns-theme-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border-tactile);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.22);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+#dns-theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--dns-green);
+}
+#dns-theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+
+/* Elevated contrast for elements that are ALREADY dark in light mode
+   (avoids black-on-black when dark mode is enabled) */
+html[data-theme="dark"] .hero-bg {
+  background-color: #1A2226 !important;
+  border: 1.5px solid #324047;
+}
+
+html[data-theme="dark"] .bg-slate-900:not([class*="bg-slate-900/"]),
+html[data-theme="dark"] .bg-\[\#111111\] {
+  background-color: #1E262C !important;
+  border-color: #3A4750 !important;
+  color: #F3F5F7 !important;
+}
+
+html[data-theme="dark"] .bg-slate-800,
+html[data-theme="dark"] .bg-slate-800\/90,
+html[data-theme="dark"] .bg-slate-800\/80 {
+  background-color: #273138 !important;
+  border-color: #3E4C56 !important;
+  color: #F3F5F7 !important;
+}
+
+html[data-theme="dark"] .border-slate-800,
+html[data-theme="dark"] .border-slate-700 {
+  border-color: #3A4750 !important;
+}
+
+/* Keep modal overlays translucent in dark mode */
+html[data-theme="dark"] .bg-slate-900\/50,
+html[data-theme="dark"] .bg-slate-900\/60 {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Hover contrast for dark buttons/cards in dark mode */
+html[data-theme="dark"] a.bg-slate-900:hover,
+html[data-theme="dark"] button.bg-slate-900:hover,
+html[data-theme="dark"] a.bg-\[\#111111\]:hover {
+  background-color: #29353D !important;
+  border-color: var(--dns-green) !important;
+}
+
+/* Clear active filter pill in dark mode */
+html[data-theme="dark"] button#flt-all.bg-slate-900,
+html[data-theme="dark"] button.cat-pill.bg-slate-900,
+html[data-theme="dark"] button.rev-filter.bg-slate-900 {
+  background-color: var(--dns-green) !important;
+  color: #FFFFFF !important;
+  border-color: var(--dns-green) !important;
+}
