@@ -25,6 +25,7 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="tab-latihan" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Latihan</button>
+        <button id="tab-fc" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Flashcard</button>
         <button id="tab-daftar" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tabel (609)</button>
       </div>
     </div>
@@ -92,6 +93,31 @@
           <button id="btn-res-restart" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Ulangi Bagian</button>
           <button id="btn-res-home" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">Pilih Bagian Lain</button>
         </div>
+      </div>
+    </section>
+
+    <!-- VIEW: FLASHCARD KANJI JFT -->
+    <section id="view-fc" class="hidden max-w-2xl mx-auto space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+        <select id="fc-part" aria-label="Filter bagian kanji" class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+        <input id="fc-search" type="text" aria-label="Cari nomor, kanji, atau arti" placeholder="Cari nomor, kanji, atau arti..." class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:w-56" />
+        <button id="fc-shuffle" type="button" class="px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap">Acak</button>
+      </div>
+
+      <button id="fc-card" type="button" class="w-full min-h-[260px] sm:min-h-[300px] bg-white rounded-2xl shadow-sm border-2 border-indigo-200 hover:border-indigo-400 p-8 flex flex-col items-center justify-center text-center gap-3 transition cursor-pointer">
+        <span id="fc-meta" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">No. 1</span>
+        <div id="fc-side-label" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Kanji — klik untuk lihat arti</div>
+        <div id="fc-main" class="kanji-big text-6xl sm:text-7xl font-bold text-slate-900"></div>
+        <div id="fc-sub" class="text-sm text-slate-500 hidden"></div>
+      </button>
+
+      <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-4 py-3">
+        <button id="fc-prev" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 disabled:opacity-40">← Sebelumnya</button>
+        <div class="text-center">
+          <div id="fc-counter" class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums">0 / 0</div>
+          <div class="text-[10px] text-slate-400 hidden sm:block">Spasi: balik • ← / →: pindah</div>
+        </div>
+        <button id="fc-next" type="button" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40">Berikutnya →</button>
       </div>
     </section>
 
@@ -199,16 +225,15 @@
       }
 
       function showView(name) {
-        ['view-home', 'view-quiz', 'view-res', 'view-daftar'].forEach(id => {
+        ['view-home', 'view-quiz', 'view-res', 'view-fc', 'view-daftar'].forEach(id => {
           $(id).classList.toggle('hidden', id !== 'view-' + name);
         });
+        const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
         const isDaftar = name === 'daftar';
-        $('tab-latihan').className = isDaftar
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white';
-        $('tab-daftar').className = isDaftar
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        const isFc = name === 'fc';
+        $('tab-latihan').className = (!isDaftar && !isFc) ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : idleCls;
+        $('tab-fc').className = isFc ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-900' : idleCls;
+        $('tab-daftar').className = isDaftar ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : idleCls;
       }
 
       function renderParts() {
@@ -365,6 +390,70 @@
       $('btn-pg-next').onclick = () => { daftarPage++; renderDaftar($('inp-search').value); };
 
       $('tab-latihan').onclick = () => showView('home');
+      let fcList = [], fcIdx = 0, fcFlipped = false, fcInitDone = false;
+      function initJftFlashcards(forceShuffle = false) {
+        const sel = $('fc-part');
+        if (!fcInitDone && sel) {
+          sel.innerHTML = `<option value="all">Semua Kanji (${ALL.length})</option>` +
+            PARTS.map(p => `<option value="${p.id}">${p.title} (${p.items.length})</option>`).join('');
+          fcInitDone = true;
+        }
+        const pid = sel ? sel.value : 'all';
+        const rawQ = ($('fc-search')?.value || '').trim();
+        const kw = rawQ.toLowerCase();
+        let src = pid === 'all' ? ALL.slice() : ((PARTS.find(p => String(p.id) === String(pid))?.items || []).slice());
+        if (kw) {
+          src = src.filter(it => String(it.id).includes(kw) || it.kanji.includes(rawQ) || it.arti.toLowerCase().includes(kw));
+        }
+        if (forceShuffle) src = shuffle(src);
+        fcList = src;
+        fcIdx = 0;
+        fcFlipped = false;
+        renderJftFlashcard();
+      }
+      function renderJftFlashcard() {
+        if (!fcList.length) {
+          $('fc-meta').textContent = '0 kanji';
+          $('fc-side-label').textContent = 'Tidak ada kanji yang cocok';
+          $('fc-main').textContent = '—';
+          $('fc-sub').classList.add('hidden');
+          $('fc-counter').textContent = '0 / 0';
+          $('fc-prev').disabled = true;
+          $('fc-next').disabled = true;
+          return;
+        }
+        const it = fcList[fcIdx];
+        $('fc-meta').textContent = `Kanji No. ${it.id}`;
+        if (fcFlipped) {
+          $('fc-side-label').textContent = 'Arti Indonesia — klik untuk kembali ke Kanji';
+          $('fc-main').textContent = it.arti;
+          $('fc-main').className = 'text-2xl sm:text-4xl font-extrabold text-indigo-700 leading-snug break-words';
+          $('fc-sub').textContent = it.kanji;
+          $('fc-sub').classList.remove('hidden');
+        } else {
+          $('fc-side-label').textContent = 'Kanji — klik untuk lihat arti';
+          $('fc-main').textContent = it.kanji;
+          $('fc-main').className = 'kanji-big text-6xl sm:text-7xl font-bold text-slate-900';
+          $('fc-sub').classList.add('hidden');
+        }
+        $('fc-counter').textContent = `${fcIdx + 1} / ${fcList.length}`;
+        $('fc-prev').disabled = fcIdx <= 0;
+        $('fc-next').disabled = fcIdx >= fcList.length - 1;
+      }
+      $('tab-fc').onclick = () => { showView('fc'); initJftFlashcards(false); };
+      $('fc-part').addEventListener('change', () => initJftFlashcards(false));
+      $('fc-search').addEventListener('input', () => initJftFlashcards(false));
+      $('fc-shuffle').addEventListener('click', () => initJftFlashcards(true));
+      $('fc-card').addEventListener('click', () => { if (!fcList.length) return; fcFlipped = !fcFlipped; renderJftFlashcard(); });
+      $('fc-prev').addEventListener('click', () => { if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderJftFlashcard(); } });
+      $('fc-next').addEventListener('click', () => { if (fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; renderJftFlashcard(); } });
+      document.addEventListener('keydown', (e) => {
+        if ($('view-fc').classList.contains('hidden')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target && e.target.tagName) || '')) return;
+        if (e.code === 'Space') { e.preventDefault(); if (fcList.length) { fcFlipped = !fcFlipped; renderJftFlashcard(); } }
+        else if (e.key === 'ArrowLeft' && fcIdx > 0) { fcIdx--; fcFlipped = false; renderJftFlashcard(); }
+        else if (e.key === 'ArrowRight' && fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; renderJftFlashcard(); }
+      });
       $('tab-daftar').onclick = () => { showView('daftar'); renderDaftar($('inp-search').value); };
       $('inp-search').addEventListener('input', e => renderDaftar(e.target.value, true));
       $('btn-back-home').onclick = () => { renderParts(); showView('home'); };
