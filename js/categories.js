@@ -37,6 +37,20 @@ const LPK_CATEGORIES = [
       { label: 'Tabel Kanji & Arti', path: 'kategori/jft/kanji/belajar.html#daftar', tag: 'Cari', shortLabel: 'Tabel' }
     ]
   },
+  {
+    id: 'choukai',
+    name: 'Choukai (聴解)',
+    jp: '日本語聴解 N5',
+    badge: 'AKTIF',
+    status: 'active',
+    summary: '59 Video • 2 Paket Siap (51 Soal)',
+    folder: 'kategori/choukai',
+    links: [
+      { label: 'Ringkasan Choukai', path: 'kategori/choukai/index.html', tag: '' },
+      { label: 'Mode Belajar', path: 'kategori/choukai/belajar.html', tag: 'Audio + Skrip', shortLabel: 'Belajar' },
+      { label: 'Mode Ujian', path: 'kategori/choukai/ujian.html', tag: '30 Menit', shortLabel: 'Ujian' }
+    ]
+  },
   { id: 'pertanian', name: 'Pertanian', jp: '農業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/pertanian', links: [] },
   { id: 'peternakan', name: 'Peternakan', jp: '畜産業', badge: 'SEGERA', status: 'coming_soon', summary: 'Program Magang & TG DNS Indramayu', folder: 'kategori/peternakan', links: [] },
   {

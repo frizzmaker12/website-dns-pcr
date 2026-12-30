@@ -30,14 +30,37 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+  <div class="flex-1 w-full max-w-7xl mx-auto flex">
+    <aside aria-label="Navigasi Admin" class="hidden lg:flex lg:w-60 shrink-0 flex-col gap-6 bg-white border-r border-[#E5E5E5] p-5 sticky top-16 h-[calc(100vh-4rem)]">
+      <div class="flex items-center gap-3 pb-4 border-b border-[#E5E5E5]">
+        <img src="../assets/logo-dns.png" alt="Logo LPK DNS" class="w-10 h-10 rounded-full object-contain bg-white border border-[#E5E5E5]" />
+        <div class="leading-tight min-w-0">
+          <div class="font-display text-sm font-extrabold text-[#111111] truncate">LPK DNS</div>
+          <div class="text-[11px] text-[#666666] truncate">Panel Admin</div>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1 text-sm font-semibold text-[#4A4A4A]">
+        <a href="#ringkasan" class="px-3 py-2 rounded-lg bg-[#E8F5ED] text-[#00873D]">Ringkasan</a>
+        <a href="#tab-hasil" onclick="document.querySelector('[data-tab=hasil]')?.click()" class="px-3 py-2 rounded-lg hover:bg-[#F2F2F2] text-[#4A4A4A]">Hasil Ujian</a>
+        <a href="#tab-siswa" onclick="document.querySelector('[data-tab=siswa]')?.click()" class="px-3 py-2 rounded-lg hover:bg-[#F2F2F2] text-[#4A4A4A]">Daftar Siswa</a>
+        <a href="#data-mode-banner" class="px-3 py-2 rounded-lg hover:bg-[#F2F2F2] text-[#4A4A4A]">Sinkronisasi</a>
+      </nav>
+      <div class="mt-auto rounded-xl bg-[#F2F2F2] border border-[#E5E5E5] p-3 text-xs space-y-1">
+        <div class="font-bold text-[#111111]">Status Koneksi</div>
+        <div class="flex items-center gap-1.5 text-[#00873D] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-[#00873D]"></span>
+          <span>Supabase + Sheets</span>
+        </div>
+      </div>
+    </aside>
+    <main id="ringkasan" class="flex-1 min-w-0 w-full px-4 sm:px-6 py-8 space-y-6">
     <!-- Catatan sumber data -->
     <div id="data-mode-banner" class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div id="data-mode-note">
         <strong>Mode Demo Lokal:</strong> Isi <code>js/config.js</code> untuk menghubungkan Supabase &amp; Google Sheets.
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button id="btn-sync-sheets" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
+        <button id="btn-sync-sheets" type="button" class="px-3 py-1.5 rounded-lg bg-[#00873D] text-white text-xs font-bold hover:bg-[#006B30] disabled:opacity-50">
           <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Sync Nilai ke Sheets</span></span>
         </button>
         <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
@@ -50,23 +73,37 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Siswa Terdaftar</div>
-        <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">—</div>
+        <div id="kpi-students" class="font-display tabular-nums text-2xl font-extrabold text-slate-900 mt-1">—</div>
         <div class="text-[11px] text-slate-500 mt-0.5">Status aktif</div>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Pengerjaan</div>
-        <div id="kpi-attempts" class="text-2xl font-extrabold text-[#00873D] mt-1">—</div>
+        <div id="kpi-attempts" class="font-display tabular-nums text-2xl font-extrabold text-[#00873D] mt-1">—</div>
         <div class="text-[11px] text-slate-500 mt-0.5">Ujian &amp; latihan tercatat</div>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
-        <div id="kpi-avg" class="text-2xl font-extrabold text-emerald-700 mt-1">—</div>
+        <div id="kpi-avg" class="font-display tabular-nums text-2xl font-extrabold text-emerald-700 mt-1">—</div>
         <div id="kpi-penalty-sub" class="text-[11px] text-slate-500 mt-0.5">Lulus ≥65% • Penalty &lt;50%</div>
       </div>
       <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Penalty (&lt;50%)</div>
-        <div id="kpi-penalty" class="text-2xl font-extrabold text-rose-700 mt-1">—</div>
+        <div id="kpi-penalty" class="font-display tabular-nums text-2xl font-extrabold text-rose-700 mt-1">—</div>
         <div id="kpi-viol-sub" class="text-[11px] text-rose-600/80 mt-0.5">Memuat...</div>
+      </div>
+    </section>
+
+    <!-- Bento Grafik Perbandingan Rata-rata Skor per Kategori -->
+    <section class="bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-base font-bold text-[#111111]">Rata-rata Skor per Kategori</h2>
+          <p class="text-xs text-[#666666]">Perbandingan otomatis dari seluruh pengerjaan yang tercatat</p>
+        </div>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F2F2F2] text-[#4A4A4A] tabular-nums">Target ≥65%</span>
+      </div>
+      <div id="cat-avg-chart" class="space-y-3 text-xs">
+        <div class="text-[#666666]">Memuat grafik...</div>
       </div>
     </section>
 
@@ -122,9 +159,9 @@
                 <th class="px-4 py-3 whitespace-nowrap">Siswa</th>
                 <th class="px-4 py-3 whitespace-nowrap">Kategori</th>
                 <th class="px-4 py-3 whitespace-nowrap">Judul Ujian / Paket</th>
-                <th class="px-4 py-3 whitespace-nowrap">Skor</th>
-                <th class="px-4 py-3 whitespace-nowrap">Durasi</th>
-                <th class="px-4 py-3 whitespace-nowrap">Pindah Tab</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Skor</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Durasi</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Pindah Tab</th>
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
                 <th class="px-3 py-3 whitespace-nowrap text-right">Aksi</th>
               </tr>
@@ -144,8 +181,8 @@
         <input id="flt-siswa-search" type="text" aria-label="Cari nama atau email siswa di daftar siswa" placeholder="Cari nama / email siswa..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] text-slate-500">Sync ke <strong>Akun latsol</strong> (tanpa password)</span>
-          <button id="btn-add-student" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00873D] text-white text-xs font-bold hover:bg-indigo-700"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Siswa</span></button>
-          <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-600 disabled:opacity-50">
+          <button id="btn-add-student" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00873D] text-white text-xs font-bold hover:bg-[#006B30]"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Siswa</span></button>
+          <button id="btn-sync-users" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#00873D] text-white text-xs font-bold hover:bg-[#006B30] disabled:opacity-50">
             <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Sync Siswa ke Sheets</span></span>
           </button>
         </div>
@@ -159,9 +196,9 @@
                 <th class="px-4 py-3 whitespace-nowrap">Email / Username</th>
                 <th class="px-4 py-3 whitespace-nowrap">Status</th>
                 <th class="px-4 py-3 whitespace-nowrap">Akses</th>
-                <th class="px-4 py-3 whitespace-nowrap text-center">Kotoba</th>
-                <th class="px-4 py-3 whitespace-nowrap text-center">Ujian</th>
-                <th class="px-4 py-3 whitespace-nowrap text-center">Rata-rata</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Kotoba</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Ujian</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right tabular-nums">Rata-rata</th>
                 <th class="px-3 py-3 whitespace-nowrap">Terakhir</th>
                 <th class="px-3 py-3 whitespace-nowrap text-right">Aksi</th>
               </tr>
@@ -171,7 +208,8 @@
         </div>
       </div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
     © 2026 LPK Duta Nusantara Sejahtera (DNS) Indramayu — Panel Admin
@@ -186,9 +224,10 @@
         <p class="text-[11px] text-slate-500 mt-1.5">Riwayat nilai lama tetap tersimpan aman. Semua paket/set soal yang sudah terpakai dibuka kembali untuk siswa ini.</p>
       </div>
       <div class="grid grid-cols-1 gap-2">
-        <button type="button" data-reset-exam-cat="pm" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian PM</button>
-        <button type="button" data-reset-exam-cat="konstruksi" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Konstruksi</button>
-        <button type="button" data-reset-exam-cat="jft" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-indigo-50 hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Kanji JFT</button>
+        <button type="button" data-reset-exam-cat="pm" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-[#E8F5ED] hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian PM</button>
+        <button type="button" data-reset-exam-cat="konstruksi" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-[#E8F5ED] hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Konstruksi</button>
+        <button type="button" data-reset-exam-cat="jft" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-[#E8F5ED] hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Kanji JFT</button>
+        <button type="button" data-reset-exam-cat="choukai" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-[#FAFAFA] hover:bg-[#E8F5ED] hover:border-indigo-300 text-xs font-bold text-slate-800 text-left">Reset Ujian Choukai</button>
         <button type="button" data-reset-exam-cat="all" class="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold">Reset Semua Kategori</button>
       </div>
       <div class="flex justify-end pt-1">
@@ -207,7 +246,7 @@
       <div id="edit-cat-options" class="space-y-2"></div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" id="btn-edit-cat-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-[#FAFAFA]">Batal</button>
-        <button type="button" id="btn-edit-cat-save" class="px-4 py-2 rounded-xl bg-[#00873D] text-white text-xs font-bold hover:bg-indigo-700">Simpan Akses</button>
+        <button type="button" id="btn-edit-cat-save" class="px-4 py-2 rounded-xl bg-[#00873D] text-white text-xs font-bold hover:bg-[#006B30]">Simpan Akses</button>
       </div>
     </div>
   </div>
@@ -237,6 +276,7 @@
             <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="pm" aria-label="Akses kategori PM" checked class="accent-indigo-600" /> PM</label>
             <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="jft" aria-label="Akses kategori JFT-Basic" class="accent-indigo-600" /> JFT-Basic</label>
             <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="konstruksi" aria-label="Akses kategori Konstruksi" class="accent-indigo-600" /> Konstruksi</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="new-cat" value="choukai" aria-label="Akses kategori Choukai" class="accent-indigo-600" /> Choukai</label>
           </div>
         </div>
         <div id="add-student-note" class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-[11px] text-amber-900">
@@ -245,7 +285,7 @@
         <pre id="add-student-sql" class="hidden rounded-xl bg-slate-900 text-emerald-300 p-3 text-[11px] overflow-x-auto whitespace-pre-wrap"></pre>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" id="btn-add-student-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-[#FAFAFA]">Tutup</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#00873D] text-white text-xs font-bold hover:bg-indigo-700">Buat Panduan SQL</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#00873D] text-white text-xs font-bold hover:bg-[#006B30]">Buat Panduan SQL</button>
         </div>
       </form>
     </div>
@@ -373,6 +413,30 @@
         $('kpi-penalty').textContent = penCount;
         $('kpi-viol-sub').textContent = `${penViolCount}× pindah tab di baris Penalty • ${totalViolCount}× total`;
 
+        const chartEl = $('cat-avg-chart');
+        if (chartEl) {
+          const cats = [
+            { key: 'jft', label: 'JFT-Basic (Kanji)' },
+            { key: 'pm', label: 'Pengolahan Makanan (PM)' },
+            { key: 'konstruksi', label: 'Konstruksi' },
+            { key: 'choukai', label: 'Choukai (聴解)' }
+          ];
+          chartEl.innerHTML = cats.map(c => {
+            const rows = allRes.filter(r => String(r.category || '').toLowerCase().includes(c.key));
+            const cAvg = rows.length ? Math.round(rows.reduce((a, b) => a + (Number(b.scorePct) || 0), 0) / rows.length) : 0;
+            const barCol = !rows.length ? '#D4D4D4' : (cAvg >= 65 ? '#00873D' : (cAvg >= 50 ? '#B45309' : '#C81E1E'));
+            return `<div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[#111111]">${c.label}</span>
+                <span class="font-bold text-[#111111] tabular-nums">${rows.length ? cAvg + '%' : '—'} <span class="font-normal text-[#666666]">(${rows.length})</span></span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#F2F2F2] overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${rows.length ? Math.max(2, Math.min(100, cAvg)) : 0}%;background:${barCol};"></div>
+              </div>
+            </div>`;
+          }).join('');
+        }
+
         populateParts();
 
         const tb = $('tbody-hasil');
@@ -403,7 +467,7 @@
                   <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${escHtml(r.email)}</div>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-[#00873D] text-[11px] font-bold">${escHtml(r.category)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#E8F5ED] text-[#00873D] text-[11px] font-bold">${escHtml(r.category)}</span>
                   <div class="text-[10px] text-slate-400 mt-0.5">${escHtml(r.mode)}</div>
                 </td>
                 <td class="px-4 py-3 min-w-[180px] max-w-[260px]">${(() => {
@@ -414,12 +478,12 @@
                   }
                   return `<div class="${isPenalty ? 'text-rose-900 font-semibold' : 'text-slate-700 font-medium'} leading-snug break-words">${escHtml(rawPart)}</div>`;
                 })()}</td>
-                <td class="px-4 py-3 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap text-right tabular-nums">
                   <div class="font-extrabold ${scoreCls}">${pct}%</div>
                   <div class="text-[11px] ${isPenalty ? 'text-rose-700/80' : 'text-slate-500'}">${Number(r.correct) || 0}/${Number(r.total) || 0} benar</div>
                 </td>
-                <td class="px-4 py-3 whitespace-nowrap text-xs ${isPenalty ? 'text-rose-800' : 'text-slate-600'}">${fmtDur(r.durationSec)}</td>
-                <td class="px-4 py-3 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap text-right tabular-nums text-xs ${isPenalty ? 'text-rose-800' : 'text-slate-600'}">${fmtDur(r.durationSec)}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-right tabular-nums">
                   <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${violCls}">${Number(r.violations) || 0}×</span>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">${badgeHtml}</td>
@@ -456,9 +520,9 @@
           const actionBtn = `<div class="relative inline-block text-left">
               <button type="button" data-menu-btn class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600" aria-label="Menu aksi siswa"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
               <div data-menu-panel class="hidden fixed w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-50 text-xs">
-                <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="w-full text-left px-3 py-2 font-semibold text-[#00873D] hover:bg-indigo-50">Edit Akses</button>
+                <button type="button" data-edit-cat-id="${escHtml(st.id || st.email)}" data-edit-cat-name="${escHtml(st.name)}" data-edit-cat-list="${escHtml((st.categories || []).join(','))}" class="w-full text-left px-3 py-2 font-semibold text-[#00873D] hover:bg-[#E8F5ED]">Edit Akses</button>
                 ${sbEnabled && st.id ? `
-                  <button type="button" data-reset-exam-uid="${escHtml(st.id)}" data-reset-exam-name="${escHtml(st.name)}" class="w-full text-left px-3 py-2 font-semibold text-teal-700 hover:bg-teal-50">Reset Ujian</button>
+                  <button type="button" data-reset-exam-uid="${escHtml(st.id)}" data-reset-exam-name="${escHtml(st.name)}" class="w-full text-left px-3 py-2 font-semibold text-[#00873D] hover:bg-[#E8F5ED]">Reset Ujian</button>
                   <button type="button" data-reset-uid="${escHtml(st.id)}" class="w-full text-left px-3 py-2 font-semibold text-amber-800 hover:bg-amber-50">Reset Sesi</button>
                   <button type="button" data-toggle-uid="${escHtml(st.id)}" data-next-status="${isAktif ? 'disabled' : 'active'}" class="w-full text-left px-3 py-2 font-semibold ${isAktif ? 'text-rose-700 hover:bg-rose-50' : 'text-emerald-700 hover:bg-emerald-50'}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
                 ` : ''}

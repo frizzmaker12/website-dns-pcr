@@ -1,0 +1,760 @@
+[
+  {
+    "id": 1,
+    "videoId": "ewHktqEnxTQ",
+    "title": "Paket 1 — JLPT N5 Listening Practice Test 2025",
+    "channel": "The Nihongo Nook",
+    "durationSec": 1609,
+    "questions": [
+      {
+        "num": 1,
+        "mondai": "問題1",
+        "startSec": 65,
+        "prompt": "2人はどの写真を見ていますか。",
+        "options": [
+          "春の海で帽子をかぶった妹の写真",
+          "去年の春に海で撮った、妹と写った写真",
+          "冬の山で撮った家族の写真",
+          "公園で撮った友達の写真"
+        ],
+        "answer": 1,
+        "script": "去年の春に海へ行った時の写真です。横にいる人は妹です。この日はとても暑かったです。帽子を忘れて大変でした。",
+        "explanation": "Foto musim semi tahun lalu di laut bersama adik perempuan; ia lupa membawa topi."
+      },
+      {
+        "num": 2,
+        "mondai": "問題1",
+        "startSec": 135,
+        "prompt": "先生は何を持っていきますか。",
+        "options": [
+          "お弁当",
+          "飲み物",
+          "お菓子（手作り）",
+          "果物"
+        ],
+        "answer": 2,
+        "script": "お弁当はスーパーで買います。飲み物はもう買いました。じゃあ私はお菓子を作って持っていきますね。",
+        "explanation": "Sensei mengatakan akan membuat dan membawa camilan (お菓子)."
+      },
+      {
+        "num": 3,
+        "mondai": "問題1",
+        "startSec": 205,
+        "prompt": "男の人は何をしますか。",
+        "options": [
+          "飲み物を買いに行く",
+          "お弁当を買う",
+          "椅子を並べる",
+          "写真を撮る"
+        ],
+        "answer": 0,
+        "script": "あそこに座りませんか。そうですね。あ、僕飲み物を買ってきますよ。",
+        "explanation": "Pria tersebut menawarkan diri pergi membeli minuman."
+      },
+      {
+        "num": 4,
+        "mondai": "問題1",
+        "startSec": 260,
+        "prompt": "机の上に何を置きますか。",
+        "options": [
+          "お皿とグラスとナイフ",
+          "お皿とグラスとフォーク",
+          "お皿とグラスと箸",
+          "グラスと箸だけ"
+        ],
+        "answer": 2,
+        "script": "お皿とグラスを机の上に並べてください。ナイフとフォークはいりますか？いいえ、今日は箸を使いましょう。",
+        "explanation": "Yang diletakkan di meja: piring (お皿), gelas (グラス), dan sumpit (箸)."
+      },
+      {
+        "num": 5,
+        "mondai": "問題1",
+        "startSec": 316,
+        "prompt": "男の人は何を買いますか。",
+        "options": [
+          "パンとジュース",
+          "バターとジュース",
+          "パンとバター",
+          "パンだけ"
+        ],
+        "answer": 2,
+        "script": "パンがありません。じゃあ今から買ってきますよ。バターも少ないですから。ジュースは大丈夫です。",
+        "explanation": "Pria membeli roti (パン) dan mentega (バター); jus masih cukup."
+      },
+      {
+        "num": 6,
+        "mondai": "問題1",
+        "startSec": 376,
+        "prompt": "男の人は何を買いますか。",
+        "options": [
+          "82円切手を3枚と51円はがきを1枚",
+          "82円切手を1枚と51円はがきを3枚",
+          "82円切手を2枚と51円はがきを2枚",
+          "82円はがきを3枚"
+        ],
+        "answer": 0,
+        "script": "82円切手を3枚、それから51円のはがきを1枚お願いします。全部で297円です。",
+        "explanation": "3 perangko ¥82 + 1 kartu pos ¥51 = ¥297."
+      },
+      {
+        "num": 7,
+        "mondai": "問題1",
+        "startSec": 436,
+        "prompt": "女の人はどのお皿を買いますか。",
+        "options": [
+          "魚の絵の小さいお皿",
+          "花の絵のお皿",
+          "無地の白いお皿",
+          "鳥の絵のお皿"
+        ],
+        "answer": 1,
+        "script": "魚の絵のお皿は少し小さいですね。じゃあこの花の絵のお皿はどうですか。いいですね、じゃこれにしましょう。",
+        "explanation": "Wanita memutuskan membeli piring bergambar bunga (花の絵のお皿)."
+      },
+      {
+        "num": 8,
+        "mondai": "問題1",
+        "startSec": 502,
+        "prompt": "女の人は何を買いますか。",
+        "options": [
+          "CD",
+          "コンサートのチケット",
+          "花",
+          "ハンカチ"
+        ],
+        "answer": 3,
+        "script": "彼女は音楽が好きですからCDをあげます。私はじゃあ花かハンカチにします。長く使うものがいいと思いますよ。",
+        "explanation": "Karena disarankan barang yang tahan lama, wanita memilih sapu tangan (ハンカチ)."
+      },
+      {
+        "num": 9,
+        "mondai": "問題2",
+        "startSec": 622,
+        "prompt": "男の人は夏休みに何をしますか。",
+        "options": [
+          "旅行に行く",
+          "富士山に登る",
+          "ずっとアルバイトをする",
+          "毎日走る"
+        ],
+        "answer": 2,
+        "script": "夏休みはどうしますか？ずっとアルバイトです。でも旅行にも行きたいです。",
+        "explanation": "Yang mendaki Gunung Fuji adalah keluarga Tanaka; pria ini bekerja paruh waktu sepanjang liburan."
+      },
+      {
+        "num": 10,
+        "mondai": "問題2",
+        "startSec": 710,
+        "prompt": "2人はどこで会いますか。",
+        "options": [
+          "映画館の前",
+          "駅",
+          "デパートの中",
+          "レストランの中"
+        ],
+        "answer": 1,
+        "script": "じゃあ駅で会いましょう。駅の近くに色々レストランがありますから。",
+        "explanation": "Mereka sepakat bertemu di stasiun (駅)."
+      },
+      {
+        "num": 11,
+        "mondai": "問題2",
+        "startSec": 795,
+        "prompt": "女の人は何を飲みますか。",
+        "options": [
+          "コーヒー",
+          "ミルク入り紅茶",
+          "ミルクなしの紅茶",
+          "日本茶"
+        ],
+        "answer": 2,
+        "script": "じゃあ紅茶で。ミルクはどうしますか？ミルクは結構です。",
+        "explanation": "Wanita memesan teh hitam tanpa susu (ミルクは結構です)."
+      },
+      {
+        "num": 12,
+        "mondai": "問題2",
+        "startSec": 883,
+        "prompt": "病院の部屋には何がありますか。",
+        "options": [
+          "トイレ",
+          "シャワールーム",
+          "小さい冷蔵庫",
+          "テレビ"
+        ],
+        "answer": 2,
+        "script": "トイレは部屋にはありません。シャワールームはトイレの隣です。部屋には小さい冷蔵庫があります。",
+        "explanation": "Di dalam kamar rumah sakit terdapat kulkas kecil (小さい冷蔵庫)."
+      },
+      {
+        "num": 13,
+        "mondai": "問題2",
+        "startSec": 964,
+        "prompt": "男の人はこの後何をしますか。",
+        "options": [
+          "カラオケに行く",
+          "宿題をする",
+          "アルバイトに行く",
+          "パーティーに行く"
+        ],
+        "answer": 2,
+        "script": "今日も宿題をしますか？いえ、今日はこれからスーパーでアルバイトです。",
+        "explanation": "Setelah ini pria akan pergi bekerja paruh waktu (アルバイト)."
+      },
+      {
+        "num": 14,
+        "mondai": "問題3",
+        "startSec": 1094,
+        "prompt": "喫茶店でコーヒーを飲みたいです。店の人に何と言いますか。",
+        "options": [
+          "コーヒーをお願いします",
+          "コーヒーはいかがですか",
+          "コーヒーを飲みましょう"
+        ],
+        "answer": 0,
+        "script": "1 コーヒーをお願いします / 2 コーヒーはいかがですか / 3 コーヒーを飲みましょう",
+        "explanation": "Memesan kopi ke pelayan: 「コーヒーをお願いします」."
+      },
+      {
+        "num": 15,
+        "mondai": "問題3",
+        "startSec": 1136,
+        "prompt": "電話で友達と話しています。もう寝ます。何と言いますか。",
+        "options": [
+          "お帰りなさい",
+          "おやすみなさい",
+          "ごめんなさい"
+        ],
+        "answer": 1,
+        "script": "1 お帰りなさい / 2 おやすみなさい / 3 ごめんなさい",
+        "explanation": "Berpamitan untuk tidur: 「おやすみなさい」."
+      },
+      {
+        "num": 16,
+        "mondai": "問題3",
+        "startSec": 1177,
+        "prompt": "客に料理を出します。何と言いますか。",
+        "options": [
+          "ご馳走様でした",
+          "はい、どうぞ",
+          "すみません"
+        ],
+        "answer": 1,
+        "script": "1 ご馳走様でした / 2 はい、どうぞ / 3 すみません",
+        "explanation": "Menyajikan makanan kepada tamu: 「はい、どうぞ」."
+      },
+      {
+        "num": 17,
+        "mondai": "問題3",
+        "startSec": 1213,
+        "prompt": "靴を買います。何と言いますか。",
+        "options": [
+          "この靴をください",
+          "この靴を買いたいです",
+          "この靴はいいです"
+        ],
+        "answer": 0,
+        "script": "1 この靴をください / 2 この靴を買いたいです / 3 この靴はいいです",
+        "explanation": "Saat membeli sepatu di toko: 「この靴をください」."
+      },
+      {
+        "num": 18,
+        "mondai": "問題3",
+        "startSec": 1251,
+        "prompt": "先生と食事をしました。先生がお金を払いました。何と言いますか。",
+        "options": [
+          "いただきます",
+          "よろしくお願いします",
+          "ご馳走様でした"
+        ],
+        "answer": 2,
+        "script": "1 いただきます / 2 よろしくお願いします / 3 ご馳走様でした",
+        "explanation": "Setelah ditraktir makan oleh guru: 「ご馳走様でした」."
+      },
+      {
+        "num": 19,
+        "mondai": "問題4",
+        "startSec": 1320,
+        "prompt": "「すみません、桜ホテルはどこですか。」",
+        "options": [
+          "綺麗です",
+          "よく行きます",
+          "あの茶色いビルです"
+        ],
+        "answer": 2,
+        "script": "1 綺麗です / 2 よく行きます / 3 あの茶色いビルです",
+        "explanation": "Menjawab lokasi hotel: 「あの茶色いビルです」."
+      },
+      {
+        "num": 20,
+        "mondai": "問題4",
+        "startSec": 1348,
+        "prompt": "「今日の夜、一緒にご飯を食べませんか。」",
+        "options": [
+          "ご馳走様です",
+          "いいですね",
+          "どういたしまして"
+        ],
+        "answer": 1,
+        "script": "1 ご馳走様です / 2 いいですね / 3 どういたしまして",
+        "explanation": "Menerima ajakan makan malam: 「いいですね」."
+      },
+      {
+        "num": 21,
+        "mondai": "問題4",
+        "startSec": 1377,
+        "prompt": "「初めまして。田中です。どうぞよろしく。」",
+        "options": [
+          "はい、どうもありがとう",
+          "いいえ、どういたしまして",
+          "こちらこそどうぞよろしく"
+        ],
+        "answer": 2,
+        "script": "1 はいどうもありがとう / 2 いいえどういたしまして / 3 こちらこそどうぞよろしく",
+        "explanation": "Balasan perkenalan pertama kali: 「こちらこそどうぞよろしく」."
+      },
+      {
+        "num": 22,
+        "mondai": "問題4",
+        "startSec": 1410,
+        "prompt": "「お父さんはおいくつですか。」",
+        "options": [
+          "55歳です",
+          "1つで結構です",
+          "7日か8日です"
+        ],
+        "answer": 0,
+        "script": "1 55歳です / 2 1つで結構です / 3 7日か8日です",
+        "explanation": "Menanyakan umur ayah (おいくつ): 「55歳です」."
+      },
+      {
+        "num": 23,
+        "mondai": "問題4",
+        "startSec": 1440,
+        "prompt": "「ちょっと食べるものを作りましょうか。」",
+        "options": [
+          "何も食べません",
+          "全部食べました",
+          "お願いします"
+        ],
+        "answer": 2,
+        "script": "1 何も食べません / 2 全部食べました / 3 お願いします",
+        "explanation": "Menerima tawaran dibuatkan makanan: 「お願いします」."
+      },
+      {
+        "num": 24,
+        "mondai": "問題4",
+        "startSec": 1469,
+        "prompt": "「兄弟は何人いますか。」",
+        "options": [
+          "弟です",
+          "2つです",
+          "2人です"
+        ],
+        "answer": 2,
+        "script": "1 弟です / 2 2つです / 3 2人です",
+        "explanation": "Penghitung orang adalah 〜人: 「2人です」."
+      },
+      {
+        "num": 25,
+        "mondai": "問題4",
+        "startSec": 1495,
+        "prompt": "「今日は何日ですか。」",
+        "options": [
+          "20日です",
+          "2人です",
+          "土曜日です"
+        ],
+        "answer": 0,
+        "script": "1 20日です / 2 2人です / 3 土曜日です",
+        "explanation": "Menanyakan tanggal (何日): 「20日です」."
+      },
+      {
+        "num": 26,
+        "mondai": "問題4",
+        "startSec": 1521,
+        "prompt": "「新しい先生はどうですか。」",
+        "options": [
+          "ええ、そうです",
+          "面白いです",
+          "教室にいます"
+        ],
+        "answer": 1,
+        "script": "1 ええそうです / 2 面白いです / 3 教室にいます",
+        "explanation": "Menanyakan kesan tentang guru baru (どうですか): 「面白いです」."
+      },
+      {
+        "num": 27,
+        "mondai": "問題4",
+        "startSec": 1550,
+        "prompt": "「ここで写真を撮ってもいいですか。」",
+        "options": [
+          "いいえ、撮りません",
+          "いいえ、下手です",
+          "いいえ、いけません"
+        ],
+        "answer": 2,
+        "script": "1 いえ撮りません / 2 いえ下手です / 3 いえいけません",
+        "explanation": "Menolak izin memotret: 「いいえ、いけません」."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "videoId": "nb35tPS41KU",
+    "title": "Paket 2 — JLPT N5 Choukai Super Moshi #5",
+    "channel": "The Nihongo Nook",
+    "durationSec": 1435,
+    "questions": [
+      {
+        "num": 1,
+        "mondai": "問題1",
+        "startSec": 52,
+        "prompt": "2人はいつ映画に行きますか。",
+        "options": [
+          "今週の日曜日（10日）",
+          "月曜日（11日）",
+          "テストが終わってから",
+          "今日"
+        ],
+        "answer": 2,
+        "script": "今度の日曜日は10日ですよね。11日はテストですよ。テストが終わってから行きましょう。そうですね。",
+        "explanation": "Mereka sepakat menonton film setelah ujian selesai (テストが終わってから)."
+      },
+      {
+        "num": 2,
+        "mondai": "問題1",
+        "startSec": 120,
+        "prompt": "学生はこの後何をしますか。",
+        "options": [
+          "家に帰って作文を書く",
+          "今学校で作文を書いて先生の部屋へ持っていく",
+          "明日作文を持ってくる",
+          "4時に帰る"
+        ],
+        "answer": 1,
+        "script": "いいえ、今ここで書いてください。私は4時まで学校にいますから書いて私の部屋に持ってきてください。",
+        "explanation": "Siswa diminta menulis karangan sekarang di sekolah lalu membawanya ke ruang guru."
+      },
+      {
+        "num": 3,
+        "mondai": "問題1",
+        "startSec": 196,
+        "prompt": "女の人は明日何時に駅に来ますか。",
+        "options": [
+          "8時ちょうど",
+          "7時55分（5分前）",
+          "7時50分（10分前）",
+          "8時10分"
+        ],
+        "answer": 2,
+        "script": "電車の時間は8時ですから5分前でいいですか？もっと早くしませんか？じゃあ10分前に行きます。",
+        "explanation": "Kereta pukul 08:00, jadi 10 menit sebelumnya = 07:50."
+      },
+      {
+        "num": 4,
+        "mondai": "問題1",
+        "startSec": 262,
+        "prompt": "男の人が買う切手はどれですか。",
+        "options": [
+          "200円を2枚と50円を3枚",
+          "200円を1枚と100円を2枚と50円を3枚",
+          "100円を4枚と50円を3枚",
+          "200円を1枚と50円を3枚"
+        ],
+        "answer": 1,
+        "script": "200円の切手は1枚しかありません。100円の切手を2枚でもいいですか？はい、それでいいです。",
+        "explanation": "Karena perangko ¥200 hanya tersisa 1, ia membeli 1×¥200 + 2×¥100 + 3×¥50."
+      },
+      {
+        "num": 5,
+        "mondai": "問題1",
+        "startSec": 324,
+        "prompt": "男の人は何を買ってきますか。",
+        "options": [
+          "ケーキ",
+          "飲み物",
+          "料理",
+          "花"
+        ],
+        "answer": 3,
+        "script": "ケーキも買ってきたし飲み物も冷蔵庫に入れてあります。テーブルに置く花を忘れていました。じゃあ買いに行きます。",
+        "explanation": "Pria pergi membeli bunga (花) untuk ditaruh di meja."
+      },
+      {
+        "num": 6,
+        "mondai": "問題1",
+        "startSec": 392,
+        "prompt": "玄関はどうなりますか。",
+        "options": [
+          "スリッパ4足と動物の絵",
+          "スリッパ4足と花の絵",
+          "スリッパ3足と花の絵",
+          "靴箱の上には何もない"
+        ],
+        "answer": 1,
+        "script": "今日来る人は4人ですからスリッパを並べてください。靴箱の上に動物の絵じゃなくて花の絵です。",
+        "explanation": "4 pasang sandal dan gambar bunga di atas rak sepatu."
+      },
+      {
+        "num": 7,
+        "mondai": "問題1",
+        "startSec": 446,
+        "prompt": "女の人はどのバスに乗りますか。",
+        "options": [
+          "1番のバス",
+          "2番のバス",
+          "8番のバス",
+          "10番のバス"
+        ],
+        "answer": 2,
+        "script": "8番のバスに乗って桜郵便局というところで降りてください。1番のバスですね？いいえ、違いますよ、8番です。",
+        "explanation": "Ia harus naik bus nomor 8 (8番のバス)."
+      },
+      {
+        "num": 8,
+        "mondai": "問題2",
+        "startSec": 553,
+        "prompt": "2人は駅まで何で行きますか。",
+        "options": [
+          "タクシー",
+          "バス",
+          "歩き",
+          "電車"
+        ],
+        "answer": 1,
+        "script": "あ、バスが来ましたよ。ちょうどいいですね。走りましょう。",
+        "explanation": "Tepat saat mereka berdiskusi, bus datang sehingga mereka naik bus (バス)."
+      },
+      {
+        "num": 9,
+        "mondai": "問題2",
+        "startSec": 614,
+        "prompt": "明日の天気はどうなりますか。",
+        "options": [
+          "雨",
+          "曇りで寒い",
+          "いい天気（晴れ）",
+          "雪"
+        ],
+        "answer": 2,
+        "script": "明日金曜日もいい天気ですが、土曜日は雨になるでしょう。",
+        "explanation": "Besok (Jumat) cuaca masih cerah/bagus (いい天気)."
+      },
+      {
+        "num": 10,
+        "mondai": "問題2",
+        "startSec": 680,
+        "prompt": "女の人の家の近くに何がありますか。",
+        "options": [
+          "学校",
+          "お店",
+          "駅",
+          "病院"
+        ],
+        "answer": 2,
+        "script": "家の近くにお店が欲しいですよね。でも山田さんの家は駅に近いから便利でしょ。",
+        "explanation": "Rumah wanita itu dekat dengan stasiun (駅)."
+      },
+      {
+        "num": 11,
+        "mondai": "問題2",
+        "startSec": 746,
+        "prompt": "女の人はどの犬を飼いますか。",
+        "options": [
+          "白くて足が長く、耳が黒い犬",
+          "白くて足が短く、右耳と前足が黒い犬",
+          "全部黒い犬",
+          "茶色くて足が短い犬"
+        ],
+        "answer": 1,
+        "script": "足が短いの。白いの。右の耳と前の足が黒いのです。あれにします。",
+        "explanation": "Anjing putih, berkaki pendek, dengan telinga kanan dan kaki depan berwarna hitam."
+      },
+      {
+        "num": 12,
+        "mondai": "問題2",
+        "startSec": 812,
+        "prompt": "女の人は昨日何をしましたか。",
+        "options": [
+          "散歩と洗濯をした",
+          "家で勉強して、夕方買い物に行った",
+          "一日中寝ていた",
+          "映画を見に行った"
+        ],
+        "answer": 1,
+        "script": "朝から晩まで家で勉強していましたよ。ああ、でも夕方買い物に行きましたけど。",
+        "explanation": "Belajar di rumah dari pagi sampai malam, lalu sore harinya pergi berbelanja."
+      },
+      {
+        "num": 13,
+        "mondai": "問題2",
+        "startSec": 881,
+        "prompt": "男の人は何を買いますか。",
+        "options": [
+          "白いシャツ",
+          "黒いシャツ",
+          "青いシャツ",
+          "何も買わない"
+        ],
+        "answer": 3,
+        "script": "黒いのはないですか？黒はないんですが青はあります。そうですか、じゃあいいです。ありがとう。",
+        "explanation": "Karena warna hitam tidak ada, pria itu tidak jadi membeli apa pun (何も買わない)."
+      },
+      {
+        "num": 14,
+        "mondai": "問題3",
+        "startSec": 972,
+        "prompt": "ケーキが買いたいです。何と言いますか。",
+        "options": [
+          "すみません、ケーキを買いましょう",
+          "このケーキをください",
+          "このケーキを買ってください"
+        ],
+        "answer": 1,
+        "script": "1 すみませんケーキを買いましょう / 2 このケーキをください / 3 このケーキを買ってください",
+        "explanation": "Membeli kue di toko: 「このケーキをください」."
+      },
+      {
+        "num": 15,
+        "mondai": "問題3",
+        "startSec": 1015,
+        "prompt": "朝、家を出ます。何と言いますか。",
+        "options": [
+          "ただいま",
+          "失礼します",
+          "いってきます"
+        ],
+        "answer": 2,
+        "script": "1 ただいま / 2 失礼します / 3 いってきます",
+        "explanation": "Salam saat keluar rumah: 「いってきます」."
+      },
+      {
+        "num": 16,
+        "mondai": "問題3",
+        "startSec": 1053,
+        "prompt": "友達が荷物を持ってドアの前にいます。何と言いますか。",
+        "options": [
+          "開けましょうか",
+          "つけませんか",
+          "閉めてください"
+        ],
+        "answer": 0,
+        "script": "1 開けましょうか / 2 つけませんか / 3 閉めてください",
+        "explanation": "Menawarkan bantuan membukakan pintu: 「開けましょうか」."
+      },
+      {
+        "num": 17,
+        "mondai": "問題3",
+        "startSec": 1094,
+        "prompt": "ズボンが買いたいですが、長いです。何と言いますか。",
+        "options": [
+          "あまり短くありません",
+          "少し短くなってください",
+          "少し短くしてください"
+        ],
+        "answer": 2,
+        "script": "1 あまり短くありません / 2 少し短くなってください / 3 少し短くしてください",
+        "explanation": "Meminta celana diperpendek sedikit: 「少し短くしてください」."
+      },
+      {
+        "num": 18,
+        "mondai": "問題3",
+        "startSec": 1137,
+        "prompt": "子供が病院で遊んでいます。何と言いますか。",
+        "options": [
+          "うるさいですよ",
+          "大きいですよ",
+          "有名ですよ"
+        ],
+        "answer": 0,
+        "script": "1 うるさいですよ / 2 大きいですよ / 3 有名ですよ",
+        "explanation": "Menegur anak yang berisik di rumah sakit: 「うるさいですよ」."
+      },
+      {
+        "num": 19,
+        "mondai": "問題4",
+        "startSec": 1200,
+        "prompt": "「明日、学校に行きますか。」",
+        "options": [
+          "いいえ、休みですから",
+          "はい、いってらっしゃい",
+          "いいえ、誰もいません"
+        ],
+        "answer": 0,
+        "script": "1 いいえ休みですから / 2 はいいってらっしゃい / 3 いいえ誰もいません",
+        "explanation": "Tidak masuk karena libur: 「いいえ、休みですから」."
+      },
+      {
+        "num": 20,
+        "mondai": "問題4",
+        "startSec": 1235,
+        "prompt": "「ありがとうございました。」",
+        "options": [
+          "いいえ、どうしました",
+          "いいえ、どういたしまして",
+          "はい、どういたしました"
+        ],
+        "answer": 1,
+        "script": "1 いいえどうしました / 2 いいえどういたしまして / 3 はいどういたしました",
+        "explanation": "Balasan terima kasih: 「いいえ、どういたしまして」."
+      },
+      {
+        "num": 21,
+        "mondai": "問題4",
+        "startSec": 1268,
+        "prompt": "「その本を貸してくださいませんか。」",
+        "options": [
+          "はい、借りてください",
+          "これは私の本です",
+          "いいですよ、どうぞ"
+        ],
+        "answer": 2,
+        "script": "1 はい借りてください / 2 これは私の本です / 3 いいですよどうぞ",
+        "explanation": "Menyetujui peminjaman buku: 「いいですよ、どうぞ」."
+      },
+      {
+        "num": 22,
+        "mondai": "問題4",
+        "startSec": 1303,
+        "prompt": "「本田さんはいますか。」",
+        "options": [
+          "もう帰りましたよ",
+          "図書館にありますよ",
+          "本はいりませんよ"
+        ],
+        "answer": 0,
+        "script": "1 もう帰りましたよ / 2 図書館にありますよ / 3 本はいりませんよ",
+        "explanation": "Memberi tahu bahwa Honda sudah pulang: 「もう帰りましたよ」."
+      },
+      {
+        "num": 23,
+        "mondai": "問題4",
+        "startSec": 1334,
+        "prompt": "「りんごはいくらですか。」",
+        "options": [
+          "3つです",
+          "100円です",
+          "食べに行きます"
+        ],
+        "answer": 1,
+        "script": "1 3つです / 2 100円です / 3 食べに行きます",
+        "explanation": "Menanyakan harga (いくら): 「100円です」."
+      },
+      {
+        "num": 24,
+        "mondai": "問題4",
+        "startSec": 1365,
+        "prompt": "「駅まで何で行きますか。」",
+        "options": [
+          "3分です",
+          "はい、何ですか",
+          "自転車です"
+        ],
+        "answer": 2,
+        "script": "1 3分です / 2 はい何ですか / 3 自転車です",
+        "explanation": "Menanyakan transportasi (何で): 「自転車です」."
+      }
+    ]
+  }
+]
