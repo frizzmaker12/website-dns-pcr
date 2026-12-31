@@ -11,6 +11,6 @@ window.LPK_CONFIG = {
   SUPABASE_ANON_KEY: 'sb_publishable_TajTXZfLapOoZoUiqWfsAA_Nu0vE7TL',
   GSHEET_WEBHOOK_URL: 'https://ulxwdwetbetppkdguepo.supabase.co/functions/v1/gsheet-sync',
   JFT_KANJI_EXAM_MINUTES: 30,
-  JFT_KANJI_COUNT: 609,
+  JFT_KANJI_COUNT: 1120,
   EXCLUDED_STAT_EMAILS: ['test@dns.lpk']
 };

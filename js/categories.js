@@ -3,7 +3,7 @@
 // 1. Duplikasi folder kategori/_template-kategori/ menjadi nama folder baru (mis. kaigo/).
 // 2. Ubah status kategori di bawah menjadi status: 'active'.
 const _LPK_JFT_MIN = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 30;
-const _LPK_JFT_CNT = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_COUNT)) || 609;
+const _LPK_JFT_CNT = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_COUNT)) || 1120;
 const _escHtml = (v) => String(v === null || v === undefined ? '' : v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const LPK_CATEGORIES = [

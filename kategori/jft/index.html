@@ -37,9 +37,9 @@
     <section id="view-modules" class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <button type="button" data-open="kanji" class="text-left bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between gap-5">
         <div class="space-y-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">AKTIF • 609 KANJI</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">AKTIF • 1.120 KANJI</span>
           <h2 class="text-xl font-extrabold text-slate-900">Kanji JFT (Arti)</h2>
-          <p class="text-sm text-slate-600">609 kanji JFT-Basic tanpa furigana untuk latihan tebak arti bahasa Indonesia &amp; simulasi ujian 30 menit.</p>
+          <p class="text-sm text-slate-600">1.120 kanji (N5 + N4 + JFT) tanpa furigana dalam 28 paket (40 soal/paket) &amp; simulasi ujian 30 menit.</p>
         </div>
         <div class="text-sm font-bold text-amber-700">Pilih Mode Belajar / Ujian →</div>
       </button>
@@ -61,8 +61,8 @@
         <a href="./kanji/belajar.html" class="bg-white rounded-2xl border-2 border-amber-300 p-6 shadow-sm hover:border-amber-500 transition flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">MODE BELAJAR</span>
-            <h2 class="text-xl font-extrabold text-slate-900">Belajar 609 Kanji &amp; Tabel</h2>
-            <p class="text-sm text-slate-600">13 bagian latihan kanji tanpa hiragana/furigana, simpan progres per akun, dan tabel pencarian semua kanji.</p>
+            <h2 class="text-xl font-extrabold text-slate-900">Belajar 1.120 Kanji &amp; Tabel</h2>
+            <p class="text-sm text-slate-600">28 paket latihan kanji (13 N5, 14 N4, 13 JFT per paket) tanpa hiragana/furigana, simpan progres per akun, dan kamus pencarian semua kanji.</p>
           </div>
           <div class="text-sm font-bold text-amber-700">Buka Mode Belajar →</div>
         </a>
@@ -99,7 +99,7 @@
         Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== name));
         if (name === 'kanji') {
           titleEl.textContent = 'Kanji JFT (Arti)';
-          descEl.textContent = 'Pilih Mode Belajar (13 bagian & tabel) atau Mode Ujian Terkunci (30 menit).';
+          descEl.textContent = 'Pilih Mode Belajar (28 paket & kamus) atau Mode Ujian Terkunci (30 menit).';
         } else {
           titleEl.textContent = 'Pilih Modul JFT-Basic';
           descEl.innerHTML = 'Pilih antara <strong>Kanji JFT</strong> atau <strong>Kotoba JFT</strong>, lalu pilih Mode Belajar atau Mode Ujian di dalamnya.';
