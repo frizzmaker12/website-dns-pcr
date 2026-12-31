@@ -102,7 +102,7 @@
   <script>
     if (LpkAuth.requireCategory('jft', '../../../index.html')) {
       const $ = id => document.getElementById(id);
-      const BATCH_SIZE = 50;
+      const BATCH_SIZE = 40;
       const EXAM_MINUTES = (window.LPK_CONFIG && Number(window.LPK_CONFIG.JFT_KANJI_EXAM_MINUTES)) || 30;
       let ALL = [];
       let PARTS = [];
@@ -298,7 +298,11 @@
         const plan = LpkAuth.pickNextRotatedId(allBagIds, BAG_HISTORY_IDS, 2);
         const chosenBag = plan.nextId || 1;
         const pool = ALL.slice((chosenBag - 1) * BATCH_SIZE, chosenBag * BATCH_SIZE);
-        const items = shuffle(pool).slice(0, 40);
+        const items = [
+          ...shuffle(pool.filter(x => x.level === 'N5')),
+          ...shuffle(pool.filter(x => x.level === 'N4')),
+          ...shuffle(pool.filter(x => x.level === 'JFT')),
+        ];
         const label = `Simulasi Acak (Bag. ${chosenBag})`;
         const qs = shuffle(items).map(it => ({ ...it, options: buildOptions(it) }));
         ex = { qs, ans: {}, i: 0, sec: EXAM_MINUTES * 60, viol: 0, active: true, tid: null, partLabel: label, chosenBag, startedAt: Date.now() };
@@ -340,7 +344,7 @@
       };
 
       Promise.all([
-        fetch('./data/kanji_jft.json').then(r => r.json()),
+        fetch('./data/kanji_jft.json?v=jft-mix-v1').then(r => r.json()),
         (LpkAuth.getExamLockStatus ? LpkAuth.getExamLockStatus('jft') : Promise.resolve({ locked: false }))
       ]).then(([data, lockSt]) => {
         ALL = data;

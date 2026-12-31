@@ -223,7 +223,7 @@
   <script>
     if (LpkAuth.requireCategory('jft', '../../../index.html')) {
       const $ = id => document.getElementById(id);
-      const BATCH_SIZE = 50;
+      const BATCH_SIZE = 40;
       const CAT_ID = 'kanji-jft';
       let ALL = [];
       let PARTS = [];
@@ -600,7 +600,7 @@
       };
       $('btn-random-40').onclick = () => startQuiz('Acak 40 Kanji', shuffle(ALL).slice(0, 40), false);
 
-      fetch('./data/kanji_jft.json?v=jft-yomi-v1').then(r => r.json()).then(data => {
+      fetch('./data/kanji_jft.json?v=jft-mix-v1').then(r => r.json()).then(data => {
         ALL = data;
         progMap = (LpkAuth._readLocalStudyProgress && LpkAuth._readLocalStudyProgress(CAT_ID)) || {};
         PARTS = [];
@@ -609,7 +609,7 @@
           const idx = Math.floor(i / BATCH_SIZE) + 1;
           PARTS.push({
             id: `b${idx}`,
-            title: `Bagian ${idx}`,
+            title: `Paket ${idx}`,
             start: slice[0].id,
             end: slice[slice.length - 1].id,
             items: slice
